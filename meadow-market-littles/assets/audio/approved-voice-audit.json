@@ -2990,6 +2990,71 @@
       "voice": "Noah - YA Audiobooks Narrator",
       "evidence": "writing101-rhys-generation.json"
     },
+    "christmas106-jay-treats": {
+      "farmer": "jay",
+      "voice": "Mike - Animation, Explainers & Gaming",
+      "evidence": "christmas106-generation.json"
+    },
+    "christmas106-jay-apple": {
+      "farmer": "jay",
+      "voice": "Mike - Animation, Explainers & Gaming",
+      "evidence": "christmas106-generation.json"
+    },
+    "christmas106-jay-carrot": {
+      "farmer": "jay",
+      "voice": "Mike - Animation, Explainers & Gaming",
+      "evidence": "christmas106-generation.json"
+    },
+    "christmas106-jay-corn": {
+      "farmer": "jay",
+      "voice": "Mike - Animation, Explainers & Gaming",
+      "evidence": "christmas106-generation.json"
+    },
+    "christmas106-jay-pumpkin": {
+      "farmer": "jay",
+      "voice": "Mike - Animation, Explainers & Gaming",
+      "evidence": "christmas106-generation.json"
+    },
+    "christmas106-jay-strawberry": {
+      "farmer": "jay",
+      "voice": "Mike - Animation, Explainers & Gaming",
+      "evidence": "christmas106-generation.json"
+    },
+    "christmas106-jade-tree": {
+      "farmer": "jade",
+      "voice": "Hope - upbeat and clear",
+      "evidence": "christmas106-generation.json"
+    },
+    "christmas106-jade-book": {
+      "farmer": "jade",
+      "voice": "Hope - upbeat and clear",
+      "evidence": "christmas106-generation.json"
+    },
+    "christmas106-rhys-gifts": {
+      "farmer": "rhys",
+      "voice": "Noah - YA Audiobooks Narrator",
+      "evidence": "christmas106-generation.json"
+    },
+    "christmas106-jay-done": {
+      "farmer": "jay",
+      "voice": "Mike - Animation, Explainers & Gaming",
+      "evidence": "christmas106-generation.json"
+    },
+    "christmas106-rhys-ribbon": {
+      "farmer": "rhys",
+      "voice": "Noah - YA Audiobooks Narrator",
+      "evidence": "christmas106-generation.json"
+    },
+    "christmas106-rhys-done": {
+      "farmer": "rhys",
+      "voice": "Noah - YA Audiobooks Narrator",
+      "evidence": "christmas106-generation.json"
+    },
+    "christmas106-jade-done": {
+      "farmer": "jade",
+      "voice": "Hope - upbeat and clear",
+      "evidence": "christmas106-generation.json"
+    },
     "together-connectfour": {
       "farmer": "jay",
       "voice": "Mike - Animation, Explainers & Gaming",

@@ -76,3 +76,7 @@ require('./check-littles-writing.cjs');
 require('./check-littles-writing-assets.cjs');
 
 require('./check-littles-writing-rollout.cjs');
+
+require('./check-littles-christmas.cjs');
+require('./check-littles-sticker-book.cjs');
+require('./check-littles-christmas-assets.cjs');

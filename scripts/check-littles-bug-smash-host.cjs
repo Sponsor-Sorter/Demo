@@ -7,6 +7,9 @@ class N{constructor(){this.innerHTML='';this.textContent='';this.dataset={};this
 const node=s=>{if(!nodes.has(s))nodes.set(s,new N());return nodes.get(s);};
 let quality=95,bugHooks,picnicHooks,registeredGames,opens=0,picnicOpens=0,writingComplete,wordOpens=0;
 const noop=()=>{},attach={attach:noop},window={addEventListener:(name,fn)=>listeners.set(name,fn),meadowMinigames:{games:[],attach:noop},meadowCreativePlay:attach,meadowWorldPlay:{games:[],attach:noop},meadowSoloPlay:attach,meadowWordSearch:attach,meadowStickerWriting:{attach:callback=>writingComplete=callback,open:()=>wordOpens++},meadowFarmersMarket:attach,meadowPlayLevels:{names:{}},meadowSlidingPicture:attach,meadowBeeShelter:attach,meadowHarvestSlice:attach,meadowLearning:{games:[],attach:noop},meadowTogetherCore:{games:{}},meadowPlayGuide:attach,meadowLittlesCommerce:{init:noop},meadowWeeklyFair:{setGames:games=>registeredGames=games,getQualityBuild:()=>quality},meadowBugPicnic:{attach:hooks=>picnicHooks=hooks,open:()=>picnicOpens++},meadowBugSmash:{attach:hooks=>bugHooks=hooks,open:()=>opens++}};
+// These separately tested views are present in the real HTML before app.js.
+window.meadowChristmasPlay={games:[],attach:noop,available:()=>false};
+window.meadowStickerBook={attach:noop,refresh:noop,record:noop,open:()=>false};
 const ctx={window,document:{querySelector:node,querySelectorAll:()=>[],addEventListener:noop},navigator:{},localStorage:storage,console,Date,URL,setTimeout:()=>1,clearTimeout:noop,setInterval:()=>1,location:{reload:noop}};
 vm.runInNewContext(run('save-state.js'),ctx);window.meadowLittlesSaveState=ctx.meadowLittlesSaveState;vm.runInNewContext(run('play-access.js'),ctx);window.meadowLittlesAccess=ctx.meadowLittlesAccess;
 const original=window.meadowLittlesSaveState.defaults();original.stars=41;original.minigames.records.memory={wins:7,level:3};storage.setItem('meadow-littles-save-v1',JSON.stringify(original));

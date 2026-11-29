@@ -1,0 +1,99 @@
+{
+  "provider": "Built-in image_gen",
+  "generatedFor": "Meadow Market Littles Christmas106",
+  "files": [
+    {
+      "file": "gift-workshop.webp",
+      "source": "exec-b4aa1b30-c21d-42af-a1c4-fa054e69a522.png",
+      "transparent": false,
+      "sha256": "d6a98dab0287e5b36e0ae1586b50b1c3be7e70756813ff34f6884ffebf036a6d",
+      "sourceFile": "gift-workshop.png",
+      "sourceSha256": "cb4978d8bb22c8edf05727fba417080a722c69c96a89e73f8bb50af76c69b2d5",
+      "encoding": "WebP93; original composition unchanged",
+      "bytes": 273732
+    },
+    {
+      "file": "tree-courtyard.webp",
+      "source": "exec-17237ccf-6c66-4b2e-8522-dd24be3fc46b.png",
+      "transparent": false,
+      "sha256": "3ecb84f96cfa1923eb4aeae06d1d393a66452b489833495fd9b9873c4fc491a8",
+      "sourceFile": "tree-courtyard.png",
+      "sourceSha256": "b5353167d8b9517fded11cad1e6f4c822d4f04a7fda6fbee29ce4a683c9d2bf4",
+      "encoding": "WebP93; original composition unchanged",
+      "bytes": 512144
+    },
+    {
+      "file": "reindeer-paddock.webp",
+      "source": "exec-85f762d5-77dc-42f4-8b46-1f669c50d458.png",
+      "transparent": false,
+      "sha256": "9d690830ab78f516282cb4a4dcfa474bf9f76371c6b3f1e4ff7cc9734647ecdb",
+      "sourceFile": "reindeer-paddock.png",
+      "sourceSha256": "ef1d0b0c9294444e2fe9c7dca7fb47785c459064258b89a7836f9970ecde37e2",
+      "encoding": "WebP93; original composition unchanged",
+      "bytes": 521362
+    },
+    {
+      "file": "christmas-props.png",
+      "source": "exec-a00c8348-88f6-4098-8d44-9e1c106ba86e.png",
+      "transparent": true,
+      "sha256": "4c39f7016485ee51c4c4f6ff753f451f03bf65f454a717cd2d2b41bbe7bae5c5",
+      "sourceFile": "christmas-props.png",
+      "sourceSha256": "4c39f7016485ee51c4c4f6ff753f451f03bf65f454a717cd2d2b41bbe7bae5c5",
+      "encoding": "Original lossless PNG with original alpha",
+      "bytes": 1860595
+    },
+    {
+      "file": "tree.png",
+      "source": "exec-c824e42c-1681-40c2-9bfa-db93cfbe0615.png",
+      "transparent": true,
+      "sha256": "bc8982fc58749e7e9c4cd054ac25c50fb77bf9bcda258ae7239de2c46fc66af4",
+      "sourceFile": "tree.png",
+      "sourceSha256": "bc8982fc58749e7e9c4cd054ac25c50fb77bf9bcda258ae7239de2c46fc66af4",
+      "encoding": "Original lossless PNG with original alpha",
+      "bytes": 2285601
+    },
+    {
+      "file": "sticker-album.webp",
+      "source": "exec-04afa0f2-f4eb-48f2-a3f7-64ae8938b3c7.png",
+      "transparent": false,
+      "sha256": "6b651416b6299d2710d33e2c26fbcacb0c67122a861ecf2660f5cd706baa3566",
+      "sourceFile": "sticker-album.png",
+      "sourceSha256": "42e74715fdb12a4f0ad24164926e4ea63c57fc84660ac8db1c7cb3ec37268ad9",
+      "encoding": "WebP93; original composition unchanged",
+      "bytes": 238700
+    },
+    {
+      "file": "gifts-preview.webp",
+      "source": "exec-6cef032b-be75-42a9-9432-220fd9e8dbad.png",
+      "transparent": false,
+      "sha256": "1010d0784c9e3b2a8a4e0798dab67b9dbedb2277dda107b0ecb1f1caf7cbff9e",
+      "sourceFile": "gifts-preview.png",
+      "sourceSha256": "928e5dc20c11e698fedab48910d51dd4b71b44ef94881ca1456ec13ee0d3d488",
+      "encoding": "WebP93; original composition unchanged",
+      "bytes": 273208
+    },
+    {
+      "file": "tree-preview.webp",
+      "source": "exec-8c9111fe-21a1-48c5-9bce-8eb5cc4ce85c.png",
+      "transparent": false,
+      "sha256": "0b63f2aacce1538e92a2e4c757bb9f331ff97e9ccf02606f58ecfa4ee0e91230",
+      "sourceFile": "tree-preview.png",
+      "sourceSha256": "dfc0306bde05f3b856adb75c66a21d89f46fdc690a3cfbf2fac5ba76d3dc31c4",
+      "encoding": "WebP93; original composition unchanged",
+      "bytes": 323612
+    },
+    {
+      "file": "treats-preview.webp",
+      "source": "exec-cef892e3-cb8a-42d7-98c2-9a5686aeb426.png",
+      "transparent": false,
+      "sha256": "832269aea708f8e4205da5f377f914ecba0dbbadedd4b4da398236e372bf5e97",
+      "sourceFile": "treats-preview.png",
+      "sourceSha256": "87ce05a1b0a071cf1b755ec840b07951fefea9d9f551f9927a645ad795e0fb72",
+      "encoding": "WebP93; original composition unchanged",
+      "bytes": 357912
+    }
+  ],
+  "prompts": "tools/littles-local/christmas106-image-prompts.json",
+  "sourceDirectory": "C:/Users/jrbwi/.codex/generated_images/01a15c4c-ab18-7e71-b610-3ae086f39918",
+  "optimisedAt": "2026-11-29T05:58:00.663Z"
+}
