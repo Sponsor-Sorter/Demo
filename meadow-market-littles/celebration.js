@@ -19,6 +19,7 @@
     const buttons=[...root.querySelectorAll('button')].filter(b=>!b.disabled&&!b.hidden&&!/listen|hear|sound/i.test(b.textContent||''));
     const next=buttons.find(b=>/next letter|next adventure/i.test(b.textContent||''))||buttons.find(b=>/play again|another day|find more|build another|trace again|write my name|make another|another little job|play together again|back to market/i.test(b.textContent||''))||buttons[0];
     if(next){next.classList.add('meadow-next-button');if(!root.contains(document.activeElement))next.focus({preventScroll:true});}
+    window.meadowStickerBook?.decorateWin(root);
   }
   function scan(node){if(node.nodeType!==1)return;if(node.matches(selector))decorate(node);node.querySelectorAll(selector).forEach(decorate);}
   const observer=new MutationObserver(records=>{for(const record of records)for(const node of record.addedNodes)scan(node);});

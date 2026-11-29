@@ -1,0 +1,56 @@
+{
+  "contentBuild": 106,
+  "checkedAt": "2026-11-29T07:52:15.191Z",
+  "seasonalGames": [
+    "christmas_gifts",
+    "christmas_tree",
+    "christmas_treats"
+  ],
+  "availability": "Device-local December each year; stickers from prior years remain available",
+  "rules": {
+    "christmasChecks": 12089,
+    "stickerAndSaveChecks": 47,
+    "result": "Complete combined suite exit0, all68 node harness tests passed; final book/assets targeted checks passed"
+  },
+  "artwork": {
+    "assets": 9,
+    "bytes": 6646866,
+    "alphaPreserved": true
+  },
+  "audio": {
+    "approvedCastGenerations": 13,
+    "independentHistoryExportsImported": 13,
+    "distinctSha256": 13,
+    "remainingExportVerification": 0,
+    "subjectiveListeningClaimed": false
+  },
+  "browser": {
+    "completedTreeRounds": 1,
+    "completedWritingRounds": 1,
+    "phonePortraitCompactAndTablet": "Passed",
+    "actualHomeCatalogueAndLegacyBook": "Passed",
+    "writingReward797x384": "Passed; every button fully inside and at least44CSS pixels"
+  },
+  "native": {
+    "fullRounds": 10,
+    "seasonalRounds": 9,
+    "existingPictureWritingRounds": 1,
+    "easyAndHardAllThree": true,
+    "actualWrongGuessesAndHints": true,
+    "partialAndHalfRibbonDoNotComplete": true,
+    "dragTapUndoFinalStar": true,
+    "allFiveFoodsAndEatingAnimation": true,
+    "regularWritingWaitsForACrossbar": true,
+    "annualStickersAndYearSelector": true,
+    "coldRestartRetainsFiveStickers": true,
+    "privateOnlyNoLiveAuthentication": true,
+    "packageProof": "Private QA receipt retained locally",
+    "phoneForegroundRestored": "com.meadowmarket.littles",
+    "mainUpdaterAcceptance": "Pending hosted private gate"
+  },
+  "databaseMigration": "20261129075002_littles_christmas106",
+  "productionAccountsCreated": 0,
+  "productionProgressOrAllowancesEdited": false,
+  "qualityActivation": "Requires hosted main-app updater acceptance; public105 unchanged during native QA",
+  "nativePlayRelease": "Existing version20 /1.0.7 remains in review; no native code changes or duplicate submission"
+}

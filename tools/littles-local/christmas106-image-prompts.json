@@ -1,0 +1,54 @@
+{
+  "provider": "Built-in image_gen",
+  "useCase": "illustration-story",
+  "purpose": "Meadow Market Littles annual December games and permanent sticker collection",
+  "note": "Final production art specifications, with generated source filenames and encoded asset hashes recorded in assets/generated/christmas106/generation.json.",
+  "sharedDirection": "Polished, warm children's farm storybook illustration for ages 3–6, matching Meadow Market Littles: rounded friendly forms, clear large subjects, natural depth and soft sunny light, rich warm greens, wood and cream, gentle Christmas details. Full bleed. No text, letters, logos, buttons, UI frames or watermarks. Keep the activity area uncluttered and leave room for controls within the scene.",
+  "assets": [
+    {
+      "file": "gift-workshop.webp",
+      "prompt": "A cosy Christmas farm workshop inside a wooden barn. Large clear wooden worktable across the lower half, open meadow visible through broad windows, red barn timber, warm golden lights, evergreen garland around the upper edges. Central table surface empty and ready for interactive toy matching and present wrapping. No baked-in interactive toys, box, characters, text or interface. Landscape background, composed to retain a useful central work area when cropped to portrait.",
+      "transparent": false
+    },
+    {
+      "file": "tree-courtyard.webp",
+      "prompt": "A cheerful farm courtyard at Christmas with a red barn, winter greenery, wooden fences, soft snowy accents and warm decorative lights at the outer edges. A clear central circular ground mat ready for a separate interactive Christmas tree. No tree in the central space, no characters or decorations on that mat. Landscape full-screen scene; keep the middle readable in a portrait crop.",
+      "transparent": false
+    },
+    {
+      "file": "reindeer-paddock.webp",
+      "prompt": "A friendly Christmas paddock on a children's farm. Red barn shelter and trees behind a simple wooden fence, gentle festive garland and soft snow at the edges, a broad open central patch for an animated reindeer. A large clean wooden feeding tray across the lower central foreground, around 82 percent down the image. No reindeer, food or interface baked into the scene. Landscape, with the reindeer space and tray retained in a central portrait crop.",
+      "transparent": false
+    },
+    {
+      "file": "christmas-props.png",
+      "prompt": "A production sprite atlas on a genuinely transparent background, exactly four equal columns by four equal rows, each object fully inside its own cell with transparent padding. Consistent friendly farm storybook rendering, similar optical size and clean readable silhouettes. Left to right: row1 red Christmas bauble, golden star, blue bell, green bow; row2 pink snowflake, purple heart, teddy bear toy, small green tractor toy; row3 lamb toy, red wrapped present, green wrapped present, gold wrapped present; row4 friendly full-body reindeer waiting, the same reindeer eating with head lowered, the same reindeer smiling happily, wicker basket. No grid, labels, background panels, shadows across cells or additional items.",
+      "transparent": true
+    },
+    {
+      "file": "tree.png",
+      "prompt": "A single beautiful undecorated evergreen Christmas tree, child-friendly full-body farm storybook prop, front view, three clear rounded tiers of green branches and visible trunk with stand. Centred, almost filling a tall two-to-three composition, genuinely transparent background with clean alpha edges. No star, ornaments, lights, labels or scenery. Final extraction edit: remove the glow/halo around the tree and surplus margins while preserving its shape, colours, trunk and genuine transparent alpha.",
+      "transparent": true
+    },
+    {
+      "file": "sticker-album.webp",
+      "prompt": "A full-screen illustration viewed from directly above of an open children's keepsake sticker album on a warm wooden farm desk. Two large clean cream parchment pages, gentle central binding, rounded corners, restrained farm and Christmas details only around the outer desk edges. Keep both pages almost completely blank so real interactive stickers and controls can be placed on them. Warm natural light, polished tactile storybook quality, no text, writing, stickers, boxes or UI baked into the pages.",
+      "transparent": false
+    },
+    {
+      "file": "gifts-preview.webp",
+      "prompt": "Square illustrated game preview showing exactly what a child will do: a friendly little lamb in a cosy Christmas farm workshop, a large open cardboard present box on the wooden table, a clear green toy tractor ready to be matched into the box, a golden wrapping ribbon and one finished red present. Warm barn window and garland behind, few large readable objects, polished friendly storybook farm style. No text or interface.",
+      "transparent": false
+    },
+    {
+      "file": "tree-preview.webp",
+      "prompt": "Square illustrated game preview of decorating the farm Christmas tree. A lovely green tree in a warm red-barn courtyard, a few large colourful baubles and a shining golden star, a friendly small farm animal helping hang a decoration. Clear focus on the decorating activity, simple readable composition, warm festive farm storybook quality. No text or interface.",
+      "transparent": false
+    },
+    {
+      "file": "treats-preview.webp",
+      "prompt": "Square illustrated game preview showing a friendly happy reindeer at the farm Christmas paddock, a large clear wooden feeding tray and a few large recognisable treats such as carrot and apple. Show the feeding activity clearly with a simple warm composition, red barn and restrained festive greenery behind. Polished children's farm storybook illustration. No text or interface.",
+      "transparent": false
+    }
+  ]
+}

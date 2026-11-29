@@ -1,0 +1,334 @@
+{
+  "generatedAt": "2026-11-29T05:20:59.657Z",
+  "authorisation": "Owner requested Christmas games; standing instruction uses the three approved farmer voices and new narration where needed",
+  "files": [
+    {
+      "id": "christmas106-jay-treats",
+      "text": "Look at our reindeer! It’s Christmas on the farm, and they’re ready for a treat. Look at the picture, then slide the matching food into the tray. You can tap the food and the tray, too.",
+      "farmer": "jay",
+      "voice": "Mike - Animation, Explainers & Gaming",
+      "provider": "ElevenLabs authenticated web Text to Speech",
+      "model": "Eleven Multilingual v2",
+      "settings": {
+        "speed": 0.92,
+        "stability": 0.5,
+        "similarity": 0.75,
+        "style": 0,
+        "speakerBoost": true
+      },
+      "sourceFilename": "ElevenLabs_2026-11-29T05_15_10_Mike - Animation, Explainers & Gaming_pvc_sp92_s50_sb75_se0_b_m2.mp3",
+      "bytes": 184538,
+      "sha256": "6aba52e04d426fa5d104db954ed46bb437f7a6adf566424eb6642723dbeed3b9",
+      "processing": "Original provider MP3 copied byte-for-byte; no pitch, speed or loudness processing",
+      "listened": false,
+      "exportVerification": {
+        "method": "Exact completed ElevenLabs history generation; visible transcript and assigned voice, decoded duration, official provider MP3 download",
+        "generationId": "8SObAQ8Pu12yCUatEyfc",
+        "seconds": 10.475063
+      }
+    },
+    {
+      "id": "christmas106-jay-apple",
+      "text": "Bring the apple to the tray, please.",
+      "farmer": "jay",
+      "voice": "Mike - Animation, Explainers & Gaming",
+      "provider": "ElevenLabs authenticated web Text to Speech",
+      "model": "Eleven Multilingual v2",
+      "settings": {
+        "speed": 0.92,
+        "stability": 0.5,
+        "similarity": 0.75,
+        "style": 0,
+        "speakerBoost": true
+      },
+      "sourceFilename": "Bring the apple to the tray, please..mp3",
+      "bytes": 47448,
+      "sha256": "ad1234aa6afadfc401665d7c353dca387839f7b793903dfd434007040f228d77",
+      "processing": "Original provider MP3 copied byte-for-byte; no pitch, speed or loudness processing",
+      "listened": false,
+      "exportVerification": {
+        "method": "Exact completed ElevenLabs history generation; visible transcript and assigned voice, decoded duration, official provider MP3 download",
+        "historyRow": "list-item-trigger-_r_d7_",
+        "generationId": "ZZOmkJPX9OBqsWZtC0kc",
+        "seconds": 1.906938
+      }
+    },
+    {
+      "id": "christmas106-jay-carrot",
+      "text": "Bring the carrot to the tray, please.",
+      "farmer": "jay",
+      "voice": "Mike - Animation, Explainers & Gaming",
+      "provider": "ElevenLabs authenticated web Text to Speech",
+      "model": "Eleven Multilingual v2",
+      "settings": {
+        "speed": 0.92,
+        "stability": 0.5,
+        "similarity": 0.75,
+        "style": 0,
+        "speakerBoost": true
+      },
+      "sourceFilename": "ElevenLabs_2026-11-29T05_16_05_Mike - Animation, Explainers & Gaming_pvc_sp92_s50_sb75_se0_b_m2.mp3",
+      "bytes": 47448,
+      "sha256": "6e8199f006e36ad6d8f5141f64d2e56c62ed618c74de90da7b03583660374c32",
+      "processing": "Original provider MP3 copied byte-for-byte; no pitch, speed or loudness processing",
+      "listened": false,
+      "exportVerification": {
+        "method": "Exact completed ElevenLabs history generation; visible transcript and assigned voice, decoded duration, official provider MP3 download",
+        "generationId": "iQSoYgSBy3XW3BIlrVoh",
+        "seconds": 1.906938
+      }
+    },
+    {
+      "id": "christmas106-jay-corn",
+      "text": "Bring the corn to the tray, please.",
+      "farmer": "jay",
+      "voice": "Mike - Animation, Explainers & Gaming",
+      "provider": "ElevenLabs authenticated web Text to Speech",
+      "model": "Eleven Multilingual v2",
+      "settings": {
+        "speed": 0.92,
+        "stability": 0.5,
+        "similarity": 0.75,
+        "style": 0,
+        "speakerBoost": true
+      },
+      "sourceFilename": "ElevenLabs_2026-11-29T05_16_18_Mike - Animation, Explainers & Gaming_pvc_sp92_s50_sb75_m2.mp3",
+      "bytes": 47866,
+      "sha256": "84b3c41322aa7d4314bb0a7a4724fdd3910d45fe1adba00bd986403285dec15d",
+      "processing": "Original provider MP3 copied byte-for-byte; no pitch, speed or loudness processing",
+      "listened": false,
+      "exportVerification": {
+        "method": "Exact completed ElevenLabs history generation; visible transcript and assigned voice, decoded duration, official provider MP3 download",
+        "generationId": "XPJ8LmGYWFDhWUaqepdg",
+        "seconds": 1.933063
+      }
+    },
+    {
+      "id": "christmas106-jay-pumpkin",
+      "text": "Bring the pumpkin to the tray, please.",
+      "farmer": "jay",
+      "voice": "Mike - Animation, Explainers & Gaming",
+      "provider": "ElevenLabs authenticated web Text to Speech",
+      "model": "Eleven Multilingual v2",
+      "settings": {
+        "speed": 0.92,
+        "stability": 0.5,
+        "similarity": 0.75,
+        "style": 0,
+        "speakerBoost": true
+      },
+      "sourceFilename": "ElevenLabs_2026-11-29T05_16_22_Mike - Animation, Explainers & Gaming_pvc_sp92_s50_sb75_se0_b_m2.mp3",
+      "bytes": 48701,
+      "sha256": "6ed73ebf06c9be7aaf9223882f19e723abf7cd2df5ffbc42c03a39d5fbe63c39",
+      "processing": "Original provider MP3 copied byte-for-byte; no pitch, speed or loudness processing",
+      "listened": false,
+      "exportVerification": {
+        "method": "Exact completed ElevenLabs history generation; visible transcript and assigned voice, decoded duration, official provider MP3 download",
+        "generationId": "HwqHLzwNZrQ5rwdbQ5Z4",
+        "seconds": 1.98525
+      }
+    },
+    {
+      "id": "christmas106-jay-strawberry",
+      "text": "Bring the strawberry to the tray, please.",
+      "farmer": "jay",
+      "voice": "Mike - Animation, Explainers & Gaming",
+      "provider": "ElevenLabs authenticated web Text to Speech",
+      "model": "Eleven Multilingual v2",
+      "settings": {
+        "speed": 0.92,
+        "stability": 0.5,
+        "similarity": 0.75,
+        "style": 0,
+        "speakerBoost": true
+      },
+      "sourceFilename": "ElevenLabs_2026-11-29T05_16_26_Mike - Animation, Explainers & Gaming_pvc_sp92_s50_sb75_m2.mp3",
+      "bytes": 50791,
+      "sha256": "a7f4e3ea0a8a0485ef60e91198bd946eead4a654052858ae35d038d96fff23cf",
+      "processing": "Original provider MP3 copied byte-for-byte; no pitch, speed or loudness processing",
+      "listened": false,
+      "exportVerification": {
+        "method": "Exact completed ElevenLabs history generation; visible transcript and assigned voice, decoded duration, official provider MP3 download",
+        "generationId": "4wXS2eZCC4nnq9fJNzHE",
+        "seconds": 2.115875
+      }
+    },
+    {
+      "id": "christmas106-jade-tree",
+      "text": "Let’s make our farm tree sparkle! Choose a decoration, then slide it onto a glowing branch. When every branch is ready, put the star on top. Make it just how you like it!",
+      "farmer": "jade",
+      "voice": "Hope - upbeat and clear",
+      "provider": "ElevenLabs authenticated web Text to Speech",
+      "model": "Eleven Multilingual v2",
+      "settings": {
+        "speed": 0.91,
+        "stability": 0.5,
+        "similarity": 0.75,
+        "style": 0,
+        "speakerBoost": true
+      },
+      "sourceFilename": "ElevenLabs_2026-11-29T05_17_17_Hope - upbeat and clear_pvc_sp91_s50_sb75_m2.mp3",
+      "bytes": 198749,
+      "sha256": "e9353a21b9656a5c9f6d993c4a1a1700f4a5e0b05940a0f4084b4e9cb1689e9d",
+      "processing": "Original provider MP3 copied byte-for-byte; no pitch, speed or loudness processing",
+      "listened": false,
+      "exportVerification": {
+        "method": "Exact completed ElevenLabs history generation; visible transcript and assigned voice, decoded duration, official provider MP3 download",
+        "generationId": "8PC4u5v7phAD8PLURR4A",
+        "seconds": 11.36325
+      }
+    },
+    {
+      "id": "christmas106-jade-book",
+      "text": "Your very own sticker book! Every game you finish gives you a picture sticker to keep. Tap a sticker to take a closer look. Your Christmas stickers stay here, even after December.",
+      "farmer": "jade",
+      "voice": "Hope - upbeat and clear",
+      "provider": "ElevenLabs authenticated web Text to Speech",
+      "model": "Eleven Multilingual v2",
+      "settings": {
+        "speed": 0.91,
+        "stability": 0.5,
+        "similarity": 0.75,
+        "style": 0,
+        "speakerBoost": true
+      },
+      "sourceFilename": "ElevenLabs_2026-11-29T05_17_22_Hope - upbeat and clear_pvc_sp91_s50_sb75_m2.mp3",
+      "bytes": 181612,
+      "sha256": "df9a6d01e1b04163527cfb3307de91d9e7b770ca800ab9e29853adb5b7562479",
+      "processing": "Original provider MP3 copied byte-for-byte; no pitch, speed or loudness processing",
+      "listened": false,
+      "exportVerification": {
+        "method": "Exact completed ElevenLabs history generation; visible transcript and assigned voice, decoded duration, official provider MP3 download",
+        "generationId": "vrWiqcc7IkfCm3G0ynPY",
+        "seconds": 10.292188
+      }
+    },
+    {
+      "id": "christmas106-rhys-gifts",
+      "text": "Let’s wrap some Christmas presents! Look at the picture on the box. Slide the matching toy inside. Then follow the golden ribbon with your finger, all the way to the end. Lovely helping!",
+      "farmer": "rhys",
+      "voice": "Noah - YA Audiobooks Narrator",
+      "provider": "ElevenLabs authenticated web Text to Speech",
+      "model": "Eleven Multilingual v2",
+      "settings": {
+        "speed": 0.9,
+        "stability": 0.5,
+        "similarity": 0.75,
+        "style": 0,
+        "speakerBoost": true
+      },
+      "sourceFilename": "ElevenLabs_2026-11-29T05_18_35_Noah - YA Audiobooks Narrator_pvc_sp90_s50_sb75_se0_b_m2.mp3",
+      "bytes": 230932,
+      "sha256": "21b014a00c1fba5f48ac62568bd1de1370aa6d7e96e1c57a4095d92c27f4725c",
+      "processing": "Original provider MP3 copied byte-for-byte; no pitch, speed or loudness processing",
+      "listened": false,
+      "exportVerification": {
+        "method": "Exact completed ElevenLabs history generation; visible transcript and assigned voice, decoded duration, official provider MP3 download",
+        "generationId": "dLCjzs9iK2UngqyUO98q",
+        "seconds": 13.374688
+      }
+    },
+    {
+      "id": "christmas106-jay-done",
+      "text": "Happy reindeer! You brought every treat they needed. You can look at your Christmas stickers in your book. What a great little helper!",
+      "farmer": "jay",
+      "voice": "Mike - Animation, Explainers & Gaming",
+      "provider": "ElevenLabs authenticated web Text to Speech",
+      "model": "Eleven Multilingual v2",
+      "settings": {
+        "speed": 0.92,
+        "stability": 0.5,
+        "similarity": 0.75,
+        "style": 0,
+        "speakerBoost": true
+      },
+      "sourceFilename": "ElevenLabs_2026-11-29T05_58_29_Mike - Animation, Explainers & Gaming_pvc_sp92_s50_sb75_se0_b_m2.mp3",
+      "bytes": 141070,
+      "sha256": "2cc7c25ef602a6d989acbf850172f95705898ba3060e94fa093ac906487aaf86",
+      "processing": "Original provider MP3 copied byte-for-byte; no pitch, speed or loudness processing",
+      "listened": false,
+      "exportVerification": {
+        "method": "Exact completed ElevenLabs history generation; visible transcript and assigned voice, decoded duration, official provider MP3 download",
+        "generationId": "9vahNMSduqrNgVUZ0wMb",
+        "seconds": 7.758313
+      }
+    },
+    {
+      "id": "christmas106-rhys-ribbon",
+      "text": "Follow the golden ribbon, all the way to the end.",
+      "farmer": "rhys",
+      "voice": "Noah - YA Audiobooks Narrator",
+      "provider": "ElevenLabs authenticated web Text to Speech",
+      "model": "Eleven Multilingual v2",
+      "settings": {
+        "speed": 0.9,
+        "stability": 0.5,
+        "similarity": 0.75,
+        "style": 0,
+        "speakerBoost": true
+      },
+      "sourceFilename": "ElevenLabs_2026-11-29T05_58_57_Noah - YA Audiobooks Narrator_pvc_sp90_s50_sb75_m2.mp3",
+      "bytes": 64166,
+      "sha256": "449101d9e95e7bcccc1f5623e6849b174474ecbcc3f6bc668638dc8e716e2d70",
+      "processing": "Original provider MP3 copied byte-for-byte; no pitch, speed or loudness processing",
+      "listened": false,
+      "exportVerification": {
+        "method": "Exact completed ElevenLabs history generation; visible transcript and assigned voice, decoded duration, official provider MP3 download",
+        "generationId": "lYjTxhtLH2t5g5cIJA1r",
+        "seconds": 2.951813
+      }
+    },
+    {
+      "id": "christmas106-rhys-done",
+      "text": "What lovely helping! Every Christmas present is wrapped and ready. You can see your Christmas stickers in your book. Shall we help again?",
+      "farmer": "rhys",
+      "voice": "Noah - YA Audiobooks Narrator",
+      "provider": "ElevenLabs authenticated web Text to Speech",
+      "model": "Eleven Multilingual v2",
+      "settings": {
+        "speed": 0.9,
+        "stability": 0.5,
+        "similarity": 0.75,
+        "style": 0,
+        "speakerBoost": true
+      },
+      "sourceFilename": "ElevenLabs_2026-11-29T05_59_02_Noah - YA Audiobooks Narrator_pvc_sp90_s50_sb75_m2.mp3",
+      "bytes": 185374,
+      "sha256": "015473f76528e5a38df23a58ae395c1c619751eb14b534930b508e37acc23029",
+      "processing": "Original provider MP3 copied byte-for-byte; no pitch, speed or loudness processing",
+      "listened": false,
+      "exportVerification": {
+        "method": "Exact completed ElevenLabs history generation; visible transcript and assigned voice, decoded duration, official provider MP3 download",
+        "generationId": "fbgEzVnUmcR9b8xEsaUs",
+        "seconds": 10.527313
+      }
+    },
+    {
+      "id": "christmas106-jade-done",
+      "text": "Oh, look at your beautiful tree! You made it sparkle. Your Christmas stickers are waiting in your book. Great job!",
+      "farmer": "jade",
+      "voice": "Hope - upbeat and clear",
+      "provider": "ElevenLabs authenticated web Text to Speech",
+      "model": "Eleven Multilingual v2",
+      "settings": {
+        "speed": 0.91,
+        "stability": 0.5,
+        "similarity": 0.75,
+        "style": 0,
+        "speakerBoost": true
+      },
+      "sourceFilename": "ElevenLabs_2026-11-29T05_59_24_Hope - upbeat and clear_pvc_sp91_s50_sb75_m2.mp3",
+      "bytes": 118501,
+      "sha256": "7fa451668bf45192b931a0e7c0c8e839dfcaf44656d75c64f93593cd3bbea5a5",
+      "processing": "Original provider MP3 copied byte-for-byte; no pitch, speed or loudness processing",
+      "listened": false,
+      "exportVerification": {
+        "method": "Exact completed ElevenLabs history generation; visible transcript and assigned voice, decoded duration, official provider MP3 download",
+        "historyRow": "list-item-trigger-_r_cs_",
+        "generationId": null,
+        "seconds": 6.34775
+      }
+    }
+  ],
+  "correctedAt": "2026-11-29T07:12:22.632Z"
+}
