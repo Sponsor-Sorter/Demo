@@ -131,11 +131,11 @@
       "title": "Frontlines: World in Conflict",
       "type": "Game",
       "tagline": "Six factions. Twelve battlefields. One world to conquer.",
-      "description": "Play Frontlines in your browser, on Android or on Windows. V1.0.0.109: Prepares battle dice earlier, corrects pending-occupation troop totals, improves shop scrolling and saved age-choice feedback, and centres menu return arrows. Existing artwork, audio, assets and graphics settings are retained.",
+      "description": "Play Frontlines in your browser, on Android or on Windows. V1.0.0.111: Two HD commander uniforms and nine coordinated outfit sets, with the approved wardrobe selector and original garments retained. Includes Earth Advanced, improved desktop startup and safe exit. Existing graphics settings, accounts and saves are preserved.",
       "image": "./frontlines/media/icon.png",
       "imageAlt": "Frontlines: World in Conflict game artwork",
       "status": "Public testing · browser, Android & Windows",
-      "build": "V1.0.0.109 · browser, Android & Windows",
+      "build": "V1.0.0.111 · browser, Android & Windows",
       "requirements": "WebGL2 and WebAssembly browser, Android7.0+ (64-bit ARM), or Windows10/11 (64-bit Intel/AMD). Internet is needed for first load, online play and updates. Phone play is best in landscape.",
       "instructionsTitle": "How to play",
       "instructions": [
@@ -155,15 +155,15 @@
           "url": "https://play.google.com/store/apps/details?id=com.frontlines.worldinconflict"
         },
         {
-          "label": "Download Windows109 setup EXE",
-          "url": "https://github.com/Sponsor-Sorter/Demo/releases/download/frontlines-public109/frontlines-1.0.0.109-windows-setup.exe"
+          "label": "Download Windows111 setup EXE",
+          "url": "https://github.com/Sponsor-Sorter/Demo/releases/download/frontlines-public111/frontlines-1.0.0.111-windows-setup.exe"
         },
         {
           "label": "Installation and update guide",
           "url": "https://sponsorsorter.com/frontlines/downloads/"
         }
       ],
-      "notes": "V1.0.0.109: Prepares battle dice earlier, corrects pending-occupation troop totals, improves shop scrolling and saved age-choice feedback, and centres menu return arrows. Existing artwork, audio, assets and graphics settings are retained.",
+      "notes": "V1.0.0.111: Two HD commander uniforms and nine coordinated outfit sets, with the approved wardrobe selector and original garments retained. Includes Earth Advanced, improved desktop startup and safe exit. Existing graphics settings, accounts and saves are preserved.",
       "releaseManifest": "./frontlines/release.json"
     }
   ]

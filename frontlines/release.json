@@ -1,12 +1,12 @@
 {
-  "build": 109,
-  "version": "1.0.0.109",
-  "url": "https://sponsorsorter.com/frontlines/builds/109/",
-  "notes": "V1.0.0.109: Prepares battle dice earlier, corrects pending-occupation troop totals, improves shop scrolling and saved age-choice feedback, and centres menu return arrows. Existing artwork, audio, assets and graphics settings are retained.",
+  "build": 111,
+  "version": "1.0.0.111",
+  "url": "https://sponsorsorter.com/frontlines/builds/111/",
+  "notes": "V1.0.0.111: Two HD commander uniforms and nine coordinated outfit sets, with the approved wardrobe selector and original garments retained. Includes Earth Advanced, improved desktop startup and safe exit. Existing graphics settings, accounts and saves are preserved.",
   "networkBuild": 105,
-  "androidBuild": 109,
-  "windowsBuild": 109,
+  "androidBuild": 111,
+  "windowsBuild": 111,
   "downloadsUrl": "https://sponsorsorter.com/frontlines/downloads/",
-  "mapsManifestUrl": "https://sponsorsorter.com/frontlines/maps/visual93/manifest-final.json",
-  "mapsVisualRevision": 93
+  "mapsManifestUrl": "https://sponsorsorter.com/frontlines/maps/visual110/manifest-final.json",
+  "mapsVisualRevision": 110
 }

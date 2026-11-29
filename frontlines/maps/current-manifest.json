@@ -1,10 +1,10 @@
 {
-  "visualRevision": 93,
+  "visualRevision": 110,
   "gameplayRevision": 1,
   "baseMapRevision": 2,
-  "manifestUrl": "https://sponsorsorter.com/frontlines/maps/visual93/manifest-final.json",
-  "packs": 11,
-  "catalogueEntries": 12,
+  "manifestUrl": "https://sponsorsorter.com/frontlines/maps/visual110/manifest-final.json",
+  "packs": 12,
+  "catalogueEntries": 13,
   "legacyPacksExcludedFromCurrentTotal": 1,
-  "bytes": 333836836
+  "bytes": 352884636
 }

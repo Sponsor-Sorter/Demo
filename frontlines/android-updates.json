@@ -1,14 +1,14 @@
 {
   "packageId": "com.frontlines.worldinconflict",
-  "versionName": "1.0.0.109",
-  "versionCode": 109,
-  "apkUrl": "https://github.com/Sponsor-Sorter/Demo/releases/download/frontlines-preview109-testing/frontlines-1.0.0-preview-build-109.apk",
-  "bytes": 226903488,
-  "sha256": "7be4f664e04838638cfebbbe6333975c21a3e873661798c0b60236d8ac6299f7",
+  "versionName": "1.0.0.111",
+  "versionCode": 111,
+  "apkUrl": "https://github.com/Sponsor-Sorter/Demo/releases/download/frontlines-preview111-testing/frontlines-1.0.0-preview-build-111.apk",
+  "bytes": 230965879,
+  "sha256": "fd86be8608b9410f7f3394d4f6075edfa322ca244498e2920c46a2b2c5953b3d",
   "certSHA": "47a74708896b299d59899fd8afdff17ebe8742491e2bf6af7bb78b69bdeb08b6",
   "minSdk": 24,
   "targetSdk": 36,
   "minimumAutoUpdateClientBuild": 50,
-  "manualSetupForOlderClientsUrl": "https://github.com/Sponsor-Sorter/Demo/releases/download/frontlines-public109/frontlines-1.0.0.109-android.apk",
-  "notes": "V1.0.0.109: Prepares battle dice earlier, corrects pending-occupation troop totals, improves shop scrolling and saved age-choice feedback, and centres menu return arrows. Existing artwork, audio, assets and graphics settings are retained."
+  "manualSetupForOlderClientsUrl": "https://github.com/Sponsor-Sorter/Demo/releases/download/frontlines-public111/frontlines-1.0.0.111-android.apk",
+  "notes": "V1.0.0.111: Two HD commander uniforms and nine coordinated outfit sets, with the approved wardrobe selector and original garments retained. Includes Earth Advanced, improved desktop startup and safe exit. Existing graphics settings, accounts and saves are preserved."
 }
