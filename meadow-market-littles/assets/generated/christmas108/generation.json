@@ -1,0 +1,130 @@
+{
+  "mode": "built-in image_gen",
+  "prompts": "tools/littles-local/christmas108-image-prompts.json",
+  "assets": [
+    {
+      "id": "globe-studio",
+      "file": "meadow-market-littles/assets/generated/christmas108/globe-studio.webp",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 300818,
+      "sha256": "8377161645fccee94e4494ca627ac037394b03290445f4d3292b5e0649cdc9a9",
+      "source": "C:\\Users\\jrbwi\\.codex\\generated_images\\01a15c4c-ab18-7e71-b610-3ae086f39918\\exec-d2064659-8679-44dc-a59f-aa05ab96ffec.png"
+    },
+    {
+      "id": "light-farm",
+      "file": "meadow-market-littles/assets/generated/christmas108/light-farm.webp",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 287088,
+      "sha256": "ed1a3fd5419278e32b2cbc1b7e860c745b5de2bc312bc28107ea5c1925951e11",
+      "source": "C:\\Users\\jrbwi\\.codex\\generated_images\\01a15c4c-ab18-7e71-b610-3ae086f39918\\exec-81656ef2-53f9-44e7-b8db-8996f34024dd.png"
+    },
+    {
+      "id": "snow-yard",
+      "file": "meadow-market-littles/assets/generated/christmas108/snow-yard.webp",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 145570,
+      "sha256": "bacf83300285a6ad1d1f427554ca8871a6b91c45ded2a26404a83b34b0765a22",
+      "source": "C:\\Users\\jrbwi\\.codex\\generated_images\\01a15c4c-ab18-7e71-b610-3ae086f39918\\exec-83e3329d-4de1-41e1-ad33-adb61bfc4c4d.png"
+    },
+    {
+      "id": "globe-preview",
+      "file": "meadow-market-littles/assets/generated/christmas108/globe-preview.webp",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 350992,
+      "sha256": "558742b7f20a9342e2f7fb2dd63732f1f5a069f7888157742f069119bfe36048",
+      "source": "C:\\Users\\jrbwi\\.codex\\generated_images\\01a15c4c-ab18-7e71-b610-3ae086f39918\\exec-04d3dcc1-251f-4cc9-b863-095f2422d463.png"
+    },
+    {
+      "id": "lights-preview",
+      "file": "meadow-market-littles/assets/generated/christmas108/lights-preview.webp",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 360352,
+      "sha256": "635f064ba02a43f7bfce473ca2a556af700dd942256459270703d9403cb00e2d",
+      "source": "C:\\Users\\jrbwi\\.codex\\generated_images\\01a15c4c-ab18-7e71-b610-3ae086f39918\\exec-138cac3c-3817-41c1-8180-426f2a668703.png"
+    },
+    {
+      "id": "bowling-preview",
+      "file": "meadow-market-littles/assets/generated/christmas108/bowling-preview.webp",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 214790,
+      "sha256": "c206e33bd2080908ddf95cb8d305e607ddea2f6266dd8bc4659cf0dec536ba35",
+      "source": "C:\\Users\\jrbwi\\.codex\\generated_images\\01a15c4c-ab18-7e71-b610-3ae086f39918\\exec-03f8329e-d973-4f13-8b23-32b75e3f310b.png"
+    },
+    {
+      "id": "globe-props",
+      "file": "meadow-market-littles/assets/generated/christmas108/globe-props.webp",
+      "width": 2048,
+      "height": 1024,
+      "bytes": 1470556,
+      "sha256": "09a53a91a53147b2a9e505aa11752f1fa9bd50d0a0be0c73c28e9f512867d616",
+      "source": "C:\\Users\\jrbwi\\.codex\\generated_images\\01a15c4c-ab18-7e71-b610-3ae086f39918\\exec-7149ac66-6cbf-4af7-a18d-de30732160bc.png",
+      "atlas": {
+        "cols": 4,
+        "rows": 2,
+        "cell": 512
+      }
+    },
+    {
+      "id": "bowling-props",
+      "file": "meadow-market-littles/assets/generated/christmas108/bowling-props.webp",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 679216,
+      "sha256": "a6ad074106433edbd0e73ae24b743568dce5d817c3056718a8a1dfab0b4325c9",
+      "source": "C:\\Users\\jrbwi\\.codex\\generated_images\\01a15c4c-ab18-7e71-b610-3ae086f39918\\exec-90a4ae76-6942-4d11-9461-428fc44f5edf.png",
+      "atlas": {
+        "cols": 2,
+        "rows": 2,
+        "cell": 512
+      }
+    },
+    {
+      "id": "sticker-globe",
+      "file": "meadow-market-littles/assets/generated/christmas108/sticker-globe.png",
+      "width": 512,
+      "height": 512,
+      "bytes": 498456,
+      "sha256": "6425614cb9191b8ebdf884cfb1345939b8695248f76a6626b2132c9dc472d547",
+      "source": "C:\\Users\\jrbwi\\.codex\\generated_images\\01a15c4c-ab18-7e71-b610-3ae086f39918\\exec-8c5d0ca1-f107-4c4d-baf7-31eee8c1318a.png",
+      "crop": {
+        "left": 0,
+        "width": 674,
+        "height": 724
+      }
+    },
+    {
+      "id": "sticker-lights",
+      "file": "meadow-market-littles/assets/generated/christmas108/sticker-lights.png",
+      "width": 512,
+      "height": 512,
+      "bytes": 433987,
+      "sha256": "79413671352a2f77a0ba70e13394af179e66b774b90697e4e7e51e93288be464",
+      "source": "C:\\Users\\jrbwi\\.codex\\generated_images\\01a15c4c-ab18-7e71-b610-3ae086f39918\\exec-8c5d0ca1-f107-4c4d-baf7-31eee8c1318a.png",
+      "crop": {
+        "left": 674,
+        "width": 774,
+        "height": 724
+      }
+    },
+    {
+      "id": "sticker-bowling",
+      "file": "meadow-market-littles/assets/generated/christmas108/sticker-bowling.png",
+      "width": 512,
+      "height": 512,
+      "bytes": 434621,
+      "sha256": "ebed76b8b14acbc9ec2703ef0ca4299bb4059d825ee4e20acf7ffe6bd724bd59",
+      "source": "C:\\Users\\jrbwi\\.codex\\generated_images\\01a15c4c-ab18-7e71-b610-3ae086f39918\\exec-8c5d0ca1-f107-4c4d-baf7-31eee8c1318a.png",
+      "crop": {
+        "left": 1448,
+        "width": 724,
+        "height": 724
+      }
+    }
+  ]
+}

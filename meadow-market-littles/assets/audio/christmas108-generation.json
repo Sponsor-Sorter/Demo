@@ -1,0 +1,294 @@
+{
+  "generatedAt": "2026-11-29T14:32:53.014Z",
+  "authorisation": "Owner requested additional Christmas games and approved farmer narration",
+  "files": [
+    {
+      "id": "christmas108-jade-globe-intro",
+      "text": "Let's make our own Christmas snow globe! Choose little farm toys and move them inside the glass.",
+      "farmer": "jade",
+      "voice": "Hope - upbeat and clear",
+      "provider": "ElevenLabs authenticated web Text to Speech",
+      "model": "Eleven Multilingual v2",
+      "settings": {
+        "speed": 0.91,
+        "stability": 0.5,
+        "similarity": 0.75,
+        "style": 0,
+        "speakerBoost": true
+      },
+      "sourceFilename": "ElevenLabs_2026-11-29T14_28_52_Hope - upbeat and clear_pvc_s50_m2.mp3",
+      "bytes": 100110,
+      "sha256": "f7f4c3b34368167cc01e36f60a612a12e8d0906c09bcef80af6175d6211d189f",
+      "processing": "Original provider MP3 copied byte-for-byte; no pitch, speed or loudness processing",
+      "listened": false,
+      "exportVerification": {
+        "method": "Completed Generation 1 card and player show matching transcript and approved farmer; normal official Download button captured as browser download",
+        "voiceSettingsVerified": true
+      }
+    },
+    {
+      "id": "christmas108-jade-snow",
+      "text": "Lovely! Now draw some snowy swirls with your finger inside the globe.",
+      "farmer": "jade",
+      "voice": "Hope - upbeat and clear",
+      "provider": "ElevenLabs authenticated web Text to Speech",
+      "model": "Eleven Multilingual v2",
+      "settings": {
+        "speed": 0.91,
+        "stability": 0.5,
+        "similarity": 0.75,
+        "style": 0,
+        "speakerBoost": true
+      },
+      "sourceFilename": "ElevenLabs_2026-11-29T14_29_15_Hope - upbeat and clear_pvc_s50_m2.mp3",
+      "bytes": 89661,
+      "sha256": "1ba261a778784e62a71f91d87121739cb73cb990894a45327199cbfe59aba174",
+      "processing": "Original provider MP3 copied byte-for-byte; no pitch, speed or loudness processing",
+      "listened": false,
+      "exportVerification": {
+        "method": "Completed Generation 1 card and player show matching transcript and approved farmer; normal official Download button captured as browser download",
+        "voiceSettingsVerified": true
+      }
+    },
+    {
+      "id": "christmas108-jade-shake",
+      "text": "Let's make it snow! Move your finger from side to side to shake our pretend globe.",
+      "farmer": "jade",
+      "voice": "Hope - upbeat and clear",
+      "provider": "ElevenLabs authenticated web Text to Speech",
+      "model": "Eleven Multilingual v2",
+      "settings": {
+        "speed": 0.91,
+        "stability": 0.5,
+        "similarity": 0.75,
+        "style": 0,
+        "speakerBoost": true
+      },
+      "sourceFilename": "ElevenLabs_2026-11-29T14_32_02_Hope - upbeat and clear_pvc_s50_m2.mp3",
+      "bytes": 94259,
+      "sha256": "c86d8405e7195d7e4c194334efef5fe4351d7f1dfc6b776c49396f2c3541eab7",
+      "processing": "Original provider MP3 copied byte-for-byte; no pitch, speed or loudness processing",
+      "listened": false,
+      "exportVerification": {
+        "method": "Completed Generation 1 card and player show matching transcript and approved farmer; normal official Download button captured as browser download",
+        "voiceSettingsVerified": true
+      }
+    },
+    {
+      "id": "christmas108-jade-done",
+      "text": "You made your very own Christmas snow globe! Look at your lovely farm in the snow. Well done!",
+      "farmer": "jade",
+      "voice": "Hope - upbeat and clear",
+      "provider": "ElevenLabs authenticated web Text to Speech",
+      "model": "Eleven Multilingual v2",
+      "settings": {
+        "speed": 0.91,
+        "stability": 0.5,
+        "similarity": 0.75,
+        "style": 0,
+        "speakerBoost": true
+      },
+      "sourceFilename": "ElevenLabs_2026-11-29T14_32_16_Hope - upbeat and clear_pvc_s50_m2.mp3",
+      "bytes": 112649,
+      "sha256": "27640d7e7a0e76943e9e04288a18ce74a376022fd65ed2cdd9b9e8b56e480291",
+      "processing": "Original provider MP3 copied byte-for-byte; no pitch, speed or loudness processing",
+      "listened": false,
+      "exportVerification": {
+        "method": "Completed Generation 1 card and player show matching transcript and approved farmer; normal official Download button captured as browser download",
+        "voiceSettingsVerified": true
+      }
+    },
+    {
+      "id": "christmas108-rhys-lights-intro",
+      "text": "Let's light up our farm for Christmas! Find the coloured socket that matches the little farm picture.",
+      "farmer": "rhys",
+      "voice": "Noah - YA Audiobooks Narrator",
+      "provider": "ElevenLabs authenticated web Text to Speech",
+      "model": "Eleven Multilingual v2",
+      "settings": {
+        "speed": 0.9,
+        "stability": 0.5,
+        "similarity": 0.75,
+        "style": 0,
+        "speakerBoost": true
+      },
+      "sourceFilename": "ElevenLabs_2026-11-29T14_25_54_Noah - YA Audiobooks Narrator_pvc_s50_m2.mp3",
+      "bytes": 120172,
+      "sha256": "fbbf12797e5dff9c7c517951e33f2bd6e1711a23e66a8645834370528c79ce32",
+      "processing": "Original provider MP3 copied byte-for-byte; no pitch, speed or loudness processing",
+      "listened": false,
+      "exportVerification": {
+        "method": "Completed Generation 1 card and player show matching transcript and approved farmer; normal official Download button captured as browser download",
+        "voiceSettingsVerified": true
+      }
+    },
+    {
+      "id": "christmas108-rhys-trace",
+      "text": "Start at the coloured socket. Follow the glowing stars with your finger, all the way to the matching building.",
+      "farmer": "rhys",
+      "voice": "Noah - YA Audiobooks Narrator",
+      "provider": "ElevenLabs authenticated web Text to Speech",
+      "model": "Eleven Multilingual v2",
+      "settings": {
+        "speed": 0.9,
+        "stability": 0.5,
+        "similarity": 0.75,
+        "style": 0,
+        "speakerBoost": true
+      },
+      "sourceFilename": "ElevenLabs_2026-11-29T14_27_13_Noah - YA Audiobooks Narrator_pvc_s50_m2.mp3",
+      "bytes": 121426,
+      "sha256": "485b830c15e37d4d569998ac9a890cce1b21f6c50255d636353dd1f10b71e36c",
+      "processing": "Original provider MP3 copied byte-for-byte; no pitch, speed or loudness processing",
+      "listened": false,
+      "exportVerification": {
+        "method": "Completed Generation 1 card and player show matching transcript and approved farmer; normal official Download button captured as browser download",
+        "voiceSettingsVerified": true
+      }
+    },
+    {
+      "id": "christmas108-rhys-retry",
+      "text": "Have another little try. You can tap Show me if you would like some help.",
+      "farmer": "rhys",
+      "voice": "Noah - YA Audiobooks Narrator",
+      "provider": "ElevenLabs authenticated web Text to Speech",
+      "model": "Eleven Multilingual v2",
+      "settings": {
+        "speed": 0.9,
+        "stability": 0.5,
+        "similarity": 0.75,
+        "style": 0,
+        "speakerBoost": true
+      },
+      "sourceFilename": "ElevenLabs_2026-11-29T14_27_33_Noah - YA Audiobooks Narrator_pvc_s50_m2.mp3",
+      "bytes": 95513,
+      "sha256": "1c30895d4b1482ab3a9adcdea34ebb8097209f05b0c24cdff22918c8be7ad215",
+      "processing": "Original provider MP3 copied byte-for-byte; no pitch, speed or loudness processing",
+      "listened": false,
+      "exportVerification": {
+        "method": "Completed Generation 1 card and player show matching transcript and approved farmer; normal official Download button captured as browser download",
+        "voiceSettingsVerified": true
+      }
+    },
+    {
+      "id": "christmas108-rhys-done",
+      "text": "Look at our sparkling Christmas farm! You joined all the lovely lights. What a helpful little farmer!",
+      "farmer": "rhys",
+      "voice": "Noah - YA Audiobooks Narrator",
+      "provider": "ElevenLabs authenticated web Text to Speech",
+      "model": "Eleven Multilingual v2",
+      "settings": {
+        "speed": 0.9,
+        "stability": 0.5,
+        "similarity": 0.75,
+        "style": 0,
+        "speakerBoost": true
+      },
+      "sourceFilename": "ElevenLabs_2026-11-29T14_27_56_Noah - YA Audiobooks Narrator_pvc_s50_m2.mp3",
+      "bytes": 134383,
+      "sha256": "2625a6064e3de02d4b410ec231f3edb7fbfcddd7ead022065d4200ca0341a34b",
+      "processing": "Original provider MP3 copied byte-for-byte; no pitch, speed or loudness processing",
+      "listened": false,
+      "exportVerification": {
+        "method": "Completed Generation 1 card and player show matching transcript and approved farmer; normal official Download button captured as browser download",
+        "voiceSettingsVerified": true
+      }
+    },
+    {
+      "id": "christmas108-jay-bowling-intro",
+      "text": "Let's play snowball bowling on the farm! Swipe our soft snowball towards the little wooden snowmen.",
+      "farmer": "jay",
+      "voice": "Mike - Animation, Explainers & Gaming",
+      "provider": "ElevenLabs authenticated web Text to Speech",
+      "model": "Eleven Multilingual v2",
+      "settings": {
+        "speed": 0.92,
+        "stability": 0.5,
+        "similarity": 0.75,
+        "style": 0,
+        "speakerBoost": true
+      },
+      "sourceFilename": "ElevenLabs_2026-11-29T14_23_45_Mike - Animation, Explainers & Gaming_pvc_s50_m2.mp3",
+      "bytes": 103872,
+      "sha256": "ea9c81c12f1af89e0e050a321efdf137b4a94111029737abba9cf9167f6f6553",
+      "processing": "Original provider MP3 copied byte-for-byte; no pitch, speed or loudness processing",
+      "listened": false,
+      "exportVerification": {
+        "method": "Completed Generation 1 card and player show matching transcript and approved farmer; normal official Download button captured as browser download",
+        "voiceSettingsVerified": true
+      }
+    },
+    {
+      "id": "christmas108-jay-roll",
+      "text": "Start on the snowball and slide your finger towards the snowmen. Let's see them tumble!",
+      "farmer": "jay",
+      "voice": "Mike - Animation, Explainers & Gaming",
+      "provider": "ElevenLabs authenticated web Text to Speech",
+      "model": "Eleven Multilingual v2",
+      "settings": {
+        "speed": 0.92,
+        "stability": 0.5,
+        "similarity": 0.75,
+        "style": 0,
+        "speakerBoost": true
+      },
+      "sourceFilename": "ElevenLabs_2026-11-29T14_24_03_Mike - Animation, Explainers & Gaming_pvc_s50_m2.mp3",
+      "bytes": 85900,
+      "sha256": "e419a1ef075ec4fb17b671eeba80ebb9c07e64528c2c8754ae8b61d3097fd818",
+      "processing": "Original provider MP3 copied byte-for-byte; no pitch, speed or loudness processing",
+      "listened": false,
+      "exportVerification": {
+        "method": "Completed Generation 1 card and player show matching transcript and approved farmer; normal official Download button captured as browser download",
+        "voiceSettingsVerified": true
+      }
+    },
+    {
+      "id": "christmas108-jay-hint",
+      "text": "Look at the glowing snowman. You can follow the dotted line to help you aim.",
+      "farmer": "jay",
+      "voice": "Mike - Animation, Explainers & Gaming",
+      "provider": "ElevenLabs authenticated web Text to Speech",
+      "model": "Eleven Multilingual v2",
+      "settings": {
+        "speed": 0.92,
+        "stability": 0.5,
+        "similarity": 0.75,
+        "style": 0,
+        "speakerBoost": true
+      },
+      "sourceFilename": "ElevenLabs_2026-11-29T14_24_24_Mike - Animation, Explainers & Gaming_pvc_s50_m2.mp3",
+      "bytes": 85900,
+      "sha256": "4349b72fb231604b21173a9130bcae2d572018cb0b968d3d2e19861b2004ede9",
+      "processing": "Original provider MP3 copied byte-for-byte; no pitch, speed or loudness processing",
+      "listened": false,
+      "exportVerification": {
+        "method": "Completed Generation 1 card and player show matching transcript and approved farmer; normal official Download button captured as browser download",
+        "voiceSettingsVerified": true
+      }
+    },
+    {
+      "id": "christmas108-jay-done",
+      "text": "You rolled some lovely snowballs and toppled all the little snowmen! Great job, little bowler!",
+      "farmer": "jay",
+      "voice": "Mike - Animation, Explainers & Gaming",
+      "provider": "ElevenLabs authenticated web Text to Speech",
+      "model": "Eleven Multilingual v2",
+      "settings": {
+        "speed": 0.92,
+        "stability": 0.5,
+        "similarity": 0.75,
+        "style": 0,
+        "speakerBoost": true
+      },
+      "sourceFilename": "ElevenLabs_2026-11-29T14_25_09_Mike - Animation, Explainers & Gaming_pvc_s50_m2.mp3",
+      "bytes": 100110,
+      "sha256": "302865e2e2c2eb179d5dd3aff13bc6303b9d184448e2c91e1d3fd4fbf2e2fd6c",
+      "processing": "Original provider MP3 copied byte-for-byte; no pitch, speed or loudness processing",
+      "listened": false,
+      "exportVerification": {
+        "method": "Completed Generation 1 card and player show matching transcript and approved farmer; normal official Download button captured as browser download",
+        "voiceSettingsVerified": true
+      }
+    }
+  ]
+}

@@ -11,6 +11,7 @@ const noop=()=>{},attach={attach:noop},window={addEventListener:(name,fn)=>liste
 let christmasHooks;
 window.meadowChristmasPlay={games:[],attach:options=>christmasHooks=options,available:()=>false};
 window.meadowChristmasMore={games:[],stickers:{},attach:options=>assert.equal(options,christmasHooks,'Both Christmas collections use the same accounting'),available:()=>false};
+window.meadowChristmasExtra={games:[],stickers:{},attach:options=>assert.equal(options,christmasHooks,'All Christmas games share accounting'),available:()=>false};
 window.meadowStickerBook={attach:noop,refresh:noop,record:noop,open:()=>false};
 const ctx={window,document:{querySelector:node,querySelectorAll:()=>[],addEventListener:noop},navigator:{},localStorage:storage,console,Date,URL,setTimeout:()=>1,clearTimeout:noop,setInterval:()=>1,location:{reload:noop}};
 vm.runInNewContext(run('save-state.js'),ctx);window.meadowLittlesSaveState=ctx.meadowLittlesSaveState;vm.runInNewContext(run('play-access.js'),ctx);window.meadowLittlesAccess=ctx.meadowLittlesAccess;
@@ -40,7 +41,7 @@ assert.equal(access.remaining('letter_tracing'),5);assert.equal(state.minigames.
 for(const invalid of [undefined,null,'101',NaN,Infinity,101.5]){quality=invalid;listeners.get('meadow-quality-change')();assert(!node('#game-library').innerHTML.includes('data-play="sticker_words"'));}
 const writingModule=window.meadowStickerWriting;window.meadowStickerWriting=undefined;quality=101;listeners.get('meadow-quality-change')();assert(!node('#game-library').innerHTML.includes('data-play="sticker_words"'));window.meadowStickerWriting=writingModule;
 // Each new seasonal game retains the same five-completed-round allowance and daily star cap.
-for(const id of ['christmas_cookies','christmas_train','christmas_bells']){
+for(const id of ['christmas_cookies','christmas_train','christmas_bells','christmas_globe','christmas_lights','christmas_bowling']){
  const before=state.stars;
  assert.equal(christmasHooks.completed(id,1,new Date().toISOString()),false,'No seasonal reward without a real begin ticket');
  for(let round=0;round<5;round++){assert(access.begin(id));assert(christmasHooks.completed(id,9,new Date().toISOString()));assert.equal(christmasHooks.completed(id,9,new Date().toISOString()),false,'Duplicate seasonal finish stays free of rewards');}
