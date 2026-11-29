@@ -8,7 +8,9 @@ const node=s=>{if(!nodes.has(s))nodes.set(s,new N());return nodes.get(s);};
 let quality=95,bugHooks,picnicHooks,registeredGames,opens=0,picnicOpens=0,writingComplete,wordOpens=0;
 const noop=()=>{},attach={attach:noop},window={addEventListener:(name,fn)=>listeners.set(name,fn),meadowMinigames:{games:[],attach:noop},meadowCreativePlay:attach,meadowWorldPlay:{games:[],attach:noop},meadowSoloPlay:attach,meadowWordSearch:attach,meadowStickerWriting:{attach:callback=>writingComplete=callback,open:()=>wordOpens++},meadowFarmersMarket:attach,meadowPlayLevels:{names:{}},meadowSlidingPicture:attach,meadowBeeShelter:attach,meadowHarvestSlice:attach,meadowLearning:{games:[],attach:noop},meadowTogetherCore:{games:{}},meadowPlayGuide:attach,meadowLittlesCommerce:{init:noop},meadowWeeklyFair:{setGames:games=>registeredGames=games,getQualityBuild:()=>quality},meadowBugPicnic:{attach:hooks=>picnicHooks=hooks,open:()=>picnicOpens++},meadowBugSmash:{attach:hooks=>bugHooks=hooks,open:()=>opens++}};
 // These separately tested views are present in the real HTML before app.js.
-window.meadowChristmasPlay={games:[],attach:noop,available:()=>false};
+let christmasHooks;
+window.meadowChristmasPlay={games:[],attach:options=>christmasHooks=options,available:()=>false};
+window.meadowChristmasMore={games:[],stickers:{},attach:options=>assert.equal(options,christmasHooks,'Both Christmas collections use the same accounting'),available:()=>false};
 window.meadowStickerBook={attach:noop,refresh:noop,record:noop,open:()=>false};
 const ctx={window,document:{querySelector:node,querySelectorAll:()=>[],addEventListener:noop},navigator:{},localStorage:storage,console,Date,URL,setTimeout:()=>1,clearTimeout:noop,setInterval:()=>1,location:{reload:noop}};
 vm.runInNewContext(run('save-state.js'),ctx);window.meadowLittlesSaveState=ctx.meadowLittlesSaveState;vm.runInNewContext(run('play-access.js'),ctx);window.meadowLittlesAccess=ctx.meadowLittlesAccess;
@@ -37,6 +39,14 @@ assert.equal(state.minigames.records.sticker_words.wins,5);assert.equal(state.st
 assert.equal(access.remaining('letter_tracing'),5);assert.equal(state.minigames.records.memory.wins,7);
 for(const invalid of [undefined,null,'101',NaN,Infinity,101.5]){quality=invalid;listeners.get('meadow-quality-change')();assert(!node('#game-library').innerHTML.includes('data-play="sticker_words"'));}
 const writingModule=window.meadowStickerWriting;window.meadowStickerWriting=undefined;quality=101;listeners.get('meadow-quality-change')();assert(!node('#game-library').innerHTML.includes('data-play="sticker_words"'));window.meadowStickerWriting=writingModule;
+// Each new seasonal game retains the same five-completed-round allowance and daily star cap.
+for(const id of ['christmas_cookies','christmas_train','christmas_bells']){
+ const before=state.stars;
+ assert.equal(christmasHooks.completed(id,1,new Date().toISOString()),false,'No seasonal reward without a real begin ticket');
+ for(let round=0;round<5;round++){assert(access.begin(id));assert(christmasHooks.completed(id,9,new Date().toISOString()));assert.equal(christmasHooks.completed(id,9,new Date().toISOString()),false,'Duplicate seasonal finish stays free of rewards');}
+ assert.equal(access.remaining(id),0);assert.equal(access.begin(id),false);assert.equal(state.minigames.records[id].wins,5);assert.equal(state.minigames.records[id].christmasLevel,9);assert.equal(state.stars,before+9,'Only three seasonal star rewards a day');
+}
+assert.equal(state.minigames.records.memory.wins,7,'Christmas does not replace older records');assert.equal(access.remaining('harvest_slice'),5,'Each seasonal game has its own allowance');
 // Close while the real view is still decoding images: no late start, voice or animation may escape.
 async function lifecycle(){
  const pending=[],map=new Map();let created=0,disconnects=0,frames=0,spoken=0,quality=95;

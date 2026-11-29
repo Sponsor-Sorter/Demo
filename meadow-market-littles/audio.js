@@ -39,5 +39,18 @@
   function bind(){const persist=()=>{try{localStorage.setItem(key,JSON.stringify(prefs))}catch{}volumes()};document.querySelector('#audio-muted')?.addEventListener('change',e=>{prefs.muted=e.target.checked;if(prefs.muted)stopVoice();persist();unlock()});for(const id of ['music','effects','ambience','voice'])document.querySelector('#audio-'+id)?.addEventListener('input',e=>{prefs[id]=Number(e.target.value)/100;if(id==='voice'&&!prefs.voice)stopVoice();document.querySelector('#audio-'+id+'-value').value=e.target.value+'%';persist();unlock()});document.querySelector('#audio-preview')?.addEventListener('click',()=>play('reward'))}
   document.addEventListener('pointerdown',unlock,{passive:true});document.addEventListener('keydown',unlock);
   document.addEventListener('visibilitychange',()=>{if(document.hidden){stopVoice();for(const source of voices){try{source.stop()}catch{}}voices.clear();context?.suspend()}else if(started)unlock()});
-  window.meadowAudio={play,speak,stopVoice,setMusicHold,settings,bind};
+  // Bell notes share the existing effects volume, mute and background lifecycle.
+  async function chime(note=0){
+    if(prefs.muted||!prefs.effects||document.hidden||!Number.isFinite(note))return;
+    await unlock();if(!context||prefs.muted||!prefs.effects||document.hidden)return;
+    while(voices.size>3){const oldest=voices.values().next().value;try{oldest.stop()}catch{}voices.delete(oldest);}
+    const t=context.currentTime,frequency=523.25*Math.pow(2,Math.max(-12,Math.min(24,note))/12);
+    for(const [harmonic,volume] of [[1,.22],[2.76,.07]]){
+      const source=context.createOscillator(),envelope=context.createGain();source.type='sine';source.frequency.value=frequency*harmonic;
+      envelope.gain.setValueAtTime(0,t);envelope.gain.linearRampToValueAtTime(volume,t+.008);envelope.gain.exponentialRampToValueAtTime(.001,t+.8);
+      source.connect(envelope);envelope.connect(effectsGain);voices.add(source);source.onended=()=>{voices.delete(source);envelope.disconnect();source.disconnect();};source.start(t);source.stop(t+.85);
+    }
+    document.documentElement.dataset.lastBellNote=String(note);
+  }
+  window.meadowAudio={play,speak,chime,stopVoice,setMusicHold,settings,bind};
 })();

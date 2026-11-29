@@ -1,0 +1,158 @@
+{
+  "provider": "Built-in image_gen",
+  "generatedAt": "2026-11-29T09:37:58.249Z",
+  "prompts": "tools/littles-local/christmas107-image-prompts.json",
+  "processing": "WebP93 for opaque scenes; native PNG alpha preserved; six atlas sticker cells extracted without repainting",
+  "files": [
+    {
+      "file": "cookie-kitchen.webp",
+      "source": "exec-08191f50-8b66-420d-a484-3bd5257292ad.png",
+      "sourceSha256": "844e90b2a304f6fbb4e5281d40dfce7df45e974f7a06b73f0914cee306ea8d11",
+      "bytes": 340340,
+      "sha256": "840873d9cbb564dd5a7837f5a83df4d2879721fac5dbe6d87bf6513facb5ccb0",
+      "width": 1672,
+      "height": 941,
+      "alpha": false
+    },
+    {
+      "file": "parcel-railyard.webp",
+      "source": "exec-09614e00-0672-4595-842f-5fb6ee795399.png",
+      "sourceSha256": "e2dff661b0f1073e0d3ae4a04334a708935394f3ca23d021cacedbc82142de5e",
+      "bytes": 316842,
+      "sha256": "85f6188371446a3f0f91f991510e719b289555cd9aa3980f9b5d5c9637c85549",
+      "width": 1672,
+      "height": 941,
+      "alpha": false
+    },
+    {
+      "file": "jingle-farm.webp",
+      "source": "exec-dda011b2-0d3f-4ac2-a181-45ef9f3407d1.png",
+      "sourceSha256": "607a54ebdbbad57d7e30c85ab99eeaa292f20dcc11f2aa5216771abdb05b1a6b",
+      "bytes": 365556,
+      "sha256": "139ca83ad5b490c2a93058de59ede2f626bc103f137cb170d2dc9637b9acac65",
+      "width": 1672,
+      "height": 941,
+      "alpha": false
+    },
+    {
+      "file": "cookie-props.png",
+      "source": "exec-ed5dcbf7-a4f4-4001-b5f8-04e278a8ca8b.png",
+      "sourceSha256": "10918e723a2598df0915cff38007f39df775727a7c207ce325ad194853c97667",
+      "bytes": 1804669,
+      "sha256": "aef2c1d1f723733a77cff47ee399f3f101e15c863195ff36faec5e4ce5fc5373",
+      "width": 1254,
+      "height": 1254,
+      "alpha": true
+    },
+    {
+      "file": "train-props.png",
+      "source": "exec-42b105be-5e1a-4ff9-bc6e-7626fef6d1cf.png",
+      "sourceSha256": "19e94a92c0394d1200ed01fcfd479fe23fb1f5d0b04df129b62d241a1752f7f4",
+      "bytes": 2178541,
+      "sha256": "55380540b3101639eaf44dde1b2fabd6f56af38077da703e995e2b31907ec566",
+      "width": 1774,
+      "height": 887,
+      "alpha": true
+    },
+    {
+      "file": "sticker-sheet.png",
+      "source": "exec-8dc54e5c-fea1-4a78-a8df-82a1d3d9310e.png",
+      "sourceSha256": "df688071b458d40f0bd0e5db1cd8acf00f80d4ce9c7c26e3e4358f65592ee642",
+      "bytes": 4085122,
+      "sha256": "a3a47d6546a08c596e26b2fd8d223162d323c72815bef13d63f1991018fb9f47",
+      "width": 1536,
+      "height": 1024,
+      "alpha": true
+    },
+    {
+      "file": "cookies-preview.webp",
+      "source": "exec-17703544-3095-492a-b39d-a71932706da4.png",
+      "sourceSha256": "639ea5d119225b6714679b3676fcdea62cc5fc0f53aed01e0e759e73ff224391",
+      "bytes": 381350,
+      "sha256": "1f8916cab48307ff37c05fe37eedffadc1feea956776ce8437fdeacf2ff961c8",
+      "width": 1024,
+      "height": 1024,
+      "alpha": false
+    },
+    {
+      "file": "train-preview.webp",
+      "source": "exec-3d21ec6d-9a69-4822-9109-2b3316e4a834.png",
+      "sourceSha256": "77006052d5deb1d79c40bcbc2c438f0960765db09e56509d94c972e510dd53fa",
+      "bytes": 385634,
+      "sha256": "9a27d318fda99796d9c7608e7c800eaea9ea3b55dd9c3816f0c8bd1a7f54a9eb",
+      "width": 1024,
+      "height": 1024,
+      "alpha": false
+    },
+    {
+      "file": "bells-preview.webp",
+      "source": "exec-7eaf17fe-c3c1-4c09-ace8-2e150695e8c9.png",
+      "sourceSha256": "8fffec949f91babdcdd67a50395a2e0ffb5d4454afed959ee8b6d5d7ce86e562",
+      "bytes": 338878,
+      "sha256": "334d62ad65e133b3a9e12f25d5c8de256c98ae92045cb60988c26a638c55b77f",
+      "width": 1024,
+      "height": 1024,
+      "alpha": false
+    },
+    {
+      "file": "sticker-gifts.png",
+      "source": "sticker-sheet.png",
+      "cell": 0,
+      "bytes": 672583,
+      "sha256": "dec5713c8c18fa3d5656fbc546781b9b75afbd29704b70b5b8e0c98ed5bf5e86",
+      "width": 512,
+      "height": 512,
+      "alpha": true
+    },
+    {
+      "file": "sticker-tree.png",
+      "source": "sticker-sheet.png",
+      "cell": 1,
+      "bytes": 621967,
+      "sha256": "c9d7f1a6843d1fc3f18bd7b038fce3c6c29246eed1e7558de04b1eb60669bd1f",
+      "width": 512,
+      "height": 512,
+      "alpha": true
+    },
+    {
+      "file": "sticker-treats.png",
+      "source": "sticker-sheet.png",
+      "cell": 2,
+      "bytes": 699276,
+      "sha256": "84ebe5a87ca75b5b070c2feabbea8c0d65f0c49ad11dd5258ba08b64057507d9",
+      "width": 512,
+      "height": 512,
+      "alpha": true
+    },
+    {
+      "file": "sticker-cookies.png",
+      "source": "sticker-sheet.png",
+      "cell": 3,
+      "bytes": 620589,
+      "sha256": "fa89239d920fac71267f0df818f54f47d94a275f79f187c017ab0249096c9c6a",
+      "width": 512,
+      "height": 512,
+      "alpha": true
+    },
+    {
+      "file": "sticker-train.png",
+      "source": "sticker-sheet.png",
+      "cell": 4,
+      "bytes": 650342,
+      "sha256": "8302437fc5d317b73f8a252522218506e7c1824218bd84fe3d481638411c6db5",
+      "width": 512,
+      "height": 512,
+      "alpha": true
+    },
+    {
+      "file": "sticker-bells.png",
+      "source": "sticker-sheet.png",
+      "cell": 5,
+      "bytes": 658454,
+      "sha256": "6f5fe54c8b41de7697bfdab155699c1c9f06e407b6cfaabd611134d1c7d07b31",
+      "width": 512,
+      "height": 512,
+      "alpha": true
+    }
+  ]
+}

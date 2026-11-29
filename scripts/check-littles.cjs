@@ -80,3 +80,5 @@ require('./check-littles-writing-rollout.cjs');
 require('./check-littles-christmas.cjs');
 require('./check-littles-sticker-book.cjs');
 require('./check-littles-christmas-assets.cjs');
+
+require('./check-littles-christmas-more.cjs');
