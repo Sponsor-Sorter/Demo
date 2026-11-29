@@ -3055,6 +3055,81 @@
       "voice": "Hope - upbeat and clear",
       "evidence": "christmas106-generation.json"
     },
+    "christmas107-jay-bells-intro": {
+      "farmer": "jay",
+      "voice": "Mike - Animation, Explainers & Gaming",
+      "evidence": "christmas107-generation.json"
+    },
+    "christmas107-jay-listen": {
+      "farmer": "jay",
+      "voice": "Mike - Animation, Explainers & Gaming",
+      "evidence": "christmas107-generation.json"
+    },
+    "christmas107-jay-turn": {
+      "farmer": "jay",
+      "voice": "Mike - Animation, Explainers & Gaming",
+      "evidence": "christmas107-generation.json"
+    },
+    "christmas107-jay-done": {
+      "farmer": "jay",
+      "voice": "Mike - Animation, Explainers & Gaming",
+      "evidence": "christmas107-generation.json"
+    },
+    "christmas107-jade-cookies-intro": {
+      "farmer": "jade",
+      "voice": "Hope - upbeat and clear",
+      "evidence": "christmas107-generation.json"
+    },
+    "christmas107-jade-stir": {
+      "farmer": "jade",
+      "voice": "Hope - upbeat and clear",
+      "evidence": "christmas107-generation.json"
+    },
+    "christmas107-jade-roll": {
+      "farmer": "jade",
+      "voice": "Hope - upbeat and clear",
+      "evidence": "christmas107-generation.json"
+    },
+    "christmas107-jade-cut": {
+      "farmer": "jade",
+      "voice": "Hope - upbeat and clear",
+      "evidence": "christmas107-generation.json"
+    },
+    "christmas107-jade-bake": {
+      "farmer": "jade",
+      "voice": "Hope - upbeat and clear",
+      "evidence": "christmas107-generation.json"
+    },
+    "christmas107-jade-decorate": {
+      "farmer": "jade",
+      "voice": "Hope - upbeat and clear",
+      "evidence": "christmas107-generation.json"
+    },
+    "christmas107-jade-done": {
+      "farmer": "jade",
+      "voice": "Hope - upbeat and clear",
+      "evidence": "christmas107-generation.json"
+    },
+    "christmas107-rhys-train-intro": {
+      "farmer": "rhys",
+      "voice": "Noah - YA Audiobooks Narrator",
+      "evidence": "christmas107-generation.json"
+    },
+    "christmas107-rhys-track": {
+      "farmer": "rhys",
+      "voice": "Noah - YA Audiobooks Narrator",
+      "evidence": "christmas107-generation.json"
+    },
+    "christmas107-rhys-load": {
+      "farmer": "rhys",
+      "voice": "Noah - YA Audiobooks Narrator",
+      "evidence": "christmas107-generation.json"
+    },
+    "christmas107-rhys-done": {
+      "farmer": "rhys",
+      "voice": "Noah - YA Audiobooks Narrator",
+      "evidence": "christmas107-generation.json"
+    },
     "together-connectfour": {
       "farmer": "jay",
       "voice": "Mike - Animation, Explainers & Gaming",

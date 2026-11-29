@@ -1,0 +1,419 @@
+{
+  "generatedAt": "2026-11-29T10:08:17.390Z",
+  "authorisation": "Owner requested more Christmas activities, with newly generated approved farmer narration",
+  "files": [
+    {
+      "id": "christmas107-jay-bells-intro",
+      "text": "Let's make Christmas music on the farm! Watch the bells light up and listen to their tune. Then tap the bells in the same order.",
+      "farmer": "jay",
+      "voice": "Mike - Animation, Explainers & Gaming",
+      "provider": "ElevenLabs authenticated web Text to Speech",
+      "model": "Eleven Multilingual v2",
+      "settings": {
+        "speed": 0.92,
+        "stability": 0.5,
+        "similarity": 0.75,
+        "style": 0,
+        "speakerBoost": true
+      },
+      "sourceFilename": "ElevenLabs_2026-11-29T09_39_40_Mike - Animation, Explainers & Gaming_pvc_sp92_s50_sb75_m2.mp3",
+      "bytes": 133547,
+      "sha256": "4231f59daa96038583255abd19f14488aa6051bfb049ed25b4986a4d8a6ccbdf",
+      "processing": "Original provider MP3 copied byte-for-byte; no pitch, speed or loudness processing",
+      "listened": false,
+      "exportVerification": {
+        "method": "Exact history row Play, matching transcript and approved farmer in player, captured Download Audio event",
+        "historyGeneration": "0VmTrfxpsjPFpwkeRgwu",
+        "voiceSettingsVerified": true
+      }
+    },
+    {
+      "id": "christmas107-jay-listen",
+      "text": "Watch and listen. The bells are playing!",
+      "farmer": "jay",
+      "voice": "Mike - Animation, Explainers & Gaming",
+      "provider": "ElevenLabs authenticated web Text to Speech",
+      "model": "Eleven Multilingual v2",
+      "settings": {
+        "speed": 0.92,
+        "stability": 0.5,
+        "similarity": 0.75,
+        "style": 0,
+        "speakerBoost": true
+      },
+      "sourceFilename": "ElevenLabs_2026-11-29T09_44_10_Mike - Animation, Explainers & Gaming_pvc_sp92_s50_sb75_se0_b_m2.mp3",
+      "bytes": 52463,
+      "sha256": "4c586f390d3b23705e1aca331cde87b2c6ef87fbbe80c560ab6c0d95eb0db740",
+      "processing": "Original provider MP3 copied byte-for-byte; no pitch, speed or loudness processing",
+      "listened": false,
+      "exportVerification": {
+        "method": "Exact completed history row Play, matching player transcript and approved voice, captured Download Audio event",
+        "historyGeneration": "GkMxOIZ3JsuzqVMZN166",
+        "historyRow": "list-item-trigger-_r_t6_",
+        "voiceSettingsVerified": true
+      }
+    },
+    {
+      "id": "christmas107-jay-turn",
+      "text": "Your turn! Tap the bells in the same order.",
+      "farmer": "jay",
+      "voice": "Mike - Animation, Explainers & Gaming",
+      "provider": "ElevenLabs authenticated web Text to Speech",
+      "model": "Eleven Multilingual v2",
+      "settings": {
+        "speed": 0.92,
+        "stability": 0.5,
+        "similarity": 0.75,
+        "style": 0,
+        "speakerBoost": true
+      },
+      "sourceFilename": "ElevenLabs_2026-11-29T09_44_50_Mike - Animation, Explainers & Gaming_pvc_sp92_s50_sb75_m2.mp3",
+      "bytes": 57479,
+      "sha256": "46a709a187a395c2e670af08abe5d23a84c786117e70271f85227c3577b81823",
+      "processing": "Original provider MP3 copied byte-for-byte; no pitch, speed or loudness processing",
+      "listened": false,
+      "exportVerification": {
+        "method": "Exact completed history row playback control, matching player transcript and approved voice, captured Download Audio event",
+        "historyGeneration": "DBHfvwphQ2UDyM8gUcCS",
+        "historyRow": "list-item-trigger-_r_11o_",
+        "voiceSettingsVerified": true
+      }
+    },
+    {
+      "id": "christmas107-jay-done",
+      "text": "You remembered our Christmas tunes! What lovely listening. Great job, little musician!",
+      "farmer": "jay",
+      "voice": "Mike - Animation, Explainers & Gaming",
+      "provider": "ElevenLabs authenticated web Text to Speech",
+      "model": "Eleven Multilingual v2",
+      "settings": {
+        "speed": 0.92,
+        "stability": 0.5,
+        "similarity": 0.75,
+        "style": 0,
+        "speakerBoost": true
+      },
+      "sourceFilename": "ElevenLabs_2026-11-29T09_45_40_Mike - Animation, Explainers & Gaming_pvc_sp92_s50_sb75_se0_b_m2.mp3",
+      "bytes": 102200,
+      "sha256": "924a02030d4697c05723d3b74332c7be9f571db1c6f6d2ff69f46ca90f9c8427",
+      "processing": "Original provider MP3 copied byte-for-byte; no pitch, speed or loudness processing",
+      "listened": false,
+      "exportVerification": {
+        "method": "Exact history-row source selected, matching transcript and farmer in current player, captured native Download Audio click",
+        "historyGeneration": "CzhW3r4kjfLpI8X4nbuq",
+        "voiceSettingsVerified": true
+      }
+    },
+    {
+      "id": "christmas107-jade-cookies-intro",
+      "text": "Let's bake some Christmas cookies! We can stir, roll, cut out shapes, and decorate them with our favourite colours.",
+      "farmer": "jade",
+      "voice": "Hope - upbeat and clear",
+      "provider": "ElevenLabs authenticated web Text to Speech",
+      "model": "Eleven Multilingual v2",
+      "settings": {
+        "speed": 0.91,
+        "stability": 0.5,
+        "similarity": 0.75,
+        "style": 0,
+        "speakerBoost": true
+      },
+      "sourceFilename": "ElevenLabs_2026-11-29T09_48_52_Hope - upbeat and clear_pvc_sp91_s50_sb75_m2.mp3",
+      "bytes": 121426,
+      "sha256": "fe9a134b1b745bacfeefd1af0461927962743981258800954adb714708ba6cff",
+      "processing": "Original provider MP3 copied byte-for-byte; no pitch, speed or loudness processing",
+      "listened": false,
+      "exportVerification": {
+        "method": "Exact history-row generation played; matching player text and approved Hope voice; normal official Download Audio control",
+        "historyGeneration": "verified in selected history row",
+        "seconds": 6.530563,
+        "voiceSettingsVerified": true
+      }
+    },
+    {
+      "id": "christmas107-jade-stir",
+      "text": "Stir the cookie mix. Move your finger around the bowl.",
+      "farmer": "jade",
+      "voice": "Hope - upbeat and clear",
+      "provider": "ElevenLabs authenticated web Text to Speech",
+      "model": "Eleven Multilingual v2",
+      "settings": {
+        "speed": 0.91,
+        "stability": 0.5,
+        "similarity": 0.75,
+        "style": 0,
+        "speakerBoost": true
+      },
+      "sourceFilename": "ElevenLabs_2026-11-29T09_52_17_Hope - upbeat and clear_pvc_s50_m2.mp3",
+      "bytes": 70853,
+      "sha256": "9e2bd2fadd1180170ea3a52c0b2c6d2cf0fc9effc0494b64cce6d64d28f654ac",
+      "processing": "Original provider MP3 copied byte-for-byte; no pitch, speed or loudness processing",
+      "listened": false,
+      "exportVerification": {
+        "method": "Fresh Generation1 card for current exact transcript and approved Hope voice; normal official Download button",
+        "voiceSettingsVerified": true
+      }
+    },
+    {
+      "id": "christmas107-jade-roll",
+      "text": "Lovely! Now slide the rolling pin across the dough.",
+      "farmer": "jade",
+      "voice": "Hope - upbeat and clear",
+      "provider": "ElevenLabs authenticated web Text to Speech",
+      "model": "Eleven Multilingual v2",
+      "settings": {
+        "speed": 0.91,
+        "stability": 0.5,
+        "similarity": 0.75,
+        "style": 0,
+        "speakerBoost": true
+      },
+      "sourceFilename": "ElevenLabs_2026-11-29T09_53_38_Hope - upbeat and clear_pvc_s50_m2.mp3",
+      "bytes": 67510,
+      "sha256": "d9f33937d07699d7e7ec15f66577dc8051d46290f5c97daa1c800c8a165d96e1",
+      "processing": "Original provider MP3 copied byte-for-byte; no pitch, speed or loudness processing",
+      "listened": false,
+      "exportVerification": {
+        "method": "New completed Generation1 card, exact current transcript and farmer verified, official provider Download event",
+        "historyGenerations": [
+          "q3su3u93Bv35dCKZ1ctz",
+          "E8yqX5qh5A1e5hWh74Jc"
+        ],
+        "selectedVariant": "Generation1",
+        "voiceSettingsVerified": true
+      }
+    },
+    {
+      "id": "christmas107-jade-cut",
+      "text": "Look at the shape picture. Pick its cookie cutter, then press it into the dough.",
+      "farmer": "jade",
+      "voice": "Hope - upbeat and clear",
+      "provider": "ElevenLabs authenticated web Text to Speech",
+      "model": "Eleven Multilingual v2",
+      "settings": {
+        "speed": 0.91,
+        "stability": 0.5,
+        "similarity": 0.75,
+        "style": 0,
+        "speakerBoost": true
+      },
+      "sourceFilename": "ElevenLabs_2026-11-29T09_53_47_Hope - upbeat and clear_pvc_s50_m2.mp3",
+      "bytes": 84228,
+      "sha256": "52795e417bb72bf6f075ccd8f1c24bd10e6b5a928193091287e13d052861afa6",
+      "processing": "Original provider MP3 copied byte-for-byte; no pitch, speed or loudness processing",
+      "listened": false,
+      "exportVerification": {
+        "method": "New completed Generation1 card, exact current transcript and farmer verified, official provider Download event",
+        "historyGenerations": [
+          "mxgO27VwHn3XtymliyTO",
+          "uvQYiR5PupCSTsNHvTzT"
+        ],
+        "selectedVariant": "Generation1",
+        "voiceSettingsVerified": true
+      }
+    },
+    {
+      "id": "christmas107-jade-bake",
+      "text": "Your cookies are ready! Slide the tray into our little pretend oven.",
+      "farmer": "jade",
+      "voice": "Hope - upbeat and clear",
+      "provider": "ElevenLabs authenticated web Text to Speech",
+      "model": "Eleven Multilingual v2",
+      "settings": {
+        "speed": 0.91,
+        "stability": 0.5,
+        "similarity": 0.75,
+        "style": 0,
+        "speakerBoost": true
+      },
+      "sourceFilename": "ElevenLabs_2026-11-29T09_54_00_Hope - upbeat and clear_pvc_s50_m2.mp3",
+      "bytes": 77123,
+      "sha256": "9c8c7e9ea9b260381ac9b9a7db25c4c441f284f23d4d905dc27201fd77785879",
+      "processing": "Original provider MP3 copied byte-for-byte; no pitch, speed or loudness processing",
+      "listened": false,
+      "exportVerification": {
+        "method": "New completed Generation1 card, exact current transcript and farmer verified, official provider Download event",
+        "historyGenerations": [
+          "zkoc0tmJVfeZHyMwWrB8",
+          "SbgCGvzn008CfRxVqOBo"
+        ],
+        "selectedVariant": "Generation1",
+        "voiceSettingsVerified": true
+      }
+    },
+    {
+      "id": "christmas107-jade-decorate",
+      "text": "Time for icing! Pick a colour and draw on your cookie. Tap the golden star when you're happy.",
+      "farmer": "jade",
+      "voice": "Hope - upbeat and clear",
+      "provider": "ElevenLabs authenticated web Text to Speech",
+      "model": "Eleven Multilingual v2",
+      "settings": {
+        "speed": 0.91,
+        "stability": 0.5,
+        "similarity": 0.75,
+        "style": 0,
+        "speakerBoost": true
+      },
+      "sourceFilename": "ElevenLabs_2026-11-29T09_54_08_Hope - upbeat and clear_pvc_s50_m2.mp3",
+      "bytes": 104290,
+      "sha256": "d8afadb3d2d4975f2fcc8d2aa5c02956b57101e0cd4cb490d0906e84f208e35d",
+      "processing": "Original provider MP3 copied byte-for-byte; no pitch, speed or loudness processing",
+      "listened": false,
+      "exportVerification": {
+        "method": "New completed Generation1 card, exact current transcript and farmer verified, official provider Download event",
+        "historyGenerations": [
+          "f4GySqVgTeBAH8lv4fYY",
+          "KnBCaiMl6GhVLANX892H"
+        ],
+        "selectedVariant": "Generation1",
+        "voiceSettingsVerified": true
+      }
+    },
+    {
+      "id": "christmas107-jade-done",
+      "text": "Look at the Christmas cookies you made! What a lovely little baker. Great job!",
+      "farmer": "jade",
+      "voice": "Hope - upbeat and clear",
+      "provider": "ElevenLabs authenticated web Text to Speech",
+      "model": "Eleven Multilingual v2",
+      "settings": {
+        "speed": 0.91,
+        "stability": 0.5,
+        "similarity": 0.75,
+        "style": 0,
+        "speakerBoost": true
+      },
+      "sourceFilename": "ElevenLabs_2026-11-29T09_54_14_Hope - upbeat and clear_pvc_s50_m2.mp3",
+      "bytes": 90915,
+      "sha256": "1eaa3295cd4ad09de6eaa40190c0548dc4265e9921b473efa546507b205a5951",
+      "processing": "Original provider MP3 copied byte-for-byte; no pitch, speed or loudness processing",
+      "listened": false,
+      "exportVerification": {
+        "method": "New completed Generation1 card, exact current transcript and farmer verified, official provider Download event",
+        "historyGenerations": [
+          "BlNefop1UBKbkYeayrGR",
+          "eCJYtE17qESrPOiCdpxE"
+        ],
+        "selectedVariant": "Generation1",
+        "voiceSettingsVerified": true
+      }
+    },
+    {
+      "id": "christmas107-rhys-train-intro",
+      "text": "All aboard our Christmas parcel train! Turn the track pieces to join the rails, and help us bring the presents to the farm stations.",
+      "farmer": "rhys",
+      "voice": "Noah - YA Audiobooks Narrator",
+      "provider": "ElevenLabs authenticated web Text to Speech",
+      "model": "Eleven Multilingual v2",
+      "settings": {
+        "speed": 0.9,
+        "stability": 0.5,
+        "similarity": 0.75,
+        "style": 0,
+        "speakerBoost": true
+      },
+      "sourceFilename": "ElevenLabs_2026-11-29T09_56_12_Noah - YA Audiobooks Narrator_pvc_s50_m2.mp3",
+      "bytes": 165312,
+      "sha256": "b6e50d021285d1c641d722e4738212093740be9dddfac3d9e58218e85729b611",
+      "processing": "Original provider MP3 copied byte-for-byte; no pitch, speed or loudness processing",
+      "listened": false,
+      "exportVerification": {
+        "method": "New completed Generation1 card, exact current transcript and farmer verified, official provider Download event",
+        "historyGenerations": [
+          "K8jw4bhfPUcABPPG9phb",
+          "IN37MpRc6HdDZ1TbSidS"
+        ],
+        "selectedVariant": "Generation1",
+        "voiceSettingsVerified": true
+      }
+    },
+    {
+      "id": "christmas107-rhys-track",
+      "text": "Tap a track piece to turn it. Follow the glowing rails all the way to the station, then tap the train.",
+      "farmer": "rhys",
+      "voice": "Noah - YA Audiobooks Narrator",
+      "provider": "ElevenLabs authenticated web Text to Speech",
+      "model": "Eleven Multilingual v2",
+      "settings": {
+        "speed": 0.9,
+        "stability": 0.5,
+        "similarity": 0.75,
+        "style": 0,
+        "speakerBoost": true
+      },
+      "sourceFilename": "ElevenLabs_2026-11-29T09_56_20_Noah - YA Audiobooks Narrator_pvc_s50_m2.mp3",
+      "bytes": 118501,
+      "sha256": "8cbbaa38dbfca6b8ee4f94ffb5d17f5aafe3d98eed3a15e8a2b0bb0dc70adeef",
+      "processing": "Original provider MP3 copied byte-for-byte; no pitch, speed or loudness processing",
+      "listened": false,
+      "exportVerification": {
+        "method": "New completed Generation1 card, exact current transcript and farmer verified, official provider Download event",
+        "historyGenerations": [
+          "KDI1lE41vYjb6Oo2Z2LT",
+          "ckf4QNmT0RCcIiD7Sib5"
+        ],
+        "selectedVariant": "Generation1",
+        "voiceSettingsVerified": true
+      }
+    },
+    {
+      "id": "christmas107-rhys-load",
+      "text": "The rails are ready! Slide the matching coloured present into the wagon.",
+      "farmer": "rhys",
+      "voice": "Noah - YA Audiobooks Narrator",
+      "provider": "ElevenLabs authenticated web Text to Speech",
+      "model": "Eleven Multilingual v2",
+      "settings": {
+        "speed": 0.9,
+        "stability": 0.5,
+        "similarity": 0.75,
+        "style": 0,
+        "speakerBoost": true
+      },
+      "sourceFilename": "ElevenLabs_2026-11-29T09_56_34_Noah - YA Audiobooks Narrator_pvc_s50_m2.mp3",
+      "bytes": 106798,
+      "sha256": "30303a13552b3c721696673d925107cdbf292b1b8fa768ce1a7aebcb4e95bb98",
+      "processing": "Original provider MP3 copied byte-for-byte; no pitch, speed or loudness processing",
+      "listened": false,
+      "exportVerification": {
+        "method": "New completed Generation1 card, exact current transcript and farmer verified, official provider Download event",
+        "historyGenerations": [
+          "px1MhxXUJM2KGXbioOvy",
+          "tJhTWpc37wslHM3v1eih"
+        ],
+        "selectedVariant": "Generation1",
+        "voiceSettingsVerified": true
+      }
+    },
+    {
+      "id": "christmas107-rhys-done",
+      "text": "Our Christmas parcels are delivered! You built lovely tracks and helped our farm friends. Well done, little engineer!",
+      "farmer": "rhys",
+      "voice": "Noah - YA Audiobooks Narrator",
+      "provider": "ElevenLabs authenticated web Text to Speech",
+      "model": "Eleven Multilingual v2",
+      "settings": {
+        "speed": 0.9,
+        "stability": 0.5,
+        "similarity": 0.75,
+        "style": 0,
+        "speakerBoost": true
+      },
+      "sourceFilename": "ElevenLabs_2026-11-29T09_56_41_Noah - YA Audiobooks Narrator_pvc_s50_m2.mp3",
+      "bytes": 148176,
+      "sha256": "5b77de07f526e4453112fc32074d1c155c3a6317c60e42b060c5757c2452a6e4",
+      "processing": "Original provider MP3 copied byte-for-byte; no pitch, speed or loudness processing",
+      "listened": false,
+      "exportVerification": {
+        "method": "New completed Generation1 card, exact current transcript and farmer verified, official provider Download event",
+        "historyGenerations": [
+          "MpxzO7enEN8K4g2d7Sxu",
+          "wP3BEDqwsAZE4Jdzvsol"
+        ],
+        "selectedVariant": "Generation1",
+        "voiceSettingsVerified": true
+      }
+    }
+  ]
+}
