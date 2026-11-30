@@ -11,3 +11,6 @@
 .cf-decoration-hat{top:calc(var(--head) - 29%)}.cf-decoration-scarf{top:calc(var(--head) + 33%);width:48%}.cf-decoration-face{z-index:5}
 .cf-friend{container-type:size}.cf-decoration-hat{top:calc(var(--head) - 32cqw)}.cf-decoration-scarf{top:calc(var(--head) + 36cqw)}
 .christmas-farm .cf-stage{touch-action:none}.christmas-farm button[data-cf-present],.christmas-farm button[data-cf-ball],.christmas-farm button[data-cf-decor]{touch-action:none!important}
+.cf-friend-drop{container-type:size}.cf-friend-drop>.cf-friend{width:min(100%,67cqh);height:100%;margin-inline:auto}
+.cf-friend-drop:has(.cf-body:nth-child(4))>.cf-friend{width:min(100%,48cqh)}
+.cf-snow-tray button{container-type:size}.cf-snow-tray button>.cf-prop{width:min(100cqw,100cqh);height:min(100cqw,100cqh);flex:none}
