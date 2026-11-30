@@ -11,14 +11,14 @@ http.createServer((req,res)=>{
  res.setHeader('X-Content-Type-Options','nosniff');
  try{
   const url=new URL(req.url,'http://127.0.0.1'),name=decodeURIComponent(url.pathname);
-  const network=path.join(__dirname,'qa-network.html'),writing=path.join(__dirname,'writing101-qa.html'),christmas=path.join(__dirname,'christmas106-qa.html'),more=path.join(__dirname,'christmas107-qa.html'),extra=path.join(__dirname,'christmas108-qa.html');
+  const network=path.join(__dirname,'qa-network.html'),writing=path.join(__dirname,'writing101-qa.html'),christmas=path.join(__dirname,'christmas106-qa.html'),more=path.join(__dirname,'christmas107-qa.html'),extra=path.join(__dirname,'christmas108-qa.html'),farm=path.join(__dirname,'christmas109-qa.html');
   if(name==='/qa/christmas106-home'){const html=fs.readFileSync(path.join(root,'index.html'),'utf8').replace('<head>','<head><base href="/">').replace(/(<script src="app\.js\?v=\d+"><\/script>)/,'<script src="/qa/christmas106-home-fixture.js"></script>$1');res.setHeader('Content-Type','text/html; charset=utf-8');res.writeHead(200).end(html);return;}
   const christmasHome=path.join(__dirname,'christmas106-home-fixture.js');
-  const file=name==='/qa/christmas106-home-fixture.js'?christmasHome:name==='/qa/christmas108'?extra:name==='/qa/christmas107'?more:name==='/qa/christmas106'?christmas:name==='/qa/network-isolation'?network:name==='/qa/writing101'?writing:name==='/qa/bug-picnic'?fixture:name==='/qa/bug-picnic-layouts'?layouts:name==='/qa/bug-input100'?inputs:path.resolve(root,'.'+name+(name.endsWith('/')?'index.html':''));
-  if(file!==extra&&file!==more&&file!==christmasHome&&file!==christmas&&file!==network&&file!==fixture&&file!==layouts&&file!==inputs&&file!==writing&&!file.startsWith(root+path.sep)){res.writeHead(403).end();return;}
+  const file=name==='/qa/christmas106-home-fixture.js'?christmasHome:name==='/qa/christmas109'?farm:name==='/qa/christmas108'?extra:name==='/qa/christmas107'?more:name==='/qa/christmas106'?christmas:name==='/qa/network-isolation'?network:name==='/qa/writing101'?writing:name==='/qa/bug-picnic'?fixture:name==='/qa/bug-picnic-layouts'?layouts:name==='/qa/bug-input100'?inputs:path.resolve(root,'.'+name+(name.endsWith('/')?'index.html':''));
+  if(file!==farm&&file!==extra&&file!==more&&file!==christmasHome&&file!==christmas&&file!==network&&file!==fixture&&file!==layouts&&file!==inputs&&file!==writing&&!file.startsWith(root+path.sep)){res.writeHead(403).end();return;}
   if(!fs.existsSync(file)||!fs.statSync(file).isFile()){res.writeHead(404).end();return;}
   res.setHeader('Content-Type',types[path.extname(file)]||'application/octet-stream');
-  if(file===extra||file===more||file===writing||file===christmas){
+  if(file===farm||file===extra||file===more||file===writing||file===christmas){
    const styles=fs.readFileSync(path.join(root,'index.html'),'utf8').match(/<link\b(?=[^>]*\brel="stylesheet")[^>]*>/g)||[];
    const html=fs.readFileSync(file,'utf8').replace('<!-- LITTLES_QA_STYLES -->',styles.join(''));
    res.writeHead(200).end(html);return;

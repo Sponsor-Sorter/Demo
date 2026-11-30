@@ -1,0 +1,28 @@
+(function(root,factory){const api=factory();if(typeof module==='object'&&module.exports)module.exports=api;else root.meadowChristmasFarmCore=api;})(globalThis,()=>{
+ 'use strict';
+ const ids={snow:'christmas_snowfriend',stocking:'christmas_stockings',sleigh:'christmas_sleigh'},level=n=>Math.max(1,Math.min(9,Number.isInteger(n)?n:1)),point=p=>Array.isArray(p)&&p.length===2&&p.every(Number.isFinite),dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
+ function rng(seed){let x=(seed>>>0)||10939;return()=>{x^=x<<13;x^=x>>>17;x^=x<<5;return(x>>>0)/4294967296;};}
+ function shuffle(a,r){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+ function reset(s){s.misses=0;s.hint=false;}
+ function wrong(s){if(!s.completed){s.misses++;s.hint=false;}return false;}
+ function hint(s){if(s.completed||s.misses<2||s.kind==='snow'&&s.phase!=='stack')return false;s.hint=true;return true;}
+ function create(kind,n=1,seed=1){if(!ids[kind])throw Error('Unknown Christmas farm game');n=level(n);const r=rng(seed),s={kind,id:ids[kind],level:n,completed:false,misses:0,hint:false,index:0,seed:seed>>>0};
+  if(kind==='snow'){const count=n>=4?4:3;Object.assign(s,{phase:'roll',goal:n>=7?2:1,count,rolled:0,roll:0,stack:[],decor:[],friends:[],balls:shuffle(Array.from({length:count},(_,i)=>i),r)});}
+  if(kind==='stocking'){const count=n>=4?3:2,targets=n>=7?[{colour:0,shape:0},{colour:0,shape:1},{colour:2,shape:1}]:Array.from({length:count},(_,i)=>({colour:i,shape:-1}));Object.assign(s,{phase:'sort',goal:n>=7?12:n>=4?9:6,targets,filled:Array(count).fill(0),order:shuffle(Array.from({length:n>=7?12:n>=4?9:6},(_,i)=>i%count),r)});}
+  if(kind==='sleigh'){const nodes=[[.5,.88],[.5,.62],[.16,.62],[.84,.62],[.16,.19],[.84,.19],[.5,.14]],edges=[[0,1],[1,2],[1,3],[2,4],[3,5]];if(n>=7){nodes.push([.5,.40],[.36,.40],[.36,.14]);edges.push([1,7],[7,8],[8,9],[9,6]);}else if(n>=4)edges.push([1,6]);const count=n>=4?3:2;Object.assign(s,{phase:'deliver',goal:n>=7?5:n>=4?4:3,nodes,edges,targets:[4,5,6].slice(0,count),order:shuffle(Array.from({length:n>=7?5:n>=4?4:3},(_,i)=>i%count),r),position:nodes[0].slice(),trail:[]});}
+  return s;
+ }
+ function roll(s,delta){if(s.kind!=='snow'||s.phase!=='roll'||!Number.isFinite(delta)||delta<0)return false;s.roll+=Math.min(delta,.10);if(s.roll>=.75){s.rolled++;s.roll=0;if(s.rolled===s.count)s.phase='stack';return true;}return false;}
+ function stack(s,size){if(s.kind!=='snow'||s.phase!=='stack'||!Number.isInteger(size)||size<0||size>=s.count||s.stack.includes(size))return false;if(size!==s.count-1-s.stack.length)return wrong(s);s.stack.push(size);reset(s);if(s.stack.length===s.count)s.phase='decorate';return true;}
+ function decorate(s,type,choice=0){if(s.kind!=='snow'||s.phase!=='decorate'||!['hat','scarf','face','arms'].includes(type)||!Number.isInteger(choice)||choice<0||choice>2)return false;const old=s.decor.find(x=>x.type===type);if(old)old.choice=choice;else s.decor.push({type,choice});return true;}
+ function keep(s){if(s.kind!=='snow'||s.phase!=='decorate'||s.decor.length<4)return false;s.friends.push({count:s.count,decor:s.decor.map(p=>({...p}))});s.index++;reset(s);if(s.index===s.goal){s.completed=true;s.phase='won';}else{s.phase='roll';s.roll=0;s.rolled=0;s.stack=[];s.decor=[];}return true;}
+ function parcel(s){if(s.kind!=='stocking'||s.completed)return null;const target=s.order[s.index];return{...s.targets[target],target};}
+ function sort(s,target){if(s.kind!=='stocking'||s.phase!=='sort'||!Number.isInteger(target)||!s.targets[target])return false;if(target!==s.order[s.index])return wrong(s);s.filled[target]++;s.index++;reset(s);if(s.index===s.goal){s.completed=true;s.phase='won';}return true;}
+ function segmentDistance(p,a,b){const dx=b[0]-a[0],dy=b[1]-a[1],den=dx*dx+dy*dy,t=den?Math.max(0,Math.min(1,((p[0]-a[0])*dx+(p[1]-a[1])*dy)/den)):0;return dist(p,[a[0]+dx*t,a[1]+dy*t]);}
+ function road(s,p,tolerance=.072){return point(p)&&p.every(v=>v>=0&&v<=1)&&s.edges.some(([a,b])=>segmentDistance(p,s.nodes[a],s.nodes[b])<=tolerance);}
+ function move(s,p){if(s.kind!=='sleigh'||s.completed||!point(p)||p.some(v=>v<0||v>1))return false;const old=s.position,d=dist(old,p);if(d<.001)return false;const steps=Math.max(1,Math.ceil(d/.012));let last=old,changed=false;for(let i=1;i<=steps;i++){const q=[old[0]+(p[0]-old[0])*i/steps,old[1]+(p[1]-old[1])*i/steps];if(!road(s,q))break;last=q;changed=true;}if(changed){s.position=last;s.trail.push(last.slice());if(s.trail.length>120)s.trail.shift();}return changed;}
+ function destination(s){return s.phase==='return'?0:s.targets[s.order[s.index]];}
+ function arrive(s){if(s.kind!=='sleigh'||s.completed)return false;const d=destination(s);if(dist(s.position,s.nodes[d])<.10){s.position=s.nodes[d].slice();reset(s);if(s.phase==='return'){s.phase='deliver';return'reload';}s.index++;if(s.index===s.goal){s.completed=true;s.phase='won';}else s.phase='return';return'delivery';}const wrongPlace=[0,...s.targets].find(n=>n!==d&&dist(s.position,s.nodes[n])<.10);if(wrongPlace!==undefined)wrong(s);return false;}
+ function route(s){if(s.kind!=='sleigh'||s.completed)return[];const target=destination(s),start=s.nodes.reduce((best,p,i)=>dist(p,s.position)<dist(s.nodes[best],s.position)?i:best,0),queue=[[start]],seen=new Set([start]);while(queue.length){const p=queue.shift(),last=p.at(-1);if(last===target)return[s.position,...p.map(i=>s.nodes[i])];for(const[a,b]of s.edges){const next=a===last?b:b===last?a:null;if(next!==null&&!seen.has(next)){seen.add(next);queue.push([...p,next]);}}}return[];}
+ return{ids,level,rng,shuffle,create,hint,roll,stack,decorate,keep,parcel,sort,road,move,arrive,destination,route,dist};
+});
