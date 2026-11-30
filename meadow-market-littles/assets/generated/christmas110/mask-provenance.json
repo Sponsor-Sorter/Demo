@@ -1,0 +1,32 @@
+{
+  "source": "../christmas107/cookie-props.png",
+  "sourceSha256": "aef2c1d1f723733a77cff47ee399f3f101e15c863195ff36faec5e4ce5fc5373",
+  "method": "Exact sprite alpha, largest connected component, seven pixel inward border on a 320 pixel square. Fully opaque icing interior, transparent exterior. No new illustration generation.",
+  "files": [
+    {
+      "file": "icing-star.png",
+      "pixels": 32938,
+      "sha256": "69c14bce8c7b57c539114c0486fae669111cb35bffaa1f88625161f01e3bff57"
+    },
+    {
+      "file": "icing-heart.png",
+      "pixels": 37922,
+      "sha256": "e27822536b837febc5b1e79e87cc3608c4c0ca897e2f033cccc9ee1e269f4ebb"
+    },
+    {
+      "file": "icing-circle.png",
+      "pixels": 45652,
+      "sha256": "c4e3675966eddcc991f4c2b8ad1e919bf6602217c1456507a3322a6aa5dc5bb7"
+    },
+    {
+      "file": "icing-tree.png",
+      "pixels": 33885,
+      "sha256": "358e53273fdd09bbccf0757ebde6ecc8d9be5505b0ab41f125e5ece21a565a20"
+    },
+    {
+      "file": "icing-flower.png",
+      "pixels": 43412,
+      "sha256": "b48ffe9fcf830cd6f08a123ca7af665f4e7c2ff5db6766ef79d7b0298c0f46d5"
+    }
+  ]
+}

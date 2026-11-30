@@ -10,7 +10,7 @@
   if(kind==='cookies')Object.assign(s,{phase:'stir',goal:hard?4:mid?3:2,choices:shuffle(shapes.slice(0,mid?5:3),r),sectors:[],angle:0,lastAngle:null,rows:hard?[.18,.39,.61,.82]:[.2,.5,.8],roll:[],cut:[],icing:[],decorateIndex:0,stroke:null});
   if(kind==='train'){Object.assign(s,{phase:'track',goal:hard?4:3,colours:shuffle(['red','green','blue'],r),routeIndex:0});makeTrack(s);}
   if(kind==='bells'){const count=hard?5:mid?4:3,lengths=hard?[3,4,4,5,6]:mid?[2,3,3,4]:[2,2,3,3];Object.assign(s,{phase:'listen',goal:lengths.length,bellCount:count,patterns:lengths.map(len=>Array.from({length:len},()=>Math.floor(r()*count))),cursor:0});}
-  if(kind==='cookies'){s.orders=Array.from({length:s.goal},(_,i)=>s.choices[i%s.choices.length]);s.icing=Array.from({length:s.goal},()=>[]);}
+  if(kind==='cookies'){s.orders=Array.from({length:s.goal},(_,i)=>s.choices[i%s.choices.length]);s.icing=Array.from({length:s.goal},()=>[]);s.toppings=Array.from({length:s.goal},()=>[]);}
   return s;
  }
  function wrong(s){if(s.completed)return false;s.misses++;s.hint=false;return false;}
@@ -31,8 +31,11 @@
  function nextCut(s){if(s.phase!=='stamping')return false;s.index++;s.phase=s.index===s.goal?'bake':'cut';return true;}
  function bake(s){if(s.phase!=='bake')return false;s.phase='baking';return true;}
  function baked(s){if(s.phase!=='baking')return false;s.phase='decorate';return true;}
- function ice(s,points,colour){if(s.phase!=='decorate'||!Array.isArray(points)||!points.length||!/^#[a-f0-9]{6}$/i.test(colour))return false;const p=points.filter(p=>Array.isArray(p)&&valid(p[0],p[1])).slice(0,256);if(!p.length||s.icing[s.decorateIndex].length>=80)return false;s.icing[s.decorateIndex].push({points:p,colour});return true;}
- function decorated(s){if(s.phase!=='decorate'||!s.icing[s.decorateIndex].length)return false;s.decorateIndex++;if(s.decorateIndex===s.goal){s.completed=true;s.phase='won';}return true;}
+ function ice(s,points,colour){if(s.phase!=='decorate'||!Array.isArray(points)||!points.length||!/^#[a-f0-9]{6}$/i.test(colour))return false;const p=points.filter(p=>Array.isArray(p)&&valid(p[0],p[1])).slice(0,256).map(p=>[p[0],p[1]]);if(!p.length||s.icing[s.decorateIndex].length>=240)return false;s.icing[s.decorateIndex].push({points:p,colour});return true;}
+ function fillIcing(s,colour){if(s.phase!=='decorate'||!/^#[a-f0-9]{6}$/i.test(colour))return false;const list=s.icing[s.decorateIndex];list.splice(0,list.length,{fill:true,colour});return true;}
+ const toppingKinds=['sprinkles','stars','hearts','pearls','snowflakes'];
+ function addTopping(s,kind,x,y,colour){if(s.phase!=='decorate'||!toppingKinds.includes(kind)||!valid(x,y)||!/^#[a-f0-9]{6}$/i.test(colour))return false;const list=s.toppings[s.decorateIndex];if(list.length>=160)return false;const random=rng(s.seed+s.decorateIndex*817+list.length*31);list.push({kind,x,y,colour,angle:random()*360});return true;}
+ function decorated(s){if(s.phase!=='decorate'||!s.icing[s.decorateIndex].length&&!s.toppings[s.decorateIndex].length)return false;s.decorateIndex++;if(s.decorateIndex===s.goal){s.completed=true;s.phase='won';}return true;}
  // Edges are clockwise N,E,S,W. Paths always start at the left farm gate.
  function makeTrack(s){
   const hard=s.level>=7,mid=s.level>=4,r=rng(s.seed+113*s.index),flip=r()>.5;
@@ -54,5 +57,5 @@
  function listen(s){if(s.kind!=='bells'||s.completed)return false;s.phase='listen';s.cursor=0;reset(s);return true;}
  function bell(s,n){if(s.phase!=='input'||!Number.isInteger(n)||n<0||n>=s.bellCount)return false;if(n!==s.patterns[s.index][s.cursor])return wrong(s);s.cursor++;reset(s);if(s.cursor===s.patterns[s.index].length)s.phase='tune';return true;}
  function nextTune(s){if(s.phase!=='tune')return false;s.index++;s.cursor=0;if(s.index===s.goal){s.completed=true;s.phase='won';}else s.phase='listen';return true;}
- return{ids,shapes,level,rng,shuffle,create,hint,startStroke,mix,mixed,roll,rolled,cut,nextCut,bake,baked,ice,decorated,ports,correctTile,connected,rotate,trainGo,load,delivered,heard,listen,bell,nextTune};
+ return{ids,shapes,level,rng,shuffle,create,hint,startStroke,mix,mixed,roll,rolled,cut,nextCut,bake,baked,ice,fillIcing,toppingKinds,addTopping,decorated,ports,correctTile,connected,rotate,trainGo,load,delivered,heard,listen,bell,nextTune};
 });
