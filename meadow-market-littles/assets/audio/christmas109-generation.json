@@ -1,0 +1,342 @@
+{
+  "generatedAt": "2026-11-30T03:55:21.996Z",
+  "authorisation": "Owner requested more Christmas games and approved farmer narration",
+  "files": [
+    {
+      "id": "christmas109-jade-intro",
+      "text": "Let's make a snow friend on our Christmas farm! Roll the snow with your finger. Watch your snowball grow.",
+      "farmer": "jade",
+      "voice": "Hope - upbeat and clear",
+      "provider": "ElevenLabs authenticated web Text to Speech",
+      "model": "Eleven Multilingual v2",
+      "settings": {
+        "speed": 0.91,
+        "stability": 0.5,
+        "similarity": 0.75,
+        "style": 0,
+        "speakerBoost": true
+      },
+      "sourceFilename": "ElevenLabs_2026-11-30T03_53_29_Hope - upbeat and clear_pvc_s50_m2.mp3",
+      "bytes": 108052,
+      "sha256": "fe76a2c8a1ee55284b978436b19b5a585d772e9bd76b8d7f22442c67a07fe75c",
+      "processing": "Original provider MP3 copied byte-for-byte; no pitch, speed or loudness processing",
+      "listened": false,
+      "exportVerification": {
+        "method": "Completed Generation 1 card and player showed matching transcript and approved voice; official Download button captured normal browser download",
+        "voiceSettingsVerified": true
+      }
+    },
+    {
+      "id": "christmas109-jade-roll",
+      "text": "Move your finger around the snowy patch. Let's roll another lovely snowball!",
+      "farmer": "jade",
+      "voice": "Hope - upbeat and clear",
+      "provider": "ElevenLabs authenticated web Text to Speech",
+      "model": "Eleven Multilingual v2",
+      "settings": {
+        "speed": 0.91,
+        "stability": 0.5,
+        "similarity": 0.75,
+        "style": 0,
+        "speakerBoost": true
+      },
+      "sourceFilename": "ElevenLabs_2026-11-30T03_53_35_Hope - upbeat and clear_pvc_s50_m2.mp3",
+      "bytes": 82138,
+      "sha256": "25d291d6397417bde9fb80af7e7e779a41b9d7221bea0f9c06c6d516322a7667",
+      "processing": "Original provider MP3 copied byte-for-byte; no pitch, speed or loudness processing",
+      "listened": false,
+      "exportVerification": {
+        "method": "Completed Generation 1 card and player showed matching transcript and approved voice; official Download button captured normal browser download",
+        "voiceSettingsVerified": true
+      }
+    },
+    {
+      "id": "christmas109-jade-stack",
+      "text": "Now stack your snowballs. Start with the biggest one at the bottom. Which one comes next?",
+      "farmer": "jade",
+      "voice": "Hope - upbeat and clear",
+      "provider": "ElevenLabs authenticated web Text to Speech",
+      "model": "Eleven Multilingual v2",
+      "settings": {
+        "speed": 0.91,
+        "stability": 0.5,
+        "similarity": 0.75,
+        "style": 0,
+        "speakerBoost": true
+      },
+      "sourceFilename": "ElevenLabs_2026-11-30T03_53_39_Hope - upbeat and clear_pvc_s50_m2.mp3",
+      "bytes": 99274,
+      "sha256": "9da213f0a694757fa1b6e152e2ea626a93ada91b21812de503fac71a8c36c83e",
+      "processing": "Original provider MP3 copied byte-for-byte; no pitch, speed or loudness processing",
+      "listened": false,
+      "exportVerification": {
+        "method": "Completed Generation 1 card and player showed matching transcript and approved voice; official Download button captured normal browser download",
+        "voiceSettingsVerified": true
+      }
+    },
+    {
+      "id": "christmas109-jade-decorate",
+      "text": "Time to make your snow friend smile! Move the face, hat, scarf and twig arms into place.",
+      "farmer": "jade",
+      "voice": "Hope - upbeat and clear",
+      "provider": "ElevenLabs authenticated web Text to Speech",
+      "model": "Eleven Multilingual v2",
+      "settings": {
+        "speed": 0.91,
+        "stability": 0.5,
+        "similarity": 0.75,
+        "style": 0,
+        "speakerBoost": true
+      },
+      "sourceFilename": "ElevenLabs_2026-11-30T03_53_44_Hope - upbeat and clear_pvc_s50_m2.mp3",
+      "bytes": 103872,
+      "sha256": "7363b8e0b476f3022d3d1e8e45c7b8eb2f092f3740e53859e930276bd25d39d7",
+      "processing": "Original provider MP3 copied byte-for-byte; no pitch, speed or loudness processing",
+      "listened": false,
+      "exportVerification": {
+        "method": "Completed Generation 1 card and player showed matching transcript and approved voice; official Download button captured normal browser download",
+        "voiceSettingsVerified": true
+      }
+    },
+    {
+      "id": "christmas109-jade-done",
+      "text": "Look at your wonderful snow friend! You rolled, stacked and decorated it yourself. Well done, little farmer!",
+      "farmer": "jade",
+      "voice": "Hope - upbeat and clear",
+      "provider": "ElevenLabs authenticated web Text to Speech",
+      "model": "Eleven Multilingual v2",
+      "settings": {
+        "speed": 0.91,
+        "stability": 0.5,
+        "similarity": 0.75,
+        "style": 0,
+        "speakerBoost": true
+      },
+      "sourceFilename": "ElevenLabs_2026-11-30T03_53_49_Hope - upbeat and clear_pvc_s50_m2.mp3",
+      "bytes": 108888,
+      "sha256": "5b7c6a0be0c1b91e6774ece5136308f7fad542646ce53fc77b1a25d64e43c72d",
+      "processing": "Original provider MP3 copied byte-for-byte; no pitch, speed or loudness processing",
+      "listened": false,
+      "exportVerification": {
+        "method": "Completed Generation 1 card and player showed matching transcript and approved voice; official Download button captured normal browser download",
+        "voiceSettingsVerified": true
+      }
+    },
+    {
+      "id": "christmas109-rhys-intro",
+      "text": "Let's fill our Christmas stockings! Move each present into the stocking with the same colour.",
+      "farmer": "rhys",
+      "voice": "Noah - YA Audiobooks Narrator",
+      "provider": "ElevenLabs authenticated web Text to Speech",
+      "model": "Eleven Multilingual v2",
+      "settings": {
+        "speed": 0.9,
+        "stability": 0.5,
+        "similarity": 0.75,
+        "style": 0,
+        "speakerBoost": true
+      },
+      "sourceFilename": "ElevenLabs_2026-11-30T03_54_13_Noah - YA Audiobooks Narrator_pvc_s50_m2.mp3",
+      "bytes": 108888,
+      "sha256": "3cc65fbed146f3dd6aef2aa2773dd61572b5592ae839879adac862187cee8e47",
+      "processing": "Original provider MP3 copied byte-for-byte; no pitch, speed or loudness processing",
+      "listened": false,
+      "exportVerification": {
+        "method": "Completed Generation 1 card and player showed matching transcript and approved voice; official Download button captured normal browser download",
+        "voiceSettingsVerified": true
+      }
+    },
+    {
+      "id": "christmas109-rhys-patterns",
+      "text": "Look at the colour and the picture on your present. Find the stocking with the same colour and the same picture.",
+      "farmer": "rhys",
+      "voice": "Noah - YA Audiobooks Narrator",
+      "provider": "ElevenLabs authenticated web Text to Speech",
+      "model": "Eleven Multilingual v2",
+      "settings": {
+        "speed": 0.9,
+        "stability": 0.5,
+        "similarity": 0.75,
+        "style": 0,
+        "speakerBoost": true
+      },
+      "sourceFilename": "ElevenLabs_2026-11-30T03_54_18_Noah - YA Audiobooks Narrator_pvc_s50_m2.mp3",
+      "bytes": 135637,
+      "sha256": "7edea70c25203d9f626f2bd3bc18079f790ae324a7a0f657a3775f829d14f778",
+      "processing": "Original provider MP3 copied byte-for-byte; no pitch, speed or loudness processing",
+      "listened": false,
+      "exportVerification": {
+        "method": "Completed Generation 1 card and player showed matching transcript and approved voice; official Download button captured normal browser download",
+        "voiceSettingsVerified": true
+      }
+    },
+    {
+      "id": "christmas109-rhys-retry",
+      "text": "Have another little try. Look for the matching stocking. You can tap Show me if you would like some help.",
+      "farmer": "rhys",
+      "voice": "Noah - YA Audiobooks Narrator",
+      "provider": "ElevenLabs authenticated web Text to Speech",
+      "model": "Eleven Multilingual v2",
+      "settings": {
+        "speed": 0.9,
+        "stability": 0.5,
+        "similarity": 0.75,
+        "style": 0,
+        "speakerBoost": true
+      },
+      "sourceFilename": "ElevenLabs_2026-11-30T03_54_23_Noah - YA Audiobooks Narrator_pvc_s50_m2.mp3",
+      "bytes": 151101,
+      "sha256": "2b63fa6881155883ae9bb9bf34f31708c9bed7f81230b839b6bf31861971edcb",
+      "processing": "Original provider MP3 copied byte-for-byte; no pitch, speed or loudness processing",
+      "listened": false,
+      "exportVerification": {
+        "method": "Completed Generation 1 card and player showed matching transcript and approved voice; official Download button captured normal browser download",
+        "voiceSettingsVerified": true
+      }
+    },
+    {
+      "id": "christmas109-rhys-done",
+      "text": "Our Christmas stockings are full of lovely presents! You matched them all. What a helpful little farmer!",
+      "farmer": "rhys",
+      "voice": "Noah - YA Audiobooks Narrator",
+      "provider": "ElevenLabs authenticated web Text to Speech",
+      "model": "Eleven Multilingual v2",
+      "settings": {
+        "speed": 0.9,
+        "stability": 0.5,
+        "similarity": 0.75,
+        "style": 0,
+        "speakerBoost": true
+      },
+      "sourceFilename": "ElevenLabs_2026-11-30T03_54_28_Noah - YA Audiobooks Narrator_pvc_s50_m2.mp3",
+      "bytes": 131875,
+      "sha256": "acd067bdbf9d4df673acd4039679bb4a1c754464361c292520bbbf99887bc292",
+      "processing": "Original provider MP3 copied byte-for-byte; no pitch, speed or loudness processing",
+      "listened": false,
+      "exportVerification": {
+        "method": "Completed Generation 1 card and player showed matching transcript and approved voice; official Download button captured normal browser download",
+        "voiceSettingsVerified": true
+      }
+    },
+    {
+      "id": "christmas109-jay-intro",
+      "text": "Let's deliver Christmas presents around our snowy farm! Keep your finger on the sleigh and follow the wide snowy roads.",
+      "farmer": "jay",
+      "voice": "Mike - Animation, Explainers & Gaming",
+      "provider": "ElevenLabs authenticated web Text to Speech",
+      "model": "Eleven Multilingual v2",
+      "settings": {
+        "speed": 0.92,
+        "stability": 0.5,
+        "similarity": 0.75,
+        "style": 0,
+        "speakerBoost": true
+      },
+      "sourceFilename": "ElevenLabs_2026-11-30T03_52_19_Mike - Animation, Explainers & Gaming_pvc_s50_m2.mp3",
+      "bytes": 123098,
+      "sha256": "4371742f59aaf8608f5e9110b451d5db8f2d2aa68572e55294b300e439577d16",
+      "processing": "Original provider MP3 copied byte-for-byte; no pitch, speed or loudness processing",
+      "listened": false,
+      "exportVerification": {
+        "method": "Completed Generation 1 card and player showed matching transcript and approved voice; official Download button captured normal browser download",
+        "voiceSettingsVerified": true
+      }
+    },
+    {
+      "id": "christmas109-jay-deliver",
+      "text": "Look at our little animal friend in the picture. Guide the sleigh to their cottage, then lift your finger to deliver a present.",
+      "farmer": "jay",
+      "voice": "Mike - Animation, Explainers & Gaming",
+      "provider": "ElevenLabs authenticated web Text to Speech",
+      "model": "Eleven Multilingual v2",
+      "settings": {
+        "speed": 0.92,
+        "stability": 0.5,
+        "similarity": 0.75,
+        "style": 0,
+        "speakerBoost": true
+      },
+      "sourceFilename": "ElevenLabs_2026-11-30T03_52_36_Mike - Animation, Explainers & Gaming_pvc_s50_m2.mp3",
+      "bytes": 117247,
+      "sha256": "63195546670ac84f6a0e4ef7475847d8637cbd402e3764e712edf202f30572f1",
+      "processing": "Original provider MP3 copied byte-for-byte; no pitch, speed or loudness processing",
+      "listened": false,
+      "exportVerification": {
+        "method": "Completed Generation 1 card and player showed matching transcript and approved voice; official Download button captured normal browser download",
+        "voiceSettingsVerified": true
+      }
+    },
+    {
+      "id": "christmas109-jay-return",
+      "text": "Lovely delivery! Follow the snowy road back to our red barn. Lift your finger there to collect the next present.",
+      "farmer": "jay",
+      "voice": "Mike - Animation, Explainers & Gaming",
+      "provider": "ElevenLabs authenticated web Text to Speech",
+      "model": "Eleven Multilingual v2",
+      "settings": {
+        "speed": 0.92,
+        "stability": 0.5,
+        "similarity": 0.75,
+        "style": 0,
+        "speakerBoost": true
+      },
+      "sourceFilename": "ElevenLabs_2026-11-30T03_52_41_Mike - Animation, Explainers & Gaming_pvc_s50_m2.mp3",
+      "bytes": 122262,
+      "sha256": "d260b2cf473aaf85391932034a1eb36dfcbead7f762f80070223a857e6a6a3ce",
+      "processing": "Original provider MP3 copied byte-for-byte; no pitch, speed or loudness processing",
+      "listened": false,
+      "exportVerification": {
+        "method": "Completed Generation 1 card and player showed matching transcript and approved voice; official Download button captured normal browser download",
+        "voiceSettingsVerified": true
+      }
+    },
+    {
+      "id": "christmas109-jay-retry",
+      "text": "Let's look for our animal friend's cottage. Tap Show me if you would like a glowing road to help you.",
+      "farmer": "jay",
+      "voice": "Mike - Animation, Explainers & Gaming",
+      "provider": "ElevenLabs authenticated web Text to Speech",
+      "model": "Eleven Multilingual v2",
+      "settings": {
+        "speed": 0.92,
+        "stability": 0.5,
+        "similarity": 0.75,
+        "style": 0,
+        "speakerBoost": true
+      },
+      "sourceFilename": "ElevenLabs_2026-11-30T03_52_54_Mike - Animation, Explainers & Gaming_pvc_s50_m2.mp3",
+      "bytes": 115575,
+      "sha256": "bf0b84eecadd7a7c0ea93c654e2dcae333332c777a2af69b660ffdba376e20be",
+      "processing": "Original provider MP3 copied byte-for-byte; no pitch, speed or loudness processing",
+      "listened": false,
+      "exportVerification": {
+        "method": "Completed Generation 1 card and player showed matching transcript and approved voice; official Download button captured normal browser download",
+        "voiceSettingsVerified": true
+      }
+    },
+    {
+      "id": "christmas109-jay-done",
+      "text": "You delivered all our Christmas presents! Our little farm friends are so happy. Great driving, little farmer!",
+      "farmer": "jay",
+      "voice": "Mike - Animation, Explainers & Gaming",
+      "provider": "ElevenLabs authenticated web Text to Speech",
+      "model": "Eleven Multilingual v2",
+      "settings": {
+        "speed": 0.92,
+        "stability": 0.5,
+        "similarity": 0.75,
+        "style": 0,
+        "speakerBoost": true
+      },
+      "sourceFilename": "ElevenLabs_2026-11-30T03_52_58_Mike - Animation, Explainers & Gaming_pvc_s50_m2.mp3",
+      "bytes": 137309,
+      "sha256": "89271b2855287dbc755245609d2bdbf8685da5ddc952c70244af75956e660c6f",
+      "processing": "Original provider MP3 copied byte-for-byte; no pitch, speed or loudness processing",
+      "listened": false,
+      "exportVerification": {
+        "method": "Completed Generation 1 card and player showed matching transcript and approved voice; official Download button captured normal browser download",
+        "voiceSettingsVerified": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,144 @@
+{
+  "mode": "built-in image_gen",
+  "prompts": "tools/littles-local/christmas109-image-prompts.json",
+  "assets": [
+    {
+      "id": "snow-farm",
+      "file": "meadow-market-littles/assets/generated/christmas109/snow-farm.webp",
+      "width": 1672,
+      "height": 941,
+      "bytes": 184722,
+      "sha256": "764c8b10ccec3f2553e8af66fdd56630e56cc957434d99d98cebf266f6d59a13",
+      "source": "C:/Users/jrbwi/.codex/generated_images/01a15c4c-ab18-7e71-b610-3ae086f39918/exec-7277ff73-9322-483f-9f78-978caeaa14d5.png"
+    },
+    {
+      "id": "stocking-room",
+      "file": "meadow-market-littles/assets/generated/christmas109/stocking-room.webp",
+      "width": 1672,
+      "height": 941,
+      "bytes": 273086,
+      "sha256": "26fad02de6b73ebfc2fa393a23ac54154dc088e4e786d9210a10e6e2f25b6e92",
+      "source": "C:/Users/jrbwi/.codex/generated_images/01a15c4c-ab18-7e71-b610-3ae086f39918/exec-112b2b53-7403-4639-80ed-d3ea91c188a1.png"
+    },
+    {
+      "id": "sleigh-meadow",
+      "file": "meadow-market-littles/assets/generated/christmas109/sleigh-meadow.webp",
+      "width": 1672,
+      "height": 941,
+      "bytes": 139850,
+      "sha256": "ea3de96df8e5f3708ccf321b9262f16330d4f23163f3c3c5d4f5717f28a2dd0d",
+      "source": "C:/Users/jrbwi/.codex/generated_images/01a15c4c-ab18-7e71-b610-3ae086f39918/exec-be362868-8693-4a97-b6b4-86309586f457.png"
+    },
+    {
+      "id": "snow-preview",
+      "file": "meadow-market-littles/assets/generated/christmas109/snow-preview.webp",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 252078,
+      "sha256": "c2d71f27aa6a1cba47272eeb93775dcb2813e8f37e9a10f0ae6a0420fa3de0ca",
+      "source": "C:/Users/jrbwi/.codex/generated_images/01a15c4c-ab18-7e71-b610-3ae086f39918/exec-5bf89b53-d63a-457d-b7c6-976b17b48e0a.png"
+    },
+    {
+      "id": "stocking-preview",
+      "file": "meadow-market-littles/assets/generated/christmas109/stocking-preview.webp",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 387480,
+      "sha256": "69feb260daf76efb5c659ae68093dfd7f61c993aff00881fef5f73dcc27f45b7",
+      "source": "C:/Users/jrbwi/.codex/generated_images/01a15c4c-ab18-7e71-b610-3ae086f39918/exec-4b443edf-7612-4c52-8c59-7b4554a54c1c.png"
+    },
+    {
+      "id": "sleigh-preview",
+      "file": "meadow-market-littles/assets/generated/christmas109/sleigh-preview.webp",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 437132,
+      "sha256": "077e984b50ea2f9a3358adb048b1a1fb6db334fa03c1ee54ed9437dd55a66181",
+      "source": "C:/Users/jrbwi/.codex/generated_images/01a15c4c-ab18-7e71-b610-3ae086f39918/exec-5b8cea52-5870-469a-81e8-803defed0293.png"
+    },
+    {
+      "id": "snow-props",
+      "file": "meadow-market-littles/assets/generated/christmas109/snow-props.webp",
+      "width": 2048,
+      "height": 1024,
+      "bytes": 1313054,
+      "sha256": "782e7d712b9e624ff01172ebe55ca229d27f21852c4d6dc2db445ad5a7f8d11f",
+      "source": "C:/Users/jrbwi/.codex/generated_images/01a15c4c-ab18-7e71-b610-3ae086f39918/exec-d56a6d9b-0953-46bd-8ed7-7481e3d7a058.png",
+      "atlas": {
+        "cols": 4,
+        "rows": 2,
+        "cell": 512
+      }
+    },
+    {
+      "id": "stocking-props",
+      "file": "meadow-market-littles/assets/generated/christmas109/stocking-props.webp",
+      "width": 2048,
+      "height": 1536,
+      "bytes": 2324354,
+      "sha256": "503ff01c628a36bc3eb89cdad355c3f31d23a2dde40dec8ffbbabf52e5bb140d",
+      "source": "C:/Users/jrbwi/.codex/generated_images/01a15c4c-ab18-7e71-b610-3ae086f39918/exec-d8b5ad4e-a4f4-4273-b85b-1b042a350e3b.png",
+      "atlas": {
+        "cols": 4,
+        "rows": 3,
+        "cell": 512
+      }
+    },
+    {
+      "id": "sleigh-props",
+      "file": "meadow-market-littles/assets/generated/christmas109/sleigh-props.webp",
+      "width": 2048,
+      "height": 1024,
+      "bytes": 1353322,
+      "sha256": "bdf07fa9b1c1e8ba2f76000b09e4eea2766346b6e56e2332da02e753cb5e3853",
+      "source": "C:/Users/jrbwi/.codex/generated_images/01a15c4c-ab18-7e71-b610-3ae086f39918/exec-e2ac276b-8152-46f9-aff3-506966f4e75c.png",
+      "atlas": {
+        "cols": 4,
+        "rows": 2,
+        "cell": 512
+      }
+    },
+    {
+      "id": "sticker-snow",
+      "file": "meadow-market-littles/assets/generated/christmas109/sticker-snow.png",
+      "width": 512,
+      "height": 512,
+      "bytes": 370373,
+      "sha256": "2086aed2d8f323e8a3170ed6db4eafdf5c92d1348c31c4303de76fbde4c42aca",
+      "source": "C:/Users/jrbwi/.codex/generated_images/01a15c4c-ab18-7e71-b610-3ae086f39918/exec-1a691fac-aa22-47b3-a54a-1eb9a9958e0c.png",
+      "crop": {
+        "left": 0,
+        "width": 627,
+        "height": 724
+      }
+    },
+    {
+      "id": "sticker-stocking",
+      "file": "meadow-market-littles/assets/generated/christmas109/sticker-stocking.png",
+      "width": 512,
+      "height": 512,
+      "bytes": 380858,
+      "sha256": "4512e948b89912f9084225fa3caa256bfeb4c4df1d04d9d31f04ec35716ec2ac",
+      "source": "C:/Users/jrbwi/.codex/generated_images/01a15c4c-ab18-7e71-b610-3ae086f39918/exec-1a691fac-aa22-47b3-a54a-1eb9a9958e0c.png",
+      "crop": {
+        "left": 627,
+        "width": 614,
+        "height": 724
+      }
+    },
+    {
+      "id": "sticker-sleigh",
+      "file": "meadow-market-littles/assets/generated/christmas109/sticker-sleigh.png",
+      "width": 512,
+      "height": 512,
+      "bytes": 386360,
+      "sha256": "e3919254ad64f2203ee65ef3c0546a6a5e8ddf2742cd016a49f6527ad10a61c2",
+      "source": "C:/Users/jrbwi/.codex/generated_images/01a15c4c-ab18-7e71-b610-3ae086f39918/exec-1a691fac-aa22-47b3-a54a-1eb9a9958e0c.png",
+      "crop": {
+        "left": 1241,
+        "width": 931,
+        "height": 724
+      }
+    }
+  ]
+}

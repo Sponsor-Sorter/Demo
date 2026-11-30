@@ -3190,6 +3190,76 @@
       "voice": "Mike - Animation, Explainers & Gaming",
       "evidence": "christmas108-generation.json"
     },
+    "christmas109-jade-intro": {
+      "farmer": "jade",
+      "voice": "Hope - upbeat and clear",
+      "evidence": "christmas109-generation.json"
+    },
+    "christmas109-jade-roll": {
+      "farmer": "jade",
+      "voice": "Hope - upbeat and clear",
+      "evidence": "christmas109-generation.json"
+    },
+    "christmas109-jade-stack": {
+      "farmer": "jade",
+      "voice": "Hope - upbeat and clear",
+      "evidence": "christmas109-generation.json"
+    },
+    "christmas109-jade-decorate": {
+      "farmer": "jade",
+      "voice": "Hope - upbeat and clear",
+      "evidence": "christmas109-generation.json"
+    },
+    "christmas109-jade-done": {
+      "farmer": "jade",
+      "voice": "Hope - upbeat and clear",
+      "evidence": "christmas109-generation.json"
+    },
+    "christmas109-rhys-intro": {
+      "farmer": "rhys",
+      "voice": "Noah - YA Audiobooks Narrator",
+      "evidence": "christmas109-generation.json"
+    },
+    "christmas109-rhys-patterns": {
+      "farmer": "rhys",
+      "voice": "Noah - YA Audiobooks Narrator",
+      "evidence": "christmas109-generation.json"
+    },
+    "christmas109-rhys-retry": {
+      "farmer": "rhys",
+      "voice": "Noah - YA Audiobooks Narrator",
+      "evidence": "christmas109-generation.json"
+    },
+    "christmas109-rhys-done": {
+      "farmer": "rhys",
+      "voice": "Noah - YA Audiobooks Narrator",
+      "evidence": "christmas109-generation.json"
+    },
+    "christmas109-jay-intro": {
+      "farmer": "jay",
+      "voice": "Mike - Animation, Explainers & Gaming",
+      "evidence": "christmas109-generation.json"
+    },
+    "christmas109-jay-deliver": {
+      "farmer": "jay",
+      "voice": "Mike - Animation, Explainers & Gaming",
+      "evidence": "christmas109-generation.json"
+    },
+    "christmas109-jay-return": {
+      "farmer": "jay",
+      "voice": "Mike - Animation, Explainers & Gaming",
+      "evidence": "christmas109-generation.json"
+    },
+    "christmas109-jay-retry": {
+      "farmer": "jay",
+      "voice": "Mike - Animation, Explainers & Gaming",
+      "evidence": "christmas109-generation.json"
+    },
+    "christmas109-jay-done": {
+      "farmer": "jay",
+      "voice": "Mike - Animation, Explainers & Gaming",
+      "evidence": "christmas109-generation.json"
+    },
     "together-connectfour": {
       "farmer": "jay",
       "voice": "Mike - Animation, Explainers & Gaming",

@@ -84,3 +84,4 @@ require('./check-littles-christmas-assets.cjs');
 require('./check-littles-christmas-more.cjs');
 
 require('./check-littles-christmas-extra.cjs');
+require('./check-littles-christmas-farm.cjs');
