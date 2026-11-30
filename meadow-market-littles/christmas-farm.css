@@ -9,3 +9,4 @@
 .cf-final-friends>.cf-friend{width:60%;max-width:145px;height:90%}.cf-sleigh{width:clamp(76px,21vh,110px)}@media(orientation:portrait){.cf-sleigh{width:90px}.cf-final-friends>.cf-friend{height:90%;max-width:125px}}
 .cf-stocking:before{content:"";position:absolute;left:45%;top:-34%;height:48%;width:3px;background:#d0a55d;border-radius:4px;z-index:-1;box-shadow:1px 0 1px #68431d55}.cf-roads path{stroke:#eef3e9;stroke-width:38px;vector-effect:non-scaling-stroke;stroke-linecap:round;stroke-linejoin:round}.cf-road-hint{vector-effect:non-scaling-stroke;stroke-width:5px;stroke-dasharray:3 8}.cf-sleigh-trail{vector-effect:non-scaling-stroke;stroke-width:2px;stroke-dasharray:2 8}
 .cf-decoration-hat{top:calc(var(--head) - 29%)}.cf-decoration-scarf{top:calc(var(--head) + 33%);width:48%}.cf-decoration-face{z-index:5}
+.cf-friend{container-type:size}.cf-decoration-hat{top:calc(var(--head) - 32cqw)}.cf-decoration-scarf{top:calc(var(--head) + 36cqw)}
