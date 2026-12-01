@@ -1,3 +1,9 @@
+## 1 December 2026 — native Christmas confirmation candidate271
+
+Samsung native17 accepted the normal268→270 update with the retained test_phone farm. All family roles and hired workers performed natural jobs, well returns/breaks and resumed work; timestamped canonical samples and a90-second physical screen recording retain the distinction between state and visible evidence. Christmas daily present, six-wheat delivery, first chapter/tree,35/65-gem bundles and once-only ownership passed on the real farm. Wallet755→720→655 and the two exact economy receipts match published contents. No real-money order or clock change.
+
+The short landscape confirmation initially auto-scrolled to its focused Cancel button, clipping the artwork. Candidate271 keeps focus without scrolling and uses a compact two-column confirmation on short landscape screens; portrait remains scrollable. No reward, worker, timer or asset changes. Final rendered check, CI, backend fingerprint closure and hosted/native update acceptance remain gates. Remaining full named physical-cycle evidence, travel and guide playback are recorded separately rather than inferred from fixtures.
+
 ## 1 December 2026 — crop centring270 prepared; public269 accepted
 
 Public web269/native17/gateway79 passed head/Main/Pages CI,25-file hosted and9-file backend checks, the normal retained-farm browser update and live December gift/basket/chapter, both gem bundles and seasonal placement across maps. Full Samsung worker-cycle and physical audio checks remain separate.
