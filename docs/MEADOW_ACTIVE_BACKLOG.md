@@ -1,4 +1,20 @@
-## 29 November 2026 — Christmas268 phone layout follow-up
+## 1 December 2026 — current backlog and daily rollover candidate269
+
+Accepted public baseline is web268 / Google Play1.7.7 code17 / gateway78. Build268 passed reviewed PR/Main/Pages CI, all25 public file checks, exact nine-file gateway read-back and the normal retained-farm Samsung update. Older candidate entries below are historical. Worldwide availability submission8 was approved and published30November; production targets178 regions including New Zealand and Rest of World. The public NZ listing was checked1December.
+
+The real December browser farm collected its daily present (80gold, five seals, four carrots), delivered a basket (100gold, three seals) and collected chapter1 (Christmas tree, 100gold). The UI advanced to chapter2 and exposed the owned tree for placement. Further gem-bundle/placement acceptance is recorded separately; isolated callback results do not substitute for actual purchases.
+
+Candidate269 fixes a reproduced long-session issue: the Christmas HUD had no daily boundary refresh while the event was closed. One UTC-boundary timeout now updates opening, daily presents and closing, sleeps while hidden and catches up on resume. The open event keeps its scroll position. The regression rejects268 and passes269; no polling interval, reward changes, new assets or audio are introduced. Publication acceptance remains a separate release receipt.
+
+Remaining acceptance/operations:
+
+1. Complete sustained named family/hired-worker work → well walk → full drink → productive resume on the Samsung, with current safe targeting and preserved layouts, then verify map switching. Prior engine/browser and productive native checks remain valid; strict full-cycle physical acceptance is still partial.
+2. Confirm real December gem bundles, owned seasonal placement and native reward/audio behavior. Do not claim completed chapters that are not yet naturally attainable.
+3. Observe natural eligible weekly leaderboard receipts and farm delivery after a closed week; the scheduler is active and its last seven days have no failures. Do not inject scores, backdate or invoke awards manually.
+4. Review Play edge-to-edge/cutout and Android R8/toolchain recommendations in a separate native candidate. Current code17 is public; no replacement binary is needed for this UI update.
+5. Shared hosting-size reduction must preserve other games and every runtime/download URL. Fairplay Admin protected owner flows and report moderation remain separately owned operations.
+
+## 29 November 2026 — Christmas268 phone layout follow-up (accepted; see current entry)
 
 The installed native17 game accepted the normal266→267 update and retained the existing test farm. Christmas story, presents, deliveries and all six decoration previews were exercised on the idle Samsung in both orientations. Scrolling, close/back navigation and the December preview locks responded. The original free-rotation setting was restored. Long ingredient counts wrapped in the narrow portrait delivery layout; candidate268 stacks these cards and keeps quantities on one line. Isolated actual UI rendering at393×852 and320×568 confirms readable counts without horizontal overflow. Six authoritative Christmas reducer tests pass; generated gameplay arithmetic is unchanged. Normal CI, backend fingerprint read-back, publication and final native268 recheck remain pending. Live December reward/purchase completion is not claimed before the event opens.
 
