@@ -82,6 +82,7 @@ require('./check-littles-sticker-book.cjs');
 require('./check-littles-christmas-assets.cjs');
 
 require('./check-littles-christmas-more.cjs');
+require('./check-littles-cookie110.cjs');
 
 require('./check-littles-christmas-extra.cjs');
 require('./check-littles-christmas-farm.cjs');
