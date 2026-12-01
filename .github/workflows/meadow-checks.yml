@@ -76,6 +76,7 @@ jobs:
       - run: deno test --no-config scripts/check-meadow-control222.ts
       - run: deno test --no-config scripts/check-meadow-story238.ts scripts/check-meadow-pack-boosts240.ts
       - run: deno test --no-config scripts/check-meadow-christmas267.ts
+      - run: node scripts/check-meadow-christmas-clock269.cjs
       - run: deno test --no-config --allow-read=meadow-and-market scripts/check-meadow-story266-integration.ts
       - run: node scripts/check-meadow-control-ui222.cjs
       - run: node scripts/check-meadow-command-client205.cjs

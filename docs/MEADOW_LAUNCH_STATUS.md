@@ -1,4 +1,12 @@
-## 29 November 2026 — Christmas268 phone layout follow-up
+## 1 December 2026 — worldwide public baseline and Christmas follow-up
+
+**Accepted live: web268 / Google Play1.7.7 code17 / gateway78.** PR107, Main CI and Pages passed; all25 hosted files and all9 gateway files matched, with JWT verification on. Samsung accepted the normal267→268 update, retained its farm and confirmed the portrait delivery-layout correction. Older candidate headings below are superseded by this acceptance.
+
+Google Play worldwide country submission8 was published30November2026. Production targets178 countries/regions including New Zealand plus Rest of World; the NZ public listing was verified1December. No physical NZ installation is claimed.
+
+The live December browser daily gift, basket and first chapter/Christmas-tree ownership checks passed1December. Candidate269 repairs the closed-event HUD rollover using one suspended-in-background boundary timer. Its before/after lifecycle check and six authoritative event regressions pass; CI, deployment and public update read-back remain required before calling269 live. Native full worker-cycle, seasonal audio/purchase/placement acceptance and natural eligible weekly payout remain separately tracked in MEADOW_ACTIVE_BACKLOG.md.
+
+## 29 November 2026 — Christmas268 phone layout follow-up (historical candidate entry)
 
 Public267/native17/gateway77 remains accepted. The Samsung received267 through its normal update prompt; Christmas preview navigation and both screen orientations were checked with the existing farm retained. Candidate268 fixes compressed portrait delivery quantities. Six authoritative event tests and focused393/320px render checks pass. Publication and final native268 acceptance are pending. No new native binary, real-money order, production QA signup or device-clock change is part of this follow-up.
 
