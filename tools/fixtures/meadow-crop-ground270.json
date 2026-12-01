@@ -1,0 +1,738 @@
+[
+  {
+    "crop": "carrot",
+    "width": 2048,
+    "height": 512,
+    "sha256": "5ba78e31071a4ff70694abb76a73d467135e774d0f4af81ebc144ff08d6493dd",
+    "frames": [
+      {
+        "stage": 0,
+        "bounds": {
+          "left": 133,
+          "top": 327,
+          "right": 378,
+          "bottom": 479
+        },
+        "centre": [
+          255.77,
+          405.42
+        ],
+        "massRange": [
+          342,
+          455
+        ],
+        "rootBandCentre": [
+          256.48,
+          445.79
+        ]
+      },
+      {
+        "stage": 1,
+        "bounds": {
+          "left": 97,
+          "top": 212,
+          "right": 414,
+          "bottom": 479
+        },
+        "centre": [
+          257.59,
+          355.14
+        ],
+        "massRange": [
+          263,
+          441
+        ],
+        "rootBandCentre": [
+          282.55,
+          445.11
+        ]
+      },
+      {
+        "stage": 2,
+        "bounds": {
+          "left": 83,
+          "top": 126,
+          "right": 428,
+          "bottom": 479
+        },
+        "centre": [
+          261.58,
+          313.11
+        ],
+        "massRange": [
+          188,
+          433
+        ],
+        "rootBandCentre": [
+          271.89,
+          444.41
+        ]
+      },
+      {
+        "stage": 3,
+        "bounds": {
+          "left": 57,
+          "top": 20,
+          "right": 455,
+          "bottom": 479
+        },
+        "centre": [
+          264.84,
+          259.53
+        ],
+        "massRange": [
+          91,
+          426
+        ],
+        "rootBandCentre": [
+          275.89,
+          445.95
+        ]
+      }
+    ]
+  },
+  {
+    "crop": "wheat",
+    "width": 2048,
+    "height": 512,
+    "sha256": "7a7e4e32f32cccf9f8b39c0d2203d7373c97becbbb2466fbd0ad834c55415ec7",
+    "frames": [
+      {
+        "stage": 0,
+        "bounds": {
+          "left": 135,
+          "top": 309,
+          "right": 377,
+          "bottom": 479
+        },
+        "centre": [
+          264.6,
+          406.48
+        ],
+        "massRange": [
+          345,
+          463
+        ],
+        "rootBandCentre": [
+          266.5,
+          449.85
+        ]
+      },
+      {
+        "stage": 1,
+        "bounds": {
+          "left": 100,
+          "top": 225,
+          "right": 412,
+          "bottom": 479
+        },
+        "centre": [
+          257.51,
+          364.89
+        ],
+        "massRange": [
+          271,
+          455
+        ],
+        "rootBandCentre": [
+          262.53,
+          449.54
+        ]
+      },
+      {
+        "stage": 2,
+        "bounds": {
+          "left": 78,
+          "top": 83,
+          "right": 433,
+          "bottom": 479
+        },
+        "centre": [
+          259.48,
+          302.3
+        ],
+        "massRange": [
+          160,
+          445
+        ],
+        "rootBandCentre": [
+          261.27,
+          448.91
+        ]
+      },
+      {
+        "stage": 3,
+        "bounds": {
+          "left": 45,
+          "top": 20,
+          "right": 466,
+          "bottom": 479
+        },
+        "centre": [
+          254.21,
+          263.65
+        ],
+        "massRange": [
+          95,
+          436
+        ],
+        "rootBandCentre": [
+          257.02,
+          447.75
+        ]
+      }
+    ]
+  },
+  {
+    "crop": "strawberry",
+    "width": 2048,
+    "height": 512,
+    "sha256": "e8f9488e8afeddf7cf5763035aedb39a337960eff34dd4358dcf9eb14aea5a3d",
+    "frames": [
+      {
+        "stage": 0,
+        "bounds": {
+          "left": 133,
+          "top": 306,
+          "right": 379,
+          "bottom": 479
+        },
+        "centre": [
+          251.58,
+          396.76
+        ],
+        "massRange": [
+          333,
+          457
+        ],
+        "rootBandCentre": [
+          231.53,
+          447.78
+        ]
+      },
+      {
+        "stage": 1,
+        "bounds": {
+          "left": 80,
+          "top": 227,
+          "right": 432,
+          "bottom": 479
+        },
+        "centre": [
+          255.5,
+          359.47
+        ],
+        "massRange": [
+          268,
+          446
+        ],
+        "rootBandCentre": [
+          251.74,
+          445.8
+        ]
+      },
+      {
+        "stage": 2,
+        "bounds": {
+          "left": 61,
+          "top": 140,
+          "right": 450,
+          "bottom": 479
+        },
+        "centre": [
+          255.74,
+          320.02
+        ],
+        "massRange": [
+          195,
+          440
+        ],
+        "rootBandCentre": [
+          247.34,
+          445.38
+        ]
+      },
+      {
+        "stage": 3,
+        "bounds": {
+          "left": 26,
+          "top": 65,
+          "right": 485,
+          "bottom": 479
+        },
+        "centre": [
+          261.33,
+          279.16
+        ],
+        "massRange": [
+          123,
+          427
+        ],
+        "rootBandCentre": [
+          266.45,
+          444.22
+        ]
+      }
+    ]
+  },
+  {
+    "crop": "corn",
+    "width": 2048,
+    "height": 512,
+    "sha256": "688d6b95ca2c0a2de11fbb35a92b288284fa8a88565b9e3592e493eb3a615300",
+    "frames": [
+      {
+        "stage": 0,
+        "bounds": {
+          "left": 156,
+          "top": 356,
+          "right": 355,
+          "bottom": 479
+        },
+        "centre": [
+          255.55,
+          401.12
+        ],
+        "massRange": [
+          362,
+          455
+        ],
+        "rootBandCentre": [
+          254.7,
+          449.09
+        ]
+      },
+      {
+        "stage": 1,
+        "bounds": {
+          "left": 110,
+          "top": 181,
+          "right": 401,
+          "bottom": 479
+        },
+        "centre": [
+          256.54,
+          334.96
+        ],
+        "massRange": [
+          221,
+          443
+        ],
+        "rootBandCentre": [
+          254.33,
+          447.59
+        ]
+      },
+      {
+        "stage": 2,
+        "bounds": {
+          "left": 84,
+          "top": 28,
+          "right": 427,
+          "bottom": 479
+        },
+        "centre": [
+          264.16,
+          284.6
+        ],
+        "massRange": [
+          108,
+          438
+        ],
+        "rootBandCentre": [
+          259.75,
+          448.13
+        ]
+      },
+      {
+        "stage": 3,
+        "bounds": {
+          "left": 26,
+          "top": 25,
+          "right": 485,
+          "bottom": 479
+        },
+        "centre": [
+          261.08,
+          272.82
+        ],
+        "massRange": [
+          97,
+          442
+        ],
+        "rootBandCentre": [
+          280,
+          449.76
+        ]
+      }
+    ]
+  },
+  {
+    "crop": "tomato",
+    "width": 2048,
+    "height": 512,
+    "sha256": "3a8e9eb78d465c680fd0331be1a98deeda736ca52ee5fe9b5d94d4ea0b818fd0",
+    "frames": [
+      {
+        "stage": 0,
+        "bounds": {
+          "left": 156,
+          "top": 374,
+          "right": 356,
+          "bottom": 479
+        },
+        "centre": [
+          259.44,
+          416.22
+        ],
+        "massRange": [
+          385,
+          457
+        ],
+        "rootBandCentre": [
+          288.95,
+          445.78
+        ]
+      },
+      {
+        "stage": 1,
+        "bounds": {
+          "left": 95,
+          "top": 189,
+          "right": 416,
+          "bottom": 479
+        },
+        "centre": [
+          262.03,
+          348.27
+        ],
+        "massRange": [
+          243,
+          446
+        ],
+        "rootBandCentre": [
+          251.14,
+          447.55
+        ]
+      },
+      {
+        "stage": 2,
+        "bounds": {
+          "left": 81,
+          "top": 97,
+          "right": 431,
+          "bottom": 479
+        },
+        "centre": [
+          264.25,
+          306.36
+        ],
+        "massRange": [
+          165,
+          440
+        ],
+        "rootBandCentre": [
+          270.53,
+          447.5
+        ]
+      },
+      {
+        "stage": 3,
+        "bounds": {
+          "left": 30,
+          "top": 20,
+          "right": 481,
+          "bottom": 479
+        },
+        "centre": [
+          263.71,
+          254.8
+        ],
+        "massRange": [
+          86,
+          420
+        ],
+        "rootBandCentre": [
+          292.4,
+          444.96
+        ]
+      }
+    ]
+  },
+  {
+    "crop": "lavender",
+    "width": 2048,
+    "height": 512,
+    "sha256": "ac2c63cf44c21f692293f2c4e80a986c9c5960f8b368f16518e9d86f9cd09432",
+    "frames": [
+      {
+        "stage": 0,
+        "bounds": {
+          "left": 166,
+          "top": 356,
+          "right": 345,
+          "bottom": 479
+        },
+        "centre": [
+          259.21,
+          419.37
+        ],
+        "massRange": [
+          374,
+          464
+        ],
+        "rootBandCentre": [
+          265.27,
+          448.87
+        ]
+      },
+      {
+        "stage": 1,
+        "bounds": {
+          "left": 92,
+          "top": 227,
+          "right": 420,
+          "bottom": 479
+        },
+        "centre": [
+          258.21,
+          358.48
+        ],
+        "massRange": [
+          272,
+          440
+        ],
+        "rootBandCentre": [
+          261.11,
+          444.75
+        ]
+      },
+      {
+        "stage": 2,
+        "bounds": {
+          "left": 81,
+          "top": 101,
+          "right": 431,
+          "bottom": 479
+        },
+        "centre": [
+          254.13,
+          317.68
+        ],
+        "massRange": [
+          180,
+          439
+        ],
+        "rootBandCentre": [
+          254.31,
+          445.8
+        ]
+      },
+      {
+        "stage": 3,
+        "bounds": {
+          "left": 31,
+          "top": 20,
+          "right": 480,
+          "bottom": 479
+        },
+        "centre": [
+          259.92,
+          267.89
+        ],
+        "massRange": [
+          96,
+          431
+        ],
+        "rootBandCentre": [
+          263.26,
+          447.19
+        ]
+      }
+    ]
+  },
+  {
+    "crop": "pumpkin",
+    "width": 2048,
+    "height": 512,
+    "sha256": "80d14f849f1d140f2e535d31f4181601b4087b84e6d68f9a27eac06ae89b0889",
+    "frames": [
+      {
+        "stage": 0,
+        "bounds": {
+          "left": 167,
+          "top": 386,
+          "right": 344,
+          "bottom": 479
+        },
+        "centre": [
+          256.59,
+          423.25
+        ],
+        "massRange": [
+          394,
+          455
+        ],
+        "rootBandCentre": [
+          256.56,
+          443.39
+        ]
+      },
+      {
+        "stage": 1,
+        "bounds": {
+          "left": 108,
+          "top": 245,
+          "right": 404,
+          "bottom": 479
+        },
+        "centre": [
+          261.97,
+          366.64
+        ],
+        "massRange": [
+          272,
+          446
+        ],
+        "rootBandCentre": [
+          267.63,
+          445.09
+        ]
+      },
+      {
+        "stage": 2,
+        "bounds": {
+          "left": 74,
+          "top": 178,
+          "right": 437,
+          "bottom": 479
+        },
+        "centre": [
+          252.92,
+          339.26
+        ],
+        "massRange": [
+          222,
+          447
+        ],
+        "rootBandCentre": [
+          270.44,
+          446
+        ]
+      },
+      {
+        "stage": 3,
+        "bounds": {
+          "left": 26,
+          "top": 97,
+          "right": 485,
+          "bottom": 479
+        },
+        "centre": [
+          256.69,
+          295.88
+        ],
+        "massRange": [
+          152,
+          435
+        ],
+        "rootBandCentre": [
+          271.65,
+          447.93
+        ]
+      }
+    ]
+  },
+  {
+    "crop": "mushroom",
+    "width": 2048,
+    "height": 512,
+    "sha256": "c5fad941ba975f52224d4993151197f20b7a2daeadd2188c5e693a628e7ec811",
+    "frames": [
+      {
+        "stage": 0,
+        "bounds": {
+          "left": 157,
+          "top": 313,
+          "right": 354,
+          "bottom": 479
+        },
+        "centre": [
+          258.81,
+          394.89
+        ],
+        "massRange": [
+          338,
+          452
+        ],
+        "rootBandCentre": [
+          257.74,
+          445.5
+        ]
+      },
+      {
+        "stage": 1,
+        "bounds": {
+          "left": 124,
+          "top": 290,
+          "right": 387,
+          "bottom": 479
+        },
+        "centre": [
+          256.38,
+          387.03
+        ],
+        "massRange": [
+          312,
+          458
+        ],
+        "rootBandCentre": [
+          257.63,
+          448.08
+        ]
+      },
+      {
+        "stage": 2,
+        "bounds": {
+          "left": 99,
+          "top": 226,
+          "right": 412,
+          "bottom": 479
+        },
+        "centre": [
+          258,
+          363.21
+        ],
+        "massRange": [
+          257,
+          455
+        ],
+        "rootBandCentre": [
+          270.01,
+          448.34
+        ]
+      },
+      {
+        "stage": 3,
+        "bounds": {
+          "left": 26,
+          "top": 102,
+          "right": 485,
+          "bottom": 479
+        },
+        "centre": [
+          256.84,
+          297.24
+        ],
+        "massRange": [
+          149,
+          436
+        ],
+        "rootBandCentre": [
+          261.21,
+          447.7
+        ]
+      }
+    ]
+  }
+]

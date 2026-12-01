@@ -1,4 +1,10 @@
-## 1 December 2026 — worldwide public baseline and Christmas follow-up
+## 1 December 2026 — crop centring270 prepared; public269 accepted
+
+Public web269/native17/gateway79 passed head/Main/Pages CI,25-file hosted and9-file backend checks, the normal retained-farm browser update and live December gift/basket/chapter, both gem bundles and seasonal placement across maps. Full Samsung worker-cycle and physical audio checks remain separate.
+
+270 adjusts only the crop-strip planting-band anchor, preserving the original sprites, exact soil footprints, saved positions, growth logic and independent world-depth ordering. All32 rendered crop frames in both orientations meet the measured1.15%-of-tile ground-centre bound;3840 rotated field contacts and existing renderer/worker-depth regressions pass. Legacy apples and flower controls remain unchanged. It is not live until the normal CI, intended fingerprint deployment and hosted read-back are accepted; see the new crop-centering release receipt when completed.
+
+## 1 December 2026 — worldwide public baseline and Christmas follow-up (269 accepted)
 
 **Accepted live: web268 / Google Play1.7.7 code17 / gateway78.** PR107, Main CI and Pages passed; all25 hosted files and all9 gateway files matched, with JWT verification on. Samsung accepted the normal267→268 update, retained its farm and confirmed the portrait delivery-layout correction. Older candidate headings below are superseded by this acceptance.
 
