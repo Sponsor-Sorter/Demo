@@ -1,0 +1,15 @@
+{
+  "requestedRoundMinutes":[2,3],
+  "principles":["Expand meaningful tasks and changing patterns, rather than a forced wait timer","Keep missed or abandoned attempts free","One full journey uses the existing completed-round path once","Keep an easier challenge, pause and exit","Preserve IDs, saved records and approved farmer casting"],
+  "firstUpgrade":{"id":"harvest_slice","before":"12–16 cuts, saved difficulty capped at 3","after":"Three or four baskets; nine challenge levels; fans, pairs and crossing throws; three temporary helpers; basket celebrations","status":"Implementation and 60 seeded full-round rules checks passed; browser and installed-phone acceptance pending","fastPlayerSimulationSeconds":[113.3,140.8]},
+  "nextPriorities":[
+    {"id":"eggs","evidence":"classic-core profile: catchGoal 4/5/6/8 followed by carry/tuck","proposal":"Collect a basket, prepare nests, then help chicks hatch and feed them; larger flocks on harder stages","status":"Audited; not yet implemented"},
+    {"id":"shape_shadows","evidence":"solo-core shapes completes after one fitted shape; solo-play groups three adventures","proposal":"Repair several farm windows, then assemble a related farm object with varied shapes and rotations","status":"Audited; not yet implemented"},
+    {"id":"first_sounds","evidence":"solo-core first completes one planted letter; solo-play groups three adventures","proposal":"Collect several first sounds, plant a word garden, then find familiar pictures using the sounds learned","status":"Audited; not yet implemented"},
+    {"id":"milk","evidence":"classic-core: washGoal 2–5 and pumpGoal 2–5 followed by delivery","proposal":"Care for the cow, fill and pour bottles, then deliver a small order with changing quantities","status":"Audited; not yet implemented"},
+    {"id":"sorting","evidence":"classic-core: 6/6/8/10 produce items followed by loading and cart delivery","proposal":"Complete a few different customer baskets, sorting then weighing and delivering each order","status":"Audited; not yet implemented"},
+    {"id":"memory","evidence":"classic-core: 3–6 pairs followed by watering and harvest","proposal":"Build a small garden across several varied matching boards and keep the harvest animation connected to matched crops","status":"Audited; not yet implemented"}
+  ],
+  "additionalAuditRequired":["Ten learning adventures (use their current upgraded controllers, not legacy fallback rules)","Bee shelter","Bug picnic","Together games","Christmas and everyday creative games","Remaining world and harvest adventures"],
+  "publicActivation":"Only after complete easy/harder installed-phone rounds and current-voice, layout and input acceptance"
+}

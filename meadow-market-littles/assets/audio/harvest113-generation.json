@@ -1,0 +1,145 @@
+{
+  "generatedAt": "2026-12-01T14:11:23.804410+00:00",
+  "authorisation": "Owner approved these six scripts and Fairplay Admin recording with the existing Jay/Mike preset",
+  "provider": "ElevenLabs authenticated web Text to Speech",
+  "files": [
+    {
+      "id": "harvest113-jay-intro",
+      "farmer": "jay",
+      "voice": "Mike - Animation, Explainers & Gaming",
+      "model": "Eleven Multilingual v2",
+      "text": "Ready for a bigger harvest? We've got a few baskets to fill. Swipe through the fruit and vegetables. Look out for the glowing farm helpers! Take your time.",
+      "settings": {
+        "speed": 0.91,
+        "stability": 0.5,
+        "similarity": 0.75,
+        "style": 0,
+        "speakerBoost": true
+      },
+      "bytes": 173671,
+      "sha256": "f81046e0310f010234dd6b20045f9eec48ea766775711d90f44989779705582c",
+      "exportVerification": {
+        "voiceAndTranscriptMatchedInPlayer": true,
+        "settingsVerifiedInUIBeforeGeneration": true,
+        "download": "Native Download Audio event; exact local export path returned by supported browser controller",
+        "exportBytesMatchOriginal": true,
+        "storedGenerationDetailsVerified": true
+      }
+    },
+    {
+      "id": "harvest113-jay-rush",
+      "farmer": "jay",
+      "voice": "Mike - Animation, Explainers & Gaming",
+      "model": "Eleven Multilingual v2",
+      "text": "You found our sunny hat! Here comes a speedy harvest!",
+      "settings": {
+        "speed": 0.91,
+        "stability": 0.5,
+        "similarity": 0.75,
+        "style": 0,
+        "speakerBoost": true
+      },
+      "bytes": 65002,
+      "sha256": "1e5da33bf41e97c59bac5e9be0c909ff7186b1b8b11f645d3984576c1f99063d",
+      "exportVerification": {
+        "voiceAndTranscriptMatchedInPlayer": true,
+        "settingsVerifiedInUIBeforeGeneration": true,
+        "download": "Native Download Audio event; exact local export path returned by supported browser controller",
+        "exportBytesMatchOriginal": true,
+        "storedGenerationDetailsVerified": true
+      }
+    },
+    {
+      "id": "harvest113-jay-breeze",
+      "farmer": "jay",
+      "voice": "Mike - Animation, Explainers & Gaming",
+      "model": "Eleven Multilingual v2",
+      "text": "A little leaf breeze! The fruit is moving slowly. Take your time.",
+      "settings": {
+        "speed": 0.91,
+        "stability": 0.5,
+        "similarity": 0.75,
+        "style": 0,
+        "speakerBoost": true
+      },
+      "bytes": 76287,
+      "sha256": "5bc81012419e88c32f049f8aeadb5ff7f658bd3d835948a7a06385c656dba41c",
+      "exportVerification": {
+        "voiceAndTranscriptMatchedInPlayer": true,
+        "settingsVerifiedInUIBeforeGeneration": true,
+        "download": "Native Download Audio event; exact local export path returned by supported browser controller",
+        "exportBytesMatchOriginal": true,
+        "storedGenerationDetailsVerified": true
+      }
+    },
+    {
+      "id": "harvest113-jay-grow",
+      "farmer": "jay",
+      "voice": "Mike - Animation, Explainers & Gaming",
+      "model": "Eleven Multilingual v2",
+      "text": "Our big harvest basket! Look at those lovely big fruit and vegetables!",
+      "settings": {
+        "speed": 0.91,
+        "stability": 0.5,
+        "similarity": 0.75,
+        "style": 0,
+        "speakerBoost": true
+      },
+      "bytes": 81302,
+      "sha256": "454a664ecc24409020423561ce095e285ada44b25c638c560cd461369a008454",
+      "exportVerification": {
+        "voiceAndTranscriptMatchedInPlayer": true,
+        "settingsVerifiedInUIBeforeGeneration": true,
+        "download": "Native Download Audio event; exact local export path returned by supported browser controller",
+        "exportBytesMatchOriginal": true,
+        "storedGenerationDetailsVerified": true
+      }
+    },
+    {
+      "id": "harvest113-jay-next",
+      "farmer": "jay",
+      "voice": "Mike - Animation, Explainers & Gaming",
+      "model": "Eleven Multilingual v2",
+      "text": "Lovely helping! One basket is ready. Let's fill the next one!",
+      "settings": {
+        "speed": 0.91,
+        "stability": 0.5,
+        "similarity": 0.75,
+        "style": 0,
+        "speakerBoost": true
+      },
+      "bytes": 77123,
+      "sha256": "c78e66732c3ca037371640057a275853574f450cd28be43a5f75d9e358c38474",
+      "exportVerification": {
+        "voiceAndTranscriptMatchedInPlayer": true,
+        "settingsVerifiedInUIBeforeGeneration": true,
+        "download": "Native Download Audio event; exact local export path returned by supported browser controller",
+        "exportBytesMatchOriginal": true,
+        "storedGenerationDetailsVerified": true
+      }
+    },
+    {
+      "id": "harvest113-jay-done",
+      "farmer": "jay",
+      "voice": "Mike - Animation, Explainers & Gaming",
+      "model": "Eleven Multilingual v2",
+      "text": "Our farm harvest is ready! You filled all our baskets. Wonderful slicing, little farmer!",
+      "settings": {
+        "speed": 0.91,
+        "stability": 0.5,
+        "similarity": 0.75,
+        "style": 0,
+        "speakerBoost": true
+      },
+      "bytes": 108052,
+      "sha256": "17b7ef9e7416b47388aa913146e444603c705a7fd0008c7bf7eb88ec0d199726",
+      "exportVerification": {
+        "voiceAndTranscriptMatchedInPlayer": true,
+        "settingsVerifiedInUIBeforeGeneration": true,
+        "download": "Native Download Audio event; exact local export path returned by supported browser controller",
+        "exportBytesMatchOriginal": true,
+        "storedGenerationDetailsVerified": true
+      }
+    }
+  ]
+}

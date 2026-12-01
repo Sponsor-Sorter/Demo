@@ -3290,6 +3290,36 @@
       "voice": "Mike - Animation, Explainers & Gaming",
       "evidence": "farm112-generation.json"
     },
+    "harvest113-jay-intro": {
+      "farmer": "jay",
+      "voice": "Mike - Animation, Explainers & Gaming",
+      "evidence": "harvest113-generation.json"
+    },
+    "harvest113-jay-rush": {
+      "farmer": "jay",
+      "voice": "Mike - Animation, Explainers & Gaming",
+      "evidence": "harvest113-generation.json"
+    },
+    "harvest113-jay-breeze": {
+      "farmer": "jay",
+      "voice": "Mike - Animation, Explainers & Gaming",
+      "evidence": "harvest113-generation.json"
+    },
+    "harvest113-jay-grow": {
+      "farmer": "jay",
+      "voice": "Mike - Animation, Explainers & Gaming",
+      "evidence": "harvest113-generation.json"
+    },
+    "harvest113-jay-next": {
+      "farmer": "jay",
+      "voice": "Mike - Animation, Explainers & Gaming",
+      "evidence": "harvest113-generation.json"
+    },
+    "harvest113-jay-done": {
+      "farmer": "jay",
+      "voice": "Mike - Animation, Explainers & Gaming",
+      "evidence": "harvest113-generation.json"
+    },
     "together-connectfour": {
       "farmer": "jay",
       "voice": "Mike - Animation, Explainers & Gaming",
