@@ -3260,6 +3260,36 @@
       "voice": "Mike - Animation, Explainers & Gaming",
       "evidence": "christmas109-generation.json"
     },
+    "farm112-jade-cookies-intro": {
+      "farmer": "jade",
+      "voice": "Hope - upbeat and clear",
+      "evidence": "farm112-generation.json"
+    },
+    "farm112-jade-cookies-done": {
+      "farmer": "jade",
+      "voice": "Hope - upbeat and clear",
+      "evidence": "farm112-generation.json"
+    },
+    "farm112-rhys-train-intro": {
+      "farmer": "rhys",
+      "voice": "Noah - YA Audiobooks Narrator",
+      "evidence": "farm112-generation.json"
+    },
+    "farm112-rhys-train-done": {
+      "farmer": "rhys",
+      "voice": "Noah - YA Audiobooks Narrator",
+      "evidence": "farm112-generation.json"
+    },
+    "farm112-jay-bells-intro": {
+      "farmer": "jay",
+      "voice": "Mike - Animation, Explainers & Gaming",
+      "evidence": "farm112-generation.json"
+    },
+    "farm112-jay-bells-done": {
+      "farmer": "jay",
+      "voice": "Mike - Animation, Explainers & Gaming",
+      "evidence": "farm112-generation.json"
+    },
     "together-connectfour": {
       "farmer": "jay",
       "voice": "Mike - Animation, Explainers & Gaming",

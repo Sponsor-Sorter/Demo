@@ -56,3 +56,7 @@
  .christmas-more .mc-icing-cookie{top:37%;width:min(65vw,26vh)}
  .christmas-more .mc-game-cookies:has(.mc-icing-panel) .mc-progress{left:3%;top:32%;transform:none;flex-direction:column}
 }
+
+/* Everyday train art has no Christmas decorations; both editions share touch layouts. */
+.mc-everyday .mc-train-prop{background-image:url('assets/generated/farm112/train-props.png')}
+.christmas-more .mc-everyday .mc-topping-palette{grid-template-columns:repeat(4,minmax(0,1fr))}
