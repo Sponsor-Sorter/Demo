@@ -86,3 +86,5 @@ require('./check-littles-cookie110.cjs');
 
 require('./check-littles-christmas-extra.cjs');
 require('./check-littles-christmas-farm.cjs');
+
+require('./check-littles-christmas111.cjs');
