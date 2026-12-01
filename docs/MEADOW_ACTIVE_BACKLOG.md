@@ -1,4 +1,12 @@
-## 1 December 2026 — current backlog and daily rollover candidate269
+## 1 December 2026 — crop ground centring candidate270
+
+Public269/native17/gateway79 are accepted; normal browser update, live December presents/basket/chapter, both gem bundles, seasonal placement and cross-map retention passed. Full CI/Main/Pages and exact hosted/backend read-back are complete in the release269 receipt.
+
+Candidate270 corrects visible crop attachment to soil. All32 frames have the same480px bottom in512px cells, but that is the frontmost root tip, not the planting band's centre. The old.935 anchor left the measured lower planting band7.2–8.8% of a tile above centre. Using the shared448/512 (.875) planting-band anchor brings every crop/stage within1.15% of centre in actual portrait/landscape DOM renders. Original HD sprites, soil geometry, growth crossfades, horizontal positions, crop size, save coordinates and world-depth values remain unchanged. Legacy single-trunk apple plots retain their original bottom contact; flower beds already place this band at49.5% of the ground box and are unchanged.
+
+The alpha/hash-pinned regression covers3840 strip-stage/tile/rotation contacts across all eight crops and1×1–4×4 fields. Existing node-reuse, preview and worker-depth checks pass. Carrot/wheat close-ups, larger fields and unchanged apple/flower controls were inspected; independent marketing review accepted the comparisons. Final CI, intended gateway fingerprint read-back, publication and hosted acceptance remain release gates. No accounts, phone, paid audio, farming rewards or artwork were modified for these isolated fixtures.
+
+## 1 December 2026 — current backlog and daily rollover candidate269 (now accepted)
 
 Accepted public baseline is web268 / Google Play1.7.7 code17 / gateway78. Build268 passed reviewed PR/Main/Pages CI, all25 public file checks, exact nine-file gateway read-back and the normal retained-farm Samsung update. Older candidate entries below are historical. Worldwide availability submission8 was approved and published30November; production targets178 regions including New Zealand and Rest of World. The public NZ listing was checked1December.
 
