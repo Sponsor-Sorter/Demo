@@ -1,13 +1,14 @@
 (function(root,factory){const api=factory();if(typeof module==='object'&&module.exports)module.exports=api;else root.meadowChristmasMoreCore=api;})(globalThis,()=>{
  'use strict';
  const ids={cookies:'christmas_cookies',train:'christmas_train',bells:'christmas_bells'},shapes=['star','heart','circle','tree','flower'];
+ const regularIds={cookies:'farm_cookies',train:'farm_train',bells:'farm_bells'};
  const level=n=>Math.max(1,Math.min(9,Number.isInteger(n)?n:1));
  function rng(seed){let n=(Number(seed)>>>0)||712367;return()=>{n^=n<<13;n^=n>>>17;n^=n<<5;return(n>>>0)/4294967296;};}
  function shuffle(a,r){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
  const valid=(x,y)=>Number.isFinite(x)&&Number.isFinite(y)&&x>=0&&x<=1&&y>=0&&y<=1;
- function create(kind,n=1,seed=1){
-  if(!ids[kind])throw Error('Unknown Christmas activity');n=level(n);const r=rng(seed),hard=n>=7,mid=n>=4,s={kind,id:ids[kind],level:n,seed:Number(seed)>>>0,index:0,misses:0,hint:false,completed:false};
-  if(kind==='cookies')Object.assign(s,{phase:'stir',goal:hard?4:mid?3:2,choices:shuffle(shapes.slice(0,mid?5:3),r),sectors:[],angle:0,lastAngle:null,rows:hard?[.18,.39,.61,.82]:[.2,.5,.8],roll:[],cut:[],icing:[],decorateIndex:0,stroke:null});
+ function create(kind,n=1,seed=1,options={}){
+  if(!ids[kind])throw Error('Unknown Christmas activity');n=level(n);const r=rng(seed),hard=n>=7,mid=n>=4,everyday=options?.everyday===true,s={kind,id:(everyday?regularIds:ids)[kind],everyday,level:n,seed:Number(seed)>>>0,index:0,misses:0,hint:false,completed:false};
+  if(kind==='cookies')Object.assign(s,{phase:'stir',goal:hard?4:mid?3:2,choices:shuffle((everyday?shapes.filter(shape=>shape!=='tree'):shapes).slice(0,mid?5:3),r),sectors:[],angle:0,lastAngle:null,rows:hard?[.18,.39,.61,.82]:[.2,.5,.8],roll:[],cut:[],icing:[],decorateIndex:0,stroke:null});
   if(kind==='train'){Object.assign(s,{phase:'track',goal:hard?4:3,colours:shuffle(['red','green','blue'],r),routeIndex:0});makeTrack(s);}
   if(kind==='bells'){const count=hard?5:mid?4:3,lengths=hard?[3,4,4,5,6]:mid?[2,3,3,4]:[2,2,3,3];Object.assign(s,{phase:'listen',goal:lengths.length,bellCount:count,patterns:lengths.map(len=>Array.from({length:len},()=>Math.floor(r()*count))),cursor:0});}
   if(kind==='cookies'){s.orders=Array.from({length:s.goal},(_,i)=>s.choices[i%s.choices.length]);s.icing=Array.from({length:s.goal},()=>[]);s.toppings=Array.from({length:s.goal},()=>[]);}
@@ -57,5 +58,5 @@
  function listen(s){if(s.kind!=='bells'||s.completed)return false;s.phase='listen';s.cursor=0;reset(s);return true;}
  function bell(s,n){if(s.phase!=='input'||!Number.isInteger(n)||n<0||n>=s.bellCount)return false;if(n!==s.patterns[s.index][s.cursor])return wrong(s);s.cursor++;reset(s);if(s.cursor===s.patterns[s.index].length)s.phase='tune';return true;}
  function nextTune(s){if(s.phase!=='tune')return false;s.index++;s.cursor=0;if(s.index===s.goal){s.completed=true;s.phase='won';}else s.phase='listen';return true;}
- return{ids,shapes,level,rng,shuffle,create,hint,startStroke,mix,mixed,roll,rolled,cut,nextCut,bake,baked,ice,fillIcing,toppingKinds,addTopping,decorated,ports,correctTile,connected,rotate,trainGo,load,delivered,heard,listen,bell,nextTune};
+ return{ids,regularIds,shapes,level,rng,shuffle,create,hint,startStroke,mix,mixed,roll,rolled,cut,nextCut,bake,baked,ice,fillIcing,toppingKinds,addTopping,decorated,ports,correctTile,connected,rotate,trainGo,load,delivered,heard,listen,bell,nextTune};
 });

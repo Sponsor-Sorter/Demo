@@ -1,0 +1,181 @@
+{
+  "generatedAt": "2026-12-01T11:41:44.455608+00:00",
+  "authorisation": "Owner approved these six everyday scripts and a Fairplay Admin recording handoff using the existing three farmer presets",
+  "provider": "ElevenLabs authenticated web Text to Speech",
+  "files": [
+    {
+      "id": "farm112-jade-cookies-intro",
+      "farmer": "jade",
+      "voice": "Hope - upbeat and clear",
+      "text": "Let's bake some cookies in our farm kitchen! Stir the mix, roll the dough, and cut out your favourite shapes. Then we can add colourful icing and sprinkles.",
+      "model": "Eleven Multilingual v2",
+      "settings": {
+        "speed": 0.91,
+        "stability": 0.5,
+        "similarity": 0.75,
+        "style": 0,
+        "speakerBoost": true
+      },
+      "provider": "ElevenLabs authenticated web Text to Speech",
+      "sourceFilename": "ElevenLabs_2026-12-01T11_39_49_Hope - upbeat and clear_pvc_s50_m2.mp3",
+      "bytes": 160297,
+      "sha256": "39015e6303957bc55d4892607f2dca2aae7da09e652e1c4106a0a35a2e88ca5a",
+      "selectedGeneration": 1,
+      "processing": "Original provider MP3 copied byte-for-byte; no pitch, speed, loudness or other post-processing",
+      "listened": false,
+      "evidence": [
+        "D:\\Chat Gpt\\workspaces\\littles-yearround112-qa\\voices\\proof-jade-intro.jpg",
+        "D:\\Chat Gpt\\workspaces\\littles-yearround112-qa\\voices\\proof-jade-done.jpg"
+      ],
+      "exportVerification": {
+        "voiceAndTranscriptMatchedInPlayer": true,
+        "settingsVerifiedInUIBeforeGeneration": true,
+        "download": "Native Download Audio event, local export path returned by the supported browser controller"
+      }
+    },
+    {
+      "id": "farm112-jade-cookies-done",
+      "farmer": "jade",
+      "voice": "Hope - upbeat and clear",
+      "text": "Look at the lovely cookies you made! What a brilliant little baker. Well done!",
+      "model": "Eleven Multilingual v2",
+      "settings": {
+        "speed": 0.91,
+        "stability": 0.5,
+        "similarity": 0.75,
+        "style": 0,
+        "speakerBoost": true
+      },
+      "provider": "ElevenLabs authenticated web Text to Speech",
+      "sourceFilename": "ElevenLabs_2026-12-01T11_40_28_Hope - upbeat and clear_pvc_s50_m2.mp3",
+      "bytes": 87990,
+      "sha256": "eab66632ea9c94ffa5ef93d194f836a040b5dd261fa575dddad427ecf030dc31",
+      "selectedGeneration": 1,
+      "processing": "Original provider MP3 copied byte-for-byte; no pitch, speed, loudness or other post-processing",
+      "listened": false,
+      "evidence": [
+        "D:\\Chat Gpt\\workspaces\\littles-yearround112-qa\\voices\\proof-jade-intro.jpg",
+        "D:\\Chat Gpt\\workspaces\\littles-yearround112-qa\\voices\\proof-jade-done.jpg"
+      ],
+      "exportVerification": {
+        "voiceAndTranscriptMatchedInPlayer": true,
+        "settingsVerifiedInUIBeforeGeneration": true,
+        "download": "Native Download Audio event, local export path returned by the supported browser controller"
+      }
+    },
+    {
+      "id": "farm112-rhys-train-intro",
+      "farmer": "rhys",
+      "voice": "Noah - YA Audiobooks Narrator",
+      "text": "All aboard our farm parcel train! Turn the track pieces to join the rails. Then load a matching parcel and send the train to our farm friends.",
+      "model": "Eleven Multilingual v2",
+      "settings": {
+        "speed": 0.91,
+        "stability": 0.5,
+        "similarity": 0.75,
+        "style": 0,
+        "speakerBoost": true
+      },
+      "provider": "ElevenLabs authenticated web Text to Speech",
+      "sourceFilename": "ElevenLabs_2026-12-01T11_37_05_Noah - YA Audiobooks Narrator_pvc_s50_m2.mp3",
+      "bytes": 187882,
+      "sha256": "cd799a3895199642e469dfea5048e259f530856ac45b99e43d7f0a4fd2e7ddf3",
+      "selectedGeneration": 1,
+      "processing": "Original provider MP3 copied byte-for-byte; no pitch, speed, loudness or other post-processing",
+      "listened": false,
+      "evidence": [
+        "D:\\Chat Gpt\\workspaces\\littles-yearround112-qa\\voices\\proof-rhys-intro.jpg",
+        "D:\\Chat Gpt\\workspaces\\littles-yearround112-qa\\voices\\proof-rhys-done.jpg"
+      ],
+      "exportVerification": {
+        "voiceAndTranscriptMatchedInPlayer": true,
+        "settingsVerifiedInUIBeforeGeneration": true,
+        "download": "Native Download Audio event, local export path returned by the supported browser controller"
+      }
+    },
+    {
+      "id": "farm112-rhys-train-done",
+      "farmer": "rhys",
+      "voice": "Noah - YA Audiobooks Narrator",
+      "text": "All our farm parcels are delivered! You built the tracks and helped our friends. Well done, little engineer!",
+      "model": "Eleven Multilingual v2",
+      "settings": {
+        "speed": 0.91,
+        "stability": 0.5,
+        "similarity": 0.75,
+        "style": 0,
+        "speakerBoost": true
+      },
+      "provider": "ElevenLabs authenticated web Text to Speech",
+      "sourceFilename": "ElevenLabs_2026-12-01T11_38_07_Noah - YA Audiobooks Narrator_pvc_s50_m2.mp3",
+      "bytes": 121426,
+      "sha256": "401f7ccd52ba4b5e112df27df2ccdc5d9267f402ea5540a0b5dcb6a374ee8ffb",
+      "selectedGeneration": 1,
+      "processing": "Original provider MP3 copied byte-for-byte; no pitch, speed, loudness or other post-processing",
+      "listened": false,
+      "evidence": [
+        "D:\\Chat Gpt\\workspaces\\littles-yearround112-qa\\voices\\proof-rhys-intro.jpg",
+        "D:\\Chat Gpt\\workspaces\\littles-yearround112-qa\\voices\\proof-rhys-done.jpg"
+      ],
+      "exportVerification": {
+        "voiceAndTranscriptMatchedInPlayer": true,
+        "settingsVerifiedInUIBeforeGeneration": true,
+        "download": "Native Download Audio event, local export path returned by the supported browser controller"
+      }
+    },
+    {
+      "id": "farm112-jay-bells-intro",
+      "farmer": "jay",
+      "voice": "Mike - Animation, Explainers & Gaming",
+      "text": "Let's make music on the farm! Watch the bells light up and listen to their tune. Then tap the bells in the same order.",
+      "model": "Eleven Multilingual v2",
+      "settings": {
+        "speed": 0.91,
+        "stability": 0.5,
+        "similarity": 0.75,
+        "style": 0,
+        "speakerBoost": true
+      },
+      "provider": "ElevenLabs authenticated web Text to Speech",
+      "sourceFilename": "ElevenLabs_2026-12-01T11_32_20_Mike - Animation, Explainers & Gaming_pvc_s50_m2.mp3",
+      "bytes": 124352,
+      "sha256": "feebd9ad00fb05c5f7f7151f53d5f1bf4e43acfc9c5c98917c611e4629762c2d",
+      "selectedGeneration": 1,
+      "processing": "Original provider MP3 copied byte-for-byte; no pitch, speed, loudness or other post-processing",
+      "listened": false,
+      "evidence": [],
+      "exportVerification": {
+        "voiceAndTranscriptMatchedInPlayer": true,
+        "settingsVerifiedInUIBeforeGeneration": true,
+        "download": "Native Download Audio event, local export path returned by the supported browser controller"
+      }
+    },
+    {
+      "id": "farm112-jay-bells-done",
+      "farmer": "jay",
+      "voice": "Mike - Animation, Explainers & Gaming",
+      "text": "You remembered our little tunes! What lovely listening. Great job, little musician!",
+      "model": "Eleven Multilingual v2",
+      "settings": {
+        "speed": 0.91,
+        "stability": 0.5,
+        "similarity": 0.75,
+        "style": 0,
+        "speakerBoost": true
+      },
+      "provider": "ElevenLabs authenticated web Text to Speech",
+      "sourceFilename": "ElevenLabs_2026-12-01T11_34_01_Mike - Animation, Explainers & Gaming_pvc_s50_m2.mp3",
+      "bytes": 101364,
+      "sha256": "a1ff5e99bd910a9724e420ebf64901b871c0733186b28de06e86c16d2539e170",
+      "selectedGeneration": 1,
+      "processing": "Original provider MP3 copied byte-for-byte; no pitch, speed, loudness or other post-processing",
+      "listened": false,
+      "evidence": [],
+      "exportVerification": {
+        "voiceAndTranscriptMatchedInPlayer": true,
+        "settingsVerifiedInUIBeforeGeneration": true,
+        "download": "Native Download Audio event, local export path returned by the supported browser controller"
+      }
+    }
+  ]
+}

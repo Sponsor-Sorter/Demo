@@ -23,6 +23,7 @@
   let list=C.catalogue(state(),eligible(),{date:now(),seasonYear:year});
   if(filter==='collected')list=[...list.filter(g=>!g.seasonal&&g.stickerEarned),...C.years(state(),now()).flatMap(y=>C.catalogue(state(),eligible(),{date:now(),seasonYear:y}).filter(g=>g.seasonal&&g.stickerEarned))];
   if(filter==='christmas')list=list.filter(g=>g.seasonal);
+  if(filter==='all')list=list.filter(g=>!g.seasonalReplacement||g.stickerEarned||!g.available||g.available());
   if(filter==='all'&&C.dateParts(now()).month!==12)list.sort((a,b)=>Number(!!a.seasonal)-Number(!!b.seasonal));
   return list;
  }
@@ -53,7 +54,7 @@
  function turn(n){const pages=Math.max(1,Math.ceil(rows().length/pageSize())),next=Math.min(pages-1,Math.max(0,page+n));if(next===page)return;page=next;render();dialog.querySelector('.sb-pages').classList.add(n>0?'sb-turn-next':'sb-turn-prev');}
  function detail(key){
   const game=rows().find(g=>g.stickerKey===key);if(!game)return;const parent=hasParent(),available=!game.available||game.available();
-  dialog.querySelector('.sb-pages').innerHTML=`<section class="sb-detail"><img class="sb-big-sticker ${cutout(game)?'sb-cutout':''}" src="${esc(picture(game))}" alt="${esc(game.name)}"><div><h2>${esc(game.name)}</h2><p>${game.stickerEarned?'You collected this lovely sticker!':'Finish this game to keep its picture sticker.'}</p>${game.seasonal?`<p>Christmas ${game.stickerYear} · games open each December</p>`:''}<div class="sb-detail-actions"><button data-sb-back>Back to my book</button>${parent?'<button data-sb-return>Back to your game</button>':`<button data-sb-play ${available?'':'disabled'}>${available?(game.stickerEarned?'Play again':'Let’s collect it'):'Back in December'}</button>`}</div></div></section>`;
+  dialog.querySelector('.sb-pages').innerHTML=`<section class="sb-detail"><img class="sb-big-sticker ${cutout(game)?'sb-cutout':''}" src="${esc(picture(game))}" alt="${esc(game.name)}"><div><h2>${esc(game.name)}</h2><p>${game.stickerEarned?'You collected this lovely sticker!':'Finish this game to keep its picture sticker.'}</p>${game.seasonal?`<p>Christmas ${game.stickerYear} · games open each December</p>`:''}<div class="sb-detail-actions"><button data-sb-back>Back to my book</button>${parent?'<button data-sb-return>Back to your game</button>':`<button data-sb-play ${available?'':'disabled'}>${available?(game.stickerEarned?'Play again':'Let’s collect it'):esc(game.returnLabel||'Back in December')}</button>`}</div></div></section>`;
   dialog.querySelector('[data-sb-back]').onclick=render;dialog.querySelector('[data-sb-return]')?.addEventListener('click',close);
   dialog.querySelector('[data-sb-play]')?.addEventListener('click',()=>{if(!available)return;close();game.open();});
  }
