@@ -32,7 +32,7 @@
  function bake(s){if(s.phase!=='bake')return false;s.phase='baking';return true;}
  function baked(s){if(s.phase!=='baking')return false;s.phase='decorate';return true;}
  function ice(s,points,colour){if(s.phase!=='decorate'||!Array.isArray(points)||!points.length||!/^#[a-f0-9]{6}$/i.test(colour))return false;const p=points.filter(p=>Array.isArray(p)&&valid(p[0],p[1])).slice(0,256).map(p=>[p[0],p[1]]);if(!p.length||s.icing[s.decorateIndex].length>=240)return false;s.icing[s.decorateIndex].push({points:p,colour});return true;}
- function fillIcing(s,colour){if(s.phase!=='decorate'||!/^#[a-f0-9]{6}$/i.test(colour))return false;const list=s.icing[s.decorateIndex];list.splice(0,list.length,{fill:true,colour});return true;}
+ function fillIcing(s,colour){if(s.phase!=='decorate'||!/^#[a-f0-9]{6}$/i.test(colour))return false;const list=s.icing[s.decorateIndex],drawing=list.filter(stroke=>!stroke.fill);list.splice(0,list.length,{fill:true,colour},...drawing);return true;}
  const toppingKinds=['sprinkles','stars','hearts','pearls','snowflakes'];
  function addTopping(s,kind,x,y,colour){if(s.phase!=='decorate'||!toppingKinds.includes(kind)||!valid(x,y)||!/^#[a-f0-9]{6}$/i.test(colour))return false;const list=s.toppings[s.decorateIndex];if(list.length>=160)return false;const random=rng(s.seed+s.decorateIndex*817+list.length*31);list.push({kind,x,y,colour,angle:random()*360});return true;}
  function decorated(s){if(s.phase!=='decorate'||!s.icing[s.decorateIndex].length&&!s.toppings[s.decorateIndex].length)return false;s.decorateIndex++;if(s.decorateIndex===s.goal){s.completed=true;s.phase='won';}return true;}
