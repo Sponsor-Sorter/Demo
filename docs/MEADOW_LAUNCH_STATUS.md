@@ -1,3 +1,9 @@
+## 2 December 2026 — public272 accepted; adult273 candidate
+
+Public web272 / Google Play17 / gateway82 are accepted. Christmas artwork/sizing and December visibility fixes passed PR/Main/Pages CI, exact seven-file public and nine-file backend checks. Physical272 confirmation remains separately tracked.
+
+Adult273 is prepared with three independently owned main-game challenges, HD backgrounds, approved farmer audio and authoritative replay/reward/progress integration. Focused core/SQL/edge/canonical checks and responsive normal-pointer component rounds pass. It is not public until exact-head CI, reviewed backend migration/deployment, Main/Pages and hosted read-back complete. Live retained-farm update, actual online reward settlement and native interaction/audio remain acceptance work, not inferred from fixtures. Current Play binary17 loads the published web game; no replacement APK is needed.
+
 ## 1 December 2026 — native Christmas confirmation candidate271
 
 Samsung native17 accepted the normal268→270 update with the retained test_phone farm. All family roles and hired workers performed natural jobs, well returns/breaks and resumed work; timestamped canonical samples and a90-second physical screen recording retain the distinction between state and visible evidence. Christmas daily present, six-wheat delivery, first chapter/tree,35/65-gem bundles and once-only ownership passed on the real farm. Wallet755→720→655 and the two exact economy receipts match published contents. No real-money order or clock change.
@@ -244,4 +250,3 @@ The desktop browser-control runtime failed before initialization with “failed 
 # 13 November 2026 — pack benefits 242 live
 
 Each existing A$0.99 keepsake now includes 20 gems, three manually activated +25%/fifteen-minute boosters and its corresponding once-per-farm +5% placement bonus. Existing active owners received extras once. Refunds retain history, stop effects and protect consumed benefits. Main CI/Pages passed, all twelve public files match, and browser/Samsung acceptance is recorded with exact scope. Production 1.7.6/code 16 is **Available on Google Play**. [Final receipt](MEADOW_PACK_BENEFITS242_ACCEPTANCE.md).
-

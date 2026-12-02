@@ -38,7 +38,7 @@ jobs:
       - name: Install pinned in-memory PostgreSQL test engine
         run: npm ci --ignore-scripts --no-audit --no-fund --prefix tools/meadow-security-tests
       - name: Exercise actual SQL rollback and reward invariants
-        run: node --test tools/meadow-security-tests/check-sql.cjs tools/meadow-security-tests/check-commerce-sql.cjs tools/meadow-security-tests/check-christmas267.cjs
+        run: node --test tools/meadow-security-tests/check-sql.cjs tools/meadow-security-tests/check-commerce-sql.cjs tools/meadow-security-tests/check-christmas267.cjs tools/meadow-security-tests/check-arcade273.cjs
   game-checks:
     runs-on: ubuntu-latest
     steps:
@@ -77,6 +77,9 @@ jobs:
       - run: deno test --no-config scripts/check-meadow-story238.ts scripts/check-meadow-pack-boosts240.ts
       - run: deno test --no-config scripts/check-meadow-christmas267.ts
       - run: node scripts/check-meadow-christmas-clock269.cjs
+      - run: node scripts/check-meadow-arcade273.cjs
+      - run: node scripts/check-meadow-arcade-edge273.cjs
+      - run: deno test --no-config scripts/check-meadow-arcade-records273.ts
       - run: node scripts/check-meadow-crop-ground270.cjs
       - run: deno test --no-config --allow-read=meadow-and-market scripts/check-meadow-story266-integration.ts
       - run: node scripts/check-meadow-control-ui222.cjs
