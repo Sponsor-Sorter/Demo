@@ -25,19 +25,19 @@
       "id": "eggs",
       "evidence": "classic-core profile: catchGoal 4/5/6/8 followed by carry/tuck",
       "proposal": "Collect a basket, prepare nests, then help chicks hatch and feed them; larger flocks on harder stages",
-      "status": "Build114 local: six phases implemented, 80 rules journeys and two full pointer journeys passed. New approved audio and installed acceptance pending."
+      "status": "Public114 accepted: six-stage hatching day, nine approved Jay/Mike clips, complete easy/harder installed Main rounds, private/public update and cold-save retention passed."
     },
     {
       "id": "shape_shadows",
       "evidence": "solo-core shapes completes after one fitted shape; solo-play groups three adventures",
       "proposal": "Repair several farm windows, then assemble a related farm object with varied shapes and rotations",
-      "status": "Audited; not yet implemented"
+      "status": "Build115 source and144 full rules journeys passed; four isolated browser input journeys passed across both activities. Final layout sweep, exact full CI and installed Main acceptance pending before public activation."
     },
     {
       "id": "first_sounds",
       "evidence": "solo-core first completes one planted letter; solo-play groups three adventures",
       "proposal": "Collect several first sounds, plant a word garden, then find familiar pictures using the sounds learned",
-      "status": "Audited; not yet implemented"
+      "status": "Build115 source and144 full rules journeys passed; four isolated browser input journeys passed across both activities. Final layout sweep, exact full CI and installed Main acceptance pending before public activation."
     },
     {
       "id": "milk",
