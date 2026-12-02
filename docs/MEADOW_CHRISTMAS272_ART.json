@@ -1,0 +1,12 @@
+{
+  "tool": "built-in image_gen",
+  "mode": "generate, transparent_background=true",
+  "source": "C:/Users/jrbwi/.codex/generated_images/01a14d21-2830-7df1-b07c-5a1aa0ce4e3d/exec-af452066-298e-4a1c-91dc-5e928a3692bc.png",
+  "output": "meadow-and-market/assets/generated/hud/christmas272.webp",
+  "resolution": [
+    256,
+    256
+  ],
+  "silhouetteWidth": 229,
+  "prompt": "Stylized-concept. Polished HD transparent Meadow Markets HUD icon matching the approved cosy richly painted farm-game art. Golden timber Christmas hamper, three cream/red gifts, sculpted red bows, pine, gold bells, warm light, delicate white silhouette edge.90–94% square occupancy,3–5% transparent margin. No badge,pill,text,people or backdrop. Readable at48px."
+}
