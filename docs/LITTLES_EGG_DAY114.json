@@ -1,0 +1,92 @@
+{
+  "build": 114,
+  "status": "LOCAL_READY_FOR_REMOTE_CI_PRIVATE_ACCEPTANCE",
+  "previousPublicBuild": 113,
+  "gameId": "eggs",
+  "phases": [
+    "catch",
+    "match picture nests",
+    "warm straw beds",
+    "rub eggs to hatch",
+    "feed and water chicks",
+    "follow footprints home to Mum"
+  ],
+  "progression": {
+    "stages": [
+      1,
+      4,
+      9,
+      16
+    ],
+    "easyEggs": 3,
+    "harderEggs": 6,
+    "easyCareActions": 6,
+    "harderCareActions": 15
+  },
+  "roundTargetMinutes": [
+    2,
+    3
+  ],
+  "roundDurationStatus": "Installed candidate03 complete journeys took92/110 seconds under deliberate automated USB input. Full narrative playback and preschool interaction time target about2–3minutes; no forced wait timer.",
+  "preservation": "Original eggs ID, classic record and shared allowance/reward path; one completion and one reward call per complete browser journey.",
+  "tests": {
+    "rulesJourneys": 80,
+    "layouts": [
+      "320x568",
+      "390x844",
+      "844x390",
+      "1024x768"
+    ],
+    "fullBrowserJourneys": [
+      "easy1",
+      "harder16"
+    ],
+    "lifecycle": [
+      "artwork failure blocks Start",
+      "retry recovers",
+      "intro exit cleans theme",
+      "running rotation"
+    ],
+    "rootSuite": "Passed after shared completion fix and host version28 test expectation update",
+    "native": {
+      "candidate": "candidate03",
+      "completeEasySeconds": 91.568,
+      "completeHarderSeconds": 109.656,
+      "actualHints": [
+        "two wrong nest matches",
+        "two wrong care requests"
+      ],
+      "completionAccounting": {
+        "starts": 2,
+        "completed": 2,
+        "rewards": 2,
+        "stars": 50
+      },
+      "coldReopen": "Passed:50 earned stars retained with0 save errors. Optional legacy wins/best defaults fixed in shared completion handler.",
+      "mainAccountUntouched": true,
+      "challengePicker": "Final audio-enabled round must select harder from easy intro and verify saved level17."
+    }
+  },
+  "audio": {
+    "farmer": "Jay / Mike",
+    "newCues": 9,
+    "recorded": 9,
+    "status": "Nine original Mike/Jay clips integrated; all existing668 clips and41 redirects preserved. Normal installed Main phase/audio acceptance pending.",
+    "approvedExisting": [
+      "classic63-jay-eggs-catch",
+      "classic63-jay-eggs-tuck",
+      "classic72-jay-hint"
+    ]
+  },
+  "art": {
+    "method": "Built-in image generation",
+    "promptSet": "meadow-market-littles/assets/generated/egg114/generation-prompts.json"
+  },
+  "releaseGate": "Keep114 private until new recordings, full installed easy/harder rounds, genuine two-miss hints and normal updater acceptance all pass.",
+  "visualFixesPendingFinalNative": [],
+  "sharedHostVersion": 28,
+  "visualFixesAccepted": [
+    "Badge sits on falling egg",
+    "Warm-bed glow ends after bedding; no circle behind chicks"
+  ]
+}
