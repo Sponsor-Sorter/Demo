@@ -1,0 +1,152 @@
+{
+  "source": "Littles113 approved originals; current port keeps its own asset copies",
+  "files": [
+    {
+      "id": "bug-rhys-acorn",
+      "farmer": "rhys",
+      "voice": "Noah - YA Audiobooks Narrator",
+      "provider": "ElevenLabs authenticated web Text to Speech",
+      "model": "Eleven Multilingual v2",
+      "settings": {
+        "speed": 0.9,
+        "stability": 0.5,
+        "similarity": 0.75,
+        "style": 0,
+        "speakerBoost": true
+      },
+      "selectedVariation": 1,
+      "text": "Captain Acorn is here! Tap the three shiny acorns to open his shell. Then tap his tummy!",
+      "sourceFilename": "ElevenLabs_2026-11-24T05_18_01_Noah - YA Audiobooks Narrator_pvc_s50_m2.mp3",
+      "sourceSha256": "1be3e9cb1d2d39f115c8460513ea2ba35c5ac515bb06d09625a843cfb36777ed",
+      "processing": "loudnorm I=-18 TP=-2 LRA=7; mono44100Hz MP396kbps; no pitch/speed/trim changes",
+      "bytes": 98787,
+      "sha256": "d7d6f8f69b0a2e4f8b176cd59850418662836117e93a0f0b5c921571e87e23a4",
+      "durationSeconds": 8.2,
+      "mainFile": "meadow-and-market/assets/audio/bug-rhys-acorn.mp3",
+      "mainSha256": "d7d6f8f69b0a2e4f8b176cd59850418662836117e93a0f0b5c921571e87e23a4"
+    },
+    {
+      "id": "bug-rhys-bubble",
+      "farmer": "rhys",
+      "voice": "Noah - YA Audiobooks Narrator",
+      "provider": "ElevenLabs authenticated web Text to Speech",
+      "model": "Eleven Multilingual v2",
+      "settings": {
+        "speed": 0.9,
+        "stability": 0.5,
+        "similarity": 0.75,
+        "style": 0,
+        "speakerBoost": true
+      },
+      "selectedVariation": 1,
+      "text": "It's the Bubble Boss! Pop the bubbles with your finger. Then tap that big tummy!",
+      "sourceFilename": "ElevenLabs_2026-11-24T05_18_44_Noah - YA Audiobooks Narrator_pvc_s50_m2.mp3",
+      "sourceSha256": "11bd1051d9f5d4f4485720777a41ab147e5c91e849869ee3e2d3c88d5b42446e",
+      "processing": "loudnorm I=-18 TP=-2 LRA=7; mono44100Hz MP396kbps; no pitch/speed/trim changes",
+      "bytes": 70889,
+      "sha256": "548f20e66ba932f92757b1d9206c0669a8eb794e436aa6d5d8a5c63a7acf85b3",
+      "durationSeconds": 5.88,
+      "mainFile": "meadow-and-market/assets/audio/bug-rhys-bubble.mp3",
+      "mainSha256": "548f20e66ba932f92757b1d9206c0669a8eb794e436aa6d5d8a5c63a7acf85b3"
+    },
+    {
+      "id": "bug-rhys-tickle",
+      "farmer": "rhys",
+      "voice": "Noah - YA Audiobooks Narrator",
+      "provider": "ElevenLabs authenticated web Text to Speech",
+      "model": "Eleven Multilingual v2",
+      "settings": {
+        "speed": 0.9,
+        "stability": 0.5,
+        "similarity": 0.75,
+        "style": 0,
+        "speakerBoost": true
+      },
+      "selectedVariation": 1,
+      "text": "Here comes Tickle Tank! Rub your finger back and forth over his glowing tummy. Make him wiggle!",
+      "sourceFilename": "ElevenLabs_2026-11-24T05_28_39_Noah - YA Audiobooks Narrator_pvc_s50_m2.mp3",
+      "sourceSha256": "e51c69a02326eeab919c1bcc54539df89c4f52dffde55d1d6cc13f14b677d567",
+      "processing": "loudnorm I=-18 TP=-2 LRA=7; mono44100Hz MP396kbps; no pitch/speed/trim changes",
+      "bytes": 71829,
+      "sha256": "5665604477e7a6530f6cdec933d4f0617d2390abf020a439232c0d6792652546",
+      "durationSeconds": 5.96,
+      "mainFile": "meadow-and-market/assets/audio/bug-rhys-tickle.mp3",
+      "mainSha256": "5665604477e7a6530f6cdec933d4f0617d2390abf020a439232c0d6792652546"
+    },
+    {
+      "id": "harvest113-jay-rush",
+      "farmer": "jay",
+      "voice": "Mike - Animation, Explainers & Gaming",
+      "model": "Eleven Multilingual v2",
+      "text": "You found our sunny hat! Here comes a speedy harvest!",
+      "settings": {
+        "speed": 0.91,
+        "stability": 0.5,
+        "similarity": 0.75,
+        "style": 0,
+        "speakerBoost": true
+      },
+      "bytes": 65002,
+      "sha256": "1e5da33bf41e97c59bac5e9be0c909ff7186b1b8b11f645d3984576c1f99063d",
+      "exportVerification": {
+        "voiceAndTranscriptMatchedInPlayer": true,
+        "settingsVerifiedInUIBeforeGeneration": true,
+        "download": "Native Download Audio event; exact local export path returned by supported browser controller",
+        "exportBytesMatchOriginal": true,
+        "storedGenerationDetailsVerified": true
+      },
+      "mainFile": "meadow-and-market/assets/audio/harvest113-jay-rush.mp3",
+      "mainSha256": "1e5da33bf41e97c59bac5e9be0c909ff7186b1b8b11f645d3984576c1f99063d"
+    },
+    {
+      "id": "harvest113-jay-breeze",
+      "farmer": "jay",
+      "voice": "Mike - Animation, Explainers & Gaming",
+      "model": "Eleven Multilingual v2",
+      "text": "A little leaf breeze! The fruit is moving slowly. Take your time.",
+      "settings": {
+        "speed": 0.91,
+        "stability": 0.5,
+        "similarity": 0.75,
+        "style": 0,
+        "speakerBoost": true
+      },
+      "bytes": 76287,
+      "sha256": "5bc81012419e88c32f049f8aeadb5ff7f658bd3d835948a7a06385c656dba41c",
+      "exportVerification": {
+        "voiceAndTranscriptMatchedInPlayer": true,
+        "settingsVerifiedInUIBeforeGeneration": true,
+        "download": "Native Download Audio event; exact local export path returned by supported browser controller",
+        "exportBytesMatchOriginal": true,
+        "storedGenerationDetailsVerified": true
+      },
+      "mainFile": "meadow-and-market/assets/audio/harvest113-jay-breeze.mp3",
+      "mainSha256": "5bc81012419e88c32f049f8aeadb5ff7f658bd3d835948a7a06385c656dba41c"
+    },
+    {
+      "id": "harvest113-jay-grow",
+      "farmer": "jay",
+      "voice": "Mike - Animation, Explainers & Gaming",
+      "model": "Eleven Multilingual v2",
+      "text": "Our big harvest basket! Look at those lovely big fruit and vegetables!",
+      "settings": {
+        "speed": 0.91,
+        "stability": 0.5,
+        "similarity": 0.75,
+        "style": 0,
+        "speakerBoost": true
+      },
+      "bytes": 81302,
+      "sha256": "454a664ecc24409020423561ce095e285ada44b25c638c560cd461369a008454",
+      "exportVerification": {
+        "voiceAndTranscriptMatchedInPlayer": true,
+        "settingsVerifiedInUIBeforeGeneration": true,
+        "download": "Native Download Audio event; exact local export path returned by supported browser controller",
+        "exportBytesMatchOriginal": true,
+        "storedGenerationDetailsVerified": true
+      },
+      "mainFile": "meadow-and-market/assets/audio/harvest113-jay-grow.mp3",
+      "mainSha256": "454a664ecc24409020423561ce095e285ada44b25c638c560cd461369a008454"
+    }
+  ]
+}

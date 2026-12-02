@@ -61,8 +61,8 @@ export function applyFarmCommands(input:Data,commands:FarmCommand[],now:number,c
  W.meadowJourneyCore.get(s);W.meadowJourneyCore.fair(s,now);s.workforce||={};s.cropMastery||={tiles:{}};s.minigames||={records:{},rewards:{}};s.club||={queue:[],applied:[],pending:{}};
  if(context.sharedLandmarks!==undefined){if(!Array.isArray(context.sharedLandmarks)||context.sharedLandmarks.length>3||context.sharedLandmarks.some(id=>!['garden','river','hall'].includes(id)))fail('Shared landmarks need review.');s.journey.sharedLandmarks=[...new Set(context.sharedLandmarks)].sort();}
  s.minigames.records||={};
- if(!Array.isArray(context.roundRecords||[])||(context.roundRecords||[]).length>5)fail('Game records need review.');
- for(const r of context.roundRecords||[]){if(!['eggs','milk','word_search','market_pack','market_weigh'].includes(r.game)||!integer(r.level,1,1000)||!integer(r.wins,0,1e12)||!integer(r.bestScore,0,1e12))fail('Verified game records need review.');s.minigames.records[r.game]={...(s.minigames.records[r.game]||{}),level:r.level,wins:r.wins,bestScore:r.bestScore};}
+ if(!Array.isArray(context.roundRecords||[])||(context.roundRecords||[]).length>8)fail('Game records need review.');
+ for(const r of context.roundRecords||[]){if(!['eggs','milk','word_search','market_pack','market_weigh','harvest_slice','ant_smash','hidden_items'].includes(r.game)||!integer(r.level,1,1000)||!integer(r.wins,0,1e12)||!integer(r.bestScore,0,1e12))fail('Verified game records need review.');s.minigames.records[r.game]={...(s.minigames.records[r.game]||{}),level:r.level,wins:r.wins,bestScore:r.bestScore};}
  s.tutorial||={version:1,completed:[],rewarded:[],seenContexts:[],started:false,paused:false};
  function normalizeFarmBooks(){for(const [id,f]of Object.entries(farms()) as [string,Data][]){
   W.meadowProgress.farm(s,id);f.helperStamina||={};for(const person of ['jade','rhys','jay'])f.helperStamina[person]||={jobs:0,drinkUntil:0};

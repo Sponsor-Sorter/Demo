@@ -40,5 +40,20 @@
   document.addEventListener('close',e=>{if(e.target===voiceOwner&&!e.target.open)stopVoice()},true);
   document.addEventListener('pointerdown',unlock,{passive:true});document.addEventListener('keydown',unlock);
   document.addEventListener('visibilitychange',()=>{if(document.hidden){stopVoice();for(const source of voices){try{source.stop()}catch{}}voices.clear();context?.suspend()}else if(started)unlock()});
-  window.meadowAudio={play,speak,stopVoice,settings,bind};
+
+  // Short, layered arcade Foley shares the existing mute, volume and source budget.
+  let arcadeNoise;
+  async function arcade(id,combo=1){
+    if(prefs.muted||!prefs.effects||document.hidden)return;
+    const stamp=performance.now(),key='arcade:'+id;if(stamp-(last.get(key)||-1000)<65)return;last.set(key,stamp);
+    await unlock();if(!context||document.hidden||prefs.muted||!prefs.effects)return;
+    const t=context.currentTime;
+    const track=source=>{while(voices.size>=6){const oldest=voices.values().next().value;try{oldest.stop()}catch{}voices.delete(oldest);}voices.add(source);source.onended=()=>voices.delete(source);};
+    const tone=(from,to,duration,volume,type='sine')=>{const source=context.createOscillator(),gain=context.createGain();source.type=type;source.frequency.setValueAtTime(from,t);source.frequency.exponentialRampToValueAtTime(Math.max(20,to),t+duration);gain.gain.setValueAtTime(.0001,t);gain.gain.exponentialRampToValueAtTime(volume,t+.008);gain.gain.exponentialRampToValueAtTime(.0001,t+duration);source.connect(gain);gain.connect(effectsGain);track(source);source.start(t);source.stop(t+duration+.01);};
+    if(id==='found'){tone(740,1110,.22,.11);tone(1110,1480,.3,.055);return;}
+    if(!arcadeNoise){arcadeNoise=context.createBuffer(1,Math.ceil(context.sampleRate*.2),context.sampleRate);const data=arcadeNoise.getChannelData(0);for(let i=0;i<data.length;i++)data[i]=(Math.random()*2-1)*Math.sin(Math.PI*i/data.length);}
+    const source=context.createBufferSource(),filter=context.createBiquadFilter(),gain=context.createGain();source.buffer=arcadeNoise;source.playbackRate.value=id==='cut'?1.3:1.9;filter.type='bandpass';filter.frequency.setValueAtTime(id==='cut'?3400:1200,t);filter.frequency.exponentialRampToValueAtTime(300,t+.13);filter.Q.value=.7;gain.gain.setValueAtTime(.14,t);gain.gain.exponentialRampToValueAtTime(.0001,t+.16);source.connect(filter);filter.connect(gain);gain.connect(effectsGain);track(source);source.start(t);source.stop(t+.18);tone(id==='cut'?180:230,65,.095,.12);
+    if(combo>=3)tone(500+Math.min(8,combo)*65,900+Math.min(8,combo)*80,.19,.045,'triangle');
+  }
+  window.meadowAudio={play,arcade,speak,stopVoice,settings,bind};
 })();

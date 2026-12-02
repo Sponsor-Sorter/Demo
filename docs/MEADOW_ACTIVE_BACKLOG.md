@@ -1,3 +1,11 @@
+## 2 December 2026 — adult farm challenges candidate273
+
+Public272 is accepted (PR119, Main/Pages, seven hosted file checks and JWT-protected gateway82 read-back). Its December-only Christmas icon now matches the painted HUD and hides outside the event window; ownership remains available in Build.
+
+Candidate273 adds Harvest Rush, Garden Guard and Meadow Mysteries without changing Littles. The adult games have main-owned rules, fullscreen HD artwork, thirty-level slice/ant progression, three twenty-object hidden scenes, approved Mike/Noah/Hope introductions and matching reused helper recordings. Owner-bound deterministic server replay, daily reward limits, once-only receipts and canonical progress integrate with existing farm saves and boards. No paid order or ad configuration changes.
+
+Focused checks passed:33 core,12 isolated PostgreSQL,7 edge and2 canonical record cases;15 responsive component layouts and three complete normal-pointer rounds with independent replay, rotation and disposal. These isolated tests are not physical Samsung or production-reward acceptance. Full exact-head CI, backend deployment/read-back, hosted publication and retained-farm native acceptance remain gates. See MEADOW_ADULT_ARCADE273.md for contracts and asset/audio provenance.
+
 ## 1 December 2026 — native Christmas confirmation candidate271
 
 Samsung native17 accepted the normal268→270 update with the retained test_phone farm. All family roles and hired workers performed natural jobs, well returns/breaks and resumed work; timestamped canonical samples and a90-second physical screen recording retain the distinction between state and visible evidence. Christmas daily present, six-wheat delivery, first chapter/tree,35/65-gem bundles and once-only ownership passed on the real farm. Wallet755→720→655 and the two exact economy receipts match published contents. No real-money order or clock change.

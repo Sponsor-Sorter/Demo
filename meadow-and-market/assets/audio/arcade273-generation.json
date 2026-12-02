@@ -1,0 +1,68 @@
+{
+  "provider": "ElevenLabs authenticated Text to Speech",
+  "files": [
+    {
+      "id": "jay-arcade273-harvest",
+      "farmer": "Farmer Jay",
+      "voice": "Mike - Animation, Explainers & Gaming",
+      "model": "Eleven Multilingual v2",
+      "settings": {
+        "speed": 0.91,
+        "stability": 0.5,
+        "similarity": 0.75,
+        "style": 0,
+        "speakerBoost": true
+      },
+      "text": "Ready for Harvest Rush? Swipe through fruit and fill all three baskets. Catch the glowing farm helpers, and slice several pieces in one sweep for a combo. Golden harvests double your fruit points. Keep an eye on the clock. Too many drops will end the round!",
+      "source": "ElevenLabs_2026-12-02T01_23_35_Mike - Animation, Explainers & Gaming_pvc_s50_m2.mp3",
+      "bytes": 268548,
+      "sha256": "0cd5d8651694f36abde811e400e371b5efb2c8d86a2604a567b3a8eb0b6feeb2",
+      "verification": "Existing exact voice/model/preset and transcript observed in native ElevenLabs editor/player; original Generation1 MP3 export. No substitute voices or narration unrelated to the rules."
+    },
+    {
+      "id": "rhys-arcade273-ants",
+      "farmer": "Farmer Rhys",
+      "voice": "Noah - YA Audiobooks Narrator",
+      "model": "Eleven Multilingual v2",
+      "settings": {
+        "speed": 0.9,
+        "stability": 0.5,
+        "similarity": 0.75,
+        "style": 0,
+        "speakerBoost": true
+      },
+      "text": "Those ants are after our harvest! Tap them before they escape. Armoured ants need a few hits. Watch for the boss: crack its clasps, pop its bubbles, or rub across its belly to open the shield. Then tap the exposed body. Stay sharp. Missed taps cost time!",
+      "source": "ElevenLabs_2026-12-02T01_33_38_Noah - YA Audiobooks Narrator_pvc_s50_m2.mp3",
+      "bytes": 395608,
+      "sha256": "be52dc81c04a1b328cb2ec74b74f9fde177d82e978e5f2454e1942038502f1d1",
+      "verification": "Existing exact voice/model/preset and transcript observed in native ElevenLabs editor/player; original Generation1 MP3 export. No substitute voices or narration unrelated to the rules."
+    },
+    {
+      "id": "jade-arcade273-hidden",
+      "farmer": "Farmer Jade",
+      "voice": "Hope - upbeat and clear",
+      "model": "Eleven Multilingual v2",
+      "settings": {
+        "speed": 0.91,
+        "stability": 0.5,
+        "similarity": 0.75,
+        "style": 0,
+        "speakerBoost": true
+      },
+      "text": "Welcome to Meadow Mysteries. Find the twenty objects pictured along the bottom. Drag to explore, and pinch to look closer. Wrong guesses cost three seconds. If you are stuck, a hint will point the way, but it costs ten seconds. Let us see what you can discover!",
+      "source": "ElevenLabs_2026-12-02T01_39_24_Hope - upbeat and clear_pvc_s50_m2.mp3",
+      "bytes": 286520,
+      "sha256": "1e7769228ccb7c9bbf4748f0c31a6d3d775a53bef9e53fd05d9051b8d50d0b8e",
+      "verification": "Existing exact voice/model/preset and transcript observed in native ElevenLabs editor/player; original Generation1 MP3 export. No substitute voices or narration unrelated to the rules."
+    }
+  ],
+  "reusedActionCues": [
+    "harvest113-jay-rush",
+    "harvest113-jay-breeze",
+    "harvest113-jay-grow",
+    "bug-rhys-acorn",
+    "bug-rhys-bubble",
+    "bug-rhys-tickle"
+  ],
+  "foley": "Original short procedural swish/impact/chime layers in the existing bounded effects channel; original approved farm MP3 cues reused."
+}
