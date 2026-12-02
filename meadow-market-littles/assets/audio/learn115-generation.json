@@ -1,0 +1,319 @@
+{
+  "provider": "ElevenLabs signed-in native Edge UI",
+  "generatedAt": "2026-12-02T05:32:31.815Z",
+  "authorisation": "Owner requested both upgraded activities with approved farmer voices and new audio where needed",
+  "files": [
+    {
+      "id": "learn115-rhys-intro",
+      "farmer": "rhys",
+      "voice": "Noah - YA Audiobooks Narrator",
+      "model": "Eleven Multilingual v2",
+      "text": "Let's make something lovely in our farm workshop! Collect the wooden shapes, fix our friends' windows, and build three little farm toys. Then we can try them out!",
+      "settings": {
+        "speed": 0.9,
+        "stability": 0.5,
+        "similarity": 0.75,
+        "style": 0,
+        "speakerBoost": true
+      },
+      "sourceFile": "ElevenLabs_2026-12-02T05_23_05_Noah - YA Audiobooks Narrator_pvc_s50_m2.mp3",
+      "bytes": 159461,
+      "sha256": "df61e31738cc80b1a64184bbc016ba662b32d5feac5c193cf377c190de7484dd",
+      "selectedGeneration": 1,
+      "verification": {
+        "voiceAndTranscriptMatchedInPlayer": true,
+        "settingsVerifiedInUIBeforeGeneration": true,
+        "originalProviderDownload": true,
+        "recordedDirectlyInSignedInBrowser": true
+      }
+    },
+    {
+      "id": "learn115-rhys-gather",
+      "farmer": "rhys",
+      "voice": "Noah - YA Audiobooks Narrator",
+      "model": "Eleven Multilingual v2",
+      "text": "Let's collect our wooden shapes. Look at the picture on the box. Which shape will fit? Bring it over.",
+      "settings": {
+        "speed": 0.9,
+        "stability": 0.5,
+        "similarity": 0.75,
+        "style": 0,
+        "speakerBoost": true
+      },
+      "sourceFile": "ElevenLabs_2026-12-02T05_23_52_Noah - YA Audiobooks Narrator_pvc_s50_m2.mp3",
+      "bytes": 128114,
+      "sha256": "8f8ae012b16d3d3a28b2a46d47bd0683132993e97488c9fc5da5b91d8fb2dd06",
+      "selectedGeneration": 1,
+      "verification": {
+        "voiceAndTranscriptMatchedInPlayer": true,
+        "settingsVerifiedInUIBeforeGeneration": true,
+        "originalProviderDownload": true,
+        "recordedDirectlyInSignedInBrowser": true
+      }
+    },
+    {
+      "id": "learn115-rhys-windows",
+      "farmer": "rhys",
+      "voice": "Noah - YA Audiobooks Narrator",
+      "model": "Eleven Multilingual v2",
+      "text": "Our farm friends need some new windows. Fit the wooden pieces. If a piece is turned around, choose it, then tap the turning arrow.",
+      "settings": {
+        "speed": 0.9,
+        "stability": 0.5,
+        "similarity": 0.75,
+        "style": 0,
+        "speakerBoost": true
+      },
+      "sourceFile": "ElevenLabs_2026-12-02T05_24_18_Noah - YA Audiobooks Narrator_pvc_s50_m2.mp3",
+      "bytes": 161132,
+      "sha256": "3cd92260fb8fde1670a487407cd3f24c6526e7bf8e5d55b87c74dd7188582293",
+      "selectedGeneration": 1,
+      "verification": {
+        "voiceAndTranscriptMatchedInPlayer": true,
+        "settingsVerifiedInUIBeforeGeneration": true,
+        "originalProviderDownload": true,
+        "recordedDirectlyInSignedInBrowser": true
+      }
+    },
+    {
+      "id": "learn115-rhys-build",
+      "farmer": "rhys",
+      "voice": "Noah - YA Audiobooks Narrator",
+      "model": "Eleven Multilingual v2",
+      "text": "Let's make little farm toys with our shapes! Fill the glowing space with the matching wooden piece.",
+      "settings": {
+        "speed": 0.9,
+        "stability": 0.5,
+        "similarity": 0.75,
+        "style": 0,
+        "speakerBoost": true
+      },
+      "sourceFile": "ElevenLabs_2026-12-02T05_24_56_Noah - YA Audiobooks Narrator_pvc_s50_m2.mp3",
+      "bytes": 128114,
+      "sha256": "5aaa698590cdc2cf2a3dd1005bb6b512892d1be81085ab8357fdcf3eb1125640",
+      "selectedGeneration": 1,
+      "verification": {
+        "voiceAndTranscriptMatchedInPlayer": true,
+        "settingsVerifiedInUIBeforeGeneration": true,
+        "originalProviderDownload": true,
+        "recordedDirectlyInSignedInBrowser": true
+      }
+    },
+    {
+      "id": "learn115-rhys-test",
+      "farmer": "rhys",
+      "voice": "Noah - YA Audiobooks Narrator",
+      "model": "Eleven Multilingual v2",
+      "text": "Your toy is ready! Follow the little path with your toy, and bring it onto the shelf.",
+      "settings": {
+        "speed": 0.9,
+        "stability": 0.5,
+        "similarity": 0.75,
+        "style": 0,
+        "speakerBoost": true
+      },
+      "sourceFile": "ElevenLabs_2026-12-02T05_25_25_Noah - YA Audiobooks Narrator_pvc_s50_m2.mp3",
+      "bytes": 97185,
+      "sha256": "87cae366ed56983747a888b67ed4d4052d916724acad5b261cd1634e299be658",
+      "selectedGeneration": 1,
+      "verification": {
+        "voiceAndTranscriptMatchedInPlayer": true,
+        "settingsVerifiedInUIBeforeGeneration": true,
+        "originalProviderDownload": true,
+        "recordedDirectlyInSignedInBrowser": true
+      }
+    },
+    {
+      "id": "learn115-rhys-done",
+      "farmer": "rhys",
+      "voice": "Noah - YA Audiobooks Narrator",
+      "model": "Eleven Multilingual v2",
+      "text": "You fixed our windows and built three lovely farm toys. Look at all those happy farm friends! Wonderful work.",
+      "settings": {
+        "speed": 0.9,
+        "stability": 0.5,
+        "similarity": 0.75,
+        "style": 0,
+        "speakerBoost": true
+      },
+      "sourceFile": "ElevenLabs_2026-12-02T05_25_53_Noah - YA Audiobooks Narrator_pvc_s50_m2.mp3",
+      "bytes": 136473,
+      "sha256": "a2adcb60391e04d6a5fc7e3f7a03caabeac148c6c866278e94c015e79282b105",
+      "selectedGeneration": 1,
+      "verification": {
+        "voiceAndTranscriptMatchedInPlayer": true,
+        "settingsVerifiedInUIBeforeGeneration": true,
+        "originalProviderDownload": true,
+        "recordedDirectlyInSignedInBrowser": true
+      }
+    },
+    {
+      "id": "learn115-jade-intro",
+      "farmer": "jade",
+      "voice": "Hope - upbeat and clear",
+      "model": "Eleven Multilingual v2",
+      "text": "Let's grow a listening garden! Listen to the word, find its first letter, and plant our picture seeds. Then we'll water the garden and pick a lovely harvest together.",
+      "settings": {
+        "speed": 0.91,
+        "stability": 0.5,
+        "similarity": 0.75,
+        "style": 0,
+        "speakerBoost": true
+      },
+      "sourceFile": "ElevenLabs_2026-12-02T05_28_20_Hope - upbeat and clear_pvc_s50_m2.mp3",
+      "bytes": 168238,
+      "sha256": "081353fd10cf8cae24b87bd04a32ed2763434fd17e3ded647994a278a7426a97",
+      "selectedGeneration": 1,
+      "verification": {
+        "voiceAndTranscriptMatchedInPlayer": true,
+        "settingsVerifiedInUIBeforeGeneration": true,
+        "originalProviderDownload": true,
+        "recordedDirectlyInSignedInBrowser": true
+      }
+    },
+    {
+      "id": "learn115-jade-listen",
+      "farmer": "jade",
+      "voice": "Hope - upbeat and clear",
+      "model": "Eleven Multilingual v2",
+      "text": "Listen to the name of this picture. Which letter comes first? Bring that letter to the seed packet.",
+      "settings": {
+        "speed": 0.91,
+        "stability": 0.5,
+        "similarity": 0.75,
+        "style": 0,
+        "speakerBoost": true
+      },
+      "sourceFile": "ElevenLabs_2026-12-02T05_29_08_Hope - upbeat and clear_pvc_s50_m2.mp3",
+      "bytes": 103036,
+      "sha256": "7835c8692d46c3f059086196f24512c7e016b15279d7a6f9e70ec9fd1a1fb160",
+      "selectedGeneration": 1,
+      "verification": {
+        "voiceAndTranscriptMatchedInPlayer": true,
+        "settingsVerifiedInUIBeforeGeneration": true,
+        "originalProviderDownload": true,
+        "recordedDirectlyInSignedInBrowser": true
+      }
+    },
+    {
+      "id": "learn115-jade-plant",
+      "farmer": "jade",
+      "voice": "Hope - upbeat and clear",
+      "model": "Eleven Multilingual v2",
+      "text": "Our seeds are ready! Look at the letter on the garden bed. Which picture begins with that letter? Bring its seed to the soil.",
+      "settings": {
+        "speed": 0.91,
+        "stability": 0.5,
+        "similarity": 0.75,
+        "style": 0,
+        "speakerBoost": true
+      },
+      "sourceFile": "ElevenLabs_2026-12-02T05_29_46_Hope - upbeat and clear_pvc_s50_m2.mp3",
+      "bytes": 128114,
+      "sha256": "babe4aaecb92802dcb556352b1c120f04dc3d46b1b7f322ce808b1de5790e938",
+      "selectedGeneration": 1,
+      "verification": {
+        "voiceAndTranscriptMatchedInPlayer": true,
+        "settingsVerifiedInUIBeforeGeneration": true,
+        "originalProviderDownload": true,
+        "recordedDirectlyInSignedInBrowser": true
+      }
+    },
+    {
+      "id": "learn115-jade-water",
+      "farmer": "jade",
+      "voice": "Hope - upbeat and clear",
+      "model": "Eleven Multilingual v2",
+      "text": "Let's give each little bed a drink. Move the watering can gently across the soil, and watch our garden grow.",
+      "settings": {
+        "speed": 0.91,
+        "stability": 0.5,
+        "similarity": 0.75,
+        "style": 0,
+        "speakerBoost": true
+      },
+      "sourceFile": "ElevenLabs_2026-12-02T05_30_25_Hope - upbeat and clear_pvc_s50_m2.mp3",
+      "bytes": 112649,
+      "sha256": "a2dce94f7a4e71ace4bb9d9cadc68766e9baf2ad7beee624783077dc4ad26ba4",
+      "selectedGeneration": 1,
+      "verification": {
+        "voiceAndTranscriptMatchedInPlayer": true,
+        "settingsVerifiedInUIBeforeGeneration": true,
+        "originalProviderDownload": true,
+        "recordedDirectlyInSignedInBrowser": true
+      }
+    },
+    {
+      "id": "learn115-jade-harvest",
+      "farmer": "jade",
+      "voice": "Hope - upbeat and clear",
+      "model": "Eleven Multilingual v2",
+      "text": "Our garden has grown! Listen to the word, then pick that food and place it in the basket.",
+      "settings": {
+        "speed": 0.91,
+        "stability": 0.5,
+        "similarity": 0.75,
+        "style": 0,
+        "speakerBoost": true
+      },
+      "sourceFile": "ElevenLabs_2026-12-02T05_31_01_Hope - upbeat and clear_pvc_s50_m2.mp3",
+      "bytes": 101364,
+      "sha256": "3b47c56a4706fb75fbea1f3c10a093552ef81c3a39e602d737d05e53d689152a",
+      "selectedGeneration": 1,
+      "verification": {
+        "voiceAndTranscriptMatchedInPlayer": true,
+        "settingsVerifiedInUIBeforeGeneration": true,
+        "originalProviderDownload": true,
+        "recordedDirectlyInSignedInBrowser": true
+      }
+    },
+    {
+      "id": "learn115-jade-pack",
+      "farmer": "jade",
+      "voice": "Hope - upbeat and clear",
+      "model": "Eleven Multilingual v2",
+      "text": "One last little job! Match the first letter on each crate. Let's send our lovely harvest to the farm shop.",
+      "settings": {
+        "speed": 0.91,
+        "stability": 0.5,
+        "similarity": 0.75,
+        "style": 0,
+        "speakerBoost": true
+      },
+      "sourceFile": "ElevenLabs_2026-12-02T05_31_36_Hope - upbeat and clear_pvc_s50_m2.mp3",
+      "bytes": 118501,
+      "sha256": "fd53dc5868588f17cd891755dcda8449a40280ff08cb98db9695d1cd923d5cd1",
+      "selectedGeneration": 1,
+      "verification": {
+        "voiceAndTranscriptMatchedInPlayer": true,
+        "settingsVerifiedInUIBeforeGeneration": true,
+        "originalProviderDownload": true,
+        "recordedDirectlyInSignedInBrowser": true
+      }
+    },
+    {
+      "id": "learn115-jade-done",
+      "farmer": "jade",
+      "voice": "Hope - upbeat and clear",
+      "model": "Eleven Multilingual v2",
+      "text": "Look at your beautiful listening garden! You found the first letters, planted the seeds, and gathered the harvest. What a lovely helper!",
+      "settings": {
+        "speed": 0.91,
+        "stability": 0.5,
+        "similarity": 0.75,
+        "style": 0,
+        "speakerBoost": true
+      },
+      "sourceFile": "ElevenLabs_2026-12-02T05_32_10_Hope - upbeat and clear_pvc_s50_m2.mp3",
+      "bytes": 138563,
+      "sha256": "862e5d19e071c9bab1b1eb912729f5f447a7cb8d3e22249b06695ea89f8615a3",
+      "selectedGeneration": 1,
+      "verification": {
+        "voiceAndTranscriptMatchedInPlayer": true,
+        "settingsVerifiedInUIBeforeGeneration": true,
+        "originalProviderDownload": true,
+        "recordedDirectlyInSignedInBrowser": true
+      }
+    }
+  ]
+}

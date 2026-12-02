@@ -3365,6 +3365,71 @@
       "voice": "Mike - Animation, Explainers & Gaming",
       "evidence": "egg114-generation.json"
     },
+    "learn115-rhys-intro": {
+      "farmer": "rhys",
+      "voice": "Noah - YA Audiobooks Narrator",
+      "evidence": "learn115-generation.json"
+    },
+    "learn115-rhys-gather": {
+      "farmer": "rhys",
+      "voice": "Noah - YA Audiobooks Narrator",
+      "evidence": "learn115-generation.json"
+    },
+    "learn115-rhys-windows": {
+      "farmer": "rhys",
+      "voice": "Noah - YA Audiobooks Narrator",
+      "evidence": "learn115-generation.json"
+    },
+    "learn115-rhys-build": {
+      "farmer": "rhys",
+      "voice": "Noah - YA Audiobooks Narrator",
+      "evidence": "learn115-generation.json"
+    },
+    "learn115-rhys-test": {
+      "farmer": "rhys",
+      "voice": "Noah - YA Audiobooks Narrator",
+      "evidence": "learn115-generation.json"
+    },
+    "learn115-rhys-done": {
+      "farmer": "rhys",
+      "voice": "Noah - YA Audiobooks Narrator",
+      "evidence": "learn115-generation.json"
+    },
+    "learn115-jade-intro": {
+      "farmer": "jade",
+      "voice": "Hope - upbeat and clear",
+      "evidence": "learn115-generation.json"
+    },
+    "learn115-jade-listen": {
+      "farmer": "jade",
+      "voice": "Hope - upbeat and clear",
+      "evidence": "learn115-generation.json"
+    },
+    "learn115-jade-plant": {
+      "farmer": "jade",
+      "voice": "Hope - upbeat and clear",
+      "evidence": "learn115-generation.json"
+    },
+    "learn115-jade-water": {
+      "farmer": "jade",
+      "voice": "Hope - upbeat and clear",
+      "evidence": "learn115-generation.json"
+    },
+    "learn115-jade-harvest": {
+      "farmer": "jade",
+      "voice": "Hope - upbeat and clear",
+      "evidence": "learn115-generation.json"
+    },
+    "learn115-jade-pack": {
+      "farmer": "jade",
+      "voice": "Hope - upbeat and clear",
+      "evidence": "learn115-generation.json"
+    },
+    "learn115-jade-done": {
+      "farmer": "jade",
+      "voice": "Hope - upbeat and clear",
+      "evidence": "learn115-generation.json"
+    },
     "together-connectfour": {
       "farmer": "jay",
       "voice": "Mike - Animation, Explainers & Gaming",

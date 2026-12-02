@@ -1,0 +1,90 @@
+{
+  "build": 115,
+  "objective": "Upgrade the existing Shape Match and First Sounds into meaningful2–3minute preschool farm journeys",
+  "games": {
+    "shape_shadows": {
+      "name": "Shape Match Workshop",
+      "farmer": "rhys",
+      "phases": [
+        "Collect shapes",
+        "Fix windows",
+        "Build three farm toys",
+        "Move each toy along its path to the shelf"
+      ],
+      "easyTasks": 28,
+      "harderTasks": 35
+    },
+    "first_sounds": {
+      "name": "First Sounds Garden",
+      "farmer": "jade",
+      "phases": [
+        "Listen for the first letter",
+        "Plant matching picture seeds",
+        "Water all three beds with actual coverage",
+        "Pick the named harvest",
+        "Pack first-letter crates"
+      ],
+      "easyTasks": 35,
+      "harderTasks": 43
+    }
+  },
+  "difficulty": {
+    "milestones": [
+      1,
+      4,
+      9,
+      16,
+      25,
+      36
+    ],
+    "choices": [
+      2,
+      3,
+      4,
+      4,
+      5,
+      6
+    ],
+    "progression": "Additional tasks, four-part toys, rotated shapes and mixed big/small letters",
+    "easierAvailable": true
+  },
+  "hints": "After two genuine matching mistakes only; glows on the local source/target and turn arrow if needed. Does not solve, award or consume a completed-round allowance.",
+  "audio": {
+    "newOriginals": 13,
+    "rhys": "Noah - YA Audiobooks Narrator",
+    "jade": "Hope - upbeat and clear",
+    "model": "Eleven Multilingual v2",
+    "source": "Existing signed-in ElevenLabs native Edge UI, exact original downloads and scripts",
+    "provenance": "meadow-market-littles/assets/audio/learn115-generation.json",
+    "pictureNames": "Existing approved Jade/Hope whole-word recordings"
+  },
+  "art": {
+    "mode": "Built-in image generation",
+    "files": [
+      "workshop-scene.webp",
+      "garden-scene.webp",
+      "props.webp",
+      "shapes-preview.webp",
+      "sounds-preview.webp",
+      "toys.webp"
+    ],
+    "directory": "meadow-market-littles/assets/generated/learning115",
+    "alpha": "Prop/toy atlases retained lossless alpha; toy atlas pale background cleaned with the built-in editor"
+  },
+  "preserved": [
+    "Existing game IDs",
+    "Existing world/creative completion callbacks",
+    "Saved challenge ceiling and completed-round allowance",
+    "One completion callback per full journey",
+    "Free abandoned/cancelled attempts"
+  ],
+  "acceptance": {
+    "rules": "144 complete seeded journeys across both games and all six challenges passed",
+    "input": "Four complete isolated real-input browser rounds passed, including hints, rotations, water coverage, toy routes, pause-before-completion, save reload and all13 original cues",
+    "layouts": "Final eight-layout sweep pending fresh resource window",
+    "regression": "Targeted version/cache/stylesheet failures fixed; full final CI pending",
+    "installedPhone": "Main114 baseline recorded without progress edits; complete easy/harder Main115 rounds pending",
+    "publicGate": "Keep114 until installed Main acceptance; private115 cohort only after exact CI/host verification"
+  },
+  "newProductionAccounts": 0
+}
