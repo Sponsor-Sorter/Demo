@@ -1,0 +1,19 @@
+'use strict';require('../tools/littles-local/qa-network.cjs');const fs=require('fs'),vm=require('vm'),assert=require('assert/strict'),path=require('path'),ctx={};vm.runInNewContext(fs.readFileSync(path.resolve(__dirname,'../meadow-market-littles/egg-day-core.js'),'utf8'),ctx);const {Game}=ctx.meadowEggDayCore;
+const rng=seed=>()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/2**32;};
+function wait(g,seconds=1){for(let t=0;t<seconds;t+=1/60)g.tick(1/60);}
+function drag(g,source,a,b){assert(g.start(a,source));g.move(b);g.end(b);}
+function brush(g,family,source,phase){const n=g.nest(family),dx=g.nestSize*.38/g.width;for(let nTry=0;nTry<8&&g.phase===phase&&(phase==='warm'?g.nests[family].warm.some(v=>v<1):!g.nests[family].hatched);nTry++){wait(g);const a={x:n.x-dx,y:n.y};assert(g.start(a,source));for(let j=0;j<12&&g.gesture;j++)g.move({x:n.x+(j%2?dx:-dx),y:n.y});g.end({x:n.x,y:n.y});}wait(g);}
+let rounds=0;const durations=[];
+for(const [width,height]of [[320,300],[390,580],[844,230],[1024,560]])for(const level of [1,4,9,16])for(let seed=1;seed<=5;seed++){
+ const g=new Game({width,height,level,random:rng(seed)});assert(g.start({x:.5,y:.84},'basket'));
+ for(let i=0;i<15000&&g.phase==='catch';i++){const next=g.eggs.reduce((a,b)=>!a||b.y>a.y?b:a,null);if(next)g.move({x:next.x,y:.84});g.tick(1/60);assert(g.eggs.length<=g.profile.maxEggs);}
+ assert.equal(g.phase,'sort');assert.equal(g.caught.length,g.profile.eggs);for(const id of [0,1,2])assert.equal(g.caught.filter(f=>f===id).length,g.profile.eggs/3,'Missing eggs are replaced with the needed family');
+ const before=g.score;g.place('egg',g.nest((g.caught[0]+1)%3));g.place('egg',g.nest((g.caught[0]+1)%3));assert(g.hintReady);const hint=g.requestHint();assert.equal(hint.family,g.caught[0]);assert.equal(g.score,before,'Hint never completes a step');g.cancel();assert.equal(g.misses,2);
+ while(g.phase==='sort'){wait(g);drag(g,'egg',{x:.5,y:.9},g.nest(g.caught[g.sorted]));}assert.equal(g.phase,'warm');assert.equal(g.misses,0);assert(!g.hintReady);
+ for(let i=0;i<3;i++)brush(g,i,'straw','warm');assert.equal(g.phase,'hatch');
+ for(let i=0;i<3;i++)brush(g,i,'nest'+i,'hatch');assert.equal(g.phase,'care');assert(g.nests.every(n=>n.hatched));
+ while(g.phase==='care'){wait(g);const r=g.care[g.careAt],score=g.score,bad=r.need==='feed'?'water':'feed';g.place(bad,g.nest(r.family));g.place(bad,g.nest(r.family));assert(g.hintReady);assert.equal(g.requestHint().source,r.need);assert.equal(g.score,score);drag(g,r.need,{x:.5,y:.94},g.nest(r.family));}
+ assert.equal(g.phase,'walk');for(let i=0;i<3;i++){wait(g);const route=g.route(),family=g.walkOrder[g.walkAt];assert(g.start(route[0],'family'+family));for(const p of route.slice(1))g.move(p);g.end(route[3]);}wait(g);assert(g.done);assert.equal(g.phase,'done');assert.equal(g.score,g.goal);assert.equal(g.walkAt,3);assert(g.nests.every(n=>n.home));const terminal=JSON.stringify(g);g.tick(1);assert.equal(JSON.stringify(g),terminal,'Finished journey is terminal');rounds++;durations.push(g.time);
+}
+const free=new Game({random:rng(5)});wait(free,80);assert.equal(free.score,0);assert(!free.done);assert.equal(free.misses,0,'Missed eggs stay free');free.start({x:.8,y:.84},'basket');free.cancel();assert.equal(free.score,0);assert.equal(free.misses,0);const a=new Game();a.next('sort');a.caught=[0,1,2];a.start({x:.5,y:.9},'egg');a.move(a.nest(1));a.cancel();assert.equal(a.score,0);assert.equal(a.misses,0);a.resize(320,300);assert.equal(a.width,320);assert(!a.gesture);
+console.log(JSON.stringify({rounds,phases:6,checked:['balanced egg replacement','free misses','all nests warmed','all eggs hatched','matching care requests','route-guided homecoming','two misses then local hint','hints never advance','canceled gestures free','terminal completion','compact/tablet geometry'],fastSimulationSeconds:[Math.min(...durations),Math.max(...durations)]}));

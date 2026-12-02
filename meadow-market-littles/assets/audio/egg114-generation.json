@@ -1,0 +1,214 @@
+{
+  "generatedAt": "2026-12-02T01:58:59.607Z",
+  "authorisation": "Owner approved these nine scripts and direct recording in the signed-in ElevenLabs browser with the existing Jay/Mike preset",
+  "provider": "ElevenLabs signed-in native Edge UI",
+  "files": [
+    {
+      "id": "egg114-jay-intro",
+      "farmer": "jay",
+      "voice": "Mike - Animation, Explainers & Gaming",
+      "model": "Eleven Multilingual v2",
+      "text": "Let's help our hens on hatching day! Catch the eggs, match their little pictures to the nests, and help our chicks get cosy. Then we can bring them to Mum!",
+      "settings": {
+        "speed": 0.91,
+        "stability": 0.5,
+        "similarity": 0.75,
+        "style": 0,
+        "speakerBoost": true
+      },
+      "bytes": 170746,
+      "sha256": "993d5b99c5df5a5937fb4480765b9cc16e146ad1a9285a0fc028d94267485676",
+      "exportVerification": {
+        "voiceAndTranscriptMatchedInPlayer": true,
+        "settingsVerifiedInUIBeforeGeneration": true,
+        "originalProviderDownload": true,
+        "downloadFile": "ElevenLabs_2026-12-02T01_49_26_Mike - Animation, Explainers & Gaming_pvc_s50_m2.mp3",
+        "recordedDirectlyInSignedInBrowser": true
+      }
+    },
+    {
+      "id": "egg114-jay-sort",
+      "farmer": "jay",
+      "voice": "Mike - Animation, Explainers & Gaming",
+      "model": "Eleven Multilingual v2",
+      "text": "Look at the little picture on each egg. Bring it to the nest with the same picture.",
+      "settings": {
+        "speed": 0.91,
+        "stability": 0.5,
+        "similarity": 0.75,
+        "style": 0,
+        "speakerBoost": true
+      },
+      "bytes": 79212,
+      "sha256": "b6bf933141050289ee3c0637f314ec2e863d9fda8072122ff6dd3a11a008a015",
+      "exportVerification": {
+        "voiceAndTranscriptMatchedInPlayer": true,
+        "settingsVerifiedInUIBeforeGeneration": true,
+        "originalProviderDownload": true,
+        "downloadFile": "ElevenLabs_2026-12-02T01_51_30_Mike - Animation, Explainers & Gaming_pvc_s50_m2.mp3",
+        "recordedDirectlyInSignedInBrowser": true
+      }
+    },
+    {
+      "id": "egg114-jay-hatch",
+      "farmer": "jay",
+      "voice": "Mike - Animation, Explainers & Gaming",
+      "model": "Eleven Multilingual v2",
+      "text": "It's hatching time! Gently rub the eggs, and watch our little chicks peep out.",
+      "settings": {
+        "speed": 0.91,
+        "stability": 0.5,
+        "similarity": 0.75,
+        "style": 0,
+        "speakerBoost": true
+      },
+      "bytes": 92587,
+      "sha256": "fda4c02b3e3f90785102cbab78a6aa347bcfa13b4c8449b7d868ff699ce6079d",
+      "exportVerification": {
+        "voiceAndTranscriptMatchedInPlayer": true,
+        "settingsVerifiedInUIBeforeGeneration": true,
+        "originalProviderDownload": true,
+        "downloadFile": "ElevenLabs_2026-12-02T01_52_45_Mike - Animation, Explainers & Gaming_pvc_s50_m2.mp3",
+        "recordedDirectlyInSignedInBrowser": true
+      }
+    },
+    {
+      "id": "egg114-jay-care",
+      "farmer": "jay",
+      "voice": "Mike - Animation, Explainers & Gaming",
+      "model": "Eleven Multilingual v2",
+      "text": "Look at our chick's picture. Bring the matching food, water or straw. Let's help each little family!",
+      "settings": {
+        "speed": 0.91,
+        "stability": 0.5,
+        "similarity": 0.75,
+        "style": 0,
+        "speakerBoost": true
+      },
+      "bytes": 111813,
+      "sha256": "9be2198c4d8fae0f8dda6d93b69494b832fc113d7b132a43157906eca7c4720a",
+      "exportVerification": {
+        "voiceAndTranscriptMatchedInPlayer": true,
+        "settingsVerifiedInUIBeforeGeneration": true,
+        "originalProviderDownload": true,
+        "downloadFile": "ElevenLabs_2026-12-02T01_53_39_Mike - Animation, Explainers & Gaming_pvc_s50_m2.mp3",
+        "recordedDirectlyInSignedInBrowser": true
+      }
+    },
+    {
+      "id": "egg114-jay-feed",
+      "farmer": "jay",
+      "voice": "Mike - Animation, Explainers & Gaming",
+      "model": "Eleven Multilingual v2",
+      "text": "A little grain for our chicks, please!",
+      "settings": {
+        "speed": 0.91,
+        "stability": 0.5,
+        "similarity": 0.75,
+        "style": 0,
+        "speakerBoost": true
+      },
+      "bytes": 48701,
+      "sha256": "d3052d8afc1435a10b71309fe6756c49080c9f1eab62b60e0ab3a7906ec939c9",
+      "exportVerification": {
+        "voiceAndTranscriptMatchedInPlayer": true,
+        "settingsVerifiedInUIBeforeGeneration": true,
+        "originalProviderDownload": true,
+        "downloadFile": "ElevenLabs_2026-12-02T01_54_19_Mike - Animation, Explainers & Gaming_pvc_s50_m2.mp3",
+        "recordedDirectlyInSignedInBrowser": true
+      }
+    },
+    {
+      "id": "egg114-jay-water",
+      "farmer": "jay",
+      "voice": "Mike - Animation, Explainers & Gaming",
+      "model": "Eleven Multilingual v2",
+      "text": "A drink of water for our chicks, please!",
+      "settings": {
+        "speed": 0.91,
+        "stability": 0.5,
+        "similarity": 0.75,
+        "style": 0,
+        "speakerBoost": true
+      },
+      "bytes": 47866,
+      "sha256": "f3387249a8a5fc344fa6cf0293d66376a5bd01c6f8fd429a022affbc2006da7c",
+      "exportVerification": {
+        "voiceAndTranscriptMatchedInPlayer": true,
+        "settingsVerifiedInUIBeforeGeneration": true,
+        "originalProviderDownload": true,
+        "downloadFile": "ElevenLabs_2026-12-02T01_55_28_Mike - Animation, Explainers & Gaming_pvc_s50_m2.mp3",
+        "recordedDirectlyInSignedInBrowser": true
+      }
+    },
+    {
+      "id": "egg114-jay-straw",
+      "farmer": "jay",
+      "voice": "Mike - Animation, Explainers & Gaming",
+      "model": "Eleven Multilingual v2",
+      "text": "Some cosy straw for our chicks, please!",
+      "settings": {
+        "speed": 0.91,
+        "stability": 0.5,
+        "similarity": 0.75,
+        "style": 0,
+        "speakerBoost": true
+      },
+      "bytes": 53299,
+      "sha256": "ab44a2121e27a84a2eae9dcc3e348fb2a57b1dba92ec34dea77537aef858a50f",
+      "exportVerification": {
+        "voiceAndTranscriptMatchedInPlayer": true,
+        "settingsVerifiedInUIBeforeGeneration": true,
+        "originalProviderDownload": true,
+        "downloadFile": "ElevenLabs_2026-12-02T01_56_07_Mike - Animation, Explainers & Gaming_pvc_s50_m2.mp3",
+        "recordedDirectlyInSignedInBrowser": true
+      }
+    },
+    {
+      "id": "egg114-jay-walk",
+      "farmer": "jay",
+      "voice": "Mike - Animation, Explainers & Gaming",
+      "model": "Eleven Multilingual v2",
+      "text": "Bring the chicks to Mum! Start with the glowing family, and follow the little footprints.",
+      "settings": {
+        "speed": 0.91,
+        "stability": 0.5,
+        "similarity": 0.75,
+        "style": 0,
+        "speakerBoost": true
+      },
+      "bytes": 94259,
+      "sha256": "57c7def3ffdbf18cb637d42058b70c169b63ca33ed09a7b3d94511de879f100b",
+      "exportVerification": {
+        "voiceAndTranscriptMatchedInPlayer": true,
+        "settingsVerifiedInUIBeforeGeneration": true,
+        "originalProviderDownload": true,
+        "downloadFile": "ElevenLabs_2026-12-02T01_56_45_Mike - Animation, Explainers & Gaming_pvc_s50_m2.mp3",
+        "recordedDirectlyInSignedInBrowser": true
+      }
+    },
+    {
+      "id": "egg114-jay-done",
+      "farmer": "jay",
+      "voice": "Mike - Animation, Explainers & Gaming",
+      "model": "Eleven Multilingual v2",
+      "text": "Look at our happy little chicks! You helped them hatch, cared for them, and brought them home to Mum. What a wonderful farm helper!",
+      "settings": {
+        "speed": 0.91,
+        "stability": 0.5,
+        "similarity": 0.75,
+        "style": 0,
+        "speakerBoost": true
+      },
+      "bytes": 149012,
+      "sha256": "b64a4d891c028da76ac565d321a7cdc56827be47702f8f13283b6bb7ad193f94",
+      "exportVerification": {
+        "voiceAndTranscriptMatchedInPlayer": true,
+        "settingsVerifiedInUIBeforeGeneration": true,
+        "originalProviderDownload": true,
+        "downloadFile": "ElevenLabs_2026-12-02T01_57_44_Mike - Animation, Explainers & Gaming_pvc_s50_m2.mp3",
+        "recordedDirectlyInSignedInBrowser": true
+      }
+    }
+  ]
+}

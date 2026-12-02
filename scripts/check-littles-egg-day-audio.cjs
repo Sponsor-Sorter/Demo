@@ -1,0 +1,11 @@
+'use strict';
+require('../tools/littles-local/qa-network.cjs');
+const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),crypto=require('node:crypto'),assert=require('node:assert/strict'),root=path.resolve(__dirname,'../meadow-market-littles');
+const batch=JSON.parse(fs.readFileSync(root+'/assets/audio/egg114-generation.json','utf8')),ids=['intro','sort','hatch','care','feed','water','straw','walk','done'];
+assert.equal(batch.files.length,9);
+const ctx={window:{}};vm.runInNewContext(fs.readFileSync(root+'/approved-voices.js','utf8'),ctx);vm.runInNewContext(fs.readFileSync(root+'/egg-day.js','utf8'),ctx);
+for(const suffix of ids){const id='egg114-jay-'+suffix,row=batch.files.find(r=>r.id===id);assert(row,'Exact new cue '+id);assert.equal(row.farmer,'jay');assert.equal(row.voice,'Mike - Animation, Explainers & Gaming');assert.equal(row.model,'Eleven Multilingual v2');assert(row.text.length>20);assert(row.settings.speed>=.90&&row.settings.speed<=.92);assert.equal(row.settings.stability,.5);assert.equal(row.settings.similarity,.75);assert.equal(row.settings.style,0);assert.equal(row.settings.speakerBoost,true);assert(row.exportVerification.voiceAndTranscriptMatchedInPlayer&&row.exportVerification.settingsVerifiedInUIBeforeGeneration&&row.exportVerification.originalProviderDownload);const bytes=fs.readFileSync(root+'/assets/audio/'+id+'.mp3');assert.equal(bytes.length,row.bytes);assert.equal(crypto.createHash('sha256').update(bytes).digest('hex'),row.sha256);assert.equal(ctx.window.meadowApprovedVoices.clips[id].farmer,'jay');assert.equal(ctx.window.meadowEggDay.cue(suffix),id);assert(fs.readFileSync(root+'/sw.js','utf8').includes('./assets/audio/'+id+'.mp3?v=56'));}
+assert.equal(new Set(batch.files.map(r=>r.sha256)).size,9,'Nine distinct originals');
+assert.equal(ctx.window.meadowEggDay.cue('catch'),'classic63-jay-eggs-catch');assert.equal(ctx.window.meadowEggDay.cue('warm'),'classic63-jay-eggs-tuck');
+assert(!fs.readFileSync(root+'/egg-day.js','utf8').includes('speechSynthesis'),'No synthetic device-voice fallback');
+console.log('Egg Day: nine distinct original Jay/Mike exports, approved natural-speed settings, phase mapping, preserved catch/warm clips and offline closure passed.');

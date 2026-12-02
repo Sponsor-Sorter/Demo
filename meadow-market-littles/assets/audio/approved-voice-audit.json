@@ -3320,6 +3320,51 @@
       "voice": "Mike - Animation, Explainers & Gaming",
       "evidence": "harvest113-generation.json"
     },
+    "egg114-jay-intro": {
+      "farmer": "jay",
+      "voice": "Mike - Animation, Explainers & Gaming",
+      "evidence": "egg114-generation.json"
+    },
+    "egg114-jay-sort": {
+      "farmer": "jay",
+      "voice": "Mike - Animation, Explainers & Gaming",
+      "evidence": "egg114-generation.json"
+    },
+    "egg114-jay-hatch": {
+      "farmer": "jay",
+      "voice": "Mike - Animation, Explainers & Gaming",
+      "evidence": "egg114-generation.json"
+    },
+    "egg114-jay-care": {
+      "farmer": "jay",
+      "voice": "Mike - Animation, Explainers & Gaming",
+      "evidence": "egg114-generation.json"
+    },
+    "egg114-jay-feed": {
+      "farmer": "jay",
+      "voice": "Mike - Animation, Explainers & Gaming",
+      "evidence": "egg114-generation.json"
+    },
+    "egg114-jay-water": {
+      "farmer": "jay",
+      "voice": "Mike - Animation, Explainers & Gaming",
+      "evidence": "egg114-generation.json"
+    },
+    "egg114-jay-straw": {
+      "farmer": "jay",
+      "voice": "Mike - Animation, Explainers & Gaming",
+      "evidence": "egg114-generation.json"
+    },
+    "egg114-jay-walk": {
+      "farmer": "jay",
+      "voice": "Mike - Animation, Explainers & Gaming",
+      "evidence": "egg114-generation.json"
+    },
+    "egg114-jay-done": {
+      "farmer": "jay",
+      "voice": "Mike - Animation, Explainers & Gaming",
+      "evidence": "egg114-generation.json"
+    },
     "together-connectfour": {
       "farmer": "jay",
       "voice": "Mike - Animation, Explainers & Gaming",

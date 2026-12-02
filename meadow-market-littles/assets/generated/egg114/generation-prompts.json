@@ -1,0 +1,30 @@
+{
+  "mode": "Built-in image_gen",
+  "assets": [
+    {
+      "id": "coop-scene",
+      "transparent": false,
+      "prompt": "Use case: illustration-story. Asset type: full-screen wide landscape background for Meadow Market Littles, a polished farm game for children aged3–6. A cosy simple wooden chicken coop interior in a warm, premium softly rendered3D storybook cartoon style, rounded shapes and golden morning light, rich clean colour, tactile wood and soft straw matching a cheerful illustrated farm game. A single continuous low wooden nesting ledge runs across the back wall in the upper third; no partitions, no animals or loose eggs painted in. Broad uncluttered honey-coloured wooden floor occupies the lower two thirds, with only a few soft straw tufts near the far edges. A small open doorway on the right shows a hint of a green farm garden, a little window on the left admits warm sunshine. Composition must leave generous empty play space through the middle and foreground for draggable nests, chicks and tools, and an uncluttered upper strip for controls. Child-height frontal viewpoint with a gently receding floor. Wide16:9 framing, full bleed. No text, labels, UI, borders, banners, grids, people, animals, eggs, busy scenery or tiny decorative clutter.",
+      "file": "coop-scene.webp"
+    },
+    {
+      "id": "chick-atlas",
+      "transparent": true,
+      "prompt": "Use case: illustration-story. Asset type: one transparent sprite atlas for the Meadow Market Littles preschool farm game. A clean exact3-column by2-row sheet with six separate equally sized square cells, all on genuinely transparent background; no drawn grid, no text or labels. Each subject stays completely inside its own cell with generous clear gutters and equal visual scale. Warm polished softly rendered3D children's storybook style, rounded toy-like forms, clean crisp alpha edges without white matte or floor shadows. The same adorable golden yellow fluffy baby chicken, small orange beak and feet, expressive dark brown friendly eyes and small tuft throughout. Top row left: one intact warm ivory egg, no chick; top row middle: the same egg with gentle visible cracks, no chick; top row right: the little chick peeking joyfully out of the bottom eggshell. Bottom row left: the same chick standing in a slight three-quarter view with wings relaxed, full feet visible; bottom row middle: same chick taking a happy little walking step with left foot lifted and wings slightly out; bottom row right: same chick taking the opposite walking step with right foot lifted. Clear distinct usable sprites, consistent character identity and lighting across all six cells, entire subjects visible, no overlapping cells, no background, no props, no extra characters, no watermark, no UI.",
+      "file": "chick-atlas.webp",
+      "finalEdit": "Preserve six-cell character atlas; clean transparent background haze and give the final walking frame its opposite step."
+    },
+    {
+      "id": "preview",
+      "file": "preview.webp",
+      "prompt": "A warm softly rendered3D storybook activity preview in a cosy wooden coop: one mother hen, two golden chicks, hatching egg in a straw nest, wooden grain scoop and teal water bowl; clear simple composition, wide16:9, no text, borders or UI."
+    }
+  ],
+  "provenance": {
+    "provider": "Built-in image_gen",
+    "sceneOriginal": "exec-634baee5-409e-462b-81c7-b50d2506e2f1.png",
+    "atlasOriginal": "exec-7a25ac56-0fdf-465d-bec7-2a29fd4b9c5a.png",
+    "atlasFinal": "exec-ca6e65d9-bac1-4e36-9726-4e49443c0959.png",
+    "previewOriginal": "exec-fecf1ec7-936e-4c7d-acbf-3536c7420f0b.png"
+  }
+}
