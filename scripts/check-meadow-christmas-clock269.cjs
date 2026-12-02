@@ -16,7 +16,7 @@ function fixture(iso){
  return{window,document,state,content,nodes,tasks,badges,draws:()=>draws,now:()=>time,advance(iso){time=Date.parse(iso);for(const [key,t]of [...tasks])if(t.at<=time){tasks.delete(key);t.fn();}},focus(){events.focus();},visibility(hidden){document.hidden=hidden;docEvents.visibilitychange();},close(){nodes.find(n=>n.tag==='dialog').listeners.cancel({preventDefault(){}});}};
 }
 (async()=>{
- const f=fixture('2026-11-30T23:59:59.900Z');assert.equal(f.badges.at(-1),0);assert.equal(f.tasks.size,1,'One opening-boundary timer');
+ const f=fixture('2026-11-30T23:59:59.900Z');assert.equal(f.badges.at(-1),0);assert.equal(f.nodes.find(n=>n.tag==='button').hidden,true,'No seasonal HUD before December');assert.equal(f.tasks.size,1,'One opening-boundary timer');
  f.advance('2026-12-01T00:00:00.026Z');assert.equal(f.badges.at(-1),1,'Closed event advertises its first present at opening');assert.equal(f.tasks.size,1);
  f.state.christmas2026.gifts.push('2026-12-01');f.focus();assert.equal(f.badges.at(-1),0);
  await f.window.meadowChristmasUI.open();f.content.scrollTop=178;const before=f.draws();f.focus();assert.equal(f.draws(),before,'Ordinary focus does not rebuild the event');assert.equal(f.content.scrollTop,178);
@@ -25,6 +25,6 @@ function fixture(iso){
  f.visibility(true);assert.equal(f.tasks.size,0,'No timers while backgrounded');const drawn=f.draws();f.advance('2026-12-05T15:00:00Z');f.visibility(false);assert.equal(f.tasks.size,1);assert.equal(f.draws(),drawn,'Closed event stays closed after resume');
  f.focus();f.focus();assert.equal(f.tasks.size,1,'Focus never accumulates timers');
  await f.window.meadowChristmasUI.open();assert(dialog.innerHTML.includes('2026-12-05'));f.advance('2027-01-01T00:00:00.026Z');assert.equal(f.tasks.size,0,'Ended event releases its timer');assert.equal(f.badges.at(-1),0);assert(dialog.innerHTML.includes('Event finished'));assert.equal(f.nodes.find(n=>n.tag==='button').hidden,true,'Ended unowned event leaves the HUD');
- const g=fixture('2026-12-31T23:59:59Z');g.state.christmas2026.owned.push('collection_xmas_tree');g.window.meadowCollections.owned=id=>g.state.christmas2026.owned.includes(id);g.advance('2027-01-01T00:00:00.026Z');assert.equal(g.nodes.find(n=>n.tag==='button').hidden,false,'Owned decorations remain accessible after closing');assert.equal(g.tasks.size,0);
+ const g=fixture('2026-12-31T23:59:59Z');g.state.christmas2026.owned.push('collection_xmas_tree');g.window.meadowCollections.owned=id=>g.state.christmas2026.owned.includes(id);g.advance('2027-01-01T00:00:00.026Z');assert.equal(g.nodes.find(n=>n.tag==='button').hidden,true,'Event HUD closes even when decorations are owned');assert.equal(g.tasks.size,0);assert(g.state.christmas2026.owned.includes('collection_xmas_tree'),'Permanent ownership survives the event close');assert(fs.readFileSync(path.join(root,'christmas.css'),'utf8').includes('#christmas-button[hidden]{display:none!important}'),'Shared icon CSS cannot override hidden');
  console.log('Christmas clock269 passed: opening, closed HUD daily rollover, active target, scroll, close, hidden/resume, focus deduplication, end and retained ownership. No account/network used.');
 })().catch(e=>{console.error(e);process.exitCode=1;});
