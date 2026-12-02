@@ -55,7 +55,7 @@
     n.querySelector('[data-exit]').onclick=close;n.querySelector('[data-resume]').onclick=()=>{if(!active(s)||document.hidden)return;n.remove();for(const n of s.root.querySelectorAll('[inert]'))n.inert=false;s.mode='playing';s.last=0;s.root.classList.remove('ld-paused');for(const a of s.animations)a.play();s.frame=requestAnimationFrame(t=>tick(s,t));if(!s.busy)narrate(s,{phase:true});};
   }
   function layout(s){if(!active(s))return;cancelDrag(s);const b=s.board.getBoundingClientRect(),r=s.root.getBoundingClientRect(),scale=Math.max(r.width/1672,r.height/941),top=(r.height-941*scale)/2,surface=top+941*scale*.8-(b.top-r.top);s.board.style.setProperty('--ld-surface',Math.max(Math.min(b.height-12,surface),b.height*.56)+'px');}
-  function source(key,label,content,cls=''){return '<button type="button" class="ld-source '+cls+'" data-ld-source="'+key+'" aria-label="'+esc(label)+'" aria-pressed="false">'+content+'</button>';}
+  function source(key,label,content,cls=''){return '<button type="button" class="ld-source '+cls+'" data-ld-source="'+key+'" aria-label="'+esc(label)+'" aria-current="false">'+content+'</button>';}
   function target(label,content,cls=''){return '<button type="button" class="ld-target '+cls+'" data-ld-target aria-label="'+esc(label)+'">'+content+'</button>';}
   function gardens(s,{water=false}={}){
     return '<div class="ld-beds">'+s.model.beds.map((bed,i)=>'<button type="button" data-ld-bed="'+i+'" class="ld-garden-bed '+(bed.water.every(Boolean)?'ld-grown':'')+'" aria-label="'+bed.letter+' garden bed'+(bed.water.every(Boolean)?' is watered':' needs water')+'"><span class="ld-prop ld-bed-prop"></span><span class="ld-soil-hit" data-ld-soil="'+i+'"></span><span class="ld-bed-crops">'+bed.words.slice(0,3).map((w,j)=>image(wordArt(w),'','ld-growing-crop ld-crop-'+j)).join('')+'</span><strong>'+bed.letter+'</strong><span class="ld-water-shine" style="--ld-wet:'+bed.water.filter(Boolean).length/8+'"></span></button>').join('')+'</div>';
@@ -88,12 +88,12 @@
     if(m.phase==='test'){s.toyPoint=null;positionToy(s);}syncHelp(s);layout(s);
   }
   function syncHelp(s){
-    const m=s.model,n=s.root.querySelector('[data-ld-hint]'),ready=m.misses>=2&&!m.done;n.hidden=!ready;n.disabled=s.busy;n.setAttribute('aria-pressed',String(m.hintShown));
+    const m=s.model,n=s.root.querySelector('[data-ld-hint]'),ready=m.misses>=2&&!m.done;n.hidden=!ready;n.disabled=s.busy;n.setAttribute('aria-expanded',String(m.hintShown));
     s.root.querySelectorAll('.ld-answer').forEach(n=>n.classList.remove('ld-answer'));
     if(m.hintShown){const key=m.kind==='shapes'?m.wanted:m.phase==='listen'?m.wantedLetter:m.word;s.root.querySelector('[data-ld-source="'+key+'"]')?.classList.add('ld-answer');s.board.querySelector('[data-ld-target]')?.classList.add('ld-answer');if(m.kind==='shapes'&&!C.sameTurn(key,m.turns[key],m.rotation))s.root.querySelector('[data-ld-turn]')?.classList.add('ld-answer');}
     if(ready&&!s.lastHintReady)window.meadowAudio?.speak(s.g.farmer==='jade'?'classic72-jade-hint':'discovery70-rhys-hint');s.lastHintReady=ready;
   }
-  function choose(s,node){if(s.busy||s.mode!=='playing'||node.disabled)return;s.selected=node.dataset.ldSource;for(const n of s.root.querySelectorAll('[data-ld-source]')){n.classList.toggle('ld-selected',n===node);n.setAttribute('aria-pressed',String(n===node));}play('tap');if(s.model.kind==='first'&&['plant','pack'].includes(s.model.phase))window.meadowAudio?.speak('produce-'+s.selected);}
+  function choose(s,node){if(s.busy||s.mode!=='playing'||node.disabled)return;s.selected=node.dataset.ldSource;for(const n of s.root.querySelectorAll('[data-ld-source]')){n.classList.toggle('ld-selected',n===node);n.setAttribute('aria-current',String(n===node));}play('tap');if(s.model.kind==='first'&&['plant','pack'].includes(s.model.phase))window.meadowAudio?.speak('produce-'+s.selected);}
   async function animate(s,node,frames,ms){if(!active(s)||!node)return false;const a=node.animate(frames,{duration:s.reduced?Math.min(ms,150):ms,easing:'cubic-bezier(.2,.75,.3,1)',fill:'forwards'});s.animations.add(a);const ok=await a.finished.then(()=>active(s)).catch(()=>false);s.animations.delete(a);return ok;}
   async function place(s,node){
     if(!active(s)||s.mode!=='playing'||s.busy||!s.selected||node.disabled)return;
