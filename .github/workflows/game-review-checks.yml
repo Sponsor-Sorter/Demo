@@ -1,0 +1,24 @@
+name: Fairplay website reviews
+on:
+  push:
+    paths: ['game-reviews.html','game-reviews.css','js/gameReviews*.mjs','tools/game-reviews.test.mjs','tools/build-games-catalogue.mjs','supabase/migrations/*fairplay_game_reviews.sql','.github/workflows/game-review-checks.yml']
+  pull_request:
+    paths: ['game-reviews.html','game-reviews.css','js/gameReviews*.mjs','tools/game-reviews.test.mjs','tools/build-games-catalogue.mjs','supabase/migrations/*fairplay_game_reviews.sql','.github/workflows/game-review-checks.yml']
+permissions:
+  contents: read
+jobs:
+  reviews:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            js
+            content
+            tools
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test tools/game-reviews.test.mjs
+      - run: node tools/build-games-catalogue.mjs
+      - run: git diff --exit-code -- games.html

@@ -131,7 +131,7 @@
       "title": "Frontlines: World in Conflict",
       "type": "Game",
       "tagline": "Six factions. Twelve battlefields. One world to conquer.",
-      "description": "Play Frontlines on Windows, Android or in your browser. Windows V1.0.0.113: native borderless fullscreen, HiDPI scaling, F11 / Alt+Enter and responsive portrait layouts. Existing graphics, accounts and saves are preserved.",
+      "description": "Play Frontlines in your browser, on Android or on Windows. Windows V1.0.0.113: native borderless fullscreen, HiDPI scaling, F11 / Alt+Enter and responsive portrait layouts. Existing graphics, accounts and saves are preserved. Browser and Android retain the V1.0.0.112 battle feed and map-selection update.",
       "image": "./frontlines/media/icon.png",
       "imageAlt": "Frontlines: World in Conflict game artwork",
       "status": "Public testing · browser, Android & Windows",

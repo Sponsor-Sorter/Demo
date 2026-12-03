@@ -1,0 +1,50 @@
+-- Run after the candidate migration inside BEGIN ... ROLLBACK only.
+do $$
+declare a uuid:='e1140000-0000-4000-8000-000000000001';g uuid:='e1140000-0000-4000-8000-000000000002';b uuid:='e1140000-0000-4000-8000-000000000003';
+ sa uuid:='e1140000-0000-4000-8000-000000000011';sg uuid:='e1140000-0000-4000-8000-000000000012';sb uuid:='e1140000-0000-4000-8000-000000000013';m uuid:='e1140000-0000-4000-8000-000000000099';r jsonb;x jsonb;y jsonb;payload jsonb;rid uuid;hits integer:=0;stars integer;rev integer;
+begin
+ if exists(select 1 from auth.users where id in(a,g,b)) or exists(select 1 from public.fairplay_admin_staff where id=m) then raise exception 'Fixture UUID collision';end if;
+ insert into auth.users(id,aud,role,email,email_confirmed_at,is_anonymous) values(a,'authenticated','authenticated','reviews-a@example.invalid',now(),false),(g,'authenticated','authenticated',null,null,true),(b,'authenticated','authenticated','reviews-b@example.invalid',now(),false);
+ insert into auth.sessions(id,user_id) values(sa,a),(sg,g),(sb,b);
+ insert into public.meadow_market_profiles(user_id,friend_code,display_name) values(a,'RVQA0001','Review fixture A'),(g,'RVQA0002','Review fixture guest'),(b,'RVQA0003','Review fixture B');
+ insert into public.meadow_littles_profiles(user_id) values(a);
+ insert into public.fairplay_admin_staff(id,role,apps) values(m,'moderation','["meadow"]');
+ perform set_config('request.jwt.claims',jsonb_build_object('role','authenticated','sub',a,'session_id',sa)::text,true);
+ r:=public.fairplay_reviews('meadow','status','{}');assert r->>'game'='meadow' and r->'can_submit'='true' and r->'review'='null';hits:=hits+1;
+ payload:=jsonb_build_object('request_id','e1140000-0000-4000-8000-000000000021','rating',1,'expected_revision',0,'title','Synthetic rollback review','body','This fixture must never be published.');
+ r:=public.fairplay_reviews('meadow','submit',payload);rid:=(r->'review'->>'id')::uuid;assert r->'review'->>'status'='pending' and r->'review'->>'rating'='1';hits:=hits+1;
+ x:=public.fairplay_reviews('meadow','submit',payload);assert x->'duplicate'='true' and (select count(*) from fairplay_reviews_private.reviews where game='meadow' and user_id=a)=1;hits:=hits+1;
+ begin perform public.fairplay_reviews('meadow','submit',payload||'{"rating":5}');raise exception 'Expected payload conflict';exception when raise_exception then if sqlerrm<>'Review request ID conflict' then raise;end if;end;hits:=hits+1;
+ x:=public.fairplay_reviews_public('meadow',0);assert x->>'count'='0' and x->'average'='null';hits:=hits+1;
+ perform set_config('request.jwt.claims','{"role":"service_role"}',true);x:=public.fairplay_admin_notifications115(m,'list','{"kind":"review"}');assert x->>'total'='1' and x->'notifications'->0->'destination'->>'tab'='reviews';hits:=hits+1;perform set_config('request.jwt.claims',jsonb_build_object('role','authenticated','sub',a,'session_id',sa)::text,true);
+ begin perform public.fairplay_reviews('littles','submit',payload||jsonb_build_object('request_id',gen_random_uuid()));raise exception 'Expected grown-up gate';exception when raise_exception then if sqlerrm<>'A grown-up must submit Littles reviews' then raise;end if;end;hits:=hits+1;
+ begin perform public.fairplay_reviews('meadow','submit',payload||jsonb_build_object('request_id',gen_random_uuid(),'body','Contact private@example.invalid','expected_revision',1));raise exception 'Expected PII gate';exception when raise_exception then if sqlerrm<>'Remove contact details and external links' then raise;end if;end;hits:=hits+1;
+ perform set_config('request.jwt.claims',jsonb_build_object('role','authenticated','sub',g,'session_id',sg)::text,true);
+ x:=public.fairplay_reviews('meadow','preferences',jsonb_build_object('request_id',gen_random_uuid(),'choice','later','destination','website'));assert (x->'preferences'->>'later_until')::timestamptz>=now()+interval '29 days' and x->'can_submit'='false';hits:=hits+1;
+ begin perform public.fairplay_reviews('meadow','submit',payload||jsonb_build_object('request_id',gen_random_uuid()));raise exception 'Guest posting accepted';exception when insufficient_privilege then null;end;hits:=hits+1;
+ perform set_config('request.jwt.claims','{"role":"service_role"}',true);
+ begin perform public.fairplay_admin_website_reviews(m,'meadow','moderate',jsonb_build_object('id',rid,'request_id',gen_random_uuid(),'status','approved','expected_revision',1,'reason','QA content check','privacy_checked',false));raise exception 'Unchecked publication accepted';exception when raise_exception then if sqlerrm<>'Check for personal information before publishing' then raise;end if;end;hits:=hits+1;
+ payload:=jsonb_build_object('id',rid,'request_id',gen_random_uuid(),'status','approved','expected_revision',1,'reason','Synthetic rollback QA content check','privacy_checked',true,'resolve_reports',false);
+ r:=public.fairplay_admin_website_reviews(m,'meadow','moderate',payload);assert r->>'revision'='2';x:=public.fairplay_admin_website_reviews(m,'meadow','moderate',payload);assert x->'duplicate'='true';hits:=hits+1;
+ x:=public.fairplay_reviews_public('meadow',0);assert x->>'count'='1' and (x->>'average')::numeric=1 and x->'distribution'->>'1'='1';assert (x->'reviews'->0)->>'author'='Verified player';assert not ((x->'reviews'->0)?'user_id') and not ((x->'reviews'->0)?'email');hits:=hits+1;
+ begin perform public.fairplay_admin_website_reviews(m,'littles','list','{}');raise exception 'Foreign game accepted';exception when insufficient_privilege then null;end;hits:=hits+1;
+ perform set_config('request.jwt.claims',jsonb_build_object('role','authenticated','sub',b,'session_id',sb)::text,true);
+ perform public.fairplay_reviews('meadow','report',jsonb_build_object('request_id',gen_random_uuid(),'review_id',rid,'reason','personal_information','details','Synthetic rollback report'));
+ perform set_config('request.jwt.claims','{"role":"service_role"}',true);x:=public.fairplay_admin_website_reviews(m,'meadow','list','{"status":"","reported_only":true}');assert x->>'total'='1' and x->'reviews'->0->>'report_count'='1';hits:=hits+1;
+ x:=public.fairplay_admin_website_reviews(m,'meadow','moderate',jsonb_build_object('id',rid,'request_id',gen_random_uuid(),'status','hidden','expected_revision',2,'reason','Synthetic rollback report resolution','privacy_checked',false,'resolve_reports',true));assert x->>'revision'='3';assert (public.fairplay_reviews_public('meadow',0)->>'count')::integer=0;assert not exists(select 1 from fairplay_reviews_private.reports where review_id=rid and resolved_at is null);hits:=hits+1;
+ perform set_config('request.jwt.claims',jsonb_build_object('role','authenticated','sub',a,'session_id',sa)::text,true);
+ begin perform public.fairplay_reviews('meadow','submit',jsonb_build_object('request_id',gen_random_uuid(),'rating',5,'expected_revision',1,'title','','body',''));raise exception 'Stale update accepted';exception when raise_exception then if sqlerrm<>'Review changed; refresh before editing' then raise;end if;end;hits:=hits+1;
+ delete from auth.sessions where id=sa;begin perform public.fairplay_reviews('meadow','status','{}');raise exception 'Revoked session accepted';exception when insufficient_privilege then null;end;hits:=hits+1;
+ assert not has_table_privilege('anon','fairplay_reviews_private.reviews','select') and not has_table_privilege('authenticated','fairplay_reviews_private.reviews','select') and not has_function_privilege('authenticated','public.fairplay_admin_website_reviews(uuid,text,text,jsonb)','execute');hits:=hits+1;
+ for stars in 1..5 loop
+  perform set_config('request.jwt.claims',jsonb_build_object('role','authenticated','sub',b,'session_id',sb)::text,true);
+  select coalesce((select revision from fairplay_reviews_private.reviews where user_id=b and game='meadow'),0) into rev;
+  r:=public.fairplay_reviews('meadow','submit',jsonb_build_object('request_id',gen_random_uuid(),'rating',stars,'expected_revision',rev,'title','','body','Synthetic rollback all-star eligibility'));
+  assert (public.fairplay_reviews_public('meadow',0)->>'count')::integer=0;hits:=hits+1;
+  perform set_config('request.jwt.claims','{"role":"service_role"}',true);
+  perform public.fairplay_admin_website_reviews(m,'meadow','moderate',jsonb_build_object('id',r->'review'->>'id','request_id',gen_random_uuid(),'status','approved','expected_revision',r->'review'->'revision','reason','Synthetic rollback all-star content check','privacy_checked',true));
+  assert (public.fairplay_reviews_public('meadow',0)->>'average')::numeric=stars;hits:=hits+1;
+ end loop;
+ perform set_config('fairplay.review_qa_assertions',hits::text,true);
+end$$;
+select current_setting('fairplay.review_qa_assertions') as rollback_assertions;
