@@ -1,4 +1,10 @@
-## 2 December 2026 — public272 accepted; adult273 candidate
+## 3 December 2026 — public273 accepted; review274 candidate
+
+Public273/native17/gateway83/arcade2 is accepted with reviewed PR121/122, full CI/Main/Pages success,43 exact hosted files and exact protected backend read-back. Real retained-farm Samsung results and remaining physical limits are in the latest arcade closure/current release source.
+
+Review274 is prepared on isolated codex/meadow-reviews274. It reuses approved HD art, keeps external store/website reviews separate and persists account-owned choices through the shared review API, never farm state. The shared service/page is being published by Fairplay Gaming; no duplicate review schema is introduced. Eligibility, account-change/retry tests, actual layouts, public/backend readiness and normal release gates remain required. This entry does not claim274 public or any new native binary.
+
+## 2 December 2026 — public272 accepted; adult273 candidate (historical)
 
 Public web272 / Google Play17 / gateway82 are accepted. Christmas artwork/sizing and December visibility fixes passed PR/Main/Pages CI, exact seven-file public and nine-file backend checks. Physical272 confirmation remains separately tracked.
 

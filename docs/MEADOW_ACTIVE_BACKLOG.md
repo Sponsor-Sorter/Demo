@@ -1,4 +1,10 @@
-## 2 December 2026 — adult farm challenges candidate273
+## 3 December 2026 — review prompt candidate274
+
+Accepted public273/native17/gateway83/arcade2 is recorded in CURRENT_RELEASE_SOURCE.md and the arcade273 closure. Both source PRs121/122, exact-head/Main/Pages CI,43 hosted files and intended backend read-back passed. Normal Samsung updates retained the farm; actual slice inputs (8cuts/920points), hidden targets/hint (7objects/1750points) and all three online loss settlements passed. Full physical winning rounds, manual hidden pan/list/pinch and subjective listening remain separate from the passing complete isolated input/replay checks.
+
+Candidate274 adds a neutral farm-themed review postcard and Settings access using the canonical shared fairplay_reviews contract. Account-owned choices,30-day Later, permanent Never/Already reviewed, initiating-token pinning and durable exact retries are separate from farm saves. No incentive, sentiment filter, fake store completion or unverified Steam link. Steam context suppresses all review solicitation. Shared backend/page readiness, focused core/transport and responsive component checks, full CI and real native link/choice acceptance remain gates;274 is not published by this entry. See MEADOW_REVIEWS274.md.
+
+## 2 December 2026 — adult farm challenges candidate273 (accepted; historical preparation)
 
 Public272 is accepted (PR119, Main/Pages, seven hosted file checks and JWT-protected gateway82 read-back). Its December-only Christmas icon now matches the painted HUD and hides outside the event window; ownership remains available in Build.
 
