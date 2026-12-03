@@ -7,7 +7,7 @@
  function create(a){
   const now=()=>a.now?.()??Date.now(),owner=()=>C.uuid(a.owner())?a.owner():'',online=()=>a.online?.()!==false,storage=a.storage,rows=new Map(),flights=new Map();let autoFlight=null;
   function current(){const who=owner();if(!who)return null;if(rows.has(who))return rows.get(who);let saved;try{saved=JSON.parse(storage.getItem('meadow-review-v1:'+who)||'null');}catch{}
-   const valid=saved?.version===1&&saved.owner===who,row={owner:who,progress:C.visit(valid?saved.progress:{},a.launch(),now()),prefs:valid?C.preferences(saved.preferences)||C.empty():C.empty(),review:valid&&C.uuid(saved.review?.id)?saved.review:null,pending:valid&&Array.isArray(saved.pending)?saved.pending.filter(e=>e.owner===who&&C.uuid(e.request_id)&&['later','never','already_reviewed'].includes(e.choice)&&C.destinations.includes(e.destination)).slice(-20):[],known:false,shown:false,reliable:true,can_submit:false};
+   const valid=saved?.version===1&&saved.owner===who,row={owner:who,progress:C.visit(valid?saved.progress:{},a.launch(),now()),prefs:valid?C.preferences(saved.preferences)||C.empty():C.empty(),review:valid&&C.uuid(saved.review?.id)?saved.review:null,pending:valid&&Array.isArray(saved.pending)?saved.pending.filter(e=>e.owner===who&&C.uuid(e.request_id)&&['later','never','already_reviewed'].includes(e.choice)&&C.destinations.includes(e.destination)):[],known:false,shown:false,reliable:true,can_submit:false};
    row.generation=0;row.progress.completed=Math.max(row.progress.completed,C.count(a.experience?.().rounds));rows.set(who,row);persist(row);return row;
   }
   const same=r=>!!r&&owner()===r.owner;

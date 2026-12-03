@@ -1,3 +1,7 @@
+# Candidate275 · durable offline review preferences
+
+Reproduced and fixed274's last20-intent truncation losing an earlier permanent preference. The focused regression failed before the fix and all20 review tests pass afterwards; original retry UUIDs survive27 unsynced choices. No visual/audio or farming arithmetic changes. Await exact-head full CI and shared hosting recovery before merge/activation. Public273 remains the last verified baseline;274's first Pages deploy timed out and one deploy-only retry is bounded separately.
+
 ## 3 December 2026 — review prompt candidate274
 
 Accepted public273/native17/gateway83/arcade2 is recorded in CURRENT_RELEASE_SOURCE.md and the arcade273 closure. Both source PRs121/122, exact-head/Main/Pages CI,43 hosted files and intended backend read-back passed. Normal Samsung updates retained the farm; actual slice inputs (8cuts/920points), hidden targets/hint (7objects/1750points) and all three online loss settlements passed. Full physical winning rounds, manual hidden pan/list/pinch and subjective listening remain separate from the passing complete isolated input/replay checks.

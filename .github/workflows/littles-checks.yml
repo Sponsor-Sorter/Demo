@@ -53,6 +53,8 @@ jobs:
           node-version: '22'
       - name: Verify QA cannot reach production authentication
         run: node scripts/check-littles-qa-network.cjs
+      - name: Check parent review choices, offline retries and account binding
+        run: node --require ./tools/littles-local/qa-network.cjs --test tools/littles-local/reviews117.test.cjs tools/littles-local/reviews117-transport.test.cjs
       - run: node scripts/check-littles.cjs
       - name: Check real browser Bug Smash input gestures
         run: node scripts/check-littles-bug-input-browser.cjs
