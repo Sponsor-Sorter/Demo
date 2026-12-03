@@ -1,13 +1,13 @@
 {
-  "build": 114,
-  "version": "1.0.0.114",
-  "url": "https://sponsorsorter.com/frontlines/builds/114/",
-  "notes": "V1.0.0.114: Report an issue with an optional reviewed in-game screenshot, delivered privately to Fairplay Gaming support. Includes the approved corrected-dice menu artwork. Graphics quality, fullscreen controls, accounts and saves are preserved.",
+  "build": 115,
+  "version": "1.0.0.115",
+  "url": "https://sponsorsorter.com/frontlines/builds/115/",
+  "notes": "V1.0.0.115: Practise two-front card blocking with captures, a separate fortify and the five-turn cardless defeat rule. Adds optional non-Steam review choices with account-bound Later and Don\u2019t ask. Approved menu art, private screenshot reports, fullscreen, graphics quality, accounts and saves are preserved.",
   "networkBuild": 105,
-  "androidBuild": 114,
-  "windowsBuild": 114,
+  "androidBuild": 115,
+  "windowsBuild": 115,
   "downloadsUrl": "https://sponsorsorter.com/frontlines/downloads/",
   "mapsManifestUrl": "https://sponsorsorter.com/frontlines/maps/visual110/manifest-final.json",
   "mapsVisualRevision": 110,
-  "windowsNotes": "V1.0.0.114: Report an issue with an optional reviewed in-game screenshot, delivered privately to Fairplay Gaming support. Includes the approved corrected-dice menu artwork. Graphics quality, fullscreen controls, accounts and saves are preserved."
+  "windowsNotes": "V1.0.0.115: Practise two-front card blocking with captures, a separate fortify and the five-turn cardless defeat rule. Adds optional non-Steam review choices with account-bound Later and Don\u2019t ask. Approved menu art, private screenshot reports, fullscreen, graphics quality, accounts and saves are preserved."
 }

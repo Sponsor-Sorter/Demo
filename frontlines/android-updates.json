@@ -1,14 +1,14 @@
 {
   "packageId": "com.frontlines.worldinconflict",
-  "versionName": "1.0.0.114",
-  "versionCode": 114,
-  "apkUrl": "https://github.com/Sponsor-Sorter/Demo/releases/download/frontlines-preview114-testing/frontlines-1.0.0-preview-build-114.apk",
-  "bytes": 230737466,
-  "sha256": "204be1557a18b6493f07168289f8633858fd076f1f7f2221190608a76e7d701e",
+  "versionName": "1.0.0.115",
+  "versionCode": 115,
+  "apkUrl": "https://github.com/Sponsor-Sorter/Demo/releases/download/frontlines-preview115-testing/frontlines-1.0.0-preview-build-115.apk",
+  "bytes": 230775008,
+  "sha256": "b7c05288dac97bd15a8b676198f655f4260639aa718721c6c3ed1a1de12b9b17",
   "certSHA": "47a74708896b299d59899fd8afdff17ebe8742491e2bf6af7bb78b69bdeb08b6",
   "minSdk": 24,
   "targetSdk": 36,
   "minimumAutoUpdateClientBuild": 50,
-  "manualSetupForOlderClientsUrl": "https://github.com/Sponsor-Sorter/Demo/releases/download/frontlines-public114/frontlines-1.0.0.114-android.apk",
-  "notes": "V1.0.0.114: Report an issue with an optional reviewed in-game screenshot, delivered privately to Fairplay Gaming support. Includes the approved corrected-dice menu artwork. Graphics quality, fullscreen controls, accounts and saves are preserved."
+  "manualSetupForOlderClientsUrl": "https://github.com/Sponsor-Sorter/Demo/releases/download/frontlines-public115/frontlines-1.0.0.115-android.apk",
+  "notes": "V1.0.0.115: Practise two-front card blocking with captures, a separate fortify and the five-turn cardless defeat rule. Adds optional non-Steam review choices with account-bound Later and Don\u2019t ask. Approved menu art, private screenshot reports, fullscreen, graphics quality, accounts and saves are preserved."
 }
