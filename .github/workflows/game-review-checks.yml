@@ -1,9 +1,9 @@
 name: Fairplay website reviews
 on:
   push:
-    paths: ['game-reviews.html','game-reviews.css','js/gameReviews*.mjs','tools/game-reviews.test.mjs','tools/build-games-catalogue.mjs','supabase/migrations/*fairplay_game_reviews.sql','.github/workflows/game-review-checks.yml']
+    paths: ['content/games-catalogue.json','games.html','game-reviews.html','game-reviews.css','js/gameReviews*.mjs','tools/game-reviews.test.mjs','tools/build-games-catalogue.mjs','supabase/migrations/*fairplay_game_reviews.sql','.github/workflows/game-review-checks.yml']
   pull_request:
-    paths: ['game-reviews.html','game-reviews.css','js/gameReviews*.mjs','tools/game-reviews.test.mjs','tools/build-games-catalogue.mjs','supabase/migrations/*fairplay_game_reviews.sql','.github/workflows/game-review-checks.yml']
+    paths: ['content/games-catalogue.json','games.html','game-reviews.html','game-reviews.css','js/gameReviews*.mjs','tools/game-reviews.test.mjs','tools/build-games-catalogue.mjs','supabase/migrations/*fairplay_game_reviews.sql','.github/workflows/game-review-checks.yml']
 permissions:
   contents: read
 jobs:
