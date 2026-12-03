@@ -245,5 +245,21 @@
   if(authBusy||stamp!==giftAuthEpoch||client!==selected||after.id!==expected||after.is_anonymous||!after.email_confirmed_at)throw failure('LITTLES_ACCOUNT_CHANGED');
   if(!response.ok||data?.contract!=='littles-ad-round-v1'||data.user_id!==expected)throw failure('LITTLES_CONTROL_UNAVAILABLE');return data;
  }
- globalThis.meadowLittlesCloud={init,reconnect,queueSave,flush,retryPending:flush,choose,openAccount,openUsername,linkEmail,verifyEmail,setPassword,signIn,recover,signOut,changeName,commerce,weekly,rewarded,gift,giftIdentity,getStatus:()=>({state:status,code:lastError,revision,userId:user?.id||null,displayName:profile?.display_name||null,isGuest:!!user?.is_anonymous,parentReady:!!user&&!user.is_anonymous&&!!user.email_confirmed_at&&status!=='auth_required'&&status!=='signed_out'})};
+ async function reviews(op,data={}){
+  const selected=client,expected=user?.id,stamp=giftAuthEpoch;
+  if(!selected||!expected||authBusy||!['status','preferences'].includes(op))throw failure('LITTLES_SIGN_IN_REQUIRED');
+  let extra={};
+  if(op==='preferences'){
+   if(!data||typeof data.request_id!=='string'||!/^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(data.request_id)||!['later','never','already_reviewed'].includes(data.choice)||!['website','google_play'].includes(data.destination))throw failure('LITTLES_CONTROL_UNAVAILABLE');
+   extra={request_id:data.request_id,choice:data.choice,destination:data.destination};
+  }
+  const current=await actor();if(authBusy||stamp!==giftAuthEpoch||client!==selected||current.id!==expected)throw failure('LITTLES_ACCOUNT_CHANGED');
+  const session=await selected.auth.getSession(),bound=session.data?.session;
+  if(session.error||authBusy||stamp!==giftAuthEpoch||client!==selected||user?.id!==expected||bound?.user?.id!==expected||typeof bound.access_token!=='string'||!bound.access_token)throw failure('LITTLES_ACCOUNT_CHANGED');
+  const response=await fetch(CONFIG.url+'/rest/v1/rpc/fairplay_reviews',{method:'POST',credentials:'omit',cache:'no-store',headers:{apikey:CONFIG.key,Authorization:'Bearer '+bound.access_token,'Content-Type':'application/json'},body:JSON.stringify({p_game:'littles',p_op:op,p_data:extra}),signal:AbortSignal.timeout(15000)});
+  let answer;try{answer=await response.json();}catch{throw failure('LITTLES_CONTROL_UNAVAILABLE');}
+  const after=await actor();if(authBusy||stamp!==giftAuthEpoch||client!==selected||after.id!==expected)throw failure('LITTLES_ACCOUNT_CHANGED');
+  if(!response.ok||answer?.schema_version!==1||answer.game!=='littles'||op==='preferences'&&answer.ok!==true)throw failure('LITTLES_CONTROL_UNAVAILABLE');return answer;
+ }
+ globalThis.meadowLittlesCloud={init,reconnect,queueSave,flush,retryPending:flush,choose,openAccount,openUsername,linkEmail,verifyEmail,setPassword,signIn,recover,signOut,changeName,commerce,weekly,rewarded,gift,giftIdentity,reviews,getStatus:()=>({state:status,code:lastError,revision,userId:user?.id||null,displayName:profile?.display_name||null,isGuest:!!user?.is_anonymous,parentReady:!!user&&!user.is_anonymous&&!!user.email_confirmed_at&&status!=='auth_required'&&status!=='signed_out'})};
 })();
