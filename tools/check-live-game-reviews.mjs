@@ -1,0 +1,4 @@
+import {reviewsConnection as c} from '../js/gameReviewsConfig.mjs';
+const cases=[];
+for(const game of ['frontlines','meadow','littles']){const r=await fetch(c.url+'/rest/v1/rpc/fairplay_reviews_public',{method:'POST',headers:{apikey:c.publishableKey,'Content-Type':'application/json'},body:JSON.stringify({p_game:game,p_page:0})}),j=await r.json();if(!r.ok||j.game!==game||j.count!==0||j.average!==null||j.reviews.length)throw Error('Public projection failed for '+game);cases.push({game,status:r.status,count:j.count,average:j.average});}
+const r=await fetch(c.url+'/rest/v1/rpc/fairplay_reviews',{method:'POST',headers:{apikey:c.publishableKey,'Content-Type':'application/json'},body:JSON.stringify({p_game:'meadow',p_op:'submit',p_data:{}})});if(![401,403].includes(r.status))throw Error('Anonymous mutation was not denied');cases.push({anonymousMutation:r.status});console.log(JSON.stringify(cases));

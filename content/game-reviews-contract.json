@@ -1,0 +1,99 @@
+{
+  "schema_version": 1,
+  "games": [
+    "frontlines",
+    "meadow",
+    "littles"
+  ],
+  "public_page": "https://sponsorsorter.com/game-reviews.html?game={game}",
+  "project_url": "https://ejavqlyozqhzqogflqzr.supabase.co",
+  "public_rpc": {
+    "path": "/rest/v1/rpc/fairplay_reviews_public",
+    "method": "POST",
+    "body": {
+      "p_game": "{game}",
+      "p_page": 0
+    },
+    "page_size": 20,
+    "only_approved": true
+  },
+  "player_rpc": {
+    "path": "/rest/v1/rpc/fairplay_reviews",
+    "method": "POST",
+    "authentication": "Actual player's live Supabase bearer and existing publishable key; never staff or service tokens",
+    "body": {
+      "p_game": "{game}",
+      "p_op": "status | preferences | submit | report",
+      "p_data": {}
+    },
+    "membership_required": true,
+    "guest_status_and_preferences": true,
+    "posting_requires": "Non-anonymous Auth account with confirmed email; grown-up acknowledgement for Littles"
+  },
+  "status_fields": [
+    "schema_version",
+    "game",
+    "can_submit",
+    "review",
+    "preferences"
+  ],
+  "review_fields": [
+    "id",
+    "rating",
+    "title",
+    "body",
+    "status",
+    "revision",
+    "submitted_at"
+  ],
+  "review_statuses": [
+    "pending",
+    "approved",
+    "rejected",
+    "hidden"
+  ],
+  "preferences": {
+    "later_until": "null or ISO8601",
+    "disabled": "boolean",
+    "already_reviewed": {
+      "website": "boolean",
+      "google_play": "boolean",
+      "steam": "boolean"
+    }
+  },
+  "preference_write": {
+    "request_id": "UUID",
+    "choice": "later | never | already_reviewed",
+    "destination": "website | google_play | steam"
+  },
+  "submit": {
+    "request_id": "UUID, retained for exact retries",
+    "expected_revision": "0 for new; current revision for editing",
+    "rating": "integer 1..5",
+    "title": "string, 0..80 characters",
+    "body": "string, 0..1200 characters",
+    "grown_up_confirmed": "true for Littles"
+  },
+  "report": {
+    "request_id": "UUID",
+    "review_id": "published review UUID",
+    "reason": "spam | personal_information | abuse | other",
+    "details": "string, 0..500 characters"
+  },
+  "mutation_response": "Full status envelope plus ok:true and duplicate:boolean; an exact retry returns its original response. Refresh status later for moderation updates.",
+  "cooldown_days": 30,
+  "store_completion": "Always unknown to this API. Already reviewed is self-reported; redirects and native API completion never count as a review.",
+  "public_identity": "Constant Verified player label; no profile name, email, account UUID, private reports or internal moderation notes",
+  "moderation": "Existing Admin moderation capability, per-game scope, privacy check before approval, exact revision and immutable audit. No rating-value preference, incentives or automatic player penalties.",
+  "steam": "No in-application review solicitation in Steam builds. Website provides the verified official Frontlines Steam listing; no invented listings for other games.",
+  "website_sign_in": {
+    "meadow": "Existing meadow-market-accounts login action with username/password, top-level access_token and user_id, then normal Auth user verification",
+    "littles": "Existing email/password Supabase Auth",
+    "frontlines": "Existing non-Steam email/password Supabase Auth; Steam-only players use official Steam reviews without separate signup",
+    "session": "Memory only; no JWT in URLs, no game storage access, no anonymous signup or profile/save creation"
+  },
+  "excluded": {
+    "barge": "Shopping application; outside all-Fairplay-games review rollout",
+    "hollow_crown": "Private prototype; no public listing or active review destination"
+  }
+}
