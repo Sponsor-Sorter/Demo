@@ -1,14 +1,14 @@
 {
   "packageId": "com.frontlines.worldinconflict",
-  "versionName": "1.0.0.112",
-  "versionCode": 112,
-  "apkUrl": "https://github.com/Sponsor-Sorter/Demo/releases/download/frontlines-preview112-testing/frontlines-1.0.0-preview-build-112.apk",
-  "bytes": 230982882,
-  "sha256": "5862d5747454b6f91023d159e8bf371d0fb00c3e5ee15c5a72eec4a0b1e79a5c",
+  "versionName": "1.0.0.114",
+  "versionCode": 114,
+  "apkUrl": "https://github.com/Sponsor-Sorter/Demo/releases/download/frontlines-preview114-testing/frontlines-1.0.0-preview-build-114.apk",
+  "bytes": 230737466,
+  "sha256": "204be1557a18b6493f07168289f8633858fd076f1f7f2221190608a76e7d701e",
   "certSHA": "47a74708896b299d59899fd8afdff17ebe8742491e2bf6af7bb78b69bdeb08b6",
   "minSdk": 24,
   "targetSdk": 36,
   "minimumAutoUpdateClientBuild": 50,
-  "manualSetupForOlderClientsUrl": "https://github.com/Sponsor-Sorter/Demo/releases/download/frontlines-public112/frontlines-1.0.0.112-android.apk",
-  "notes": "V1.0.0.112: Consecutive rolls between the same territories combine their losses in the battle feed. Turn-start reinforcements appear in the feed, and the Skirmish battlefield preview opens map choices. Full battle history and existing graphics quality are preserved."
+  "manualSetupForOlderClientsUrl": "https://github.com/Sponsor-Sorter/Demo/releases/download/frontlines-public114/frontlines-1.0.0.114-android.apk",
+  "notes": "V1.0.0.114: Report an issue with an optional reviewed in-game screenshot, delivered privately to Fairplay Gaming support. Includes the approved corrected-dice menu artwork. Graphics quality, fullscreen controls, accounts and saves are preserved."
 }

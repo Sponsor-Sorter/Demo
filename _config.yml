@@ -1,0 +1,33 @@
+{
+  "exclude": [
+    "frontlines/builds/73",
+    "frontlines/builds/74",
+    "frontlines/builds/75",
+    "frontlines/builds/77",
+    "frontlines/builds/79",
+    "frontlines/builds/84",
+    "frontlines/builds/85",
+    "frontlines/builds/86",
+    "frontlines/builds/87",
+    "frontlines/builds/88",
+    "frontlines/builds/89",
+    "frontlines/builds/90",
+    "frontlines/builds/91",
+    "frontlines/builds/92",
+    "frontlines/builds/93",
+    "frontlines/builds/94",
+    "frontlines/builds/95",
+    "frontlines/builds/96",
+    "frontlines/builds/99",
+    "frontlines/builds/100",
+    "frontlines/builds/102",
+    "frontlines/builds/104",
+    "frontlines/builds/105",
+    "frontlines/builds/106",
+    "frontlines/builds/107",
+    "frontlines/builds/109",
+    "frontlines/builds/111",
+    "meadow-and-market/meadow-and-market-debug.apk",
+    "meadow-and-market/meadow-and-market-test.apk"
+  ]
+}
