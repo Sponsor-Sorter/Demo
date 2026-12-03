@@ -1,13 +1,13 @@
 {
-  "build": 112,
-  "version": "1.0.0.112",
-  "url": "https://sponsorsorter.com/frontlines/builds/112/",
-  "notes": "V1.0.0.112: Consecutive rolls between the same territories combine their losses in the battle feed. Turn-start reinforcements appear in the feed, and the Skirmish battlefield preview opens map choices. Full battle history and existing graphics quality are preserved.",
+  "build": 114,
+  "version": "1.0.0.114",
+  "url": "https://sponsorsorter.com/frontlines/builds/114/",
+  "notes": "V1.0.0.114: Report an issue with an optional reviewed in-game screenshot, delivered privately to Fairplay Gaming support. Includes the approved corrected-dice menu artwork. Graphics quality, fullscreen controls, accounts and saves are preserved.",
   "networkBuild": 105,
-  "androidBuild": 112,
-  "windowsBuild": 113,
+  "androidBuild": 114,
+  "windowsBuild": 114,
   "downloadsUrl": "https://sponsorsorter.com/frontlines/downloads/",
   "mapsManifestUrl": "https://sponsorsorter.com/frontlines/maps/visual110/manifest-final.json",
   "mapsVisualRevision": 110,
-  "windowsNotes": "Windows V1.0.0.113: native borderless fullscreen, HiDPI scaling, F11 / Alt+Enter and responsive portrait layouts. Existing graphics, accounts and saves are preserved."
+  "windowsNotes": "V1.0.0.114: Report an issue with an optional reviewed in-game screenshot, delivered privately to Fairplay Gaming support. Includes the approved corrected-dice menu artwork. Graphics quality, fullscreen controls, accounts and saves are preserved."
 }
