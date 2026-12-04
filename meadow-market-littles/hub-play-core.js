@@ -50,7 +50,7 @@
   }else return false;
   s.revision++;return true;
  }
- function launch(s,item,role,body,target,velocity){const h=hand(body),dx=target.x-body.x,dy=clamp(target.y+110-body.y,-240,240),length=Math.max(1,Math.hypot(dx,dy));item.mode='windup';item.owner=role;item.releaseIn=.2;item.throwX=velocity?clamp(velocity.x,-1350,1350):dx/length*850;item.throwY=velocity?clamp(velocity.y*.3,-320,320):dy/length*350;if(Math.abs(item.throwX)<180)item.throwX=Math.sign(dx||h.sign)*650;item.throwZ=clamp(400+Math.abs(dx)*.22,420,690);s.poses[role]={kind:'throw',age:0,sign:Math.sign(item.throwX)};}
+ function launch(s,item,role,body,target,velocity){const h=hand(body),dx=target.x-body.x,dy=clamp(target.y+110-body.y,-240,240);item.mode='windup';item.owner=role;item.releaseIn=.2;item.throwZ=clamp(400+Math.abs(dx)*.22,420,690);const flight=2*item.throwZ/GRAVITY;item.throwX=velocity?clamp(velocity.x,-1350,1350):clamp((target.x-h.x)/flight,-1350,1350);item.throwY=velocity?clamp(velocity.y*.3,-320,320):dy/flight;if(Math.abs(item.throwX)<180)item.throwX=Math.sign(dx||h.sign)*650;s.poses[role]={kind:'throw',age:0,sign:Math.sign(item.throwX)};}
  function step(s,elapsed,bodies){let remaining=clamp(elapsed,0,.12);while(remaining>1e-8){const dt=Math.min(remaining,1/120);remaining-=dt;s.t+=dt;for(const role of roles)if(s.poses[role]){s.poses[role].age+=dt;if(s.poses[role].age>.65)delete s.poses[role];}
    for(const b of s.bubbles){b.age+=dt;b.x+=b.drift*dt;b.y-=65*dt;}s.bubbles=s.bubbles.filter(b=>b.age<6.5&&b.y>180);
    for(const item of s.items){item.cooldown=Math.max(0,item.cooldown-dt);
