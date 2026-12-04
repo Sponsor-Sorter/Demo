@@ -28,5 +28,8 @@
  function step(actor,dt,room){let remaining=Math.min(.05,Math.max(0,dt))*430,moving=false;while(actor.route.length&&remaining>0){const target=actor.route[0],dx=target.x-actor.x,dy=target.y-actor.y,d=Math.hypot(dx,dy);if(d<1){actor.route.shift();continue;}actor.facing=direction(dx,dy,actor.facing);const n=Math.min(remaining,d),next={x:actor.x+dx/d*n,y:actor.y+dy/d*n};if(!walkable(next,room)){actor.route=[];break;}actor.x=next.x;actor.y=next.y;remaining-=n;moving=true;if(n===d)actor.route.shift();}actor.moving=moving;return actor;}
  function camera(x,width,height){const scale=height/H,visible=width/scale;return {scale,x:clamp(x-visible/2,0,Math.max(0,W-visible)),visible};}
  function peerMessage(value,last=-1){if(!value||value.v!==1||!avatars.includes(value.avatar)||!['lounge','farm'].includes(value.room)||!Number.isSafeInteger(value.seq)||value.seq<=last||value.seq>1e9||!Number.isFinite(value.x)||!Number.isFinite(value.y)||!walkable(value,value.room)||!Number.isInteger(value.facing)||value.facing<0||value.facing>7||typeof value.moving!=='boolean')return null;return {v:1,avatar:value.avatar,room:value.room,seq:value.seq,x:value.x,y:value.y,facing:value.facing,moving:value.moving};}
- return {W,H,avatars,spots,roomSpots,walkable,nearest,path,direction,step,camera,peerMessage,gameList};
+ // An open link keeps a friend's last place while they play an activity. A delayed
+ // packet must never leave their walking cycle running indefinitely.
+ function peerPose(peer,seen,now,room,connected){if(!connected||!peer||peer.room!==room)return null;return {...peer,moving:peer.moving&&Number.isFinite(seen)&&Number.isFinite(now)&&now-seen>=0&&now-seen<500};}
+ return {W,H,avatars,spots,roomSpots,walkable,nearest,path,direction,step,camera,peerMessage,peerPose,gameList};
 });
