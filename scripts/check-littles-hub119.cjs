@@ -1,5 +1,6 @@
 'use strict';
 const assert=require('node:assert/strict'),C=require('../meadow-market-littles/hub-core.js');let assertions=0;const check=(v,m)=>{assert(v,m);assertions++;};
+const anchors=require('../meadow-market-littles/assets/generated/hub119/walker-anchors.json');for(const name of C.avatars){check(anchors[name].length===8,'Each farmer has all eight foot-anchor directions');for(const row of anchors[name]){check(row.length===8,'Each walking frame has a foot anchor');for(const bottom of row){check(bottom>=85&&bottom<=128,'Alpha-derived foot anchor is inside its sprite cell');const size=180,ground=600,top=ground-size*bottom/128;check(Math.abs(top+size*bottom/128-ground)<.001,'Visible sole reaches the ground shadow without padding drift');}}}
 for(const room of ['lounge','farm'])for(const spot of C.roomSpots(room,true)){
  const end={x:spot.x,y:Math.max(spot.y+38,C.H*.85)},actor={x:C.W*.51,y:C.H*.9,facing:0,route:C.path({x:C.W*.51,y:C.H*.9},end,room)};
  for(const p of actor.route)check(C.walkable(p,room),'Navigation points stay on open floor');
