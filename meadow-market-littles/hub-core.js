@@ -36,7 +36,7 @@
  // New hub routes start at the actual foot position. A quantized first grid node
  // must not send a child backwards before approaching the selected object.
  function clearSegment(a,b,room){const distance=Math.hypot(b.x-a.x,b.y-a.y),n=Math.max(1,Math.ceil(distance/8));for(let i=0;i<=n;i++)if(!walkable({x:a.x+(b.x-a.x)*i/n,y:a.y+(b.y-a.y)*i/n},room))return false;return true;}
- function approach(spot,room){return nearest({x:spot.x,y:spot.approachY??spot.y+24},room);}
+ function approach(spot,room){return nearest({x:spot.approachX??spot.x,y:spot.approachY??spot.y+24},room);}
  function route(start,end,room){const finish=nearest(end,room);if(clearSegment(start,finish,room))return Math.hypot(start.x-finish.x,start.y-finish.y)<1?[]:[finish];const grid=path(start,finish,room),result=[];let from=start,index=0;while(index<grid.length){let best=-1;for(let i=index;i<grid.length;i++)if(clearSegment(from,grid[i],room))best=i;if(best<0)return [];from=grid[best];result.push(from);index=best+1;}return result;}
  function advance(actor,dt,room){const x=actor.x,y=actor.y;step(actor,dt,room);const distance=Math.hypot(actor.x-x,actor.y-y);actor.stride=((actor.stride||0)+distance/260)%1;return distance;}
  const propRooms={train:'lounge',ball:'lounge',bells:'lounge',windmill:'farm',flowers:'farm',hens:'farm'};
