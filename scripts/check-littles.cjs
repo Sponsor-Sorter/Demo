@@ -49,6 +49,7 @@ require('./check-littles-harvest-input.cjs');
 require('./check-littles-access.cjs');
 require('./check-littles-weekly.cjs');
 require('./check-littles-commerce.cjs');
+require('./check-littles-vip118.cjs');
 require('./check-littles-update.cjs').check().catch(error=>{console.error(error);process.exitCode=1});
 require('./check-littles-worker.cjs').check().catch(error=>{console.error(error);process.exitCode=1});
 require('./check-littles-learning.cjs');

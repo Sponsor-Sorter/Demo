@@ -33,7 +33,15 @@
   }catch{return false;}
  }
  async function request(action,extra={}){const id=window.meadowLittlesCloud?.getStatus().userId,stamp=authEpoch;if(!id)throw Error('Connect your grown-up account first.');const run=requestChain.catch(()=>{}).then(async()=>{if(stamp!==authEpoch)throw Error('The account changed.');const seq=++requestSeq,answer=await window.meadowLittlesCloud.commerce(action,extra);if(stamp!==authEpoch||id!==window.meadowLittlesCloud.getStatus().userId||answer?.user_id!==id||answer.contract!==config.contract)throw Error('The account changed. Open grown-up settings again.');responseSeq.set(answer,seq);return answer;});requestChain=run;return run;}
- function updateAccess(){access.configure({enabled:status?status.checkout_enabled===true:lastPublicLimits,plus});parentRender?.();syncBanner();}
+ function updateAccess(){access.configure({enabled:status?status.checkout_enabled===true:lastPublicLimits,plus});parentRender?.();syncBanner();if(typeof window.dispatchEvent==='function'&&typeof Event==='function')window.dispatchEvent(new Event('meadow-commerce-change'));}
+ async function getOffer(){
+  const stamp=authEpoch;
+  if(!store){const amount=config.referenceMonthlyPrice;return {plus,native,reference:true,price:Number.isFinite(amount)&&amount>0?new Intl.NumberFormat('en-AU',{style:'currency',currency:config.currency,currencyDisplay:'narrowSymbol'}).format(amount).replace(/^\$/,'A$'):null};}
+  try{const product=await store.products();if(stamp!==authEpoch)return null;
+   if(product?.id===config.product&&product.basePlan===config.basePlan&&product.period==='P1M'&&typeof product.price==='string'&&product.price.trim())return {plus,native,reference:false,price:product.price.trim()};
+  }catch{}
+  return stamp===authEpoch?{plus,native,reference:false,price:null}:null;
+ }
  async function accept(answer){const user=window.meadowLittlesCloud?.getStatus().userId,stamp=authEpoch,seq=responseSeq.get(answer)||0;if(answer?.user_id!==user||seq<appliedSeq)return;const verified=!!answer.proof&&await validProof(answer.proof,user);if(stamp!==authEpoch||user!==window.meadowLittlesCloud?.getStatus().userId||seq<appliedSeq)return;appliedSeq=seq;status=answer;plus=verified;if(answer.checkout_test_only===false&&typeof answer.checkout_enabled==='boolean'){lastPublicLimits=answer.checkout_enabled;try{localStorage.setItem(roundPolicyKey,lastPublicLimits?'enabled':'disabled');}catch{}}try{if(plus)localStorage.setItem(proofKey,answer.proof);else localStorage.removeItem(proofKey);}catch{}updateAccess();}
  async function refresh(){const id=window.meadowLittlesCloud?.getStatus().userId,stamp=authEpoch;if(!id){plus=false;status=null;updateAccess();return;}
   const before=appliedSeq;let cached=false;try{const saved=localStorage.getItem(proofKey);cached=!!saved&&await validProof(saved,id);}catch{}if(stamp!==authEpoch||id!==window.meadowLittlesCloud?.getStatus().userId)return;if(before===appliedSeq){plus=cached;updateAccess();}
@@ -117,5 +125,5 @@
   document.addEventListener('visibilitychange',()=>{if(!document.hidden){refresh().then(recover);}syncBanner();});
   await refresh();await recover();setInterval(()=>refresh(),60000);syncBanner();
  }
- window.meadowLittlesCommerce={init,refresh,accountChanged,open:()=>gate(parents),grownUp:action=>gate(()=>{close();action();}),validProof,getStatus:()=>({plus,checkout:status?.checkout_enabled===true})};
+ window.meadowLittlesCommerce={init,refresh,accountChanged,open:()=>gate(parents),grownUp:action=>gate(()=>{close();action();}),validProof,getOffer,getStatus:()=>({plus,checkout:status?.checkout_enabled===true})};
 })();

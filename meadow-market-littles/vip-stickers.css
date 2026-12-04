@@ -1,0 +1,27 @@
+/* Cut-out farm stickers flank the farmers; compact phones keep readable full-size text. */
+.vip-sticker[hidden]{display:none!important}
+.welcome-centre{display:contents}
+.welcome.welcome-vip{max-width:1280px;display:grid;grid-template-columns:clamp(150px,16vw,190px) minmax(0,1fr) clamp(150px,16vw,190px);gap:clamp(12px,2vw,28px);padding:16px 8px}
+.welcome-vip .welcome-centre{display:flex;align-items:center;justify-content:center;gap:clamp(8px,1.6vw,24px);min-width:0}
+#littles-home .welcome-vip .family{display:flex;width:auto;flex:0 0 auto;height:148px}
+#littles-home .welcome-vip .family img{flex:none;width:clamp(60px,7vw,95px);height:140px;margin-inline:-5px}
+#littles-home .welcome-vip .family img:first-child{height:148px}
+.welcome-vip .welcome-copy{min-width:0}
+.welcome-vip h2{font-size:clamp(22px,2.4vw,30px);text-wrap:balance}
+.welcome-vip p{font-size:14px;line-height:1.4}
+.vip-sticker{position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-width:0;min-height:198px;padding:12px 10px 14px;border:4px solid #fffdf0;border-radius:34px 28px 38px 26px;background:linear-gradient(145deg,#fffced,#f8e2a2);color:#47371e;text-align:center;box-shadow:0 0 0 1px #bb8c3e,0 5px 0 #b68b4740,0 10px 20px #674a2a20;transform:rotate(-3deg);font:inherit;line-height:1.25;touch-action:manipulation;transition:transform .18s,box-shadow .18s}
+.vip-sticker--play{transform:rotate(3deg);border-radius:28px 36px 26px 38px;background:linear-gradient(145deg,#fffdf1,#e1edc0);box-shadow:0 0 0 1px #78934a,0 5px 0 #657a3540,0 10px 20px #674a2a20}
+.vip-sticker img{display:block;flex:none;width:74px;height:74px;object-fit:contain;filter:drop-shadow(0 3px 2px #67472130)}
+.vip-sticker strong{font-size:18px;font-weight:850;letter-spacing:-.02em}
+.vip-sticker__eyebrow{font-size:10px;font-weight:750;letter-spacing:.08em;text-transform:uppercase;color:#66512e}
+.vip-sticker__price{font-size:clamp(14px,1.6vw,18px);font-weight:850;overflow-wrap:anywhere}
+.vip-sticker__terms{font-size:11px;line-height:1.35;max-width:155px}
+.vip-sticker__ribbon{display:block;margin-top:3px;padding:5px 10px;border-radius:10px 5px;background:#355b35;color:#fff8dc;font-size:12px;font-weight:750}
+.vip-sticker--play .vip-sticker__ribbon{background:#875022}
+.vip-sticker:focus-visible{outline:3px solid #2c644e;outline-offset:5px}
+@media(hover:hover){.vip-sticker:hover{transform:rotate(0) translateY(-2px);box-shadow:0 0 0 2px #bb8c3e,0 7px 0 #b68b4730,0 12px 22px #674a2a25}}
+@media(max-width:920px) and (min-width:641px){.welcome-vip .welcome-centre{flex-direction:column;gap:0;text-align:center}#littles-home .welcome-vip .family{height:96px}#littles-home .welcome-vip .family img,#littles-home .welcome-vip .family img:first-child{height:96px;width:66px}.welcome-vip h2{font-size:23px;margin-bottom:5px}.welcome-vip p{font-size:12px;margin-bottom:7px}.welcome-vip .primary-button{min-height:44px;padding:9px 15px}.vip-sticker{min-height:190px}}
+@media(max-width:640px){.welcome.welcome-vip{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 14px;padding:10px 5px 14px;margin-block:6px}.welcome-vip .welcome-centre{grid-column:1/-1;grid-row:1;gap:10px}#littles-home .welcome-vip .family{height:124px}#littles-home .welcome-vip .family img{height:112px;width:59px;margin-inline:-6px}#littles-home .welcome-vip .family img:first-child{height:124px}.welcome-vip h2{font-size:22px}.welcome-vip p{font-size:12px}.welcome-vip .primary-button{min-height:44px}.vip-sticker{min-height:151px;gap:4px;padding:9px 7px 11px;border-width:3px;border-radius:26px 22px 28px 23px;transform:rotate(-2deg)}.vip-sticker--play{transform:rotate(2deg)}.vip-sticker img{width:46px;height:46px}.vip-sticker strong{font-size:16px}.vip-sticker__price{font-size:15px}.vip-sticker__terms{font-size:10px}.vip-sticker__eyebrow{font-size:9px}.vip-sticker__ribbon{font-size:11px;padding:4px 8px;margin-top:1px}}
+@media(max-width:355px){.welcome-vip .welcome-centre{gap:7px}#littles-home .welcome-vip .family{height:110px}#littles-home .welcome-vip .family img{width:48px;height:100px}#littles-home .welcome-vip .family img:first-child{height:110px}.welcome-vip h2{font-size:20px}.welcome-vip .primary-button{font-size:13px;padding:10px 12px}.vip-sticker strong{font-size:15px}.vip-sticker__price{font-size:14px}}
+@media(max-height:430px) and (min-width:641px){.welcome.welcome-vip{padding-block:8px}.vip-sticker{min-height:186px;gap:3px;padding:10px 8px}.vip-sticker img{width:52px;height:52px}.vip-sticker strong{font-size:16px}.vip-sticker__eyebrow{font-size:9px}.vip-sticker__price{font-size:14px}.vip-sticker__terms{font-size:10px}.vip-sticker__ribbon{font-size:11px;padding:4px 8px}}
+@media(prefers-reduced-motion:reduce){.vip-sticker{transition:none}}

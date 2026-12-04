@@ -11,6 +11,8 @@ http.createServer((req,res)=>{
  res.setHeader('X-Content-Type-Options','nosniff');
  try{
   const url=new URL(req.url,'http://127.0.0.1'),name=decodeURIComponent(url.pathname);
+  if(name==='/qa/vip118-home'){const tag='<script src="/qa/vip118-home-fixture.js"></script>',html=fs.readFileSync(path.join(root,'index.html'),'utf8').replace('<head>','<head><base href="/">').replace(/(<script src="commerce\.js\?v=\d+"><\/script>)/,tag+'$1').replace(/(<script src="vip-stickers\.js\?v=\d+"><\/script>)/,tag+'$1');res.setHeader('Content-Type','text/html; charset=utf-8');res.writeHead(200).end(html);return;}
+  if(name==='/qa/vip118-home-fixture.js'){res.setHeader('Content-Type','text/javascript; charset=utf-8');res.writeHead(200).end(fs.readFileSync(path.join(__dirname,'vip118-home-fixture.js'),'utf8'));return;}
   if(name==='/qa/reviews117-home'){const html=fs.readFileSync(path.join(root,'index.html'),'utf8').replace('<head>','<head><base href="/">').replace(/(<script src="app\.js\?v=\d+"><\/script>)/,'<script src="/qa/reviews117-home-fixture.js"></script>$1');res.setHeader('Content-Type','text/html; charset=utf-8');res.writeHead(200).end(html);return;}
   if(name==='/qa/reviews117-home-fixture.js'){res.setHeader('Content-Type','text/javascript; charset=utf-8');res.writeHead(200).end(fs.readFileSync(path.join(__dirname,'reviews117-home-fixture.js'),'utf8'));return;}
   if(name==='/qa/reviews117'){const styles=fs.readFileSync(path.join(root,'index.html'),'utf8').match(/<link\b(?=[^>]*\brel="stylesheet")[^>]*>/g)||[];res.setHeader('Content-Type','text/html; charset=utf-8');res.writeHead(200).end(fs.readFileSync(path.join(__dirname,'reviews117-qa.html'),'utf8').replace('<!-- LITTLES_QA_STYLES -->',styles.join('')));return;}
