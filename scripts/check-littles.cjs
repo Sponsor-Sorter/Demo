@@ -98,3 +98,5 @@ require('./check-littles-farm112-audio.cjs');
 
 require("./check-littles-learning-day.cjs");
 require("./check-littles-learning-day-audio.cjs");
+
+require('./check-littles-hub119.cjs');
