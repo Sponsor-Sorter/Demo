@@ -22,4 +22,6 @@ guest.disconnect();a.equal(guest.api.role(),'host');a.equal(guest.api.items('lou
 const oldPeer=endpoint('guest');oldPeer.connect();a.equal(oldPeer.api.role(),'host');a(oldPeer.api.take('ball'));a.equal(oldPeer.api.items('lounge')[0].mode,'held');
 // Ordinary pointer cancel follows undo, not release/throw, on the shipping handlers.
 const solo=endpoint('host'),button=solo.button('ball');const event={pointerId:1,button:0,clientX:1470,clientY:1042,preventDefault(){},stopPropagation(){}};button.onpointerdown(event);button.onpointermove({...event,clientX:1700,clientY:800});button.onpointercancel({...event,clientX:1700,clientY:800});a.equal(solo.api.items('lounge')[0].mode,'free');a.equal(solo.api.items('lounge')[0].x,1470);
-console.log('Hub125 controller PASS: actual two-endpoint envelopes, ownership, solo-game ticking, stale/malformed packets, disconnect, old-peer fallback and pointer cancellation.');
+// A fixture at a scrolled room edge must never expose a clipped tiny target.
+solo.state.cam={x:800,scale:.325};solo.state.width=844;solo.state.height=390;solo.api.place();const tower=solo.elements.find(e=>e.dataset.playFixture==='tower');a.equal(tower.hidden,true);solo.state.cam.x=690;solo.api.place();a.equal(tower.hidden,false);a.equal(tower.style.left,'40px');a(parseFloat(tower.style.top)+parseFloat(tower.style.height)/2<=390);
+console.log('Hub125 controller PASS: actual two-endpoint envelopes, ownership, solo-game ticking, stale/malformed packets, disconnect, old-peer fallback, pointer cancellation and full-size edge targets.');
