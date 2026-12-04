@@ -26,13 +26,13 @@
   if(c.action==='apples'){if(body.room!=='farm'||s.delivered<3)return false;for(const i of s.items.filter(i=>i.kind==='apple')){const d=definitions.find(d=>d.id===i.id);Object.assign(i,{x:d.x,y:d.y,z:d.homeZ,owner:null,mode:'growing',vx:0,vy:0,vz:0});}s.delivered=0;s.revision++;return true;}
   if(!item||item.room!==body.room||item.mode==='basket'||item.owner&&item.owner!==role)return false;
   if(c.action==='grab'){
-   if(item.owner&&item.owner!==role||s.items.some(i=>i!==item&&i.owner===role))return false;item.wasHeld=item.mode==='held';item.origin={x:item.x,y:item.y,z:item.z,mode:item.mode,vx:item.vx,vy:item.vy,vz:item.vz};item.owner=role;item.mode='drag';item.vx=item.vy=item.vz=0;
+   if(['drag','windup'].includes(item.mode)||item.owner&&item.owner!==role||s.items.some(i=>i!==item&&i.owner===role))return false;item.wasHeld=item.mode==='held';item.origin={x:item.x,y:item.y,z:item.z,mode:item.mode,vx:item.vx,vy:item.vy,vz:item.vz};item.owner=role;item.mode='drag';item.vx=item.vy=item.vz=0;
   }else if(c.action==='move'){
    if(item.owner!==role||item.mode!=='drag')return false;
    item.x=clamp(c.point.x,90,W-90);item.y=item.kind==='block'&&item.room==='lounge'&&Math.abs(item.x-530)<190&&c.point.y>650?1100:clamp(c.point.y+95,MIN_Y,MAX_Y);item.z=clamp(item.y-c.point.y,item.r,560);
    if(item.kind==='wand'&&s.t-(item.bubbleAt||-1)>.1&&s.bubbles.length<18){item.bubbleAt=s.t;s.bubbles.push({id:'bubble'+s.nextBubble++,room:body.room,x:item.x+20,y:item.y-item.z-50,r:35+(s.nextBubble%3)*10,age:0,drift:(s.nextBubble%2?1:-1)*24});}
   }else if(c.action==='take'){
-   if(s.items.some(i=>i!==item&&i.owner===role)||Math.hypot(item.x-body.x,item.y-body.y)>220)return false;
+   if(item.mode==='held'&&item.owner===role)return true;if(!['free','growing'].includes(item.mode)||s.items.some(i=>i!==item&&i.owner===role)||Math.hypot(item.x-body.x,item.y-body.y)>220)return false;
    item.owner=role;item.mode='held';s.poses[role]={kind:'reach',age:0,sign:item.x<body.x?-1:1};
   }else if(c.action==='release'){
    if(item.owner!==role||item.mode!=='drag')return false;
