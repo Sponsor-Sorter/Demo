@@ -1,5 +1,5 @@
 (() => {'use strict';
-const $=s=>document.querySelector(s),key='meadow-littles-save-v1',build=120,saveRules=window.meadowLittlesSaveState;let stateLoad=saveRules.load(localStorage,key),state=stateLoad.state,stateWritable=stateLoad.writable,category='all',installPrompt,toastTimer;
+const $=s=>document.querySelector(s),key='meadow-littles-save-v1',build=122,saveRules=window.meadowLittlesSaveState;let stateLoad=saveRules.load(localStorage,key),state=stateLoad.state,stateWritable=stateLoad.writable,category='all',installPrompt,toastTimer;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function notify(text){$('#toast').textContent=text;$('#toast').classList.add('visible');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('#toast').classList.remove('visible'),3200)}
 function save(){if(!saveRules.write(localStorage,key,state,stateWritable)){if(!stateWritable)$('#save-state').textContent=stateLoad.message;else $('#save-state').textContent='Device storage is full';$('#star-total').textContent='✦ '+state.stars;return false}$('#save-state').textContent='Saved on this device';window.meadowLittlesCloud?.queueSave?.(state);$('#star-total').textContent='✦ '+state.stars;return true}
@@ -51,7 +51,8 @@ window.meadowLittlesReviews?.init({completedRounds:()=>Object.values(state.minig
 window.meadowLittlesCommerce.init({install:installLittles,playGame:id=>games.find(g=>g.id===id)?.open(),gameName:id=>games.find(g=>g.id===id)?.name});
 window.meadowLittlesHub?.attach({games,christmas:()=>window.meadowChristmasPlay.available()});
 if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});
-async function updates(){if(document.querySelector('dialog[open]'))return;try{const r=await fetch('./release.json?t='+Date.now(),{cache:'no-store'}),data=await r.json();if(data.build>build)$('#littles-update').showModal()}catch{}}
+function updateBreak(){const open=[...document.querySelectorAll('dialog[open]')];return !open.length||(open.length===1&&open[0].id==='littles-hub'&&window.meadowLittlesHub?.canOfferUpdate?.()===true);}
+async function updates(){if(!updateBreak())return;try{const r=await fetch('./release.json?t='+Date.now(),{cache:'no-store'}),data=await r.json();if(data.build>build&&updateBreak())$('#littles-update').showModal()}catch{}}
 // Keep failed or cancelled worker installs from leaving a permanent update offer.
 const updateDialog=$('#littles-update'),updateButton=$('#update-now'),updateMessage=updateDialog.querySelector('p'),updateDefaultMessage=updateMessage.textContent;
 let updateAttempt=null;
