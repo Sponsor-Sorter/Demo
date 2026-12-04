@@ -1,3 +1,17 @@
+# Current backlog — 4 December 2026
+
+Accepted public release is web275, Google Play1.7.7/code17, gateway85 and arcade2. The entries below are historical preparation notes; their old pending/public labels are superseded by `MeadowMarket/CURRENT_RELEASE_SOURCE.md` and acceptance275. Review preferences, adult games, crop ground anchors, normal updater acceptance and the December event have shipped.
+
+Candidate276 addresses two client-only findings: static hidden-object scenes unnecessarily repaint their full HD canvas every frame, and rotating an action game while paused leaves its verified world aspect stale on resume. The fixed-step simulation, replay, artwork, targets, difficulty, rewards and saved farms remain unchanged. Focused failure-before/pass-after checks, responsive normal-pointer fixtures, full CI and hosted/update acceptance are release gates; this entry alone does not claim276 live.
+
+Remaining acceptance and operations:
+
+1. Complete strict sustained named family/hired-worker work → well → full drink → productive resume and map-switch evidence when the Samsung is released. Productive native work, well breaks and map travel already passed; do not relabel those completed checks as wholly untested.
+2. Finish full physical winning rounds/manual hidden-scene pan, pinch and list scrolling, plus subjective Christmas/arcade audio listening. Deterministic winning-round/replay, responsive input, online native loss/score settlements and December gifts/bundles already passed. No extra paid audio is needed without an actual missing/mismatched main guide.
+3. Observe naturally eligible closed-week leaderboard delivery; do not inject scores, backdate or manually award prizes.
+4. Review Android edge-to-edge/cutout and shrinking/toolchain advisories in a separate native candidate. Public code17 remains1.7.7; the direct APK is a separate1.6.1/code9 channel.
+5. Shared hosting is reduced to1,476,775,733bytes but remains above GitHub Pages' published1GB limit. A shared hosting-capacity/binary-hosting decision remains; preserve all HD runtime assets and current download URLs. Admin owns provider financial reporting and review moderation; don't duplicate those services here.
+
 # Candidate275 · durable offline review preferences
 
 Reproduced and fixed274's last20-intent truncation losing an earlier permanent preference. The focused regression failed before the fix and all20 review tests pass afterwards; original retry UUIDs survive27 unsynced choices. No visual/audio or farming arithmetic changes. Await exact-head full CI and shared hosting recovery before merge/activation. Public273 remains the last verified baseline;274's first Pages deploy timed out and one deploy-only retry is bounded separately.
