@@ -103,3 +103,5 @@ require('./check-littles-hub119.cjs');
 require('./check-littles-hub-update121.cjs');
 require('./check-littles-walkers122.cjs');
 require('./check-littles-hub123.cjs');
+require('./check-littles-hub125.cjs');
+require('./check-littles-hub125-link.cjs');
