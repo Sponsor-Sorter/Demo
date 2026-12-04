@@ -51,7 +51,8 @@ window.meadowLittlesReviews?.init({completedRounds:()=>Object.values(state.minig
 window.meadowLittlesCommerce.init({install:installLittles,playGame:id=>games.find(g=>g.id===id)?.open(),gameName:id=>games.find(g=>g.id===id)?.name});
 window.meadowLittlesHub?.attach({games,christmas:()=>window.meadowChristmasPlay.available()});
 if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});
-async function updates(){if(document.querySelector('dialog[open]'))return;try{const r=await fetch('./release.json?t='+Date.now(),{cache:'no-store'}),data=await r.json();if(data.build>build)$('#littles-update').showModal()}catch{}}
+function updateBreak(){const open=[...document.querySelectorAll('dialog[open]')];return !open.length||(open.length===1&&open[0].id==='littles-hub'&&window.meadowLittlesHub?.canOfferUpdate?.()===true);}
+async function updates(){if(!updateBreak())return;try{const r=await fetch('./release.json?t='+Date.now(),{cache:'no-store'}),data=await r.json();if(data.build>build&&updateBreak())$('#littles-update').showModal()}catch{}}
 // Keep failed or cancelled worker installs from leaving a permanent update offer.
 const updateDialog=$('#littles-update'),updateButton=$('#update-now'),updateMessage=updateDialog.querySelector('p'),updateDefaultMessage=updateMessage.textContent;
 let updateAttempt=null;
