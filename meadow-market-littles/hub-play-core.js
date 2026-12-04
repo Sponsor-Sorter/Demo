@@ -13,7 +13,7 @@
  const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),finite=(v,a,b)=>Number.isFinite(v)&&v>=a&&v<=b;
  const point=p=>p&&finite(p.x,0,W)&&finite(p.y,400,1250);
  function create(){return {v:1,revision:0,t:0,last:{host:-1,guest:-1},water:.18,delivered:0,pops:0,nextBubble:1,bubbles:[],poses:{},items:definitions.map(d=>({...d,z:d.homeZ||d.r,vx:0,vy:0,vz:0,owner:null,mode:d.kind==='apple'?'growing':'free',cooldown:0}))};}
- function hand(body){const sign=[0,1,2,3,4].includes(body.facing)?-1:1;return {x:body.x+sign*64,y:body.y,z:128,sign};}
+ function hand(body){const sign=[0,1,2,3,4].includes(body.facing)?-1:1;return {x:body.x+sign*64,y:body.y,z:105,sign};}
  function bodyValid(b){return b&&['lounge','farm'].includes(b.room)&&finite(b.x,70,W-70)&&finite(b.y,864,1152)&&Number.isInteger(b.facing)&&b.facing>=0&&b.facing<8;}
  function commandValid(c){return c&&c.v===1&&Number.isSafeInteger(c.seq)&&c.seq>=0&&c.seq<1e9&&['grab','move','release','take','throw','drop','cancel','pop','tumble','apples'].includes(c.action)&&typeof c.id==='string'&&c.id.length<24&&(c.action!=='move'&&c.action!=='release'||point(c.point))&&(c.velocity==null||finite(c.velocity.x,-1600,1600)&&finite(c.velocity.y,-1200,1200));}
  function held(s,role){return s.items.find(i=>i.owner===role&&['held','windup'].includes(i.mode));}
@@ -22,14 +22,14 @@
   if(!roles.includes(role)||!commandValid(c)||c.seq<=s.last[role]||!bodyValid(bodies[role]))return false;
   s.last[role]=c.seq;const body=bodies[role],item=s.items.find(i=>i.id===c.id);
   if(c.action==='pop'){const n=s.bubbles.findIndex(b=>b.id===c.id&&b.room===body.room);if(n<0)return false;s.bubbles.splice(n,1);s.pops++;s.revision++;return true;}
-  if(c.action==='tumble'){if(body.room!=='lounge')return false;for(const [n,b] of s.items.filter(i=>i.kind==='block'&&!i.owner).entries()){b.mode='free';b.vx=(n-2)*160;b.vz=260+n*25;b.z=Math.max(b.z,b.r+10);b.cooldown=.5;}s.revision++;return true;}
+  if(c.action==='tumble'){if(body.room!=='lounge'||Math.hypot(body.x-530,body.y-1100)>260)return false;const stack=s.items.filter(i=>i.kind==='block'&&!i.owner&&Math.abs(i.x-530)<90&&Math.abs(i.y-1100)<60);if(!stack.length)return false;s.poses[role]={kind:'reach',age:0,sign:body.x<530?1:-1};for(const [n,b] of stack.entries()){b.mode='free';b.vx=(n-2)*160;b.vz=260+n*25;b.z=Math.max(b.z,b.r+10);b.cooldown=.5;}s.revision++;return true;}
   if(c.action==='apples'){if(body.room!=='farm'||s.delivered<3)return false;for(const i of s.items.filter(i=>i.kind==='apple')){const d=definitions.find(d=>d.id===i.id);Object.assign(i,{x:d.x,y:d.y,z:d.homeZ,owner:null,mode:'growing',vx:0,vy:0,vz:0});}s.delivered=0;s.revision++;return true;}
   if(!item||item.room!==body.room||item.mode==='basket'||item.owner&&item.owner!==role)return false;
   if(c.action==='grab'){
    if(item.owner&&item.owner!==role||s.items.some(i=>i!==item&&i.owner===role))return false;item.wasHeld=item.mode==='held';item.origin={x:item.x,y:item.y,z:item.z,mode:item.mode,vx:item.vx,vy:item.vy,vz:item.vz};item.owner=role;item.mode='drag';item.vx=item.vy=item.vz=0;
   }else if(c.action==='move'){
    if(item.owner!==role||item.mode!=='drag')return false;
-   item.x=clamp(c.point.x,90,W-90);item.y=clamp(c.point.y+95,MIN_Y,MAX_Y);item.z=clamp(item.y-c.point.y,item.r,560);
+   item.x=clamp(c.point.x,90,W-90);item.y=item.kind==='block'&&Math.abs(item.x-530)<190&&c.point.y>650?1100:clamp(c.point.y+95,MIN_Y,MAX_Y);item.z=clamp(item.y-c.point.y,item.r,560);
    if(item.kind==='wand'&&s.t-(item.bubbleAt||-1)>.1&&s.bubbles.length<18){item.bubbleAt=s.t;s.bubbles.push({id:'bubble'+s.nextBubble++,room:body.room,x:item.x+20,y:item.y-item.z-50,r:35+(s.nextBubble%3)*10,age:0,drift:(s.nextBubble%2?1:-1)*24});}
   }else if(c.action==='take'){
    if(s.items.some(i=>i!==item&&i.owner===role)||Math.hypot(item.x-body.x,item.y-body.y)>220)return false;
@@ -39,7 +39,7 @@
    const h=hand(body),near=Math.hypot(c.point.x-h.x,c.point.y-(h.y-h.z))<200;
    if(near&&!held(s,role)){item.mode='held';item.owner=role;s.poses[role]={kind:'reach',age:0,sign:h.sign};}
    else if(item.wasHeld&&item.kind==='ball')launch(s,item,role,body,c.point,c.velocity);
-   else{letGo(item);item.vx=clamp(c.velocity?.x||0,-900,900);item.vy=clamp(c.velocity?.y||0,-350,350);if(item.kind==='block'&&Math.abs(item.x-530)<190&&item.y>1020){item.x=530;item.y=1100;item.z=38+s.items.filter(b=>b!==item&&b.kind==='block'&&Math.abs(b.x-530)<48&&Math.abs(b.y-1100)<40).reduce((height,b)=>Math.max(height,b.z+b.r),0);item.vx=item.vy=0;}}
+   else{letGo(item);item.vx=item.kind==='ball'?clamp(c.velocity?.x||0,-900,900):0;item.vy=item.kind==='ball'?clamp(c.velocity?.y||0,-350,350):0;if(item.kind==='block'&&Math.abs(item.x-530)<190&&item.y>1020){item.x=530;item.y=1100;item.z=38+s.items.filter(b=>b!==item&&b.kind==='block'&&!b.owner&&b.mode==='free'&&Math.abs(b.x-530)<48&&Math.abs(b.y-1100)<40).reduce((height,b)=>Math.max(height,b.z+b.r),0);item.vx=item.vy=0;}}
    delete item.origin;delete item.wasHeld;
   }else if(c.action==='throw'){
    if(item.owner!==role||item.mode!=='held'||item.kind!=='ball')return false;const other=bodies[role==='host'?'guest':'host'];const target=bodyValid(other)&&other.room===body.room&&Math.hypot(other.x-body.x,other.y-body.y)>220?{x:other.x,y:other.y-80}:{x:clamp(body.x+hand(body).sign*720,100,W-100),y:body.y-160};launch(s,item,role,body,target);
@@ -51,7 +51,7 @@
   s.revision++;return true;
  }
  function launch(s,item,role,body,target,velocity){const h=hand(body),dx=target.x-body.x,dy=clamp(target.y+110-body.y,-240,240),length=Math.max(1,Math.hypot(dx,dy));item.mode='windup';item.owner=role;item.releaseIn=.2;item.throwX=velocity?clamp(velocity.x,-1350,1350):dx/length*850;item.throwY=velocity?clamp(velocity.y*.3,-320,320):dy/length*350;if(Math.abs(item.throwX)<180)item.throwX=Math.sign(dx||h.sign)*650;item.throwZ=clamp(400+Math.abs(dx)*.22,420,690);s.poses[role]={kind:'throw',age:0,sign:Math.sign(item.throwX)};}
- function step(s,elapsed,bodies){let remaining=clamp(elapsed,0,.12);while(remaining>0){const dt=Math.min(remaining,1/120);remaining-=dt;s.t+=dt;for(const role of roles)if(s.poses[role]){s.poses[role].age+=dt;if(s.poses[role].age>.65)delete s.poses[role];}
+ function step(s,elapsed,bodies){let remaining=clamp(elapsed,0,.12);while(remaining>1e-8){const dt=Math.min(remaining,1/120);remaining-=dt;s.t+=dt;for(const role of roles)if(s.poses[role]){s.poses[role].age+=dt;if(s.poses[role].age>.65)delete s.poses[role];}
    for(const b of s.bubbles){b.age+=dt;b.x+=b.drift*dt;b.y-=65*dt;}s.bubbles=s.bubbles.filter(b=>b.age<6.5&&b.y>180);
    for(const item of s.items){item.cooldown=Math.max(0,item.cooldown-dt);
     if(item.owner&&['held','windup'].includes(item.mode)){const body=bodies[item.owner];if(!bodyValid(body)){letGo(item);continue;}const h=hand(body);item.room=body.room;item.x=h.x;item.y=h.y;item.z=h.z;if(item.mode==='windup'){item.releaseIn-=dt;item.x-=h.sign*Math.max(0,item.releaseIn)*120;item.z+=Math.max(0,item.releaseIn)*180;if(item.releaseIn<=0){item.lastThrower=item.owner;item.owner=null;item.mode='free';item.vx=item.throwX;item.vy=item.throwY;item.vz=item.throwZ;item.cooldown=.5;}}continue;}

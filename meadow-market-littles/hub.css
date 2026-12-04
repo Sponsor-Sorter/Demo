@@ -24,4 +24,8 @@
 #littles-hub .hub-play-item:active{background:radial-gradient(ellipse,#fff2ae22,transparent 70%)}
 #littles-hub .hub-play-item:focus-visible{outline:3px solid #ffe98d;outline-offset:2px}
 #littles-hub .hub-play-fixture{z-index:-1}
+#littles-hub.hub-hands-on .hub-bottom{top:88px;align-items:flex-start}
+#littles-hub.hub-hands-on .hub-tip{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:max-content;max-width:65%;margin:0;text-align:center}
+#littles-hub.hub-hands-on .hub-walk{bottom:auto;top:calc(50% - 27px)}
+@media(max-width:540px){#littles-hub.hub-hands-on .hub-bottom{display:block;top:86px}#littles-hub.hub-hands-on .hub-map,#littles-hub.hub-hands-on .hub-link{position:absolute;left:0;max-width:145px}#littles-hub.hub-hands-on .hub-link{top:57px}#littles-hub.hub-hands-on .hub-tip{max-width:80%}}
 @media(max-width:540px),(max-height:470px){#littles-hub .hub-station-icon{width:44px;height:40px}#littles-hub.hub-hands-on .hub-spot{min-width:64px;padding:5px 8px}}
