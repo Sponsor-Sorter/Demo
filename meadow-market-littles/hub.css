@@ -16,3 +16,16 @@
 #littles-hub .hub-prop span{position:absolute;left:50%;bottom:100%;transform:translateX(-50%);width:max-content;max-width:180px;text-shadow:0 2px 3px #342313;font-size:14px;opacity:0;pointer-events:none}
 #littles-hub .hub-prop:focus-visible{outline:3px solid #ffed92;outline-offset:2px}
 #littles-hub .hub-prop:focus-visible span{opacity:1}
+#littles-hub.hub-hands-on .hub-spot{display:flex;flex-direction:column;align-items:center;gap:3px;padding:7px 11px;min-width:78px}
+#littles-hub .hub-station-icon{width:64px;height:57px;object-fit:contain;filter:drop-shadow(0 2px 2px #69491e30);pointer-events:none}
+#littles-hub .hub-map img{width:30px;height:30px;object-fit:contain;vertical-align:middle;margin:-5px 6px -5px -3px}
+#littles-hub .hub-play-items{position:absolute;inset:0;z-index:3;pointer-events:none}
+#littles-hub .hub-play-item{position:absolute;transform:translate(-50%,-50%);pointer-events:auto;touch-action:none;border:0;border-radius:45%;padding:0;background:transparent;box-shadow:none;color:transparent;user-select:none;-webkit-user-select:none}
+#littles-hub .hub-play-item:active{background:radial-gradient(ellipse,#fff2ae22,transparent 70%)}
+#littles-hub .hub-play-item:focus-visible{outline:3px solid #ffe98d;outline-offset:2px}
+#littles-hub .hub-play-fixture{z-index:-1}
+#littles-hub.hub-hands-on .hub-bottom{top:88px;align-items:flex-start}
+#littles-hub.hub-hands-on .hub-tip{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:max-content;max-width:65%;margin:0;text-align:center}
+#littles-hub.hub-hands-on .hub-walk{bottom:auto;top:calc(50% - 27px)}
+@media(max-width:540px){#littles-hub.hub-hands-on .hub-bottom{display:block;top:86px}#littles-hub.hub-hands-on .hub-map,#littles-hub.hub-hands-on .hub-link{position:absolute;left:0;max-width:145px}#littles-hub.hub-hands-on .hub-link{top:57px}#littles-hub.hub-hands-on .hub-tip{max-width:80%}}
+@media(max-width:540px),(max-height:470px){#littles-hub .hub-station-icon{width:44px;height:40px}#littles-hub.hub-hands-on .hub-spot{min-width:64px;padding:5px 8px}}
