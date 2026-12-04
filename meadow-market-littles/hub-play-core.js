@@ -22,14 +22,14 @@
   if(!roles.includes(role)||!commandValid(c)||c.seq<=s.last[role]||!bodyValid(bodies[role]))return false;
   s.last[role]=c.seq;const body=bodies[role],item=s.items.find(i=>i.id===c.id);
   if(c.action==='pop'){const n=s.bubbles.findIndex(b=>b.id===c.id&&b.room===body.room);if(n<0)return false;s.bubbles.splice(n,1);s.pops++;s.revision++;return true;}
-  if(c.action==='tumble'){if(body.room!=='lounge'||Math.hypot(body.x-530,body.y-1100)>260)return false;const stack=s.items.filter(i=>i.kind==='block'&&!i.owner&&Math.abs(i.x-530)<90&&Math.abs(i.y-1100)<60);if(!stack.length)return false;s.poses[role]={kind:'reach',age:0,sign:body.x<530?1:-1};for(const [n,b] of stack.entries()){b.mode='free';b.vx=(n-2)*160;b.vz=260+n*25;b.z=Math.max(b.z,b.r+10);b.cooldown=.5;}s.revision++;return true;}
+  if(c.action==='tumble'){if(body.room!=='lounge'||Math.hypot(body.x-530,body.y-1100)>260)return false;const stack=s.items.filter(i=>i.kind==='block'&&i.room==='lounge'&&!i.owner&&Math.abs(i.x-530)<90&&Math.abs(i.y-1100)<60);if(!stack.length)return false;s.poses[role]={kind:'reach',age:0,sign:body.x<530?1:-1};for(const [n,b] of stack.entries()){b.mode='free';b.vx=(n-2)*160;b.vz=260+n*25;b.z=Math.max(b.z,b.r+10);b.cooldown=.5;}s.revision++;return true;}
   if(c.action==='apples'){if(body.room!=='farm'||s.delivered<3)return false;for(const i of s.items.filter(i=>i.kind==='apple')){const d=definitions.find(d=>d.id===i.id);Object.assign(i,{x:d.x,y:d.y,z:d.homeZ,owner:null,mode:'growing',vx:0,vy:0,vz:0});}s.delivered=0;s.revision++;return true;}
   if(!item||item.room!==body.room||item.mode==='basket'||item.owner&&item.owner!==role)return false;
   if(c.action==='grab'){
    if(item.owner&&item.owner!==role||s.items.some(i=>i!==item&&i.owner===role))return false;item.wasHeld=item.mode==='held';item.origin={x:item.x,y:item.y,z:item.z,mode:item.mode,vx:item.vx,vy:item.vy,vz:item.vz};item.owner=role;item.mode='drag';item.vx=item.vy=item.vz=0;
   }else if(c.action==='move'){
    if(item.owner!==role||item.mode!=='drag')return false;
-   item.x=clamp(c.point.x,90,W-90);item.y=item.kind==='block'&&Math.abs(item.x-530)<190&&c.point.y>650?1100:clamp(c.point.y+95,MIN_Y,MAX_Y);item.z=clamp(item.y-c.point.y,item.r,560);
+   item.x=clamp(c.point.x,90,W-90);item.y=item.kind==='block'&&item.room==='lounge'&&Math.abs(item.x-530)<190&&c.point.y>650?1100:clamp(c.point.y+95,MIN_Y,MAX_Y);item.z=clamp(item.y-c.point.y,item.r,560);
    if(item.kind==='wand'&&s.t-(item.bubbleAt||-1)>.1&&s.bubbles.length<18){item.bubbleAt=s.t;s.bubbles.push({id:'bubble'+s.nextBubble++,room:body.room,x:item.x+20,y:item.y-item.z-50,r:35+(s.nextBubble%3)*10,age:0,drift:(s.nextBubble%2?1:-1)*24});}
   }else if(c.action==='take'){
    if(s.items.some(i=>i!==item&&i.owner===role)||Math.hypot(item.x-body.x,item.y-body.y)>220)return false;
@@ -39,7 +39,7 @@
    const h=hand(body),near=Math.hypot(c.point.x-h.x,c.point.y-(h.y-h.z))<200;
    if(near&&!held(s,role)){item.mode='held';item.owner=role;s.poses[role]={kind:'reach',age:0,sign:h.sign};}
    else if(item.wasHeld&&item.kind==='ball')launch(s,item,role,body,c.point,c.velocity);
-   else{letGo(item);item.vx=item.kind==='ball'?clamp(c.velocity?.x||0,-900,900):0;item.vy=item.kind==='ball'?clamp(c.velocity?.y||0,-350,350):0;if(item.kind==='block'&&Math.abs(item.x-530)<190&&item.y>1020){item.x=530;item.y=1100;item.z=38+s.items.filter(b=>b!==item&&b.kind==='block'&&!b.owner&&b.mode==='free'&&Math.abs(b.x-530)<48&&Math.abs(b.y-1100)<40).reduce((height,b)=>Math.max(height,b.z+b.r),0);item.vx=item.vy=0;}}
+   else{letGo(item);item.vx=item.kind==='ball'?clamp(c.velocity?.x||0,-900,900):0;item.vy=item.kind==='ball'?clamp(c.velocity?.y||0,-350,350):0;if(item.kind==='block'&&Math.abs(item.x-530)<190&&item.y>1020){item.x=530;item.y=1100;item.z=38+s.items.filter(b=>b!==item&&b.kind==='block'&&b.room===item.room&&!b.owner&&b.mode==='free'&&Math.abs(b.x-530)<48&&Math.abs(b.y-1100)<40).reduce((height,b)=>Math.max(height,b.z+b.r),0);item.vx=item.vy=0;}}
    delete item.origin;delete item.wasHeld;
   }else if(c.action==='throw'){
    if(item.owner!==role||item.mode!=='held'||item.kind!=='ball')return false;const other=bodies[role==='host'?'guest':'host'];const target=bodyValid(other)&&other.room===body.room&&Math.hypot(other.x-body.x,other.y-body.y)>220?{x:other.x,y:other.y-80}:{x:clamp(body.x+hand(body).sign*720,100,W-100),y:body.y-160};launch(s,item,role,body,target);
@@ -65,7 +65,7 @@
     let floor=item.r;
     if(item.kind==='block'&&item.vz<=0)for(const b of s.items)if(b!==item&&b.kind==='block'&&b.room===item.room&&!b.owner&&Math.abs(item.x-b.x)<58&&Math.abs(item.y-b.y)<40&&b.z<item.z&&item.z-item.vz*dt>=b.z+b.r+item.r-4)floor=Math.max(floor,b.z+b.r+item.r);
     if(item.z<=floor){item.z=floor;item.vz=Math.abs(item.vz)<85?0:Math.abs(item.vz)*(item.kind==='ball'?.73:.24);const friction=Math.exp(-(item.kind==='ball'?1.2:7)*dt);item.vx*=friction;item.vy*=friction;if(Math.abs(item.vx)<6)item.vx=0;if(Math.abs(item.vy)<6)item.vy=0;}
-    if(item.kind==='apple'&&Math.abs(item.x-1030)<120&&Math.abs(item.y-1100)<95&&item.z<100){item.mode='basket';item.x=1000+s.delivered*32;item.y=1100;item.z=60;item.vx=item.vy=item.vz=0;s.delivered++;}
+    if(item.kind==='apple'&&item.room==='farm'&&Math.abs(item.x-1030)<120&&Math.abs(item.y-1100)<95&&item.z<100){item.mode='basket';item.x=1000+s.delivered*32;item.y=1100;item.z=60;item.vx=item.vy=item.vz=0;s.delivered++;}
     if(item.kind==='ball'&&item.cooldown===0&&item.z>65&&item.z<190){for(const role of roles){const b=bodies[role];if(!bodyValid(b)||b.room!==item.room||held(s,role)||Math.hypot(item.x-b.x,item.y-b.y)>110)continue;item.owner=role;item.mode='held';item.vx=item.vy=item.vz=0;s.poses[role]={kind:'reach',age:0,sign:item.x<b.x?-1:1};break;}}
    }
    const can=s.items.find(i=>i.id==='can');if(can.room==='farm'&&can.mode==='drag'&&Math.abs(can.x-2140)<190&&can.y-can.z<1050){s.water=clamp(s.water+dt*.33,0,1);can.pouring=true;}else can.pouring=false;
