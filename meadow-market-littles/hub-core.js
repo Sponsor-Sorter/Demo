@@ -31,5 +31,7 @@
  // An open link keeps a friend's last place while they play an activity. A delayed
  // packet must never leave their walking cycle running indefinitely.
  function peerPose(peer,seen,now,room,connected){if(!connected||!peer||peer.room!==room||!Number.isFinite(seen)||!Number.isFinite(now)||now-seen<0||now-seen>5000)return null;return {...peer,moving:peer.moving&&now-seen<500};}
- return {W,H,avatars,spots,roomSpots,walkable,nearest,path,direction,step,camera,peerMessage,peerPose,gameList};
+ function walkFrame(atlas,who,facing,index){if(atlas?.version!==1||!avatars.includes(who)||!Number.isInteger(facing)||facing<0||facing>7||!Number.isInteger(index)||index<0||index>7)return null;const sheet=atlas.avatars?.[who],f=sheet?.frames?.[facing]?.[index];if(!f||!Number.isFinite(sheet.scale)||sheet.scale<=0||sheet.scale>2||!Number.isSafeInteger(sheet.width)||!Number.isSafeInteger(sheet.height)||!['sx','sy','sw','sh','originX','footY'].every(k=>Number.isFinite(f[k]))||typeof f.flip!=='boolean'||f.sx<0||f.sy<0||f.sw<=0||f.sh<=0||f.sx+f.sw>sheet.width||f.sy+f.sh>sheet.height||f.originX<0||f.originX>f.sw||f.footY<=0||f.footY>f.sh)return null;return {...f,scale:sheet.scale};}
+ function clearAlphaNoise(pixels,cutoff=12){if(!pixels||pixels.length%4||!Number.isInteger(cutoff)||cutoff<0||cutoff>32)throw Error('Invalid sprite alpha');let count=0;for(let i=0;i<pixels.length;i+=4)if(pixels[i+3]<=cutoff){pixels[i]=pixels[i+1]=pixels[i+2]=pixels[i+3]=0;count++;}return count;}
+ return {W,H,avatars,spots,roomSpots,walkable,nearest,path,direction,step,camera,peerMessage,peerPose,gameList,walkFrame,clearAlphaNoise};
 });

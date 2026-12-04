@@ -1,0 +1,24 @@
+{
+  "tool": "Built-in image_gen",
+  "purpose": "Match Rhys and Jay to approved Jade walking-art quality; preserve established twin identities",
+  "rhys": {
+    "file": "rhys-walk.png",
+    "source": "C:/Users/jrbwi/.codex/generated_images/01a15c4c-ab18-7e71-b610-3ae086f39918/exec-96187b3d-8f21-4af9-8a79-e97352158bbb.png",
+    "reference": "MeadowMarket/art-preview/walk-rebuild/rhys-reference.png and approved Jade side cycle",
+    "final_prompt": "Edit target is image1, Farmer Rhys's full 8-column,5-row animation sheet. Preserve his face, short brown hair, straw hat GREEN band, GREEN checked shirt,TAN overalls,brown boots, the lighting, exact grid layout, full body scale and five row directions. Supporting image2 shows the desired clear contact versus passing walk poses.\nMake two precise corrections. FIRST remove ALL colored noise, halos and faint background pixels between characters. Output genuine completely clear transparent alpha outside each sprite (alpha0), no red,yellow,grey,brown,black or checkerboard backdrop, no floor/shadows. Preserve only clean smooth character edges.\nSECOND make the second half of every row into the OPPOSITE STEP. Column5 must have the OTHER boot leading compared with column1, column6 opposite to2, column7 opposite to3, column8 opposite to4. Do not duplicate a four-frame half-cycle. In front and rear rows, explicitly swap leading left/right feet without flipping the head or hat. In profile/threequarter rows, alternate visible leg and arm positions naturally, near leg leading then far leg leading. Columns3 and7 are narrow feet-close-together passing poses, not wide spread contact. Arms swing opposite feet. Quiet consistent head height, natural easy walking. Keep 40 characters exactly,8columns by5rows, ideally2048x1280. Preserve generous transparent margins. Do not add labels or objects."
+  },
+  "jay": {
+    "file": "jay-walk.png",
+    "source": "C:/Users/jrbwi/.codex/generated_images/01a15c4c-ab18-7e71-b610-3ae086f39918/exec-9c5200ed-bde0-46db-bc49-bed638650318.png",
+    "reference": "New Rhys atlas and MeadowMarket/art-preview/walk-rebuild/jay-reference.png",
+    "final_prompt": "Use case: identity-preserve. Edit target IMAGE1 is Farmer Rhys's newly detailed walking sheet. Make the matching identical twin Farmer JAY, using IMAGE2 for Jay's outfit identity. Change ONLY the green checked shirt to BLUE checked shirt and the green hat band to BLUE hat band. Keep TAN overalls and brown boots, short brown hair, brown eyes, straw hat, friendly face and all detailed shaded materials. Preserve exactly the same 8 columns by5rows, all40 full characters, equal positions/scale, camera directions, lighting, true walking poses and source composition. He is Rhys's identical twin, not a different body/face style. Keep first row front, secondfront-left threequarter,thirdleftprofile,fourthback-leftthreequarter,fifthdirectback. No braid or flower. Preserve relaxed arms/leg movement and narrow passing poses. Clean genuine transparent alpha0 background outside every character, no colored noise or colored halo, no ground/shadow/grid/labels/text. This must be a polished matching in-game animation atlas, with Jade-level face, hat weave, fabric and boot detail. Match the size and layout of image1 exactly."
+  },
+  "pipeline": {
+    "original_generated_images_preserved": true,
+    "frame_measurements": "Read-only Pillow alpha bounds; no image pixels changed",
+    "alpha_cleanup": "Once at browser image decode, clear alpha<=12 including RGB noise; preserve all higher-alpha character pixels",
+    "direction_mapping": "Five authored rows, mirrored opposite directions; symmetric male front/back opposite-foot half cycles are mirrored",
+    "size": "350 world-unit cell instead of310 (12.9% bigger); measured body-height normalization matches twins to unchanged Jade art",
+    "jade_art": "Unchanged approved original atlas"
+  }
+}
