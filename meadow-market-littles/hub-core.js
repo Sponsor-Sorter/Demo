@@ -30,6 +30,6 @@
  function peerMessage(value,last=-1){if(!value||value.v!==1||!avatars.includes(value.avatar)||!['lounge','farm'].includes(value.room)||!Number.isSafeInteger(value.seq)||value.seq<=last||value.seq>1e9||!Number.isFinite(value.x)||!Number.isFinite(value.y)||!walkable(value,value.room)||!Number.isInteger(value.facing)||value.facing<0||value.facing>7||typeof value.moving!=='boolean')return null;return {v:1,avatar:value.avatar,room:value.room,seq:value.seq,x:value.x,y:value.y,facing:value.facing,moving:value.moving};}
  // An open link keeps a friend's last place while they play an activity. A delayed
  // packet must never leave their walking cycle running indefinitely.
- function peerPose(peer,seen,now,room,connected){if(!connected||!peer||peer.room!==room)return null;return {...peer,moving:peer.moving&&Number.isFinite(seen)&&Number.isFinite(now)&&now-seen>=0&&now-seen<500};}
+ function peerPose(peer,seen,now,room,connected){if(!connected||!peer||peer.room!==room||!Number.isFinite(seen)||!Number.isFinite(now)||now-seen<0||now-seen>5000)return null;return {...peer,moving:peer.moving&&now-seen<500};}
  return {W,H,avatars,spots,roomSpots,walkable,nearest,path,direction,step,camera,peerMessage,peerPose,gameList};
 });
