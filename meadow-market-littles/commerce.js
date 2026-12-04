@@ -36,7 +36,7 @@
  function updateAccess(){access.configure({enabled:status?status.checkout_enabled===true:lastPublicLimits,plus});parentRender?.();syncBanner();if(typeof window.dispatchEvent==='function'&&typeof Event==='function')window.dispatchEvent(new Event('meadow-commerce-change'));}
  async function getOffer(){
   const stamp=authEpoch;
-  if(!store){const amount=config.referenceMonthlyPrice;return {plus,native,reference:true,price:Number.isFinite(amount)&&amount>0?new Intl.NumberFormat('en-AU',{style:'currency',currency:config.currency,currencyDisplay:'narrowSymbol'}).format(amount).replace(/^\$/,'A$'):null};}
+  if(!store){if(native)return {plus,native,reference:false,price:null};const amount=config.referenceMonthlyPrice;return {plus,native,reference:true,price:Number.isFinite(amount)&&amount>0?new Intl.NumberFormat('en-AU',{style:'currency',currency:config.currency,currencyDisplay:'narrowSymbol'}).format(amount).replace(/^\$/,'A$'):null};}
   try{const product=await store.products();if(stamp!==authEpoch)return null;
    if(product?.id===config.product&&product.basePlan===config.basePlan&&product.period==='P1M'&&typeof product.price==='string'&&product.price.trim())return {plus,native,reference:false,price:product.price.trim()};
   }catch{}

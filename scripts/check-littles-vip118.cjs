@@ -2,15 +2,16 @@
 require('../tools/littles-local/qa-network.cjs');
 const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),assert=require('node:assert/strict');
 const root=path.join(__dirname,'../meadow-market-littles'),source=fs.readFileSync(path.join(root,'commerce.js'),'utf8');
-function fixture(native=true){
+function fixture(native=true,available=true,registered=true){
  let product={id:'ml_plus',basePlan:'monthly',period:'P1M',price:'€5.49'},purchaseCalls=0,fail=false;
  const store={products:async()=>{if(fail)throw Error('Unavailable');return typeof product==='function'?product():product;},cancelCheckout:async()=>{},purchase(){purchaseCalls++;throw Error('Purchase forbidden');}};
- const env={localStorage:{getItem:()=>null,removeItem(){}},document:{body:{style:{setProperty(){}}},querySelector:()=>null},Event:class{constructor(type){this.type=type;}},meadowLittlesCommerceConfig:{product:'ml_plus',basePlan:'monthly',currency:'AUD',referenceMonthlyPrice:4.99},meadowLittlesAccess:{configure(){}},meadowLittlesCloud:{getStatus:()=>({})},Capacitor:{isNativePlatform:()=>native,isPluginAvailable:name=>name==='LittlesStore',Plugins:{LittlesStore:store}},dispatchEvent(){}};env.window=env;
+ const env={localStorage:{getItem:()=>null,removeItem(){}},document:{body:{style:{setProperty(){}}},querySelector:()=>null},Event:class{constructor(type){this.type=type;}},meadowLittlesCommerceConfig:{product:'ml_plus',basePlan:'monthly',currency:'AUD',referenceMonthlyPrice:4.99},meadowLittlesAccess:{configure(){}},meadowLittlesCloud:{getStatus:()=>({})},Capacitor:{isNativePlatform:()=>native,isPluginAvailable:name=>available&&name==='LittlesStore',Plugins:registered?{LittlesStore:store}:{},registerPlugin:()=>null},dispatchEvent(){}};env.window=env;
  vm.runInNewContext(source,env);
  return {commerce:env.meadowLittlesCommerce,product:value=>product=value,fail:()=>fail=true,purchases:()=>purchaseCalls};
 }
 (async()=>{
  const browser=fixture(false);assert.equal((await browser.commerce.getOffer()).price,'A$4.99');assert.equal((await browser.commerce.getOffer()).reference,true);
+ for(const missing of [fixture(true,false),fixture(true,true,false)]){const result=await missing.commerce.getOffer();assert.equal(result.native,true);assert.equal(result.price,null);assert.equal(result.reference,false,'Missing native billing must not advertise the browser reference price');assert.equal(missing.purchases(),0);}
  const native=fixture();let result=await native.commerce.getOffer();assert.equal(result.price,'€5.49');assert.equal(result.reference,false);
  for(const product of [{id:'wrong',basePlan:'monthly',period:'P1M',price:'$1'},{id:'ml_plus',basePlan:'yearly',period:'P1M',price:'$1'},{id:'ml_plus',basePlan:'monthly',period:'P1Y',price:'$1'},{id:'ml_plus',basePlan:'monthly',period:'P1M',price:' '},null]){native.product(product);assert.equal((await native.commerce.getOffer()).price,null);}
  native.fail();assert.equal((await native.commerce.getOffer()).price,null,'Unavailable native price must not become a reference-price offer');
