@@ -1,14 +1,14 @@
-# Current backlog — 4 December 2026
+# Current backlog — 6 December 2026
 
-Accepted public release is web275, Google Play1.7.7/code17, gateway85 and arcade2. The entries below are historical preparation notes; their old pending/public labels are superseded by `MeadowMarket/CURRENT_RELEASE_SOURCE.md` and acceptance275. Review preferences, adult games, crop ground anchors, normal updater acceptance and the December event have shipped.
+Accepted public release is web276, Google Play1.7.7/code17, gateway87 and arcade2. The entries below are historical preparation notes; their old pending/public labels are superseded by `MeadowMarket/CURRENT_RELEASE_SOURCE.md`. Review preferences, adult games, crop ground anchors, normal updater acceptance and the December event have shipped.
 
-Candidate276 addresses two client-only findings: static hidden-object scenes unnecessarily repaint their full HD canvas every frame, and rotating an action game while paused leaves its verified world aspect stale on resume. The fixed-step simulation, replay, artwork, targets, difficulty, rewards and saved farms remain unchanged. Focused failure-before/pass-after checks, responsive normal-pointer fixtures, full CI and hosted/update acceptance are release gates; this entry alone does not claim276 live.
+The276 canvas and paused-rotation fixes are accepted. Candidate278 fixes two newly reproduced interaction defects: an old queued dialog-close event can dispose a replay's listeners and leave Loading artwork permanently disabled; hidden-scene pinch/wheel zoom moves the object away from the gesture's focal point. Failure-before/pass-after tests cover the actual shipping functions. Existing artwork, audio, scoring, authoritative replay and rewards are preserved. Exact CI, hosted bytes and normal updater/native acceptance remain gates; this entry does not claim278 live.
 
 Remaining acceptance and operations:
 
-1. Complete strict sustained named family/hired-worker work → well → full drink → productive resume and map-switch evidence when the Samsung is released. Productive native work, well breaks and map travel already passed; do not relabel those completed checks as wholly untested.
+1. Completed4December: named Farmer Jade/Rhys/Jay and all five hired workers naturally worked, returned to wells, drank and productively resumed. Twelve full canonical break/resume cycles,180 jobs and Willow→Pine→Coast→Willow travel passed, preserving319objects and all hired assignments. Retain the physical recordings and exact limits in ACCEPTANCE277-PHONE; do not repeat this as an untested backlog item.
 2. Finish full physical winning rounds/manual hidden-scene pan, pinch and list scrolling, plus subjective Christmas/arcade audio listening. Deterministic winning-round/replay, responsive input, online native loss/score settlements and December gifts/bundles already passed. No extra paid audio is needed without an actual missing/mismatched main guide.
-3. Observe naturally eligible closed-week leaderboard delivery; do not inject scores, backdate or manually award prizes.
+3. Observe naturally eligible closed-week leaderboard delivery; do not inject scores, backdate or manually award prizes.6December read-only checks: scheduler active,672 successful/zero failed runs in seven days, zero verified closed-week entries inside its prospective boundary. Two historical unclaimed prizes predate activation and are correctly excluded from automatic backfill.
 4. Review Android edge-to-edge/cutout and shrinking/toolchain advisories in a separate native candidate. Public code17 remains1.7.7; the direct APK is a separate1.6.1/code9 channel.
 5. Shared hosting is reduced to1,476,775,733bytes but remains above GitHub Pages' published1GB limit. A shared hosting-capacity/binary-hosting decision remains; preserve all HD runtime assets and current download URLs. Admin owns provider financial reporting and review moderation; don't duplicate those services here.
 
