@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "wholeCharacterFrames": true,
+  "JadeUnchangedSHA256": "ef41cca132af73ebfade09941787c3537b2ba314cbd6802fbaa53f4bc88a8500",
+  "frontSourceOrder": [
+    0,
+    5,
+    6,
+    3,
+    4,
+    1,
+    2,
+    7
+  ],
+  "frontFootDifferences": {
+    "rhys": [
+      19,
+      15,
+      0,
+      -15,
+      -16,
+      -13,
+      -1,
+      17
+    ],
+    "jay": [
+      17,
+      14,
+      -2,
+      -16,
+      -15,
+      -12,
+      -1,
+      14
+    ]
+  },
+  "assets": {
+    "rhys": {
+      "bytes": 866666,
+      "sha256": "69a6d96da46588ea6a83b3e848724750eb9245f9817bb357646f8ecd5aa77281"
+    },
+    "jay": {
+      "bytes": 973178,
+      "sha256": "d5cc73d7d0d042a9b6d14f46f6c9316ec6637ddebe9eb5b34db5b21bd5564eaa"
+    }
+  },
+  "frameCount": 9,
+  "walkFrames": 8,
+  "idleFrame": 8,
+  "notes": [
+    "No anatomical grafts",
+    "Complete-character direction mirrors for NE/E/SE; no mirrored half strides",
+    "Original approved Jade artwork, frame metadata and pace preserved",
+    "Runtime gait phase advances from actual travel distance and stops on a neutral standing sprite"
+  ]
+}
