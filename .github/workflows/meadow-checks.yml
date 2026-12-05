@@ -79,6 +79,8 @@ jobs:
       - run: node scripts/check-meadow-christmas-clock269.cjs
       - run: node scripts/check-meadow-arcade273.cjs
       - run: node scripts/check-meadow-arcade-performance276.cjs
+      - run: node scripts/check-meadow-arcade-gestures278.cjs
+      - run: node scripts/check-meadow-arcade-lifecycle278.cjs
       - run: node scripts/check-meadow-arcade-edge273.cjs
       - run: node --test scripts/check-meadow-reviews274.cjs
       - run: deno test --no-config scripts/check-meadow-arcade-records273.ts
