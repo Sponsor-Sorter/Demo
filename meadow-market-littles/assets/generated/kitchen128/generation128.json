@@ -58,6 +58,13 @@
       "finalBrief": "Eight transparent storybook cooking toppings in4columns x2rows: strawberry half, banana rounds, tomato round, cucumber round; apple wedges, grated carrot, white icing flower, yellow sugar star. Match cream farmhouse props, clear cut faces, generous alpha gutters, no labels/plates/people/shadow outside objects.",
       "bytes": 1556007,
       "sha256": "54718baea9bde8a4a68b8680322e023377a970bcd07a5e8087450611784b3dc5"
+    },
+    {
+      "file": "empty-bowl.png",
+      "sourceFilename": "exec-cc572e60-9689-46c4-b04a-68331f12287c.png",
+      "finalBrief": "One empty cream ceramic bowl matching first cooking props atlas bowl: green bands, leaves and red heart, clean shaded interior, same elevated front camera, isolated transparent square, no food/spoon/background/shadow outside object.",
+      "bytes": 878829,
+      "sha256": "85aefe4008e3f2ac4a9b89409a3ada287b00e1a6634b3a240d4be1b71573fed8"
     }
   ]
 }
