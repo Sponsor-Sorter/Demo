@@ -3564,6 +3564,31 @@
       "farmer": "rhys",
       "voice": "Noah - YA Audiobooks Narrator",
       "evidence": "kitchen128-generation.json"
+    },
+    "kitchen128-cakes-oven-open": {
+      "farmer": "jade",
+      "voice": "Hope - upbeat and clear",
+      "evidence": "kitchen130-generation.json"
+    },
+    "kitchen128-cakes-oven-close": {
+      "farmer": "jade",
+      "voice": "Hope - upbeat and clear",
+      "evidence": "kitchen130-generation.json"
+    },
+    "kitchen128-cakes-oven-ready": {
+      "farmer": "jade",
+      "voice": "Hope - upbeat and clear",
+      "evidence": "kitchen130-generation.json"
+    },
+    "kitchen128-cakes-tray-out": {
+      "farmer": "jade",
+      "voice": "Hope - upbeat and clear",
+      "evidence": "kitchen130-generation.json"
+    },
+    "kitchen128-cakes-cool": {
+      "farmer": "jade",
+      "voice": "Hope - upbeat and clear",
+      "evidence": "kitchen130-generation.json"
     }
   },
   "aliases": {

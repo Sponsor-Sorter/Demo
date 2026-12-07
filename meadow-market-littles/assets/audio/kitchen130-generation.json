@@ -1,0 +1,132 @@
+{
+  "generatedAt": "2026-12-07T13:28:22Z",
+  "authorisation": "Owner requested the full pretend oven sequence and approved farmer narration",
+  "provider": "ElevenLabs authenticated web Text to Speech",
+  "files": [
+    {
+      "id": "kitchen128-cakes-oven-open",
+      "farmer": "jade",
+      "voice": "Hope - upbeat and clear",
+      "text": "Let's open our little pretend oven. Tap the handle.",
+      "model": "Eleven Multilingual v2",
+      "settings": {
+        "speed": 0.91,
+        "stability": 0.5,
+        "similarity": 0.75,
+        "style": 0,
+        "speakerBoost": true
+      },
+      "sourceFilename": "ElevenLabs_2026-12-07T13_27_24_Hope - upbeat and clear_pvc_s50_m2.mp3",
+      "bytes": 70853,
+      "sha256": "e23842670d068bbf94df827bb881b3c5c8efe07b3dceb78235620b7bc382d363",
+      "selectedGeneration": 1,
+      "processing": "Original provider MP3 copied byte-for-byte; no post-processing",
+      "listened": false,
+      "exportVerification": {
+        "voiceAndTranscriptMatchedInPlayer": true,
+        "settingsVerifiedInUIBeforeGeneration": true,
+        "download": "Normal Download control returned this exact local filename"
+      }
+    },
+    {
+      "id": "kitchen128-cakes-oven-close",
+      "farmer": "jade",
+      "voice": "Hope - upbeat and clear",
+      "text": "Lovely, our tray is inside. Close the oven door and let's watch our cake bake.",
+      "model": "Eleven Multilingual v2",
+      "settings": {
+        "speed": 0.91,
+        "stability": 0.5,
+        "similarity": 0.75,
+        "style": 0,
+        "speakerBoost": true
+      },
+      "sourceFilename": "ElevenLabs_2026-12-07T13_27_44_Hope - upbeat and clear_pvc_s50_m2.mp3",
+      "bytes": 87990,
+      "sha256": "cb2206099024e5a0ff731a8954a1bcf62640e7fee62082e340f67dfcba60143b",
+      "selectedGeneration": 1,
+      "processing": "Original provider MP3 copied byte-for-byte; no post-processing",
+      "listened": false,
+      "exportVerification": {
+        "voiceAndTranscriptMatchedInPlayer": true,
+        "settingsVerifiedInUIBeforeGeneration": true,
+        "download": "Normal Download control returned this exact local filename"
+      }
+    },
+    {
+      "id": "kitchen128-cakes-oven-ready",
+      "farmer": "jade",
+      "voice": "Hope - upbeat and clear",
+      "text": "Ooh, our cake is ready! Let's open the oven.",
+      "model": "Eleven Multilingual v2",
+      "settings": {
+        "speed": 0.91,
+        "stability": 0.5,
+        "similarity": 0.75,
+        "style": 0,
+        "speakerBoost": true
+      },
+      "sourceFilename": "ElevenLabs_2026-12-07T13_27_56_Hope - upbeat and clear_pvc_s50_m2.mp3",
+      "bytes": 57061,
+      "sha256": "1864aa30900f11e7cc9b65cd43f4c298a0cde7446ba546fab0c918acfa101c33",
+      "selectedGeneration": 1,
+      "processing": "Original provider MP3 copied byte-for-byte; no post-processing",
+      "listened": false,
+      "exportVerification": {
+        "voiceAndTranscriptMatchedInPlayer": true,
+        "settingsVerifiedInUIBeforeGeneration": true,
+        "download": "Normal Download control returned this exact local filename"
+      }
+    },
+    {
+      "id": "kitchen128-cakes-tray-out",
+      "farmer": "jade",
+      "voice": "Hope - upbeat and clear",
+      "text": "Now slide our tray back onto the kitchen counter.",
+      "model": "Eleven Multilingual v2",
+      "settings": {
+        "speed": 0.91,
+        "stability": 0.5,
+        "similarity": 0.75,
+        "style": 0,
+        "speakerBoost": true
+      },
+      "sourceFilename": "ElevenLabs_2026-12-07T13_28_08_Hope - upbeat and clear_pvc_s50_m2.mp3",
+      "bytes": 59150,
+      "sha256": "f8411b49210987bb6f8c2d03729eec80a6667f81908fbd79e3058da63138fc62",
+      "selectedGeneration": 1,
+      "processing": "Original provider MP3 copied byte-for-byte; no post-processing",
+      "listened": false,
+      "exportVerification": {
+        "voiceAndTranscriptMatchedInPlayer": true,
+        "settingsVerifiedInUIBeforeGeneration": true,
+        "download": "Normal Download control returned this exact local filename"
+      }
+    },
+    {
+      "id": "kitchen128-cakes-cool",
+      "farmer": "jade",
+      "voice": "Hope - upbeat and clear",
+      "text": "Lift our little cake out of its tin and onto the plate. Then we can add the icing.",
+      "model": "Eleven Multilingual v2",
+      "settings": {
+        "speed": 0.91,
+        "stability": 0.5,
+        "similarity": 0.75,
+        "style": 0,
+        "speakerBoost": true
+      },
+      "sourceFilename": "ElevenLabs_2026-12-07T13_28_22_Hope - upbeat and clear_pvc_s50_m2.mp3",
+      "bytes": 91751,
+      "sha256": "c04c2d036b9b1aea912082e950c034c5a49c74e21cc105b4ca15e4bedafb3c16",
+      "selectedGeneration": 1,
+      "processing": "Original provider MP3 copied byte-for-byte; no post-processing",
+      "listened": false,
+      "exportVerification": {
+        "voiceAndTranscriptMatchedInPlayer": true,
+        "settingsVerifiedInUIBeforeGeneration": true,
+        "download": "Normal Download control returned this exact local filename"
+      }
+    }
+  ]
+}

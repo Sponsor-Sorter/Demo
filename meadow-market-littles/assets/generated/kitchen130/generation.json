@@ -1,0 +1,65 @@
+{
+  "generatedAt": "2026-12-07",
+  "provider": "Built-in imagegen",
+  "authorisation": "Owner requested the kitchen door left of the tree and physically animated oven and textured icing",
+  "files": [
+    {
+      "file": "lounge-christmas.png",
+      "sha256": "a8583b030ed3e69031078e0be3c5ac1c7866424f9d7cef6336b809090e672628",
+      "bytes": 2311645,
+      "prompt": "Use case: precise-object-edit. Edit target: the supplied Meadow Market Littles farmhouse lounge background. Produce a finished ultra-wide 3:1 side-scrolling game room, matching the exact warm, detailed shaded storybook farm style, elevated front view, wood, plaster, gingham, sunlight, and open walking floor. The requested structural change: add a proper full-height kitchen doorway IN THE BACK WALL immediately LEFT of the Christmas tree. Recompose the left wall to fit both: kitchen door centred around 7% of scene width; tree around 23%; easel around 40%; learning desk around 56%; sofa and puzzle coffee table around 76%; outside farm door around 95%. The kitchen doorway is a charming real timber door/frame with a brass handle, slightly ajar enough to see matching cream kitchen cupboards and an oven beyond. Remove the old small kitchen arch on the RIGHT beside the sofa; that is ordinary wall now. Keep the Christmas tree and presents, easel and paints, ABC blocks/book/pencil desk, cosy gingham sofa, puzzle table, outside green farm door and farm view. Every activity stays recognisable. Preserve generous continuous clear wooden walking floor across the bottom 24% of the image. No people, game UI, buttons, icons, writing, watermark, or extra activity stations. The new door must visibly be to the LEFT of the Christmas tree, not beside the outside door.",
+      "transparentBackground": false,
+      "references": [
+        "assets/generated/kitchen128/lounge.png"
+      ]
+    },
+    {
+      "file": "icing-cap.png",
+      "sha256": "4c865ac18d93b1024d576d675b9b215acf3c3356d400902cf9ee837b8cc68580",
+      "bytes": 1181096,
+      "prompt": "Use case: stylized-concept. New transparent game material asset, using the supplied Meadow Market kitchen prop sheet as STYLE AND CAMERA REFERENCE only. Create ONLY a thick freshly spread VANILLA BUTTERCREAM ICING CAP fitting the plain round golden cake at row 3 column 1. No cake itself, plate, utensils, fruit or decorations. Same elevated three-quarter frontal view as that cake, warm detailed shaded storybook 3D-look illustration. Broad round top seen as a wide ellipse, realistic creamy palette-knife swirls, delicate parallel ridges, soft self-shadows, rounded raised perimeter lip, a few short rounded icing drips along the FRONT edge. Soft matte buttery cream, not shiny plastic, not flat colour, not an ice-cream scoop. Keep the whole icing cap in frame on genuinely transparent background. Full square composition; cap spans about 8–92% image width and 13–59% height; remaining lower area transparent so it can align over the top of the referenced cake. Neutral off-white material with natural cream highlights and warm grey shadows so the game can tint it while retaining the 3D texture. No border, text, checkerboard or cast floor shadow.",
+      "transparentBackground": true,
+      "references": [
+        "assets/generated/kitchen128/props.png"
+      ]
+    },
+    {
+      "file": "oven-body.png",
+      "sha256": "c56a7d174b5d88472ee249c60491863497074c2ffc4f6d54b95906a9fb6db36a",
+      "bytes": 1893356,
+      "prompt": "Use case: stylized-concept. New isolated transparent game prop part, style/camera reference is the cream farm oven in row 4 column 5 of the supplied Meadow Market kitchen sheet. Produce the OVEN BODY WITH ITS FRONT DOOR REMOVED, for a physically animated hinged door to be drawn separately. Match the warm detailed shaded storybook 3D-look cream enamel, green knobs, brass/green trim, rounded child-friendly construction, slightly elevated nearly frontal view. Three green control knobs along the top, substantial cream housing, short feet, a clearly open dark warm metal baking cavity with one horizontal rack. The rectangular cavity is about 62% of body width and lies from 37% to 76% of body height. NO oven door, no tray, no cake, no food, no people, no surrounding kitchen. Body fills most of the square frame, centred, whole silhouette and feet visible. Genuine transparent background. No text, watermark, floor, frame or checkerboard.",
+      "transparentBackground": true,
+      "references": [
+        "assets/generated/kitchen128/props.png"
+      ]
+    },
+    {
+      "file": "oven-door-front.png",
+      "sha256": "eeef23b62491a7a28bf6770b9f687a5bdbba469e897653f384e2b70631e95460",
+      "bytes": 1798209,
+      "prompt": "Use case: stylized-concept. Separate isolated game prop part matching the cream farm oven at row 4 column 5 in the reference kitchen sheet. Create ONLY THE OUTER FRONT FACE OF ITS DROP-DOWN OVEN DOOR, detached, viewed straight-on as a flat rectangular component with rounded corners. About 1.6 times as wide as tall, cream enamel outer frame, warm brass hinge fittings at the two bottom corners, green horizontal handle above a large clear slightly smoky glass window. The glass centre should be genuinely translucent/mostly transparent so the cake behind can be seen. Detailed warm shaded storybook 3D-look, subtly rounded enamel bevels and natural highlights matching the reference. No oven body, knobs, tray, cake, wall, floor, people or text. Complete detached door centred in frame with a generous transparent margin and genuinely transparent background.",
+      "transparentBackground": true,
+      "references": [
+        "assets/generated/kitchen128/props.png"
+      ]
+    },
+    {
+      "file": "oven-door-inner.png",
+      "sha256": "4fa14bf5bef91ec77408c3759b7606ab5bff5b3676a1234447bce58dd60a1e0f",
+      "bytes": 1846323,
+      "prompt": "Use case: stylized-concept. Separate isolated game prop part matching the cream farmhouse oven in row 4 column 5 of the reference. Create ONLY THE INNER FACE OF ITS DROP-DOWN OVEN DOOR, detached and viewed straight-on as a flat component, to be perspectively animated in game. Rounded rectangular panel about 1.6 times as wide as tall, warm grey/brushed steel inner frame, cream enamel outer rim, two brass bottom hinge fittings, a large central clear/slightly smoky transparent glass window, gently detailed seals. The glass centre should be mostly transparent. Same detailed warm shaded storybook 3D-look and child-friendly rounded design. No outer handle on this inner face, no oven body, knobs, food, floor, background, people, writing or watermark. Whole detached panel centred with transparent margin; genuine transparent background.",
+      "transparentBackground": true,
+      "references": [
+        "assets/generated/kitchen128/props.png"
+      ]
+    },
+    {
+      "file": "lounge-everyday.png",
+      "sha256": "8b474d28c51209a6de4eaf3cbdd5b570478948cdee15279fc6bb586de9b9824f",
+      "bytes": 2200500,
+      "prompt": "Use case: precise-object-edit. Edit this exact Meadow Market Littles farmhouse lounge into its EVERYDAY, non-Christmas version. Change ONLY the Christmas tree, its star/lights/baubles and the wrapped presents: remove those festive objects and continue the existing plaster wall, skirting and sunlit wood floor naturally behind them. Keep the room geometry and the exact kitchen doorway at far LEFT, its open wood door and visible kitchen, outside door at far RIGHT, all windows/curtains, easel/paints, ABC desk/book/mug, couch/pillows/blanket, puzzle table, plants, sunlight, wood beams, camera view, 3:1 aspect ratio and clear walking floor pixel-coherent with this image. No new objects in the cleared tree corner. No people, UI, icons, writing or watermark. The kitchen doorway must stay in exactly the same location and scale. Warm detailed shaded storybook farm game art.",
+      "transparentBackground": false,
+      "references": []
+    }
+  ]
+}

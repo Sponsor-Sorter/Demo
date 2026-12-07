@@ -5,9 +5,9 @@
 // This fixture does not load cloud/Auth clients. The server's connect-src self CSP
 // remains in force, and the Node server preloads qa-network.cjs.
 window.meadowTogetherLAN={connected:false,on(){return()=>{};},send(){}};
-</script><script src="approved-voices.js"></script><script src="audio.js"></script><script src="kitchen-core.js"></script><script src="kitchen.js"></script><script src="christmas-more-core.js"></script><script src="christmas-more.js"></script><script src="hub-core.js"></script><script src="hub-rig.js"></script><script src="hub-life.js"></script><script src="hub-play-core.js"></script><script src="hub-play.js"></script><script src="hub.js"></script>
+</script><script src="approved-voices.js"></script><script src="audio.js"></script><script src="kitchen-core.js"></script><script src="kitchen-render.js?v=1"></script><script src="kitchen.js"></script><script src="christmas-core.js"></script><script src="christmas-more-core.js"></script><script src="christmas-more.js"></script><script src="hub-core.js"></script><script src="hub-rig.js"></script><script src="hub-life.js"></script><script src="hub-play-core.js"></script><script src="hub-play.js"></script><script src="hub.js"></script>
 <script>
-const hooks={quality:()=>kitchenQA.quality,level:()=>document.querySelector('#hard').checked?7:1,completed:(id,level,startedAt)=>{kitchenQA.completed.push({id,level,startedAt});document.querySelector('#fixture-status').textContent=JSON.stringify(kitchenQA,null,2);return true;}};
+const hooks={now:()=>new Date(document.querySelector('#december').checked?'2026-12-07T12:00:00Z':'2026-07-07T12:00:00Z'),quality:()=>kitchenQA.quality,level:()=>document.querySelector('#hard').checked?7:1,completed:(id,level,startedAt)=>{kitchenQA.completed.push({id,level,startedAt});document.querySelector('#fixture-status').textContent=JSON.stringify(kitchenQA,null,2);return true;}};
 meadowKitchen.attach(hooks);meadowChristmasMore.attach(hooks);
 const originalSpeak=meadowAudio.speak;meadowAudio.speak=(id,...args)=>{kitchenQA.voices.push(id);return originalSpeak(id,...args);};
 for(const button of document.querySelectorAll('[data-kind]'))button.onclick=()=>meadowKitchen.open(button.dataset.kind);
