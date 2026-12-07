@@ -1,3 +1,7 @@
+# Candidate279 — flexible Android updates, 7 December 2026
+
+Public278/Play17 remains accepted. Candidate279 adds Play-owned background downloads, actual byte progress in Settings, safe-break restart/Later, resumed-download recovery, explicit store fallback and a save/command-drain guard before restart. The previous native prompt's DOM idle check is corrected. Existing browser/content and direct-APK update channels remain compatible. Focused JS and shipping-Java controlled callback checks pass; exact CI, optimized signed bundle, real two-version Play Samsung update and production submission are pending. See MEADOW_FLEXIBLE_UPDATES279.md. No new artwork, paid audio, farms or commerce configuration changes.
+
 # Current backlog — 6 December 2026
 
 Accepted public release is web276, Google Play1.7.7/code17, gateway87 and arcade2. The entries below are historical preparation notes; their old pending/public labels are superseded by `MeadowMarket/CURRENT_RELEASE_SOURCE.md`. Review preferences, adult games, crop ground anchors, normal updater acceptance and the December event have shipped.
