@@ -1,0 +1,9 @@
+# Flexible Android updates
+
+Candidate279 retains the existing service-worker content updater and adds a Play-owned flexible Android update flow. Native18/1.7.8 is the internal bootstrap; a higher-version native candidate is required to accept a genuine Play download, continue-play and explicit restart on the retained Samsung before production promotion. Neither source preparation nor mocked callbacks constitute Play acceptance.
+
+The Play bridge registers an install-state listener before requesting consent, fetches a fresh single-use AppUpdateInfo for each retry, uses FLEXIBLE only, recovers pending/downloaded state on resume, and unregisters on destroy. No APK download or unknown-source permission enters the Play build. The separate direct-APK flavor is unchanged. Google Play remains an explicit manual fallback when flexible updates are unavailable.
+
+The game closes its panel after consent while the background download runs. Settings shows actual byte progress; completion waits for a safe gameplay break and offers Restart & update or Later. No timer or callback calls completeUpdate. Restart first saves and drains authoritative farm commands or the legacy cloud snapshot, rejects pending/conflicted/switching accounts, and rechecks the safe break. Active gameplay, travel, build gestures, dialogs and pending commands defer restart prompts. Browser/old native17 remain compatible.
+
+Focused regression command: `node --test scripts/check-meadow-flexible279.cjs`. Existing update-flow, game/security CI and actual optimized Android bridge checks remain required. New AAB signing must reuse the private existing upload identity. Preserve all retained farms, accounts, purchases, original HD media and other games. Production submission and availability require separate actual Console receipts.
