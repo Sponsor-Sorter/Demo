@@ -14,7 +14,7 @@
  const point=p=>p&&finite(p.x,0,W)&&finite(p.y,400,1250);
  function create(){return {v:1,revision:0,t:0,last:{host:-1,guest:-1},water:.18,delivered:0,pops:0,nextBubble:1,bubbles:[],poses:{},items:definitions.map(d=>({...d,z:d.homeZ||d.r,vx:0,vy:0,vz:0,owner:null,mode:d.kind==='apple'?'growing':'free',cooldown:0}))};}
  function hand(body){const sign=[0,1,2,3,4].includes(body.facing)?-1:1;return {x:body.x+sign*64,y:body.y,z:105,sign};}
- function bodyValid(b){return b&&['lounge','farm'].includes(b.room)&&finite(b.x,70,W-70)&&finite(b.y,864,1152)&&Number.isInteger(b.facing)&&b.facing>=0&&b.facing<8;}
+ function bodyValid(b){return b&&['lounge','farm','kitchen'].includes(b.room)&&finite(b.x,70,W-70)&&finite(b.y,864,1152)&&Number.isInteger(b.facing)&&b.facing>=0&&b.facing<8;}
  function commandValid(c){return c&&c.v===1&&Number.isSafeInteger(c.seq)&&c.seq>=0&&c.seq<1e9&&['grab','move','release','take','throw','drop','cancel','pop','tumble','apples'].includes(c.action)&&typeof c.id==='string'&&c.id.length<24&&(c.action!=='move'&&c.action!=='release'||point(c.point))&&(c.velocity==null||finite(c.velocity.x,-1600,1600)&&finite(c.velocity.y,-1200,1200));}
  function held(s,role){return s.items.find(i=>i.owner===role&&['held','windup'].includes(i.mode));}
  function letGo(item){item.owner=null;item.mode='free';item.vx=item.vy=item.vz=0;}
@@ -75,8 +75,8 @@
  function acceptSnapshot(value,last=-1){
   if(!value||value.v!==1||!Number.isSafeInteger(value.revision)||value.revision<last||!finite(value.t,0,1e8)||!finite(value.water,0,1)||!Number.isInteger(value.delivered)||value.delivered<0||value.delivered>3||!Number.isSafeInteger(value.pops)||value.pops<0||value.pops>1e9||!Number.isSafeInteger(value.nextBubble)||value.nextBubble<1||value.nextBubble>1e9||!Array.isArray(value.items)||value.items.length!==definitions.length||!Array.isArray(value.bubbles)||value.bubbles.length>18)return null;
   const modes=['free','held','drag','windup','growing','basket'];
-  for(const d of definitions){const matches=value.items.filter(i=>i.id===d.id);if(matches.length!==1)return null;const i=matches[0];if(i.kind!==d.kind||i.r!==d.r||!['lounge','farm'].includes(i.room)||!finite(i.x,0,W)||!finite(i.y,850,1200)||!finite(i.z,0,1200)||!finite(i.vx,-1600,1600)||!finite(i.vy,-1200,1200)||!finite(i.vz,-2400,2400)||!finite(i.cooldown,0,1)||!modes.includes(i.mode)||i.owner!==null&&!roles.includes(i.owner))return null;}
-  if(new Set(value.bubbles.map(b=>b.id)).size!==value.bubbles.length||value.bubbles.some(b=>!/^bubble\d{1,10}$/.test(b.id)||!['lounge','farm'].includes(b.room)||!finite(b.x,-200,W+200)||!finite(b.y,0,1300)||!finite(b.r,30,60)||!finite(b.age,0,7)||!finite(b.drift,-30,30)))return null;
+  for(const d of definitions){const matches=value.items.filter(i=>i.id===d.id);if(matches.length!==1)return null;const i=matches[0];if(i.kind!==d.kind||i.r!==d.r||!['lounge','farm','kitchen'].includes(i.room)||!finite(i.x,0,W)||!finite(i.y,850,1200)||!finite(i.z,0,1200)||!finite(i.vx,-1600,1600)||!finite(i.vy,-1200,1200)||!finite(i.vz,-2400,2400)||!finite(i.cooldown,0,1)||!modes.includes(i.mode)||i.owner!==null&&!roles.includes(i.owner))return null;}
+  if(new Set(value.bubbles.map(b=>b.id)).size!==value.bubbles.length||value.bubbles.some(b=>!/^bubble\d{1,10}$/.test(b.id)||!['lounge','farm','kitchen'].includes(b.room)||!finite(b.x,-200,W+200)||!finite(b.y,0,1300)||!finite(b.r,30,60)||!finite(b.age,0,7)||!finite(b.drift,-30,30)))return null;
   if(!value.poses||Object.entries(value.poses).some(([role,p])=>!roles.includes(role)||!p||!['reach','throw'].includes(p.kind)||!finite(p.age,0,.7)||![1,-1].includes(p.sign)))return null;
   // Copy only fields the renderer/simulation consumes. Private undo state and
   // arbitrary packet properties never enter the receiving client's model.
@@ -85,7 +85,7 @@
   for(const i of value.items){if(['held','drag','windup'].includes(i.mode)!==roles.includes(i.owner))return null;const item={id:i.id,kind:i.kind,room:i.room,x:i.x,y:i.y,z:i.z,r:i.r,vx:i.vx,vy:i.vy,vz:i.vz,owner:i.owner,mode:i.mode,cooldown:i.cooldown,pouring:i.pouring===true};if(i.mode==='windup'){if(!finite(i.releaseIn,-.02,.21)||!finite(i.throwX,-1600,1600)||!finite(i.throwY,-1200,1200)||!finite(i.throwZ,0,900))return null;Object.assign(item,{releaseIn:i.releaseIn,throwX:i.throwX,throwY:i.throwY,throwZ:i.throwZ});}clean.items.push(item);}
   return clean;
  }
- function scene(room,christmas){return room==='lounge'?(christmas?'lounge':'lounge-everyday'):'farm';}
+ function scene(room,christmas){if(room==='kitchen')return 'kitchen-room';return room==='lounge'?(christmas?'lounge':'lounge-everyday'):'farm';}
  function disconnect(s,oldRole){for(const i of s.items)if(i.owner){if(i.owner===oldRole){i.owner='host';if(i.mode==='drag')i.mode='held';}else letGo(i);}s.last={host:-1,guest:-1};s.revision++;}
  return {W,MIN_Y,MAX_Y,definitions,create,hand,held,bodyValid,commandValid,request,step,snapshot,acceptSnapshot,scene,disconnect};
 });

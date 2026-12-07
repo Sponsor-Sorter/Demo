@@ -1,0 +1,40 @@
+'use strict';
+// Imports only the 22 original provider exports returned by the authenticated
+// ElevenLabs download controls on 7 December. No synthesis, tokens or API calls.
+const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto'),vm=require('node:vm');
+const root=path.resolve(__dirname,'../meadow-market-littles'),out=path.join(root,'assets/audio');
+const source=process.argv[2];if(!source)throw Error('Provide the directory containing the exact downloaded exports');
+const batches={
+ toast:{farmer:'jay',voice:'Mike - Animation, Explainers & Gaming',speed:.91,files:[
+ ['intro','09_20_37',"Good morning, little farmer! Let's make some toast for our friends."],
+ ['bread','09_20_53','Slide a slice into the toaster, then pull the little lever down.'],
+ ['spread','09_21_12','Pick the picture spread, then use your finger to cover the toast. All the way to the edges!'],
+ ['top','09_21_37','Look at the picture order. Add those tasty toppings to our toast.'],
+ ['serve','09_21_49','Lovely spreading! Slide the toast onto the plate for our friend.'],
+ ['done','09_22_07','Breakfast is ready! What a wonderful little helper you are!']]},
+ cakes:{farmer:'jade',voice:'Hope - upbeat and clear',speed:.91,files:[
+ ['intro','09_22_54',"Welcome to our farmhouse kitchen! Let's bake a little cake. Follow the picture recipe, then make it your own."],
+ ['gather','09_23_07','Look at our picture recipe. Drag the next ingredient into the mixing bowl.'],
+ ['mix','09_23_14','Lovely! Hold the spoon and stir around the bowl. Round and round!'],
+ ['pour','09_23_21','Now slide the bowl over the cake tin. Hold it there to pour in our lovely cake mix.'],
+ ['bake','09_23_27',"Let's slide the whole tray into our little pretend oven. Watch our cake rise!"],
+ ['ice','09_23_36','Our cake has cooled. Pick an icing colour and spread it over the cake.'],
+ ['decorate','09_23_43','Add berries, flowers and sprinkles. You can put them wherever you like!'],
+ ['serve','09_23_50','What a lovely cake! Slide it onto the picnic plate for our friend.'],
+ ['done','09_23_59','You made some wonderful treats! What a lovely little baker. Great job!']]},
+ recipes:{farmer:'rhys',voice:'Noah - YA Audiobooks Narrator',speed:.9,files:[
+ ['intro','09_24_49',"Let's follow a picture recipe! Find our ingredients, measure, mix, and make a little farm snack."],
+ ['gather','09_24_57','Look at our picture recipe. Bring the next ingredient to the mixing bowl.'],
+ ['measure','09_25_05','Slide the jug above the bowl. Hold it there and pour up to the glowing line.'],
+ ['mix','09_25_12','Hold our spoon and stir around the bowl. Round and round. Lovely mixing!'],
+ ['assemble','09_25_21','Now build our snack. Look at the next picture, then add that ingredient to the little bowl.'],
+ ['serve','09_25_28','That looks delicious! Slide the bowl onto the picnic plate for our friend.'],
+ ['done','09_25_37','You followed the recipe and made a lovely farm snack! Well done, little chef!']]}
+};
+const jobs=Object.entries(batches).flatMap(([kind,b])=>b.files.map(([cue,time,text])=>({...b,files:undefined,kind,cue,text,id:'kitchen128-'+kind+'-'+cue,filename:'ElevenLabs_2026-12-07T'+time+'_'+b.voice+'_pvc_s50_m2.mp3'})));
+// Read and verify all inputs before making any output changes.
+for(const j of jobs){j.bytes=fs.readFileSync(path.join(source,j.filename));if(j.bytes.length<10000)throw Error('Truncated export '+j.filename);if(j.bytes.subarray(0,3).toString()!=='ID3'&&j.bytes[0]!==255)throw Error('Not MP3 '+j.filename);j.sha256=crypto.createHash('sha256').update(j.bytes).digest('hex');}
+fs.mkdirSync(out,{recursive:true});const metadata={generatedAt:'2026-12-07T09:25:48Z',authorisation:'Owner requested a farmhouse kitchen with cooking games and the proper approved farmer voices',provider:'ElevenLabs authenticated web Text to Speech',files:[]};
+const context={window:{}};vm.runInNewContext(fs.readFileSync(root+'/approved-voices.js','utf8'),context);const approved=context.window.meadowApprovedVoices;
+for(const j of jobs){if(approved.cast[j.farmer]!==j.voice)throw Error('Farmer identity mismatch');fs.writeFileSync(path.join(out,j.id+'.mp3'),j.bytes);metadata.files.push({id:j.id,farmer:j.farmer,voice:j.voice,text:j.text,model:'Eleven Multilingual v2',settings:{speed:j.speed,stability:.5,similarity:.75,style:0,speakerBoost:true},sourceFilename:j.filename,bytes:j.bytes.length,sha256:j.sha256,selectedGeneration:1,processing:'Original provider MP3 copied byte-for-byte; no pitch, speed, loudness or other post-processing',listened:false,exportVerification:{voiceAndTranscriptMatchedInPlayer:true,settingsVerifiedInUIBeforeGeneration:true,download:'Download Audio event returned this exact local filename'}});approved.clips[j.id]={farmer:j.farmer,voice:j.voice,evidence:'kitchen128-generation.json'};}
+fs.writeFileSync(out+'/kitchen128-generation.json',JSON.stringify(metadata,null,2)+'\n');fs.writeFileSync(root+'/approved-voices.js','// Generated by tools/build-littles-approved-voices.cjs\nwindow.meadowApprovedVoices='+JSON.stringify(approved)+';\n');fs.writeFileSync(out+'/approved-voice-audit.json',JSON.stringify(approved,null,2)+'\n');console.log(JSON.stringify({imported:jobs.length,bytes:jobs.reduce((n,j)=>n+j.bytes.length,0),allOriginalProviderBytes:true}));

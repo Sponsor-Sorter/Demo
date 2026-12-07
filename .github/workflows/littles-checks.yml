@@ -1,9 +1,9 @@
 name: Meadow Market Littles checks
 on:
   push:
-    paths: ['meadow-market-littles/**', 'scripts/check-littles*.cjs', 'tools/littles-local/**', 'tools/meadow-littles-android/**', 'supabase/functions/littles-play-*/**', 'supabase/functions/littles-ad-round*/**', 'supabase/functions/meadow-littles-fairplay/**', 'supabase/functions/_shared/littles-security95*', 'supabase/functions/_shared/fairplay-security-contract-v1.mjs', 'tools/littles-cloud-security95.test.cjs', 'tools/littles-rewarded-tests/**', 'supabase/migrations/*littles*', 'deno.lock', '.github/workflows/littles-checks.yml']
+    paths: ['meadow-market-littles/**', 'scripts/check-littles*.cjs', 'tools/littles-local/**', 'tools/littles-kitchen-tests/**', 'tools/meadow-littles-android/**', 'supabase/functions/littles-play-*/**', 'supabase/functions/littles-ad-round*/**', 'supabase/functions/meadow-littles-fairplay/**', 'supabase/functions/_shared/littles-security95*', 'supabase/functions/_shared/fairplay-security-contract-v1.mjs', 'tools/littles-cloud-security95.test.cjs', 'tools/littles-rewarded-tests/**', 'supabase/migrations/*littles*', 'deno.lock', '.github/workflows/littles-checks.yml']
   pull_request:
-    paths: ['meadow-market-littles/**', 'scripts/check-littles*.cjs', 'tools/littles-local/**', 'tools/meadow-littles-android/**', 'supabase/functions/littles-play-*/**', 'supabase/functions/littles-ad-round*/**', 'supabase/functions/meadow-littles-fairplay/**', 'supabase/functions/_shared/littles-security95*', 'supabase/functions/_shared/fairplay-security-contract-v1.mjs', 'tools/littles-cloud-security95.test.cjs', 'tools/littles-rewarded-tests/**', 'supabase/migrations/*littles*', 'deno.lock', '.github/workflows/littles-checks.yml']
+    paths: ['meadow-market-littles/**', 'scripts/check-littles*.cjs', 'tools/littles-local/**', 'tools/littles-kitchen-tests/**', 'tools/meadow-littles-android/**', 'supabase/functions/littles-play-*/**', 'supabase/functions/littles-ad-round*/**', 'supabase/functions/meadow-littles-fairplay/**', 'supabase/functions/_shared/littles-security95*', 'supabase/functions/_shared/fairplay-security-contract-v1.mjs', 'tools/littles-cloud-security95.test.cjs', 'tools/littles-rewarded-tests/**', 'supabase/migrations/*littles*', 'deno.lock', '.github/workflows/littles-checks.yml']
 permissions:
   contents: read
 jobs:
@@ -79,6 +79,18 @@ jobs:
           NODE_OPTIONS: --require ${{ github.workspace }}/tools/littles-local/qa-network.cjs
       - name: Check writing renderer rollout with actual PostgreSQL
         run: node --require ./tools/littles-local/qa-network.cjs scripts/check-littles-writing-sql.cjs
+      - name: Install pinned kitchen browser test driver
+        run: npm ci --ignore-scripts --prefix tools/littles-kitchen-tests
+      - name: Play six complete kitchen rounds with actual pointer input
+        run: node --require ./tools/littles-local/qa-network.cjs scripts/check-littles-kitchen-browser.cjs
+        env:
+          KITCHEN_QA_OUTPUT: ${{ runner.temp }}/littles-kitchen128
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: kitchen128-rounds
+          if-no-files-found: ignore
+          path: ${{ runner.temp }}/littles-kitchen128
       - name: Check actual native-version admission SQL
         run: node --require ./tools/littles-local/qa-network.cjs scripts/check-littles-ad-native97-sql.cjs
   android-build:
