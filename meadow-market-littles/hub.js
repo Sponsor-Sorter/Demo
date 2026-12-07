@@ -9,7 +9,7 @@
  const enabled=()=>{const n=window.meadowWeeklyFair?.getQualityBuild?.();return Number.isSafeInteger(n)&&n>=119;};
  const upgraded=()=>Number(window.meadowWeeklyFair?.getQualityBuild?.())>=123;
  const wholeBody=()=>Number(window.meadowWeeklyFair?.getQualityBuild?.())>=127;
- const kitchenReady=()=>Number(window.meadowWeeklyFair?.getQualityBuild?.())>=128;
+ const kitchenReady=()=>{const n=window.meadowWeeklyFair?.getQualityBuild?.();return Number.isSafeInteger(n)&&n>=128;};
  const handsOn=()=>Number(window.meadowWeeklyFair?.getQualityBuild?.())>=125;
  let loadedSeason=null,seasonEpoch=0,loadedHandsOn=false,loadedWholeBody=false,loadedKitchen=false,anchorMode=null;
  const stationIcons={kitchen:'game-previews/meadow_kitchen.webp','kitchen-return':'kitchen128/lounge-everyday.png',baking:'farm112/cookies-preview.webp',cakes:'kitchen128/cakes-preview.png',toast:'kitchen128/toast-preview.png',recipes:'kitchen128/recipes-preview.png',christmas:'christmas106/gifts-preview.webp',art:'art-studio/palette.webp',learning:'learning115/shapes-preview.webp',puzzles:'hud/play.webp',outside:'hub119/farm.png',inside:'hub119/lounge-everyday.png',animals:'hud/animals.webp',farm:'minigames/produce/carrot.webp',market:'hud/market.webp',together:'hud/friends.webp'};
