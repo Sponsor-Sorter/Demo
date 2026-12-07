@@ -3,3 +3,5 @@
 .kitchen-game .kitchen-serving-target{left:84%;top:75%;max-width:125px}
 .kitchen-game .kitchen-work canvas{position:relative;inset:auto;z-index:0}.kitchen-game .kitchen-recipe,.kitchen-game .kitchen-target{z-index:2}
 .kitchen-game .kitchen-target:hover,.kitchen-game .kitchen-target:focus-visible{transform:translate(-50%,-50%)}.kitchen-game .kitchen-target:active{transform:translate(-50%,calc(-50% + 2px))}
+
+.kitchen-topping-sprite{display:block;aspect-ratio:1;width:100%;height:calc(100% - 18px);background-image:url("assets/generated/kitchen128/toppings.png");background-size:400% 200%;background-position:calc(var(--col)*33.333333%) calc(var(--row)*100%);background-repeat:no-repeat;pointer-events:none}.kitchen-finished{display:flex;justify-content:center;align-items:center;gap:4px;width:min(850px,95%)}.kitchen-finished canvas{width:auto;max-width:25%;height:auto;max-height:100%;aspect-ratio:1;object-fit:contain}@media(max-width:520px){.kitchen-finished{height:29%;flex-wrap:wrap}.kitchen-finished canvas{max-width:45%;max-height:50%}}

@@ -34,7 +34,7 @@ listening is not claimed by the metadata checks.
 
 All new illustration assets are siblings under
 `meadow-market-littles/assets/generated/kitchen128/`. The room, kitchen entrance,
-props and distinct activity previews were made with the built-in image generator.
+props, food toppings and distinct activity previews were made with the built-in image generator.
 Old approved art remains in place. The SW includes the new room plates, previews,
 props, code and22 recordings for offline use.
 

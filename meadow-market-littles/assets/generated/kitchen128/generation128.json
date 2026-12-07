@@ -51,6 +51,13 @@
       "finalBrief": "Clear landscape3:2 picture-recipe preview: rounded dessert glass with yogurt/strawberry/banana layers, milk jug and spoon; parchment recipe book with three large ingredient pictures and no lettering. Warm storybook farmhouse kitchen.",
       "bytes": 2195210,
       "sha256": "016c21f44d7ff5cc0eaca1861ba0acf74de77ac32b71e5610b3825de7ec904d6"
+    },
+    {
+      "file": "toppings.png",
+      "sourceFilename": "exec-52ab2263-bcff-4696-93a6-05179fd3c587.png",
+      "finalBrief": "Eight transparent storybook cooking toppings in4columns x2rows: strawberry half, banana rounds, tomato round, cucumber round; apple wedges, grated carrot, white icing flower, yellow sugar star. Match cream farmhouse props, clear cut faces, generous alpha gutters, no labels/plates/people/shadow outside objects.",
+      "bytes": 1556007,
+      "sha256": "54718baea9bde8a4a68b8680322e023377a970bcd07a5e8087450611784b3dc5"
     }
   ]
 }
