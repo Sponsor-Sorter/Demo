@@ -1,0 +1,557 @@
+{
+  "generatedAt": "2026-12-07T09:25:48Z",
+  "authorisation": "Owner requested a farmhouse kitchen with cooking games and the proper approved farmer voices",
+  "provider": "ElevenLabs authenticated web Text to Speech",
+  "files": [
+    {
+      "id": "kitchen128-toast-intro",
+      "farmer": "jay",
+      "voice": "Mike - Animation, Explainers & Gaming",
+      "text": "Good morning, little farmer! Let's make some toast for our friends.",
+      "model": "Eleven Multilingual v2",
+      "settings": {
+        "speed": 0.91,
+        "stability": 0.5,
+        "similarity": 0.75,
+        "style": 0,
+        "speakerBoost": true
+      },
+      "sourceFilename": "ElevenLabs_2026-12-07T09_20_37_Mike - Animation, Explainers & Gaming_pvc_s50_m2.mp3",
+      "bytes": 68763,
+      "sha256": "ea1e71d19a2201014a86180b941ee8c9051acbd29b7a3bfe2e9da6791e2900a8",
+      "selectedGeneration": 1,
+      "processing": "Original provider MP3 copied byte-for-byte; no pitch, speed, loudness or other post-processing",
+      "listened": false,
+      "exportVerification": {
+        "voiceAndTranscriptMatchedInPlayer": true,
+        "settingsVerifiedInUIBeforeGeneration": true,
+        "download": "Download Audio event returned this exact local filename"
+      }
+    },
+    {
+      "id": "kitchen128-toast-bread",
+      "farmer": "jay",
+      "voice": "Mike - Animation, Explainers & Gaming",
+      "text": "Slide a slice into the toaster, then pull the little lever down.",
+      "model": "Eleven Multilingual v2",
+      "settings": {
+        "speed": 0.91,
+        "stability": 0.5,
+        "similarity": 0.75,
+        "style": 0,
+        "speakerBoost": true
+      },
+      "sourceFilename": "ElevenLabs_2026-12-07T09_20_53_Mike - Animation, Explainers & Gaming_pvc_s50_m2.mp3",
+      "bytes": 74615,
+      "sha256": "44a14d23a1f6b26143923956d59e38315cbfadf3add92d2669434b4de9ea7fce",
+      "selectedGeneration": 1,
+      "processing": "Original provider MP3 copied byte-for-byte; no pitch, speed, loudness or other post-processing",
+      "listened": false,
+      "exportVerification": {
+        "voiceAndTranscriptMatchedInPlayer": true,
+        "settingsVerifiedInUIBeforeGeneration": true,
+        "download": "Download Audio event returned this exact local filename"
+      }
+    },
+    {
+      "id": "kitchen128-toast-spread",
+      "farmer": "jay",
+      "voice": "Mike - Animation, Explainers & Gaming",
+      "text": "Pick the picture spread, then use your finger to cover the toast. All the way to the edges!",
+      "model": "Eleven Multilingual v2",
+      "settings": {
+        "speed": 0.91,
+        "stability": 0.5,
+        "similarity": 0.75,
+        "style": 0,
+        "speakerBoost": true
+      },
+      "sourceFilename": "ElevenLabs_2026-12-07T09_21_12_Mike - Animation, Explainers & Gaming_pvc_s50_m2.mp3",
+      "bytes": 95513,
+      "sha256": "32ea1d0e18ab74f3d28186aed4e191e3a1196be19512fbb33c1bc880a1b988ab",
+      "selectedGeneration": 1,
+      "processing": "Original provider MP3 copied byte-for-byte; no pitch, speed, loudness or other post-processing",
+      "listened": false,
+      "exportVerification": {
+        "voiceAndTranscriptMatchedInPlayer": true,
+        "settingsVerifiedInUIBeforeGeneration": true,
+        "download": "Download Audio event returned this exact local filename"
+      }
+    },
+    {
+      "id": "kitchen128-toast-top",
+      "farmer": "jay",
+      "voice": "Mike - Animation, Explainers & Gaming",
+      "text": "Look at the picture order. Add those tasty toppings to our toast.",
+      "model": "Eleven Multilingual v2",
+      "settings": {
+        "speed": 0.91,
+        "stability": 0.5,
+        "similarity": 0.75,
+        "style": 0,
+        "speakerBoost": true
+      },
+      "sourceFilename": "ElevenLabs_2026-12-07T09_21_37_Mike - Animation, Explainers & Gaming_pvc_s50_m2.mp3",
+      "bytes": 77123,
+      "sha256": "419935f4efe7cdeb9bfacdb5858ba035d18db4c9097f9cf1f7a4885d9760125f",
+      "selectedGeneration": 1,
+      "processing": "Original provider MP3 copied byte-for-byte; no pitch, speed, loudness or other post-processing",
+      "listened": false,
+      "exportVerification": {
+        "voiceAndTranscriptMatchedInPlayer": true,
+        "settingsVerifiedInUIBeforeGeneration": true,
+        "download": "Download Audio event returned this exact local filename"
+      }
+    },
+    {
+      "id": "kitchen128-toast-serve",
+      "farmer": "jay",
+      "voice": "Mike - Animation, Explainers & Gaming",
+      "text": "Lovely spreading! Slide the toast onto the plate for our friend.",
+      "model": "Eleven Multilingual v2",
+      "settings": {
+        "speed": 0.91,
+        "stability": 0.5,
+        "similarity": 0.75,
+        "style": 0,
+        "speakerBoost": true
+      },
+      "sourceFilename": "ElevenLabs_2026-12-07T09_21_49_Mike - Animation, Explainers & Gaming_pvc_s50_m2.mp3",
+      "bytes": 74197,
+      "sha256": "476957b54adb2dadf48338e872f634c21297a39f3a833060be231804281102dd",
+      "selectedGeneration": 1,
+      "processing": "Original provider MP3 copied byte-for-byte; no pitch, speed, loudness or other post-processing",
+      "listened": false,
+      "exportVerification": {
+        "voiceAndTranscriptMatchedInPlayer": true,
+        "settingsVerifiedInUIBeforeGeneration": true,
+        "download": "Download Audio event returned this exact local filename"
+      }
+    },
+    {
+      "id": "kitchen128-toast-done",
+      "farmer": "jay",
+      "voice": "Mike - Animation, Explainers & Gaming",
+      "text": "Breakfast is ready! What a wonderful little helper you are!",
+      "model": "Eleven Multilingual v2",
+      "settings": {
+        "speed": 0.91,
+        "stability": 0.5,
+        "similarity": 0.75,
+        "style": 0,
+        "speakerBoost": true
+      },
+      "sourceFilename": "ElevenLabs_2026-12-07T09_22_07_Mike - Animation, Explainers & Gaming_pvc_s50_m2.mp3",
+      "bytes": 70435,
+      "sha256": "bb15917962bdc78d37ddadc46c1f020cc8a42e63e016d71c77759b86e8c1d5da",
+      "selectedGeneration": 1,
+      "processing": "Original provider MP3 copied byte-for-byte; no pitch, speed, loudness or other post-processing",
+      "listened": false,
+      "exportVerification": {
+        "voiceAndTranscriptMatchedInPlayer": true,
+        "settingsVerifiedInUIBeforeGeneration": true,
+        "download": "Download Audio event returned this exact local filename"
+      }
+    },
+    {
+      "id": "kitchen128-cakes-intro",
+      "farmer": "jade",
+      "voice": "Hope - upbeat and clear",
+      "text": "Welcome to our farmhouse kitchen! Let's bake a little cake. Follow the picture recipe, then make it your own.",
+      "model": "Eleven Multilingual v2",
+      "settings": {
+        "speed": 0.91,
+        "stability": 0.5,
+        "similarity": 0.75,
+        "style": 0,
+        "speakerBoost": true
+      },
+      "sourceFilename": "ElevenLabs_2026-12-07T09_22_54_Hope - upbeat and clear_pvc_s50_m2.mp3",
+      "bytes": 110977,
+      "sha256": "9872f56df0d8f72c2f034321a8b6fa26caa7c07f772382d70c0fd33eb2dcbadd",
+      "selectedGeneration": 1,
+      "processing": "Original provider MP3 copied byte-for-byte; no pitch, speed, loudness or other post-processing",
+      "listened": false,
+      "exportVerification": {
+        "voiceAndTranscriptMatchedInPlayer": true,
+        "settingsVerifiedInUIBeforeGeneration": true,
+        "download": "Download Audio event returned this exact local filename"
+      }
+    },
+    {
+      "id": "kitchen128-cakes-gather",
+      "farmer": "jade",
+      "voice": "Hope - upbeat and clear",
+      "text": "Look at our picture recipe. Drag the next ingredient into the mixing bowl.",
+      "model": "Eleven Multilingual v2",
+      "settings": {
+        "speed": 0.91,
+        "stability": 0.5,
+        "similarity": 0.75,
+        "style": 0,
+        "speakerBoost": true
+      },
+      "sourceFilename": "ElevenLabs_2026-12-07T09_23_07_Hope - upbeat and clear_pvc_s50_m2.mp3",
+      "bytes": 82138,
+      "sha256": "b90d35ff60aba12e3c93887fa8dc3f4f972441052394cf30ebed0bda1bc7c693",
+      "selectedGeneration": 1,
+      "processing": "Original provider MP3 copied byte-for-byte; no pitch, speed, loudness or other post-processing",
+      "listened": false,
+      "exportVerification": {
+        "voiceAndTranscriptMatchedInPlayer": true,
+        "settingsVerifiedInUIBeforeGeneration": true,
+        "download": "Download Audio event returned this exact local filename"
+      }
+    },
+    {
+      "id": "kitchen128-cakes-mix",
+      "farmer": "jade",
+      "voice": "Hope - upbeat and clear",
+      "text": "Lovely! Hold the spoon and stir around the bowl. Round and round!",
+      "model": "Eleven Multilingual v2",
+      "settings": {
+        "speed": 0.91,
+        "stability": 0.5,
+        "similarity": 0.75,
+        "style": 0,
+        "speakerBoost": true
+      },
+      "sourceFilename": "ElevenLabs_2026-12-07T09_23_14_Hope - upbeat and clear_pvc_s50_m2.mp3",
+      "bytes": 79212,
+      "sha256": "32e04fb884bb24f16b56481766086feb4867d147b217844c02dc26e501e44f71",
+      "selectedGeneration": 1,
+      "processing": "Original provider MP3 copied byte-for-byte; no pitch, speed, loudness or other post-processing",
+      "listened": false,
+      "exportVerification": {
+        "voiceAndTranscriptMatchedInPlayer": true,
+        "settingsVerifiedInUIBeforeGeneration": true,
+        "download": "Download Audio event returned this exact local filename"
+      }
+    },
+    {
+      "id": "kitchen128-cakes-pour",
+      "farmer": "jade",
+      "voice": "Hope - upbeat and clear",
+      "text": "Now slide the bowl over the cake tin. Hold it there to pour in our lovely cake mix.",
+      "model": "Eleven Multilingual v2",
+      "settings": {
+        "speed": 0.91,
+        "stability": 0.5,
+        "similarity": 0.75,
+        "style": 0,
+        "speakerBoost": true
+      },
+      "sourceFilename": "ElevenLabs_2026-12-07T09_23_21_Hope - upbeat and clear_pvc_s50_m2.mp3",
+      "bytes": 90915,
+      "sha256": "601facb9149a32e9a864d084fe3b50f734f5aee33a6b26ac381df321a0f9a3da",
+      "selectedGeneration": 1,
+      "processing": "Original provider MP3 copied byte-for-byte; no pitch, speed, loudness or other post-processing",
+      "listened": false,
+      "exportVerification": {
+        "voiceAndTranscriptMatchedInPlayer": true,
+        "settingsVerifiedInUIBeforeGeneration": true,
+        "download": "Download Audio event returned this exact local filename"
+      }
+    },
+    {
+      "id": "kitchen128-cakes-bake",
+      "farmer": "jade",
+      "voice": "Hope - upbeat and clear",
+      "text": "Let's slide the whole tray into our little pretend oven. Watch our cake rise!",
+      "model": "Eleven Multilingual v2",
+      "settings": {
+        "speed": 0.91,
+        "stability": 0.5,
+        "similarity": 0.75,
+        "style": 0,
+        "speakerBoost": true
+      },
+      "sourceFilename": "ElevenLabs_2026-12-07T09_23_27_Hope - upbeat and clear_pvc_s50_m2.mp3",
+      "bytes": 86736,
+      "sha256": "ba7100881d50c65000f3cf866bdae55f66bddd5d7c4dce748e73edd977fd9285",
+      "selectedGeneration": 1,
+      "processing": "Original provider MP3 copied byte-for-byte; no pitch, speed, loudness or other post-processing",
+      "listened": false,
+      "exportVerification": {
+        "voiceAndTranscriptMatchedInPlayer": true,
+        "settingsVerifiedInUIBeforeGeneration": true,
+        "download": "Download Audio event returned this exact local filename"
+      }
+    },
+    {
+      "id": "kitchen128-cakes-ice",
+      "farmer": "jade",
+      "voice": "Hope - upbeat and clear",
+      "text": "Our cake has cooled. Pick an icing colour and spread it over the cake.",
+      "model": "Eleven Multilingual v2",
+      "settings": {
+        "speed": 0.91,
+        "stability": 0.5,
+        "similarity": 0.75,
+        "style": 0,
+        "speakerBoost": true
+      },
+      "sourceFilename": "ElevenLabs_2026-12-07T09_23_36_Hope - upbeat and clear_pvc_s50_m2.mp3",
+      "bytes": 80884,
+      "sha256": "4c772131789511831fbe9aa93aa06e7f3f3a66be26987f514b4bf4d6bf081bdb",
+      "selectedGeneration": 1,
+      "processing": "Original provider MP3 copied byte-for-byte; no pitch, speed, loudness or other post-processing",
+      "listened": false,
+      "exportVerification": {
+        "voiceAndTranscriptMatchedInPlayer": true,
+        "settingsVerifiedInUIBeforeGeneration": true,
+        "download": "Download Audio event returned this exact local filename"
+      }
+    },
+    {
+      "id": "kitchen128-cakes-decorate",
+      "farmer": "jade",
+      "voice": "Hope - upbeat and clear",
+      "text": "Add berries, flowers and sprinkles. You can put them wherever you like!",
+      "model": "Eleven Multilingual v2",
+      "settings": {
+        "speed": 0.91,
+        "stability": 0.5,
+        "similarity": 0.75,
+        "style": 0,
+        "speakerBoost": true
+      },
+      "sourceFilename": "ElevenLabs_2026-12-07T09_23_43_Hope - upbeat and clear_pvc_s50_m2.mp3",
+      "bytes": 85064,
+      "sha256": "6b0ac81cc8692a3263008e3ab21a6e296590ecc5a220395d276e59fd9f4bd4a6",
+      "selectedGeneration": 1,
+      "processing": "Original provider MP3 copied byte-for-byte; no pitch, speed, loudness or other post-processing",
+      "listened": false,
+      "exportVerification": {
+        "voiceAndTranscriptMatchedInPlayer": true,
+        "settingsVerifiedInUIBeforeGeneration": true,
+        "download": "Download Audio event returned this exact local filename"
+      }
+    },
+    {
+      "id": "kitchen128-cakes-serve",
+      "farmer": "jade",
+      "voice": "Hope - upbeat and clear",
+      "text": "What a lovely cake! Slide it onto the picnic plate for our friend.",
+      "model": "Eleven Multilingual v2",
+      "settings": {
+        "speed": 0.91,
+        "stability": 0.5,
+        "similarity": 0.75,
+        "style": 0,
+        "speakerBoost": true
+      },
+      "sourceFilename": "ElevenLabs_2026-12-07T09_23_50_Hope - upbeat and clear_pvc_s50_m2.mp3",
+      "bytes": 80884,
+      "sha256": "6d03c09e4f14794a00760b52590715365d7e9ce4003b84f15e8db75382af3286",
+      "selectedGeneration": 1,
+      "processing": "Original provider MP3 copied byte-for-byte; no pitch, speed, loudness or other post-processing",
+      "listened": false,
+      "exportVerification": {
+        "voiceAndTranscriptMatchedInPlayer": true,
+        "settingsVerifiedInUIBeforeGeneration": true,
+        "download": "Download Audio event returned this exact local filename"
+      }
+    },
+    {
+      "id": "kitchen128-cakes-done",
+      "farmer": "jade",
+      "voice": "Hope - upbeat and clear",
+      "text": "You made some wonderful treats! What a lovely little baker. Great job!",
+      "model": "Eleven Multilingual v2",
+      "settings": {
+        "speed": 0.91,
+        "stability": 0.5,
+        "similarity": 0.75,
+        "style": 0,
+        "speakerBoost": true
+      },
+      "sourceFilename": "ElevenLabs_2026-12-07T09_23_59_Hope - upbeat and clear_pvc_s50_m2.mp3",
+      "bytes": 87572,
+      "sha256": "cfbc697f612e2b013f12d8cc31464f7276df37dbd60847565c07f0d3175f3faa",
+      "selectedGeneration": 1,
+      "processing": "Original provider MP3 copied byte-for-byte; no pitch, speed, loudness or other post-processing",
+      "listened": false,
+      "exportVerification": {
+        "voiceAndTranscriptMatchedInPlayer": true,
+        "settingsVerifiedInUIBeforeGeneration": true,
+        "download": "Download Audio event returned this exact local filename"
+      }
+    },
+    {
+      "id": "kitchen128-recipes-intro",
+      "farmer": "rhys",
+      "voice": "Noah - YA Audiobooks Narrator",
+      "text": "Let's follow a picture recipe! Find our ingredients, measure, mix, and make a little farm snack.",
+      "model": "Eleven Multilingual v2",
+      "settings": {
+        "speed": 0.9,
+        "stability": 0.5,
+        "similarity": 0.75,
+        "style": 0,
+        "speakerBoost": true
+      },
+      "sourceFilename": "ElevenLabs_2026-12-07T09_24_49_Noah - YA Audiobooks Narrator_pvc_s50_m2.mp3",
+      "bytes": 117665,
+      "sha256": "6535c5d4d96c689c8b29f60cfbc57bd4a0e0a5ffdc79445d97d8596038930ff7",
+      "selectedGeneration": 1,
+      "processing": "Original provider MP3 copied byte-for-byte; no pitch, speed, loudness or other post-processing",
+      "listened": false,
+      "exportVerification": {
+        "voiceAndTranscriptMatchedInPlayer": true,
+        "settingsVerifiedInUIBeforeGeneration": true,
+        "download": "Download Audio event returned this exact local filename"
+      }
+    },
+    {
+      "id": "kitchen128-recipes-gather",
+      "farmer": "rhys",
+      "voice": "Noah - YA Audiobooks Narrator",
+      "text": "Look at our picture recipe. Bring the next ingredient to the mixing bowl.",
+      "model": "Eleven Multilingual v2",
+      "settings": {
+        "speed": 0.9,
+        "stability": 0.5,
+        "similarity": 0.75,
+        "style": 0,
+        "speakerBoost": true
+      },
+      "sourceFilename": "ElevenLabs_2026-12-07T09_24_57_Noah - YA Audiobooks Narrator_pvc_s50_m2.mp3",
+      "bytes": 101364,
+      "sha256": "d9bbe959d5de9a9ae10b74e4315568e1750041edc35a05176dbe688f1755f719",
+      "selectedGeneration": 1,
+      "processing": "Original provider MP3 copied byte-for-byte; no pitch, speed, loudness or other post-processing",
+      "listened": false,
+      "exportVerification": {
+        "voiceAndTranscriptMatchedInPlayer": true,
+        "settingsVerifiedInUIBeforeGeneration": true,
+        "download": "Download Audio event returned this exact local filename"
+      }
+    },
+    {
+      "id": "kitchen128-recipes-measure",
+      "farmer": "rhys",
+      "voice": "Noah - YA Audiobooks Narrator",
+      "text": "Slide the jug above the bowl. Hold it there and pour up to the glowing line.",
+      "model": "Eleven Multilingual v2",
+      "settings": {
+        "speed": 0.9,
+        "stability": 0.5,
+        "similarity": 0.75,
+        "style": 0,
+        "speakerBoost": true
+      },
+      "sourceFilename": "ElevenLabs_2026-12-07T09_25_05_Noah - YA Audiobooks Narrator_pvc_s50_m2.mp3",
+      "bytes": 100110,
+      "sha256": "f8785e59a0e6ad565ed5c53731c79eb5b081185eab1476bb5e9c2c1b6a7685eb",
+      "selectedGeneration": 1,
+      "processing": "Original provider MP3 copied byte-for-byte; no pitch, speed, loudness or other post-processing",
+      "listened": false,
+      "exportVerification": {
+        "voiceAndTranscriptMatchedInPlayer": true,
+        "settingsVerifiedInUIBeforeGeneration": true,
+        "download": "Download Audio event returned this exact local filename"
+      }
+    },
+    {
+      "id": "kitchen128-recipes-mix",
+      "farmer": "rhys",
+      "voice": "Noah - YA Audiobooks Narrator",
+      "text": "Hold our spoon and stir around the bowl. Round and round. Lovely mixing!",
+      "model": "Eleven Multilingual v2",
+      "settings": {
+        "speed": 0.9,
+        "stability": 0.5,
+        "similarity": 0.75,
+        "style": 0,
+        "speakerBoost": true
+      },
+      "sourceFilename": "ElevenLabs_2026-12-07T09_25_12_Noah - YA Audiobooks Narrator_pvc_s50_m2.mp3",
+      "bytes": 114321,
+      "sha256": "2b8680d9a2bac99b46ae9af1e92418bb9e4a830e809d45ae27b98e731c13805b",
+      "selectedGeneration": 1,
+      "processing": "Original provider MP3 copied byte-for-byte; no pitch, speed, loudness or other post-processing",
+      "listened": false,
+      "exportVerification": {
+        "voiceAndTranscriptMatchedInPlayer": true,
+        "settingsVerifiedInUIBeforeGeneration": true,
+        "download": "Download Audio event returned this exact local filename"
+      }
+    },
+    {
+      "id": "kitchen128-recipes-assemble",
+      "farmer": "rhys",
+      "voice": "Noah - YA Audiobooks Narrator",
+      "text": "Now build our snack. Look at the next picture, then add that ingredient to the little bowl.",
+      "model": "Eleven Multilingual v2",
+      "settings": {
+        "speed": 0.9,
+        "stability": 0.5,
+        "similarity": 0.75,
+        "style": 0,
+        "speakerBoost": true
+      },
+      "sourceFilename": "ElevenLabs_2026-12-07T09_25_21_Noah - YA Audiobooks Narrator_pvc_s50_m2.mp3",
+      "bytes": 114739,
+      "sha256": "31f49951b7d69a27169c8258fcdc2f9de6c93c660261dc526e587864d98fa07b",
+      "selectedGeneration": 1,
+      "processing": "Original provider MP3 copied byte-for-byte; no pitch, speed, loudness or other post-processing",
+      "listened": false,
+      "exportVerification": {
+        "voiceAndTranscriptMatchedInPlayer": true,
+        "settingsVerifiedInUIBeforeGeneration": true,
+        "download": "Download Audio event returned this exact local filename"
+      }
+    },
+    {
+      "id": "kitchen128-recipes-serve",
+      "farmer": "rhys",
+      "voice": "Noah - YA Audiobooks Narrator",
+      "text": "That looks delicious! Slide the bowl onto the picnic plate for our friend.",
+      "model": "Eleven Multilingual v2",
+      "settings": {
+        "speed": 0.9,
+        "stability": 0.5,
+        "similarity": 0.75,
+        "style": 0,
+        "speakerBoost": true
+      },
+      "sourceFilename": "ElevenLabs_2026-12-07T09_25_28_Noah - YA Audiobooks Narrator_pvc_s50_m2.mp3",
+      "bytes": 93423,
+      "sha256": "07932591ad155c88188b8b5a4f5fcc7417b2e97bd19a10107c0a1fda3b9be9c0",
+      "selectedGeneration": 1,
+      "processing": "Original provider MP3 copied byte-for-byte; no pitch, speed, loudness or other post-processing",
+      "listened": false,
+      "exportVerification": {
+        "voiceAndTranscriptMatchedInPlayer": true,
+        "settingsVerifiedInUIBeforeGeneration": true,
+        "download": "Download Audio event returned this exact local filename"
+      }
+    },
+    {
+      "id": "kitchen128-recipes-done",
+      "farmer": "rhys",
+      "voice": "Noah - YA Audiobooks Narrator",
+      "text": "You followed the recipe and made a lovely farm snack! Well done, little chef!",
+      "model": "Eleven Multilingual v2",
+      "settings": {
+        "speed": 0.9,
+        "stability": 0.5,
+        "similarity": 0.75,
+        "style": 0,
+        "speakerBoost": true
+      },
+      "sourceFilename": "ElevenLabs_2026-12-07T09_25_37_Noah - YA Audiobooks Narrator_pvc_s50_m2.mp3",
+      "bytes": 104290,
+      "sha256": "7990f3cc7f19164cb5a2955984b02348f193338dd977f38f15c24eae59d77796",
+      "selectedGeneration": 1,
+      "processing": "Original provider MP3 copied byte-for-byte; no pitch, speed, loudness or other post-processing",
+      "listened": false,
+      "exportVerification": {
+        "voiceAndTranscriptMatchedInPlayer": true,
+        "settingsVerifiedInUIBeforeGeneration": true,
+        "download": "Download Audio event returned this exact local filename"
+      }
+    }
+  ]
+}

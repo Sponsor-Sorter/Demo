@@ -1,0 +1,56 @@
+{
+  "tool": "Built-in image_gen",
+  "generatedAt": "2026-12-07",
+  "styleReference": "Existing approved hub119 lounge and farmhouse kitchen artwork",
+  "files": [
+    {
+      "file": "kitchen-room.png",
+      "sourceFilename": "exec-a0a3a92e-0a28-4763-a28e-c2da7076d2c8.png",
+      "finalBrief": "Warm wide storybook farmhouse kitchen, elevated side-view matching lounge, large clear walking floor, cream baking/oven counter, cake station, toaster and picture recipe desk; lounge doorway left; no people, lettering or UI.",
+      "bytes": 2099517,
+      "sha256": "350ed94c47d4de64e88b42ffe1cdfaadc0baeeb86203c57bf5ac814578058bf3"
+    },
+    {
+      "file": "lounge-everyday.png",
+      "sourceFilename": "exec-a44e104d-fee9-400d-889b-e05ef9a690c9.png",
+      "finalBrief": "Precise edit of approved everyday lounge: replace only narrow wall lantern area beside the sofa with an interior kitchen arch; preserve easel, learning desk, sofa, puzzle table, outdoor doorway, floor and exact panoramic camera.",
+      "bytes": 2158628,
+      "sha256": "87f1240b771bb82445e7d4d010699cbb846973f7c258ebb7e8f8681f8003a014"
+    },
+    {
+      "file": "lounge.png",
+      "sourceFilename": "exec-4f422d85-b850-45a7-aa1d-6ea8c844766e.png",
+      "finalBrief": "Precise seasonal swap of the new kitchen-entry lounge: replace far-left plant/basket with the approved Christmas tree/presents reference, preserving all remaining lounge and kitchen-entry artwork.",
+      "bytes": 2158837,
+      "sha256": "2bb76cab766a0302a8b6dd41a5babe6a8f6c5e098d686f03a236424b363b0ccc"
+    },
+    {
+      "file": "props.png",
+      "sourceFilename": "exec-18371240-6325-4535-8a58-318572cf16c9.png",
+      "finalBrief": "New 5-column x4-row clean transparent cooking atlas. Row1 bowl/milk/flour/butter/eggs; row2 sugar/spoon/spreader/tray/tin; row3 cake/bread/toast/toaster/plate; row4 dessert glass/yogurt/honey/jam/oven. Warm storybook farm materials; no words or exterior shadows.",
+      "bytes": 1823618,
+      "sha256": "c3a88d8c338788c0be8d92d8cb8e1da1dcaa35109ef984d3f90d39f9009b9d5f"
+    },
+    {
+      "file": "cakes-preview.png",
+      "sourceFilename": "exec-767c7554-03c4-4bcd-a838-f1b8def51b6d.png",
+      "finalBrief": "Clear landscape3:2 cake-making preview: large sponge cake half iced pink, strawberries/flower decorations, blunt spreader, cream mixing bowl and pretend oven in a warm full-screen farmhouse kitchen. No text, people, UI or clutter.",
+      "bytes": 2167736,
+      "sha256": "ff522dd3f8e3957f31372c726144509a207cbfe64057aeed0560be80cba93b33"
+    },
+    {
+      "file": "toast-preview.png",
+      "sourceFilename": "exec-19495504-d55e-43f1-b00d-cb52b5fd602a.png",
+      "finalBrief": "Clear landscape3:2 toast-making preview: golden buttered toast with strawberry and banana slices on teal plate; wooden spreader, cream toaster with popping slice/steam, small butter dish. Warm storybook farmhouse counter. No text, people or UI.",
+      "bytes": 2446788,
+      "sha256": "c2feb5b327364a832d7e1f151699300f18adf4131c1b3599c717c7b967c082b7"
+    },
+    {
+      "file": "recipes-preview.png",
+      "sourceFilename": "exec-6632824d-5117-4031-bbb0-37a6e8ab4562.png",
+      "finalBrief": "Clear landscape3:2 picture-recipe preview: rounded dessert glass with yogurt/strawberry/banana layers, milk jug and spoon; parchment recipe book with three large ingredient pictures and no lettering. Warm storybook farmhouse kitchen.",
+      "bytes": 2195210,
+      "sha256": "016c21f44d7ff5cc0eaca1861ba0acf74de77ac32b71e5610b3825de7ec904d6"
+    }
+  ]
+}

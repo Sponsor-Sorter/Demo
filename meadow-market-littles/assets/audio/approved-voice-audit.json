@@ -3454,6 +3454,116 @@
       "farmer": "jay",
       "voice": "Mike - Animation, Explainers & Gaming",
       "evidence": "together-generation.json"
+    },
+    "kitchen128-toast-intro": {
+      "farmer": "jay",
+      "voice": "Mike - Animation, Explainers & Gaming",
+      "evidence": "kitchen128-generation.json"
+    },
+    "kitchen128-toast-bread": {
+      "farmer": "jay",
+      "voice": "Mike - Animation, Explainers & Gaming",
+      "evidence": "kitchen128-generation.json"
+    },
+    "kitchen128-toast-spread": {
+      "farmer": "jay",
+      "voice": "Mike - Animation, Explainers & Gaming",
+      "evidence": "kitchen128-generation.json"
+    },
+    "kitchen128-toast-top": {
+      "farmer": "jay",
+      "voice": "Mike - Animation, Explainers & Gaming",
+      "evidence": "kitchen128-generation.json"
+    },
+    "kitchen128-toast-serve": {
+      "farmer": "jay",
+      "voice": "Mike - Animation, Explainers & Gaming",
+      "evidence": "kitchen128-generation.json"
+    },
+    "kitchen128-toast-done": {
+      "farmer": "jay",
+      "voice": "Mike - Animation, Explainers & Gaming",
+      "evidence": "kitchen128-generation.json"
+    },
+    "kitchen128-cakes-intro": {
+      "farmer": "jade",
+      "voice": "Hope - upbeat and clear",
+      "evidence": "kitchen128-generation.json"
+    },
+    "kitchen128-cakes-gather": {
+      "farmer": "jade",
+      "voice": "Hope - upbeat and clear",
+      "evidence": "kitchen128-generation.json"
+    },
+    "kitchen128-cakes-mix": {
+      "farmer": "jade",
+      "voice": "Hope - upbeat and clear",
+      "evidence": "kitchen128-generation.json"
+    },
+    "kitchen128-cakes-pour": {
+      "farmer": "jade",
+      "voice": "Hope - upbeat and clear",
+      "evidence": "kitchen128-generation.json"
+    },
+    "kitchen128-cakes-bake": {
+      "farmer": "jade",
+      "voice": "Hope - upbeat and clear",
+      "evidence": "kitchen128-generation.json"
+    },
+    "kitchen128-cakes-ice": {
+      "farmer": "jade",
+      "voice": "Hope - upbeat and clear",
+      "evidence": "kitchen128-generation.json"
+    },
+    "kitchen128-cakes-decorate": {
+      "farmer": "jade",
+      "voice": "Hope - upbeat and clear",
+      "evidence": "kitchen128-generation.json"
+    },
+    "kitchen128-cakes-serve": {
+      "farmer": "jade",
+      "voice": "Hope - upbeat and clear",
+      "evidence": "kitchen128-generation.json"
+    },
+    "kitchen128-cakes-done": {
+      "farmer": "jade",
+      "voice": "Hope - upbeat and clear",
+      "evidence": "kitchen128-generation.json"
+    },
+    "kitchen128-recipes-intro": {
+      "farmer": "rhys",
+      "voice": "Noah - YA Audiobooks Narrator",
+      "evidence": "kitchen128-generation.json"
+    },
+    "kitchen128-recipes-gather": {
+      "farmer": "rhys",
+      "voice": "Noah - YA Audiobooks Narrator",
+      "evidence": "kitchen128-generation.json"
+    },
+    "kitchen128-recipes-measure": {
+      "farmer": "rhys",
+      "voice": "Noah - YA Audiobooks Narrator",
+      "evidence": "kitchen128-generation.json"
+    },
+    "kitchen128-recipes-mix": {
+      "farmer": "rhys",
+      "voice": "Noah - YA Audiobooks Narrator",
+      "evidence": "kitchen128-generation.json"
+    },
+    "kitchen128-recipes-assemble": {
+      "farmer": "rhys",
+      "voice": "Noah - YA Audiobooks Narrator",
+      "evidence": "kitchen128-generation.json"
+    },
+    "kitchen128-recipes-serve": {
+      "farmer": "rhys",
+      "voice": "Noah - YA Audiobooks Narrator",
+      "evidence": "kitchen128-generation.json"
+    },
+    "kitchen128-recipes-done": {
+      "farmer": "rhys",
+      "voice": "Noah - YA Audiobooks Narrator",
+      "evidence": "kitchen128-generation.json"
     }
   },
   "aliases": {
