@@ -7,7 +7,7 @@
   const x=((room==='lounge'?1960:1760)-cam.x)*cam.scale-WIDTH/2,y=(room==='lounge'?190:230)*cam.scale;
   const rect={x:x+offsetX,y:y+offsetY,width:WIDTH,height:HEIGHT,viewportWidth,viewportHeight};
   const fits=x>=12&&x+WIDTH<=width-12&&y>=58&&y+HEIGHT<height*.66&&y+HEIGHT<=height-24;
-  return {rect,local:{x,y,width:WIDTH,height:HEIGHT},fits};
+  return {rect,local:{x,y,width:WIDTH,height:HEIGHT},ground:800*cam.scale,fits};
  }
  function create({ads,conditions,scene,homeHeight=()=>{},now=()=>Date.now()}){
   let owner=null,sequence=0,disposed=false,ready=false,lastKey='',lastSend=0,retryAt=0,startEpoch=0,requested=false;
@@ -21,7 +21,7 @@
    lastKey=key;lastSend=time;requested=mode!=='none'&&mode!=='idle';homeHeight(0);
    const request=++sequence;void Promise.resolve(ads.setSceneBannerState({owner,sequence:request,mode,rect,demoOnly:c.demoOnly===true})).catch(()=>{if(disposed||request!==sequence)return;lastKey='';retryAt=now()+30000;requested=false;});
   }
-  function hidden(){homeHeight(0);}
+  function hidden(){homeHeight(0);if(requested)lastKey='';}
   function unavailable(){retryAt=now()+30000;lastKey='';requested=false;homeHeight(0);}
   function visible(value){const c=conditions(),s=scene();if(!c.allowed||(value.kind==='scene'&&(!s.open||!s.visible))||(value.kind==='home'&&(!c.home||s.open))){lastKey='';update();return;}homeHeight(value.kind==='home'?value.height:0);}
   function dispose(){if(disposed)return;disposed=true;startEpoch++;ready=false;homeHeight(0);if(owner)void Promise.resolve(ads.setSceneBannerState({owner,sequence:++sequence,mode:'none'})).catch(()=>{});}
@@ -29,7 +29,7 @@
  }
  function paint(ctx,frame,picture,shape,room){
   if(!shape)return;const r=shape.local;
-  ctx.save();if(room==='farm'){const bottom=r.y+r.height;for(const x of [r.x+38,r.x+r.width-46]){ctx.fillStyle='#5a361d';ctx.fillRect(x,bottom-7,10,90);ctx.fillStyle='#ba8145';ctx.fillRect(x+2,bottom-7,5,88);}ctx.fillStyle='#3b522e66';ctx.beginPath();ctx.ellipse(r.x+r.width/2,bottom+88,r.width*.40,5,0,0,7);ctx.fill();}
+  ctx.save();if(room==='farm'){const bottom=r.y+r.height,ground=Math.max(bottom+24,shape.ground);for(const x of [r.x+38,r.x+r.width-46]){ctx.fillStyle='#5a361d';ctx.fillRect(x,bottom-7,10,ground-bottom+7);ctx.fillStyle='#ba8145';ctx.fillRect(x+2,bottom-7,5,ground-bottom+5);}ctx.fillStyle='#3b522e66';ctx.beginPath();ctx.ellipse(r.x+r.width/2,ground,r.width*.40,5,0,0,7);ctx.fill();}
   ctx.fillStyle='#fff6df';ctx.fillRect(r.x+17,r.y+17,r.width-34,r.height-30);
   if(picture){ctx.save();ctx.beginPath();ctx.rect(r.x+19,r.y+20,r.width-38,r.height-40);ctx.clip();const scale=Math.max((r.width-38)/picture.width,(r.height-40)/picture.height);ctx.drawImage(picture,r.x+(r.width-picture.width*scale)/2,r.y+(r.height-picture.height*scale)/2,picture.width*scale,picture.height*scale);ctx.restore();}
   if(frame)ctx.drawImage(frame,r.x,r.y,r.width,r.height);ctx.restore();

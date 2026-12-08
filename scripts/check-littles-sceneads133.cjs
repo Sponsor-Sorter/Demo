@@ -4,6 +4,7 @@ const a=require('assert/strict'),M=require('../meadow-market-littles/scene-ads.j
  const shape=M.geometry({room:'lounge',cam:{x:400,scale:.32},width:844,height:384});check(shape.fits,'Full frame fits landscape');check(shape.rect.width===360&&shape.rect.height===100);
  check(!M.geometry({room:'lounge',cam:{x:1900,scale:.6},width:320,height:720}).fits,'No cropped banner on narrow phone');check(M.geometry({room:'kitchen',cam:{x:0,scale:1},width:844,height:384})===null);
  check(M.geometry({room:'farm',cam:{x:NaN,scale:1},width:844,height:384})===null);
+ check(M.geometry({room:'farm',cam:{x:400,scale:.6},width:1280,height:720}).ground===480,'Billboard posts meet the actual farm ground on taller screens');
  let time=100000,c={allowed:true,home:true,demoOnly:false},s={open:true,visible:true,room:'lounge',rect:shape.rect},calls=[],height=0;
  const ads={beginSceneBanners:async()=>({contract:M.CONTRACT,owner:'native-owner',width:360,height:100}),setSceneBannerState:async x=>{calls.push(x);}};
  const controller=M.create({ads,conditions:()=>c,scene:()=>s,now:()=>time,homeHeight:n=>{height=n;}});check(await controller.start());check(calls.at(-1).mode==='lounge');
@@ -13,6 +14,7 @@ const a=require('assert/strict'),M=require('../meadow-market-littles/scene-ads.j
  c={...c,allowed:false};controller.update();check(calls.at(-1).mode==='none','VIP/consent/server suppression destroys ads');
  controller.visible({kind:'scene',height:500});check(height===0,'Stale SDK callback never adds padding or authorizes an ad');
  c={...c,allowed:true};s={open:false,visible:false};controller.update();check(calls.at(-1).mode==='home','Existing home banner remains supported');controller.visible({kind:'home',height:72});check(height===72);
+ const homeCalls=calls.length;controller.hidden();controller.update();check(calls.length===homeCalls+1&&calls.at(-1).mode==='home','A native pause/resize dismissal can recover the home banner');
  s={open:true,visible:false};controller.update();controller.visible({kind:'home',height:72});check(height===0,'Stale home ad cannot cover hub');
  s={...s,visible:true,room:'farm',rect:shape.rect};controller.unavailable();const before=calls.length;controller.update();check(calls.length===before,'SDK failure backs off');c.allowed=false;controller.update();check(calls.at(-1).mode==='none','VIP suppression bypasses retry wait');
  check(calls.every((x,i)=>i===0||x.sequence>calls[i-1].sequence),'Every native state is strictly ordered');
