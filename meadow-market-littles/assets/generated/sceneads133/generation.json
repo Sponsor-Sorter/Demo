@@ -1,0 +1,23 @@
+{
+  "tool": "built-in image_gen",
+  "date": "2026-12-08",
+  "purpose": "Clear central wall bay and alpha wooden frame; no advertiser creative generated",
+  "originalsPreserved": true,
+  "files": [
+    {
+      "file": "lounge-christmas.png",
+      "source": "C:/Users/jrbwi/.codex/generated_images/01a15c4c-ab18-7e71-b610-3ae086f39918/exec-7d1935a9-dc3c-4401-ad2a-c4a0718af305.png",
+      "sha256": "aa614e584465f81e8d62b8789c95956a138fdbd7a5a59f8b907b05bae49b6d22"
+    },
+    {
+      "file": "lounge-everyday.png",
+      "source": "C:/Users/jrbwi/.codex/generated_images/01a15c4c-ab18-7e71-b610-3ae086f39918/exec-54234a3f-6169-43f5-bf32-d993f8d76d10.png",
+      "sha256": "703c20c416f4bb8ecc5efca0dad96dfee27fb435d4ac3015705721aec0968f8d"
+    },
+    {
+      "file": "frame.png",
+      "source": "C:/Users/jrbwi/.codex/generated_images/01a15c4c-ab18-7e71-b610-3ae086f39918/exec-2b3d0558-4aa4-4056-b4d3-66764f786d23.png",
+      "sha256": "e54037045ae15d058597aab514b8c207864da40e1631dc13d1acb1d04d390e6d"
+    }
+  ]
+}

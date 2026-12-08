@@ -8,7 +8,7 @@ assert(begin>=0&&end>begin);const renderer=vm.runInNewContext('('+source.slice(b
 function frame({raf=1000,received=1001,now=1005,connected=true,peerRoom='farm',moving=true,whole=false,peerAvatar='jade'}={}){
  const paints=[],peer={avatar:peerAvatar,room:peerRoom,x:1000,y:1050,drawX:980,drawY:1050,facing:6,moving,stride:0};
  const context={ctx:{clearRect(){},drawImage(){}},width:844,height:390,cam:{scale:1,x:0},backdrop:{},
-  window:{meadowHubPlay:{},meadowTogetherLAN:{connected}},upgraded:()=>false,handsOn:()=>false,wholeBody:()=>whole,reduced:()=>true,
+  window:{meadowHubPlay:{},meadowTogetherLAN:{connected}},upgraded:()=>false,sceneFrames:()=>false,handsOn:()=>false,wholeBody:()=>whole,reduced:()=>true,
   aim:null,avatar:'jay',actor:{x:500,y:1050,facing:0,moving:false,stride:0},peer,peerSeen:received,
   performance:{now:()=>now},room:'farm',C,drawFarmer:(...args)=>paints.push(args)};
  // The real draw function closes over these names; compile against each frame.

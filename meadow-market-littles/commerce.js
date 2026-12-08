@@ -9,7 +9,7 @@
  const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  let status=null,plus=false,dialog=null,epoch=0,authEpoch=0,account=null,parentMarker=null,busy=false,price=null,adsReady=false,bannerRequested=false,options={},capabilities=null,parentRender=null,requestSeq=0,appliedSeq=0,requestChain=Promise.resolve();
  let giftController=null,giftUnmount=null,rewarded=null,limitDialog=null,limitRender=null;
- let diagnosticUnmount=null,reviewUnmount=null;
+ let diagnosticUnmount=null,reviewUnmount=null,sceneBanners=null;
  let consentCheck=null,lastConsentAttempt=-Infinity,availabilityCheck=null,lastAvailabilityAttempt=-Infinity;
  async function consentReadiness(){
   if(!ads||adsReady)return adsReady;if(consentCheck)return consentCheck;
@@ -115,13 +115,15 @@
  function bannerHeight(value){const height=Number(value);document.body.style.setProperty('--littles-ad-height',(Number.isFinite(height)?Math.max(0,height):0)+'px');document.body.style.paddingBottom='';}
  const bannerAllowed=()=>!!document.querySelector('#littles-home')&&!document.querySelector('dialog[open]')&&!document.hidden&&!plus&&status?.ads_enabled&&adsReady&&ads&&capabilities&&(!status.ads_test_only||capabilities.adsDemo===true);
  async function syncBanner(){
+  if(sceneBanners?.ready){sceneBanners.update();return;}
   if(!bannerAllowed()){bannerRequested=false;bannerHeight(0);try{await ads?.hideBanner();}catch{}return;}
   if(bannerRequested)return;bannerRequested=true;try{await ads.showBanner({demoOnly:status.ads_test_only===true});}catch{bannerRequested=false;}
  }
- async function init(settings={}){options=settings;access.configure({onBlocked:limitReached});if(store)try{const cap=await store.capabilities();if(cap.contract===config.contract&&cap.package===config.package)capabilities=cap;}catch{}if(ads){ads.addListener('bannerVisible',v=>{if(bannerAllowed())bannerHeight(v.height);else syncBanner();});ads.addListener('bannerHidden',()=>{bannerRequested=false;bannerHeight(0);});await consentReadiness();}
+ async function init(settings={}){options=settings;access.configure({onBlocked:limitReached});if(store)try{const cap=await store.capabilities();if(cap.contract===config.contract&&cap.package===config.package)capabilities=cap;}catch{}if(ads){ads.addListener('bannerVisible',v=>{if(sceneBanners?.ready)sceneBanners.visible(v);else if(bannerAllowed())bannerHeight(v.height);else syncBanner();});ads.addListener('bannerHidden',()=>{bannerRequested=false;bannerHeight(0);sceneBanners?.hidden();});await consentReadiness();}
   if(ads&&window.meadowLittlesRewarded)rewarded=window.meadowLittlesRewarded.create({ads,access,commerce:()=>({plus}),consentReady:()=>adsReady});
   if(store)store.addListener('purchasesUpdated',r=>settle(r.purchases).catch(()=>{}));
   new MutationObserver(syncBanner).observe(document.body,{subtree:true,attributes:true,attributeFilter:['open']});
+  if(ads&&window.meadowSceneAds){sceneBanners=window.meadowSceneAds.create({ads,homeHeight:bannerHeight,conditions:()=>({allowed:!!(!document.hidden&&!plus&&status?.ads_enabled&&adsReady&&capabilities&&(!status.ads_test_only||capabilities.adsDemo===true)&&!([...document.querySelectorAll('dialog[open]')].some(d=>d.id!=='littles-hub'))),home:!!document.querySelector('#littles-home'),demoOnly:status?.ads_test_only===true}),scene:()=>window.meadowLittlesHub?.adPlacement?.()||{open:false,visible:false}});ads.addListener('bannerUnavailable',()=>sceneBanners.unavailable());await sceneBanners.start();window.addEventListener('meadow-scene-ad-change',syncBanner);window.addEventListener('resize',syncBanner);setInterval(syncBanner,500);}
   document.addEventListener('visibilitychange',()=>{if(!document.hidden){refresh().then(recover);}syncBanner();});
   await refresh();await recover();setInterval(()=>refresh(),60000);syncBanner();
  }

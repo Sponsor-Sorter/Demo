@@ -2,6 +2,8 @@ package com.meadowmarket.littles;
 
 import android.graphics.Color;
 import android.graphics.Typeface;
+import android.graphics.BitmapFactory;
+import android.graphics.drawable.BitmapDrawable;
 import android.graphics.drawable.GradientDrawable;
 import android.os.Handler;
 import android.os.Looper;
@@ -28,6 +30,13 @@ public class LittlesAdsPlugin extends LittlesPlayPlugin {
     private LinearLayout panel;
     private AdView banner;
     private int generation=0;
+    private String sceneOwner=null,sceneMode="legacy",bannerKind="";
+    private int sceneSequence=0;
+    private boolean bannerLoaded=false;
+    private long sceneRenewed=0;
+    private SceneBannerLayout sceneFit;
+    private final Handler sceneTimer=new Handler(Looper.getMainLooper());
+    private final Runnable expireScene=()->{if(android.os.SystemClock.elapsedRealtime()-sceneRenewed>=1400)detachBanner();};
     private int rewardGeneration=0;
     private PluginCall rewardCall;
     private RewardedInterstitialAd rewardAd;
@@ -36,7 +45,7 @@ public class LittlesAdsPlugin extends LittlesPlayPlugin {
     private int rewardDiagnosticSequence=0;
     private final Handler rewardTimer=new Handler(Looper.getMainLooper());
     private final View.OnLayoutChangeListener resize=(view,left,top,right,bottom,oldLeft,oldTop,oldRight,oldBottom)->{
-        if(panel!=null && right-left!=oldRight-oldLeft)hide();
+        if(panel!=null && (right-left!=oldRight-oldLeft||bottom-top!=oldBottom-oldTop))hide();
     };
     @Override public void load(){getBridge().getWebView().addOnLayoutChangeListener(resize);}
     @PluginMethod public void consent(PluginCall call){trusted(call,()->{
@@ -63,10 +72,17 @@ public class LittlesAdsPlugin extends LittlesPlayPlugin {
         if(allowed&&!adsInitialized){MobileAds.initialize(getContext(),status->{});adsInitialized=true;}
         call.resolve(value);
     }
-    private void hide(){boolean existed=panel!=null;generation++;if(banner!=null){banner.destroy();banner=null;}if(panel!=null){ViewGroup parent=(ViewGroup)panel.getParent();if(parent!=null)parent.removeView(panel);panel=null;}if(existed)notifyListeners("bannerHidden",new JSObject());}
+    private void detachBanner(){if(panel!=null&&panel.getParent() instanceof ViewGroup){((ViewGroup)panel.getParent()).removeView(panel);JSObject value=new JSObject();value.put("kind",bannerKind);notifyListeners("bannerHidden",value);}}
+    private void hide(){boolean existed=panel!=null;sceneTimer.removeCallbacks(expireScene);generation++;bannerLoaded=false;if(banner!=null){banner.destroy();banner=null;}detachBanner();panel=null;bannerKind="";if(existed)notifyListeners("bannerHidden",new JSObject());}
+    private void bannerFailed(){hide();notifyListeners("bannerUnavailable",new JSObject());}
     @PluginMethod public void hideBanner(PluginCall call){trusted(call,()->{hide();call.resolve();});}
     @PluginMethod public void showBanner(PluginCall call){trusted(call,()->{
-        if(panel!=null){call.resolve();return;}
+        if(sceneOwner!=null){call.reject("Use the current banner contract.");return;}
+        showHomeBanner(call);
+    });}
+    private void showHomeBanner(PluginCall call){
+        if(panel!=null&&"home".equals(bannerKind)){mountHome();call.resolve();return;}
+        if(panel!=null)hide();
         if(Boolean.TRUE.equals(call.getBoolean("demoOnly",false))&&!BuildConfig.LITTLES_ADS_DEMO){call.reject("Use the acceptance build for private ad tests.");return;}
         if(consent==null||!consent.canRequestAds()){call.reject("Advertising is not ready.");return;}
         String unit=BuildConfig.LITTLES_ADS_DEMO?"ca-app-pub-3940256099942544/9214589741":BuildConfig.LITTLES_BANNER_AD_UNIT;
@@ -87,13 +103,63 @@ public class LittlesAdsPlugin extends LittlesPlayPlugin {
         if(fit.inlineLabel)labelLayout.setMarginEnd((int)(BannerLayout.LABEL_GAP_DP*density));else labelLayout.bottomMargin=(int)(6*density);
         row.addView(label,labelLayout);
         AdView ad=new AdView(getContext());ad.setAdSize(size);ad.setAdUnitId(unit);row.addView(ad);holder.addView(row);
-        panel=holder;banner=ad;
+        panel=holder;banner=ad;bannerKind="home";bannerLoaded=false;
         ad.setAdListener(new AdListener(){
-            @Override public void onAdLoaded(){if(token!=generation||panel!=holder)return;FrameLayout.LayoutParams layout=new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,ViewGroup.LayoutParams.WRAP_CONTENT,Gravity.BOTTOM);if(holder.getParent()==null)root.addView(holder,layout);holder.post(()->{if(token!=generation||panel!=holder)return;JSObject result=new JSObject();result.put("height",Math.ceil(holder.getHeight()/density));notifyListeners("bannerVisible",result);});}
-            @Override public void onAdFailedToLoad(LoadAdError error){if(token==generation)hide();}
+            @Override public void onAdLoaded(){if(token!=generation||panel!=holder)return;bannerLoaded=true;mountHome();}
+            @Override public void onAdFailedToLoad(LoadAdError error){if(token==generation)bannerFailed();}
         });
         ad.loadAd(new AdRequest.Builder().build());call.resolve();
+    }
+    private void mountHome(){
+        if(panel==null||!bannerLoaded||!(sceneOwner==null||"home".equals(sceneMode))||!getActivity().hasWindowFocus())return;
+        LinearLayout holder=panel;int token=generation;float density=getContext().getResources().getDisplayMetrics().density;
+        FrameLayout root=getActivity().findViewById(android.R.id.content);
+        if(holder.getParent()==null)root.addView(holder,new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,ViewGroup.LayoutParams.WRAP_CONTENT,Gravity.BOTTOM));
+        holder.post(()->{if(token!=generation||panel!=holder||!(sceneOwner==null||"home".equals(sceneMode)))return;JSObject value=new JSObject();value.put("kind","home");value.put("height",Math.ceil(holder.getHeight()/density));notifyListeners("bannerVisible",value);});
+    }
+    @PluginMethod public void beginSceneBanners(PluginCall call){trusted(call,()->{
+        hide();sceneOwner=UUID.randomUUID().toString();sceneSequence=0;sceneMode="none";
+        JSObject value=new JSObject();value.put("contract","littles-scene-banner-v1");value.put("owner",sceneOwner);value.put("width",SceneBannerLayout.WIDTH_DP);value.put("height",SceneBannerLayout.HEIGHT_DP);value.put("nativeVersion",BuildConfig.VERSION_CODE);call.resolve(value);
     });}
+    @PluginMethod public void setSceneBannerState(PluginCall call){trusted(call,()->{
+        String owner=call.getString("owner","");Integer sequence=call.getInt("sequence",0);String mode=call.getString("mode","none");
+        if(sceneOwner==null||!sceneOwner.equals(owner)||sequence==null||sequence<=sceneSequence||sequence>1000000000){call.reject("Old advertisement state.");return;}
+        if(!mode.matches("^(none|idle|home|lounge|farm)$")){call.reject("Unknown advertisement place.");return;}
+        sceneSequence=sequence;sceneMode=mode;sceneTimer.removeCallbacks(expireScene);
+        if("none".equals(mode)){hide();call.resolve();return;}
+        if("idle".equals(mode)){sceneRenewed=0;detachBanner();call.resolve();return;}
+        if(Boolean.TRUE.equals(call.getBoolean("demoOnly",false))&&!BuildConfig.LITTLES_ADS_DEMO){hide();call.reject("Use the acceptance build for private ad tests.");return;}
+        if(consent==null||!consent.canRequestAds()||!getActivity().hasWindowFocus()){hide();call.reject("Advertising is not ready.");return;}
+        if("home".equals(mode)){showHomeBanner(call);return;}
+        JSObject rect=call.getObject("rect");FrameLayout root=getActivity().findViewById(android.R.id.content);android.webkit.WebView web=getBridge().getWebView();
+        int[] webAt=new int[2],rootAt=new int[2];web.getLocationInWindow(webAt);root.getLocationInWindow(rootAt);
+        try{sceneFit=rect==null?null:SceneBannerLayout.fit(web.getWidth(),web.getHeight(),webAt[0]-rootAt[0],webAt[1]-rootAt[1],root.getWidth(),root.getHeight(),getContext().getResources().getDisplayMetrics().density,rect.getDouble("viewportWidth"),rect.getDouble("viewportHeight"),rect.getDouble("x"),rect.getDouble("y"),rect.getDouble("width"),rect.getDouble("height"));}catch(org.json.JSONException invalid){sceneFit=null;}
+        if(sceneFit==null){detachBanner();call.reject("The complete advertisement does not fit.");return;}
+        sceneRenewed=android.os.SystemClock.elapsedRealtime();sceneTimer.postDelayed(expireScene,1450);
+        if(panel!=null&&"scene".equals(bannerKind)){mountScene();call.resolve();return;}
+        hide();sceneRenewed=android.os.SystemClock.elapsedRealtime();sceneTimer.postDelayed(expireScene,1450);createSceneBanner(call);
+    });}
+    private void createSceneBanner(PluginCall call){
+        String unit=BuildConfig.LITTLES_ADS_DEMO?"ca-app-pub-3940256099942544/6300978111":BuildConfig.LITTLES_BANNER_AD_UNIT;
+        if(unit.isEmpty()){call.reject("No advertisement is configured.");return;}
+        float density=getContext().getResources().getDisplayMetrics().density;int token=++generation;
+        LinearLayout holder=new LinearLayout(getContext());holder.setOrientation(LinearLayout.VERTICAL);holder.setGravity(Gravity.CENTER_HORIZONTAL);holder.setPadding(0,Math.round(2*density),0,0);holder.setClickable(false);
+        try(java.io.InputStream input=getContext().getAssets().open("scene-frame133.png")){android.graphics.Bitmap bitmap=BitmapFactory.decodeStream(input);if(bitmap==null){call.reject("Advertisement frame unavailable.");return;}BitmapDrawable wood=new BitmapDrawable(getContext().getResources(),bitmap);wood.setGravity(Gravity.FILL);GradientDrawable paper=new GradientDrawable();paper.setColor(Color.rgb(255,248,226));paper.setCornerRadius(3*density);android.graphics.drawable.LayerDrawable background=new android.graphics.drawable.LayerDrawable(new android.graphics.drawable.Drawable[]{paper,wood});background.setLayerInset(0,Math.round(17*density),Math.round(18*density),Math.round(17*density),Math.round(18*density));holder.setBackground(background);}catch(java.io.IOException unavailable){call.reject("Advertisement frame unavailable.");return;}
+        TextView label=new TextView(getContext());label.setText("Advertisement");label.setTextColor(Color.rgb(255,250,232));label.setTextSize(12);label.setTypeface(Typeface.DEFAULT,Typeface.BOLD);label.setGravity(Gravity.CENTER);label.setSingleLine(true);label.setIncludeFontPadding(false);label.setShadowLayer(density,0,density,Color.rgb(71,43,18));
+        if(label.getPaint().getFontMetricsInt(null)>22*density){call.reject("Use the accessible home advertisement.");return;}
+        holder.addView(label,new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,Math.round(21*density)));
+        AdView ad=new AdView(getContext());ad.setAdSize(AdSize.BANNER);ad.setAdUnitId(unit);
+        LinearLayout.LayoutParams adLayout=new LinearLayout.LayoutParams(Math.round(320*density),Math.round(50*density));adLayout.topMargin=Math.round(2*density);holder.addView(ad,adLayout);
+        panel=holder;banner=ad;bannerKind="scene";bannerLoaded=false;
+        ad.setAdListener(new AdListener(){@Override public void onAdLoaded(){if(token!=generation||panel!=holder)return;bannerLoaded=true;mountScene();}@Override public void onAdFailedToLoad(LoadAdError error){if(token==generation)bannerFailed();}});
+        ad.loadAd(new AdRequest.Builder().build());call.resolve();
+    }
+    private void mountScene(){
+        if(panel==null||!bannerLoaded||sceneFit==null||!("lounge".equals(sceneMode)||"farm".equals(sceneMode))||android.os.SystemClock.elapsedRealtime()-sceneRenewed>=1400||!getActivity().hasWindowFocus())return;
+        FrameLayout root=getActivity().findViewById(android.R.id.content);FrameLayout.LayoutParams layout=new FrameLayout.LayoutParams(sceneFit.width,sceneFit.height,Gravity.TOP|Gravity.LEFT);layout.leftMargin=sceneFit.left;layout.topMargin=sceneFit.top;
+        if(panel.getParent()==null)root.addView(panel,layout);else{FrameLayout.LayoutParams old=(FrameLayout.LayoutParams)panel.getLayoutParams();if(old.leftMargin!=layout.leftMargin||old.topMargin!=layout.topMargin||old.width!=layout.width||old.height!=layout.height)panel.setLayoutParams(layout);}
+        JSObject value=new JSObject();value.put("kind","scene");value.put("placement",sceneMode);value.put("height",0);value.put("owner",sceneOwner);notifyListeners("bannerVisible",value);
+    }
     @PluginMethod public void privacy(PluginCall call){trusted(call,()->UserMessagingPlatform.showPrivacyOptionsForm(getActivity(),error->{if(error==null)call.resolve();else call.reject("No advertising privacy choices are required right now.");}));}
     private String rewardUnit(){return BuildConfig.LITTLES_ADS_DEMO?"ca-app-pub-3940256099942544/5354046379":BuildConfig.LITTLES_REWARDED_AD_UNIT;}
     @PluginMethod public void rewardedCapabilities(PluginCall call){trusted(call,()->{
@@ -171,6 +237,6 @@ public class LittlesAdsPlugin extends LittlesPlayPlugin {
         if(cancelled){if(rewardTrace!=null)rewardTrace.mark(AdLifecycle.LOAD_CANCELLED);finishReward(rewardGeneration,false);}
         JSObject result=new JSObject();result.put("cancelled",cancelled);call.resolve(result);
     });}
-    @Override protected void handleOnPause(){hide();}
-    @Override protected void handleOnDestroy(){getBridge().getWebView().removeOnLayoutChangeListener(resize);hide();if(rewardTrace!=null)rewardTrace.mark(AdLifecycle.DESTROYED);rewardGeneration++;rewardCall=null;rewardAd=null;rewardTimer.removeCallbacksAndMessages(null);}
+    @Override protected void handleOnPause(){sceneMode="none";hide();}
+    @Override protected void handleOnDestroy(){sceneOwner=null;sceneTimer.removeCallbacksAndMessages(null);getBridge().getWebView().removeOnLayoutChangeListener(resize);hide();if(rewardTrace!=null)rewardTrace.mark(AdLifecycle.DESTROYED);rewardGeneration++;rewardCall=null;rewardAd=null;rewardTimer.removeCallbacksAndMessages(null);}
 }

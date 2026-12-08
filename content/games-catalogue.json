@@ -42,7 +42,7 @@
       "image": "./meadow-market-littles/assets/icon-512.png",
       "imageAlt": "Meadow Market Littles game icon",
       "status": "Early access",
-      "build": "Browser build 132",
+      "build": "Browser build 133",
       "releaseManifest": "./meadow-market-littles/release.json",
       "requirements": "Modern browser on phone, tablet or computer, or the Android app from Google Play. Works in portrait or landscape. Internet access is needed for cloud saves and updates.",
       "instructionsTitle": "How to play and install",
