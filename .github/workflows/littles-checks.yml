@@ -93,6 +93,24 @@ jobs:
           path: ${{ runner.temp }}/littles-kitchen128
       - name: Check actual native-version admission SQL
         run: node --require ./tools/littles-local/qa-network.cjs scripts/check-littles-ad-native97-sql.cjs
+      - name: Check approved kitchen131 voice exports
+        run: node --require ./tools/littles-local/qa-network.cjs scripts/check-littles-kitchen131.cjs
+  kitchen131-checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /meadow-market-littles/
+            /scripts/check-littles-kitchen131-browser.cjs
+            /tools/littles-local/
+            /tools/littles-kitchen-tests/
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install pinned kitchen browser test driver
+        run: npm ci --ignore-scripts --prefix tools/littles-kitchen-tests
       - name: Play six complete pancake pizza and sandwich rounds
         run: node --require ./tools/littles-local/qa-network.cjs scripts/check-littles-kitchen131-browser.cjs
         env:
@@ -103,10 +121,8 @@ jobs:
           name: kitchen131-rounds
           if-no-files-found: ignore
           path: ${{ runner.temp }}/littles-kitchen131
-      - name: Check approved kitchen131 voice exports
-        run: node --require ./tools/littles-local/qa-network.cjs scripts/check-littles-kitchen131.cjs
   android-build:
-    needs: game-checks
+    needs: [game-checks, kitchen131-checks]
     runs-on: ubuntu-latest
     defaults:
       run:
