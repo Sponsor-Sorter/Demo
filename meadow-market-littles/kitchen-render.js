@@ -26,5 +26,11 @@
   if(phase==='take_tray'&&drag?.item==='hot-tray'){sprite(g,'tray',drag.p.x,drag.p.y,L.tray.size);sprite(g,'tin',drag.p.x,drag.p.y-L.tray.size*.08,L.tray.size*.64);sprite(g,'cake',drag.p.x,drag.p.y-L.tray.size*.14,L.tray.size*.60);}
   if(phase==='cool_cake'){sprite(g,'plate',L.plate.x,L.plate.y,L.plate.size);if(drag?.item==='cake')sprite(g,'cake',drag.p.x,drag.p.y,L.tray.size*.60);}
  }
- window.meadowKitchenRender={icing,liquidTexture,spoon,spreader,ovenLayout,oven,sources};
+ function ovenFrame(g,{layout:L,body,front,inner,door,contents}){
+  if(body)part(g,body,sources.body,{x:L.x-L.b*.5,y:L.y-L.b*.5,w:L.b,h:L.b});
+  if(contents){g.save();clipRect(g,L.mouth);contents(g,L);g.restore();}
+  const face=door>.42?inner:front,src=door>.42?sources.inner:sources.front;
+  g.save();if(door<.08){const hole=new Path2D();hole.rect(L.x-L.b,L.y-L.b,L.b*2,L.b*2);hole.roundRect(L.x-L.b*.285,L.y-L.b*.06,L.b*.57,L.b*.225,L.b*.03);g.clip(hole,'evenodd');panel(g,face,src,L.quad);g.restore();g.save();clipRect(g,{x:L.x-L.b*.285,y:L.y-L.b*.06,w:L.b*.57,h:L.b*.225});g.globalAlpha=.20;panel(g,face,src,L.quad);}else panel(g,face,src,L.quad);g.restore();
+ }
+ window.meadowKitchenRender={icing,liquidTexture,spoon,spreader,ovenLayout,oven,ovenFrame,sources};
 })();

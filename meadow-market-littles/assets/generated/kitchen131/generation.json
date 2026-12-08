@@ -1,0 +1,34 @@
+{
+  "tool": "Built-in image_gen",
+  "task": "Three additional hands-on farm kitchen games",
+  "atlas": "props.png",
+  "atlasLayout": {
+    "columns": 4,
+    "rows": 4
+  },
+  "atlasStyle": "Warm storybook farm cooking, cream/sage ceramics, honey wood, clear alpha, sixteen separate equally cropped cells",
+  "previewPrompts": [
+    [
+      "pancakes",
+      "Square premium illustrated preview for a preschool farm cooking minigame. Warm cosy farmhouse kitchen with cream cupboards, sage trim, sunny farm window, wooden worktop. Show the actual activity clearly: a tilted little cream jug pouring a ribbon of batter into a shallow sage frying pan, one golden pancake joyfully flipping above the pan, and a small plate with three fluffy golden pancakes and fresh strawberry and banana toppings. Honey-wood spatula, believable food textures, soft shadows, warm richly shaded storybook 3D illustration. Clear large focal objects, tidy attractive scene, no characters, no human hands, no writing, no lettering, no UI, no collage, full square image."
+    ],
+    [
+      "pizza",
+      "Square premium illustrated preview for a preschool farm cooking minigame. Warm cosy farmhouse kitchen, cream cupboards and sage trim, sunny window with farm fields and red barn, honey wood worktop. Show making a garden pizza: one large round pizza on a wooden baking board with golden cheese, juicy tomato slices and colourful garden vegetables; pale dough with a honey-wood rolling pin beside it and a small cream bowl of red tomato sauce; a charming cream-and-sage little oven behind, its door open. Beautiful tactile food, warm richly shaded storybook 3D illustration, large clear focal pizza, tidy scene. No characters, no human hands, no text, no lettering, no UI, no collage, full square image."
+    ],
+    [
+      "sandwiches",
+      "Square premium illustrated preview for a preschool farm cooking minigame. Warm cosy farmhouse kitchen, cream cupboards, sage trim, sunny window looking onto green farm fields, honey wood worktop. Show making a picnic sandwich clearly: two thick soft farm-bread slices, a finished layered sandwich with ruffled lettuce, yellow cheese and red tomato, cucumber slices, small cream butter dish with a wooden spreader, and an open little wicker picnic basket lined with red gingham ready to pack the sandwich. Beautiful tactile food, soft contact shadows, warm richly shaded storybook 3D illustration. Large clear focal sandwich, tidy scene, no characters, no human hands, no text, no lettering, no UI, no collage, full square image."
+    ]
+  ],
+  "sourceAtlas": "C:/Users/jrbwi/.codex/generated_images/01a15c4c-ab18-7e71-b610-3ae086f39918/exec-a0c0f993-e508-4409-ba65-59d84d2c689e.png",
+  "postProcessing": "None; original provider PNGs copied unchanged into the project",
+  "materials": {
+    "file": "materials.png",
+    "columns": 2,
+    "rows": 2,
+    "source": "C:/Users/jrbwi/.codex/generated_images/01a15c4c-ab18-7e71-b610-3ae086f39918/exec-e16df2aa-114c-43f6-a5f1-1dba0ff94f92.png",
+    "prompt": "A single production sprite-material atlas for a premium preschool farmhouse cooking game. Exactly 2 columns and 2 rows of equal square cells on a genuinely transparent background, no dividers or lettering. Warm richly shaded tactile storybook 3D illustration, cream/sage farm kitchen style. Each item centered with generous transparent margin and no object crossing its cell. TOP LEFT: one broad pale golden softened-butter smear, silky thick swirls with soft ridges and real highlights, almost filling its cell. TOP RIGHT: one broad fresh avocado spread smear, soft green with gentle darker flecks, creamy spreading ridges and highlights, almost filling its cell. BOTTOM LEFT: a square open sheet of warm ivory baking parchment, fine paper fibres, slight creases and curled corners, seen mostly from above, no food. BOTTOM RIGHT: a plump sandwich neatly wrapped in the same ivory parchment, believable overlapping folded flaps, softly rounded filled parcel volume, crinkled edges and soft contact shadow, a tiny round sage-green paper seal. Consistent elevated near-top-down camera. No hands, characters, plates, background, lettering, collage or watermark. Original detailed illustrated game props rather than flat geometric icons.",
+    "processing": "Original transparent PNG copied unchanged"
+  }
+}

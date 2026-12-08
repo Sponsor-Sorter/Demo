@@ -3589,6 +3589,151 @@
       "farmer": "jade",
       "voice": "Hope - upbeat and clear",
       "evidence": "kitchen130-generation.json"
+    },
+    "kitchen131-pancakes-intro": {
+      "farmer": "jade",
+      "voice": "Hope - upbeat and clear",
+      "evidence": "kitchen131-generation.json"
+    },
+    "kitchen131-pancakes-pour": {
+      "farmer": "jade",
+      "voice": "Hope - upbeat and clear",
+      "evidence": "kitchen131-generation.json"
+    },
+    "kitchen131-pancakes-cooking": {
+      "farmer": "jade",
+      "voice": "Hope - upbeat and clear",
+      "evidence": "kitchen131-generation.json"
+    },
+    "kitchen131-pancakes-flip": {
+      "farmer": "jade",
+      "voice": "Hope - upbeat and clear",
+      "evidence": "kitchen131-generation.json"
+    },
+    "kitchen131-pancakes-stack": {
+      "farmer": "jade",
+      "voice": "Hope - upbeat and clear",
+      "evidence": "kitchen131-generation.json"
+    },
+    "kitchen131-pancakes-toppings": {
+      "farmer": "jade",
+      "voice": "Hope - upbeat and clear",
+      "evidence": "kitchen131-generation.json"
+    },
+    "kitchen131-pancakes-drizzle": {
+      "farmer": "jade",
+      "voice": "Hope - upbeat and clear",
+      "evidence": "kitchen131-generation.json"
+    },
+    "kitchen131-pancakes-serve": {
+      "farmer": "jade",
+      "voice": "Hope - upbeat and clear",
+      "evidence": "kitchen131-generation.json"
+    },
+    "kitchen131-pizza-intro": {
+      "farmer": "rhys",
+      "voice": "Noah - YA Audiobooks Narrator",
+      "evidence": "kitchen131-generation.json"
+    },
+    "kitchen131-pizza-roll": {
+      "farmer": "rhys",
+      "voice": "Noah - YA Audiobooks Narrator",
+      "evidence": "kitchen131-generation.json"
+    },
+    "kitchen131-pizza-sauce": {
+      "farmer": "rhys",
+      "voice": "Noah - YA Audiobooks Narrator",
+      "evidence": "kitchen131-generation.json"
+    },
+    "kitchen131-pizza-toppings": {
+      "farmer": "rhys",
+      "voice": "Noah - YA Audiobooks Narrator",
+      "evidence": "kitchen131-generation.json"
+    },
+    "kitchen131-pizza-oven-open": {
+      "farmer": "rhys",
+      "voice": "Noah - YA Audiobooks Narrator",
+      "evidence": "kitchen131-generation.json"
+    },
+    "kitchen131-pizza-oven-load": {
+      "farmer": "rhys",
+      "voice": "Noah - YA Audiobooks Narrator",
+      "evidence": "kitchen131-generation.json"
+    },
+    "kitchen131-pizza-oven-close": {
+      "farmer": "rhys",
+      "voice": "Noah - YA Audiobooks Narrator",
+      "evidence": "kitchen131-generation.json"
+    },
+    "kitchen131-pizza-baking": {
+      "farmer": "rhys",
+      "voice": "Noah - YA Audiobooks Narrator",
+      "evidence": "kitchen131-generation.json"
+    },
+    "kitchen131-pizza-oven-ready": {
+      "farmer": "rhys",
+      "voice": "Noah - YA Audiobooks Narrator",
+      "evidence": "kitchen131-generation.json"
+    },
+    "kitchen131-pizza-oven-out": {
+      "farmer": "rhys",
+      "voice": "Noah - YA Audiobooks Narrator",
+      "evidence": "kitchen131-generation.json"
+    },
+    "kitchen131-pizza-slice": {
+      "farmer": "rhys",
+      "voice": "Noah - YA Audiobooks Narrator",
+      "evidence": "kitchen131-generation.json"
+    },
+    "kitchen131-pizza-serve": {
+      "farmer": "rhys",
+      "voice": "Noah - YA Audiobooks Narrator",
+      "evidence": "kitchen131-generation.json"
+    },
+    "kitchen131-sandwiches-intro": {
+      "farmer": "jay",
+      "voice": "Mike - Animation, Explainers & Gaming",
+      "evidence": "kitchen131-generation.json"
+    },
+    "kitchen131-sandwiches-wash": {
+      "farmer": "jay",
+      "voice": "Mike - Animation, Explainers & Gaming",
+      "evidence": "kitchen131-generation.json"
+    },
+    "kitchen131-sandwiches-chop": {
+      "farmer": "jay",
+      "voice": "Mike - Animation, Explainers & Gaming",
+      "evidence": "kitchen131-generation.json"
+    },
+    "kitchen131-sandwiches-spread": {
+      "farmer": "jay",
+      "voice": "Mike - Animation, Explainers & Gaming",
+      "evidence": "kitchen131-generation.json"
+    },
+    "kitchen131-sandwiches-layers": {
+      "farmer": "jay",
+      "voice": "Mike - Animation, Explainers & Gaming",
+      "evidence": "kitchen131-generation.json"
+    },
+    "kitchen131-sandwiches-press": {
+      "farmer": "jay",
+      "voice": "Mike - Animation, Explainers & Gaming",
+      "evidence": "kitchen131-generation.json"
+    },
+    "kitchen131-sandwiches-wrap": {
+      "farmer": "jay",
+      "voice": "Mike - Animation, Explainers & Gaming",
+      "evidence": "kitchen131-generation.json"
+    },
+    "kitchen131-sandwiches-pack": {
+      "farmer": "jay",
+      "voice": "Mike - Animation, Explainers & Gaming",
+      "evidence": "kitchen131-generation.json"
+    },
+    "kitchen131-sandwiches-done": {
+      "farmer": "jay",
+      "voice": "Mike - Animation, Explainers & Gaming",
+      "evidence": "kitchen131-generation.json"
     }
   },
   "aliases": {

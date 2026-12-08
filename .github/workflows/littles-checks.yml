@@ -93,6 +93,18 @@ jobs:
           path: ${{ runner.temp }}/littles-kitchen128
       - name: Check actual native-version admission SQL
         run: node --require ./tools/littles-local/qa-network.cjs scripts/check-littles-ad-native97-sql.cjs
+      - name: Play six complete pancake pizza and sandwich rounds
+        run: node --require ./tools/littles-local/qa-network.cjs scripts/check-littles-kitchen131-browser.cjs
+        env:
+          KITCHEN_QA_OUTPUT: ${{ runner.temp }}/littles-kitchen131
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: kitchen131-rounds
+          if-no-files-found: ignore
+          path: ${{ runner.temp }}/littles-kitchen131
+      - name: Check approved kitchen131 voice exports
+        run: node --require ./tools/littles-local/qa-network.cjs scripts/check-littles-kitchen131.cjs
   android-build:
     needs: game-checks
     runs-on: ubuntu-latest
