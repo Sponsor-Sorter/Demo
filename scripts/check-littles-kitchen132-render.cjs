@@ -13,6 +13,8 @@ const trays=()=>events.filter(e=>e.type==='image'&&e.image===old&&e.sx===300&&e.
 draw(pizza);assert.equal(trays().length,1,'Waiting pizza stays in the oven');
 draw(pizza,{drag:{p:{x:620,y:320}}});assert.equal(trays().length,1,'Dragging the board removes the stationary duplicate');assert.equal(trays()[0].x,620);
 draw(pizza,{motion:{type:'out',before:pizza,start:0,duration:650}});assert.equal(trays().length,1,'Settling board is drawn once');assert.equal(trays()[0].y,312,'Board begins at the inside-tray height');
+draw(pizza,{motion:{type:'out',before:pizza,from:{x:300,y:340},start:0,duration:650}});assert.equal(trays().length,1);assert.equal(trays()[0].x,300,'Removal continues at the release point');assert.equal(trays()[0].y,340);
+pizza.phase='oven_load';draw(pizza,{motion:{type:'load',before:pizza,from:{x:690,y:310},start:0,duration:650}});assert.equal(trays().length,1);assert.equal(trays()[0].x,690,'Loading continues at the release point');assert.equal(trays()[0].y,310);
 const pancakes=C.create('pancakes');pancakes.phase='serve';pancakes.stacked=3;
 draw(pancakes,{motion:{type:'serve',before:pancakes,from:{x:790,y:390},start:0,duration:700}});let last=events.findLastIndex(e=>e.type==='clear');assert(events.slice(last+1).some(e=>e.type==='image'&&e.image===props&&e.sx===100&&e.sy===0&&e.x===790),'Serving begins at the actual finger release position');
 const sandwich=C.create('sandwiches');sandwich.phase='pack';images.set('assets/generated/kitchen131/materials.png',{width:200,height:200});
