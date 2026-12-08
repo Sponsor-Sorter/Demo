@@ -1,0 +1,790 @@
+{
+  "generatedAt": "2026-12-08T00:14:40Z",
+  "provider": "ElevenLabs authenticated web Text to Speech",
+  "authorisation": "Owner requested more animated cooking games with the approved farmer voices",
+  "files": [
+    {
+      "id": "kitchen131-pancakes-intro",
+      "farmer": "jade",
+      "voice": "Hope - upbeat and clear",
+      "text": "Hello, little chef! Let's make fluffy pancakes for our farm picnic.",
+      "sourceFilename": "ElevenLabs_2026-12-08T00_08_31_Hope - upbeat and clear_pvc_s50_m2.mp3",
+      "sourcePath": "C:\\Users\\jrbwi\\Downloads\\ElevenLabs_2026-12-08T00_08_31_Hope - upbeat and clear_pvc_s50_m2.mp3",
+      "bytes": 80048,
+      "sha256": "b81f29101fae159d12824164f0fc0f64c75ba31691f6afe89804acd6a2acb118",
+      "model": "Eleven Multilingual v2",
+      "settings": {
+        "speed": 0.91,
+        "stability": 0.5,
+        "similarity": 0.75,
+        "style": 0,
+        "speakerBoost": true,
+        "model": "Eleven Multilingual v2"
+      },
+      "selectedGeneration": 1,
+      "processing": "Original provider MP3 copied byte-for-byte; no post-processing",
+      "listened": false,
+      "exportVerification": {
+        "voiceAndTranscriptMatchedInPlayer": true,
+        "settingsVerifiedInUIBeforeGeneration": true,
+        "download": "Normal Download control returned this exact local filename"
+      }
+    },
+    {
+      "id": "kitchen131-pancakes-pour",
+      "farmer": "jade",
+      "voice": "Hope - upbeat and clear",
+      "text": "Hold the jug over our little pan. Pour a round pancake, then let go.",
+      "sourceFilename": "ElevenLabs_2026-12-08T00_09_26_Hope - upbeat and clear_pvc_s50_m2.mp3",
+      "sourcePath": "C:\\Users\\jrbwi\\Downloads\\ElevenLabs_2026-12-08T00_09_26_Hope - upbeat and clear_pvc_s50_m2.mp3",
+      "bytes": 81302,
+      "sha256": "012ad325b9c67cfa5aa1e89bf7c294e901e4d6878eea55428c8415e50b2c1fc7",
+      "model": "Eleven Multilingual v2",
+      "settings": {
+        "speed": 0.91,
+        "stability": 0.5,
+        "similarity": 0.75,
+        "style": 0,
+        "speakerBoost": true,
+        "model": "Eleven Multilingual v2"
+      },
+      "selectedGeneration": 1,
+      "processing": "Original provider MP3 copied byte-for-byte; no post-processing",
+      "listened": false,
+      "exportVerification": {
+        "voiceAndTranscriptMatchedInPlayer": true,
+        "settingsVerifiedInUIBeforeGeneration": true,
+        "download": "Normal Download control returned this exact local filename"
+      }
+    },
+    {
+      "id": "kitchen131-pancakes-cooking",
+      "farmer": "jade",
+      "voice": "Hope - upbeat and clear",
+      "text": "Let's watch this side turn lovely and golden.",
+      "sourceFilename": "ElevenLabs_2026-12-08T00_09_31_Hope - upbeat and clear_pvc_s50_m2.mp3",
+      "sourcePath": "C:\\Users\\jrbwi\\Downloads\\ElevenLabs_2026-12-08T00_09_31_Hope - upbeat and clear_pvc_s50_m2.mp3",
+      "bytes": 61240,
+      "sha256": "d98f6be9c401cc769aec87d7b4893ffa4132e59e782f74d5afe6f81ec3b7ba2a",
+      "model": "Eleven Multilingual v2",
+      "settings": {
+        "speed": 0.91,
+        "stability": 0.5,
+        "similarity": 0.75,
+        "style": 0,
+        "speakerBoost": true,
+        "model": "Eleven Multilingual v2"
+      },
+      "selectedGeneration": 1,
+      "processing": "Original provider MP3 copied byte-for-byte; no post-processing",
+      "listened": false,
+      "exportVerification": {
+        "voiceAndTranscriptMatchedInPlayer": true,
+        "settingsVerifiedInUIBeforeGeneration": true,
+        "download": "Normal Download control returned this exact local filename"
+      }
+    },
+    {
+      "id": "kitchen131-pancakes-flip",
+      "farmer": "jade",
+      "voice": "Hope - upbeat and clear",
+      "text": "Ready? Slide our spatula up and flip that pancake!",
+      "sourceFilename": "ElevenLabs_2026-12-08T00_09_35_Hope - upbeat and clear_pvc_s50_m2.mp3",
+      "sourcePath": "C:\\Users\\jrbwi\\Downloads\\ElevenLabs_2026-12-08T00_09_35_Hope - upbeat and clear_pvc_s50_m2.mp3",
+      "bytes": 74197,
+      "sha256": "ab85805b3845a6e29865ca06760e9c8b96061355372f20c98a104ff37f19baf9",
+      "model": "Eleven Multilingual v2",
+      "settings": {
+        "speed": 0.91,
+        "stability": 0.5,
+        "similarity": 0.75,
+        "style": 0,
+        "speakerBoost": true,
+        "model": "Eleven Multilingual v2"
+      },
+      "selectedGeneration": 1,
+      "processing": "Original provider MP3 copied byte-for-byte; no post-processing",
+      "listened": false,
+      "exportVerification": {
+        "voiceAndTranscriptMatchedInPlayer": true,
+        "settingsVerifiedInUIBeforeGeneration": true,
+        "download": "Normal Download control returned this exact local filename"
+      }
+    },
+    {
+      "id": "kitchen131-pancakes-stack",
+      "farmer": "jade",
+      "voice": "Hope - upbeat and clear",
+      "text": "Lovely! Slide our pancake onto the plate. We're making a little stack.",
+      "sourceFilename": "ElevenLabs_2026-12-08T00_09_39_Hope - upbeat and clear_pvc_s50_m2.mp3",
+      "sourcePath": "C:\\Users\\jrbwi\\Downloads\\ElevenLabs_2026-12-08T00_09_39_Hope - upbeat and clear_pvc_s50_m2.mp3",
+      "bytes": 80884,
+      "sha256": "de2c1227f61396c9a72fc9e9742f0e4a60ec58f67d25180bf7e90a8a9fce1047",
+      "model": "Eleven Multilingual v2",
+      "settings": {
+        "speed": 0.91,
+        "stability": 0.5,
+        "similarity": 0.75,
+        "style": 0,
+        "speakerBoost": true,
+        "model": "Eleven Multilingual v2"
+      },
+      "selectedGeneration": 1,
+      "processing": "Original provider MP3 copied byte-for-byte; no post-processing",
+      "listened": false,
+      "exportVerification": {
+        "voiceAndTranscriptMatchedInPlayer": true,
+        "settingsVerifiedInUIBeforeGeneration": true,
+        "download": "Normal Download control returned this exact local filename"
+      }
+    },
+    {
+      "id": "kitchen131-pancakes-toppings",
+      "farmer": "jade",
+      "voice": "Hope - upbeat and clear",
+      "text": "Look at our picture order. Add those lovely fruity toppings.",
+      "sourceFilename": "ElevenLabs_2026-12-08T00_10_01_Hope - upbeat and clear_pvc_s50_m2.mp3",
+      "sourcePath": "C:\\Users\\jrbwi\\Downloads\\ElevenLabs_2026-12-08T00_10_01_Hope - upbeat and clear_pvc_s50_m2.mp3",
+      "bytes": 73361,
+      "sha256": "f7e01e0e06514e8a01dc67b179a1a3e81be7a09e94a93a9c871570779e42c819",
+      "model": "Eleven Multilingual v2",
+      "settings": {
+        "speed": 0.91,
+        "stability": 0.5,
+        "similarity": 0.75,
+        "style": 0,
+        "speakerBoost": true,
+        "model": "Eleven Multilingual v2"
+      },
+      "selectedGeneration": 1,
+      "processing": "Original provider MP3 copied byte-for-byte; no post-processing",
+      "listened": false,
+      "exportVerification": {
+        "voiceAndTranscriptMatchedInPlayer": true,
+        "settingsVerifiedInUIBeforeGeneration": true,
+        "download": "Normal Download control returned this exact local filename"
+      }
+    },
+    {
+      "id": "kitchen131-pancakes-drizzle",
+      "farmer": "jade",
+      "voice": "Hope - upbeat and clear",
+      "text": "Use your finger to draw a little honey drizzle. Make it your own!",
+      "sourceFilename": "ElevenLabs_2026-12-08T00_10_06_Hope - upbeat and clear_pvc_s50_m2.mp3",
+      "sourcePath": "C:\\Users\\jrbwi\\Downloads\\ElevenLabs_2026-12-08T00_10_06_Hope - upbeat and clear_pvc_s50_m2.mp3",
+      "bytes": 73361,
+      "sha256": "3c80e8cb09e3a9c50195e6f5c4e58c945846a0e1da4af949100dc35b54074419",
+      "model": "Eleven Multilingual v2",
+      "settings": {
+        "speed": 0.91,
+        "stability": 0.5,
+        "similarity": 0.75,
+        "style": 0,
+        "speakerBoost": true,
+        "model": "Eleven Multilingual v2"
+      },
+      "selectedGeneration": 1,
+      "processing": "Original provider MP3 copied byte-for-byte; no post-processing",
+      "listened": false,
+      "exportVerification": {
+        "voiceAndTranscriptMatchedInPlayer": true,
+        "settingsVerifiedInUIBeforeGeneration": true,
+        "download": "Normal Download control returned this exact local filename"
+      }
+    },
+    {
+      "id": "kitchen131-pancakes-serve",
+      "farmer": "jade",
+      "voice": "Hope - upbeat and clear",
+      "text": "Our pancakes look delicious! Slide the plate over for our friend.",
+      "sourceFilename": "ElevenLabs_2026-12-08T00_10_10_Hope - upbeat and clear_pvc_s50_m2.mp3",
+      "sourcePath": "C:\\Users\\jrbwi\\Downloads\\ElevenLabs_2026-12-08T00_10_10_Hope - upbeat and clear_pvc_s50_m2.mp3",
+      "bytes": 77123,
+      "sha256": "fcca7c9573734ad7f111d67bb20c4a4349edfe901453ef124efa381bb011e81b",
+      "model": "Eleven Multilingual v2",
+      "settings": {
+        "speed": 0.91,
+        "stability": 0.5,
+        "similarity": 0.75,
+        "style": 0,
+        "speakerBoost": true,
+        "model": "Eleven Multilingual v2"
+      },
+      "selectedGeneration": 1,
+      "processing": "Original provider MP3 copied byte-for-byte; no post-processing",
+      "listened": false,
+      "exportVerification": {
+        "voiceAndTranscriptMatchedInPlayer": true,
+        "settingsVerifiedInUIBeforeGeneration": true,
+        "download": "Normal Download control returned this exact local filename"
+      }
+    },
+    {
+      "id": "kitchen131-pizza-intro",
+      "farmer": "rhys",
+      "voice": "Noah - YA Audiobooks Narrator",
+      "text": "Hello, little farmer! Let's roll, top and bake a lovely garden pizza.",
+      "sourceFilename": "ElevenLabs_2026-12-08T00_11_26_Noah - YA Audiobooks Narrator_pvc_s50_m2.mp3",
+      "sourcePath": "C:\\Users\\jrbwi\\Downloads\\ElevenLabs_2026-12-08T00_11_26_Noah - YA Audiobooks Narrator_pvc_s50_m2.mp3",
+      "bytes": 102200,
+      "sha256": "fbf0feed1ddced46d8e7c61cce8dae150b70127eb0fa229fc86306fe7b599bc6",
+      "model": "Eleven Multilingual v2",
+      "settings": {
+        "speed": 0.91,
+        "stability": 0.5,
+        "similarity": 0.75,
+        "style": 0,
+        "speakerBoost": true,
+        "model": "Eleven Multilingual v2"
+      },
+      "selectedGeneration": 1,
+      "processing": "Original provider MP3 copied byte-for-byte; no post-processing",
+      "listened": false,
+      "exportVerification": {
+        "voiceAndTranscriptMatchedInPlayer": true,
+        "settingsVerifiedInUIBeforeGeneration": true,
+        "download": "Normal Download control returned this exact local filename"
+      }
+    },
+    {
+      "id": "kitchen131-pizza-roll",
+      "farmer": "rhys",
+      "voice": "Noah - YA Audiobooks Narrator",
+      "text": "Roll our pin across the dough. Back and forth, until it's nice and round.",
+      "sourceFilename": "ElevenLabs_2026-12-08T00_11_30_Noah - YA Audiobooks Narrator_pvc_s50_m2.mp3",
+      "sourcePath": "C:\\Users\\jrbwi\\Downloads\\ElevenLabs_2026-12-08T00_11_30_Noah - YA Audiobooks Narrator_pvc_s50_m2.mp3",
+      "bytes": 92587,
+      "sha256": "0434f8cc4b49b8e7356fa74228e61a6439adb94f26d07e31c1ca2c5a4f71bde4",
+      "model": "Eleven Multilingual v2",
+      "settings": {
+        "speed": 0.91,
+        "stability": 0.5,
+        "similarity": 0.75,
+        "style": 0,
+        "speakerBoost": true,
+        "model": "Eleven Multilingual v2"
+      },
+      "selectedGeneration": 1,
+      "processing": "Original provider MP3 copied byte-for-byte; no post-processing",
+      "listened": false,
+      "exportVerification": {
+        "voiceAndTranscriptMatchedInPlayer": true,
+        "settingsVerifiedInUIBeforeGeneration": true,
+        "download": "Normal Download control returned this exact local filename"
+      }
+    },
+    {
+      "id": "kitchen131-pizza-sauce",
+      "farmer": "rhys",
+      "voice": "Noah - YA Audiobooks Narrator",
+      "text": "Spread tomato sauce inside our pizza crust. Round and round!",
+      "sourceFilename": "ElevenLabs_2026-12-08T00_11_35_Noah - YA Audiobooks Narrator_pvc_s50_m2.mp3",
+      "sourcePath": "C:\\Users\\jrbwi\\Downloads\\ElevenLabs_2026-12-08T00_11_35_Noah - YA Audiobooks Narrator_pvc_s50_m2.mp3",
+      "bytes": 85900,
+      "sha256": "7c0f26a91f9f37e52d97a755b1ca8727aaaa8579dc85adfcf036dce02089d21e",
+      "model": "Eleven Multilingual v2",
+      "settings": {
+        "speed": 0.91,
+        "stability": 0.5,
+        "similarity": 0.75,
+        "style": 0,
+        "speakerBoost": true,
+        "model": "Eleven Multilingual v2"
+      },
+      "selectedGeneration": 1,
+      "processing": "Original provider MP3 copied byte-for-byte; no post-processing",
+      "listened": false,
+      "exportVerification": {
+        "voiceAndTranscriptMatchedInPlayer": true,
+        "settingsVerifiedInUIBeforeGeneration": true,
+        "download": "Normal Download control returned this exact local filename"
+      }
+    },
+    {
+      "id": "kitchen131-pizza-toppings",
+      "farmer": "rhys",
+      "voice": "Noah - YA Audiobooks Narrator",
+      "text": "Find our next picture topping. Bring it onto the pizza.",
+      "sourceFilename": "ElevenLabs_2026-12-08T00_11_39_Noah - YA Audiobooks Narrator_pvc_s50_m2.mp3",
+      "sourcePath": "C:\\Users\\jrbwi\\Downloads\\ElevenLabs_2026-12-08T00_11_39_Noah - YA Audiobooks Narrator_pvc_s50_m2.mp3",
+      "bytes": 75451,
+      "sha256": "f7f77edb52f3e6cefe92965bc32004b3ac825fda5855390dca666fff1bac09b3",
+      "model": "Eleven Multilingual v2",
+      "settings": {
+        "speed": 0.91,
+        "stability": 0.5,
+        "similarity": 0.75,
+        "style": 0,
+        "speakerBoost": true,
+        "model": "Eleven Multilingual v2"
+      },
+      "selectedGeneration": 1,
+      "processing": "Original provider MP3 copied byte-for-byte; no post-processing",
+      "listened": false,
+      "exportVerification": {
+        "voiceAndTranscriptMatchedInPlayer": true,
+        "settingsVerifiedInUIBeforeGeneration": true,
+        "download": "Normal Download control returned this exact local filename"
+      }
+    },
+    {
+      "id": "kitchen131-pizza-oven-open",
+      "farmer": "rhys",
+      "voice": "Noah - YA Audiobooks Narrator",
+      "text": "Let's open our little pretend pizza oven. Tap the handle.",
+      "sourceFilename": "ElevenLabs_2026-12-08T00_11_57_Noah - YA Audiobooks Narrator_pvc_s50_m2.mp3",
+      "sourcePath": "C:\\Users\\jrbwi\\Downloads\\ElevenLabs_2026-12-08T00_11_57_Noah - YA Audiobooks Narrator_pvc_s50_m2.mp3",
+      "bytes": 74197,
+      "sha256": "992005d36079e12718c24505c2f24f57826dbe1d539647ece3fed6bc582204d6",
+      "model": "Eleven Multilingual v2",
+      "settings": {
+        "speed": 0.91,
+        "stability": 0.5,
+        "similarity": 0.75,
+        "style": 0,
+        "speakerBoost": true,
+        "model": "Eleven Multilingual v2"
+      },
+      "selectedGeneration": 1,
+      "processing": "Original provider MP3 copied byte-for-byte; no post-processing",
+      "listened": false,
+      "exportVerification": {
+        "voiceAndTranscriptMatchedInPlayer": true,
+        "settingsVerifiedInUIBeforeGeneration": true,
+        "download": "Normal Download control returned this exact local filename"
+      }
+    },
+    {
+      "id": "kitchen131-pizza-oven-load",
+      "farmer": "rhys",
+      "voice": "Noah - YA Audiobooks Narrator",
+      "text": "Slide the whole pizza board into the oven. In it goes!",
+      "sourceFilename": "ElevenLabs_2026-12-08T00_12_01_Noah - YA Audiobooks Narrator_pvc_s50_m2.mp3",
+      "sourcePath": "C:\\Users\\jrbwi\\Downloads\\ElevenLabs_2026-12-08T00_12_01_Noah - YA Audiobooks Narrator_pvc_s50_m2.mp3",
+      "bytes": 75451,
+      "sha256": "d58dc2982d666a0a8d86477a88c412a28c4085d2be3f5493c5ff7eaa8b73af8e",
+      "model": "Eleven Multilingual v2",
+      "settings": {
+        "speed": 0.91,
+        "stability": 0.5,
+        "similarity": 0.75,
+        "style": 0,
+        "speakerBoost": true,
+        "model": "Eleven Multilingual v2"
+      },
+      "selectedGeneration": 1,
+      "processing": "Original provider MP3 copied byte-for-byte; no post-processing",
+      "listened": false,
+      "exportVerification": {
+        "voiceAndTranscriptMatchedInPlayer": true,
+        "settingsVerifiedInUIBeforeGeneration": true,
+        "download": "Normal Download control returned this exact local filename"
+      }
+    },
+    {
+      "id": "kitchen131-pizza-oven-close",
+      "farmer": "rhys",
+      "voice": "Noah - YA Audiobooks Narrator",
+      "text": "Now close the oven door. Our little pizza is ready to bake.",
+      "sourceFilename": "ElevenLabs_2026-12-08T00_12_05_Noah - YA Audiobooks Narrator_pvc_s50_m2.mp3",
+      "sourcePath": "C:\\Users\\jrbwi\\Downloads\\ElevenLabs_2026-12-08T00_12_05_Noah - YA Audiobooks Narrator_pvc_s50_m2.mp3",
+      "bytes": 69599,
+      "sha256": "5d5b50abf3152716df9d25eb61ae0bf54c5c8437a6f9f4caec459fbc37bae44d",
+      "model": "Eleven Multilingual v2",
+      "settings": {
+        "speed": 0.91,
+        "stability": 0.5,
+        "similarity": 0.75,
+        "style": 0,
+        "speakerBoost": true,
+        "model": "Eleven Multilingual v2"
+      },
+      "selectedGeneration": 1,
+      "processing": "Original provider MP3 copied byte-for-byte; no post-processing",
+      "listened": false,
+      "exportVerification": {
+        "voiceAndTranscriptMatchedInPlayer": true,
+        "settingsVerifiedInUIBeforeGeneration": true,
+        "download": "Normal Download control returned this exact local filename"
+      }
+    },
+    {
+      "id": "kitchen131-pizza-baking",
+      "farmer": "rhys",
+      "voice": "Noah - YA Audiobooks Narrator",
+      "text": "Mmm! Our cheese is melting and our crust is turning golden.",
+      "sourceFilename": "ElevenLabs_2026-12-08T00_12_09_Noah - YA Audiobooks Narrator_pvc_s50_m2.mp3",
+      "sourcePath": "C:\\Users\\jrbwi\\Downloads\\ElevenLabs_2026-12-08T00_12_09_Noah - YA Audiobooks Narrator_pvc_s50_m2.mp3",
+      "bytes": 86736,
+      "sha256": "97de0202aff76a67d6029ace39eb7b3a10e5a4d22a80abbfaa56d96a4f60cb2b",
+      "model": "Eleven Multilingual v2",
+      "settings": {
+        "speed": 0.91,
+        "stability": 0.5,
+        "similarity": 0.75,
+        "style": 0,
+        "speakerBoost": true,
+        "model": "Eleven Multilingual v2"
+      },
+      "selectedGeneration": 1,
+      "processing": "Original provider MP3 copied byte-for-byte; no post-processing",
+      "listened": false,
+      "exportVerification": {
+        "voiceAndTranscriptMatchedInPlayer": true,
+        "settingsVerifiedInUIBeforeGeneration": true,
+        "download": "Normal Download control returned this exact local filename"
+      }
+    },
+    {
+      "id": "kitchen131-pizza-oven-ready",
+      "farmer": "rhys",
+      "voice": "Noah - YA Audiobooks Narrator",
+      "text": "Our pizza is ready! Let's open the oven door.",
+      "sourceFilename": "ElevenLabs_2026-12-08T00_12_29_Noah - YA Audiobooks Narrator_pvc_s50_m2.mp3",
+      "sourcePath": "C:\\Users\\jrbwi\\Downloads\\ElevenLabs_2026-12-08T00_12_29_Noah - YA Audiobooks Narrator_pvc_s50_m2.mp3",
+      "bytes": 54553,
+      "sha256": "55e5a95548d46c5cc55e4ccbc4fa396b422201155b5fa640eb1515d9a1a3a4eb",
+      "model": "Eleven Multilingual v2",
+      "settings": {
+        "speed": 0.91,
+        "stability": 0.5,
+        "similarity": 0.75,
+        "style": 0,
+        "speakerBoost": true,
+        "model": "Eleven Multilingual v2"
+      },
+      "selectedGeneration": 1,
+      "processing": "Original provider MP3 copied byte-for-byte; no post-processing",
+      "listened": false,
+      "exportVerification": {
+        "voiceAndTranscriptMatchedInPlayer": true,
+        "settingsVerifiedInUIBeforeGeneration": true,
+        "download": "Normal Download control returned this exact local filename"
+      }
+    },
+    {
+      "id": "kitchen131-pizza-oven-out",
+      "farmer": "rhys",
+      "voice": "Noah - YA Audiobooks Narrator",
+      "text": "Slide the whole pizza board back onto our kitchen counter.",
+      "sourceFilename": "ElevenLabs_2026-12-08T00_12_33_Noah - YA Audiobooks Narrator_pvc_s50_m2.mp3",
+      "sourcePath": "C:\\Users\\jrbwi\\Downloads\\ElevenLabs_2026-12-08T00_12_33_Noah - YA Audiobooks Narrator_pvc_s50_m2.mp3",
+      "bytes": 65838,
+      "sha256": "cd453a5c6b00a17282ba8400cdbf66c7fc427c580cd797399ad532df301c157b",
+      "model": "Eleven Multilingual v2",
+      "settings": {
+        "speed": 0.91,
+        "stability": 0.5,
+        "similarity": 0.75,
+        "style": 0,
+        "speakerBoost": true,
+        "model": "Eleven Multilingual v2"
+      },
+      "selectedGeneration": 1,
+      "processing": "Original provider MP3 copied byte-for-byte; no post-processing",
+      "listened": false,
+      "exportVerification": {
+        "voiceAndTranscriptMatchedInPlayer": true,
+        "settingsVerifiedInUIBeforeGeneration": true,
+        "download": "Normal Download control returned this exact local filename"
+      }
+    },
+    {
+      "id": "kitchen131-pizza-slice",
+      "farmer": "rhys",
+      "voice": "Noah - YA Audiobooks Narrator",
+      "text": "Follow each glowing line with your finger. Let's make little pizza slices.",
+      "sourceFilename": "ElevenLabs_2026-12-08T00_12_37_Noah - YA Audiobooks Narrator_pvc_s50_m2.mp3",
+      "sourcePath": "C:\\Users\\jrbwi\\Downloads\\ElevenLabs_2026-12-08T00_12_37_Noah - YA Audiobooks Narrator_pvc_s50_m2.mp3",
+      "bytes": 95513,
+      "sha256": "0b9e074ee272d043d002d95bd61383e63dbc1156737d2e28930634c52835fc52",
+      "model": "Eleven Multilingual v2",
+      "settings": {
+        "speed": 0.91,
+        "stability": 0.5,
+        "similarity": 0.75,
+        "style": 0,
+        "speakerBoost": true,
+        "model": "Eleven Multilingual v2"
+      },
+      "selectedGeneration": 1,
+      "processing": "Original provider MP3 copied byte-for-byte; no post-processing",
+      "listened": false,
+      "exportVerification": {
+        "voiceAndTranscriptMatchedInPlayer": true,
+        "settingsVerifiedInUIBeforeGeneration": true,
+        "download": "Normal Download control returned this exact local filename"
+      }
+    },
+    {
+      "id": "kitchen131-pizza-serve",
+      "farmer": "rhys",
+      "voice": "Noah - YA Audiobooks Narrator",
+      "text": "What a lovely pizza! Slide it onto the serving plate for our friends.",
+      "sourceFilename": "ElevenLabs_2026-12-08T00_12_41_Noah - YA Audiobooks Narrator_pvc_s50_m2.mp3",
+      "sourcePath": "C:\\Users\\jrbwi\\Downloads\\ElevenLabs_2026-12-08T00_12_41_Noah - YA Audiobooks Narrator_pvc_s50_m2.mp3",
+      "bytes": 93423,
+      "sha256": "b973fc9b8535230135c37d738db575dbd817c0f80f94fd5d2eeeb3456e2f95ea",
+      "model": "Eleven Multilingual v2",
+      "settings": {
+        "speed": 0.91,
+        "stability": 0.5,
+        "similarity": 0.75,
+        "style": 0,
+        "speakerBoost": true,
+        "model": "Eleven Multilingual v2"
+      },
+      "selectedGeneration": 1,
+      "processing": "Original provider MP3 copied byte-for-byte; no post-processing",
+      "listened": false,
+      "exportVerification": {
+        "voiceAndTranscriptMatchedInPlayer": true,
+        "settingsVerifiedInUIBeforeGeneration": true,
+        "download": "Normal Download control returned this exact local filename"
+      }
+    },
+    {
+      "id": "kitchen131-sandwiches-intro",
+      "farmer": "jay",
+      "voice": "Mike - Animation, Explainers & Gaming",
+      "text": "Hello, little helper! Let's make and pack a tasty picnic sandwich.",
+      "sourceFilename": "ElevenLabs_2026-12-08T00_13_39_Mike - Animation, Explainers & Gaming_pvc_s50_m2.mp3",
+      "sourcePath": "C:\\Users\\jrbwi\\Downloads\\ElevenLabs_2026-12-08T00_13_39_Mike - Animation, Explainers & Gaming_pvc_s50_m2.mp3",
+      "bytes": 78377,
+      "sha256": "33364513aaa88eede87c2570bdc19656dedc45c77e88a07681b890b38d81d112",
+      "model": "Eleven Multilingual v2",
+      "settings": {
+        "speed": 0.91,
+        "stability": 0.5,
+        "similarity": 0.75,
+        "style": 0,
+        "speakerBoost": true,
+        "model": "Eleven Multilingual v2"
+      },
+      "selectedGeneration": 1,
+      "processing": "Original provider MP3 copied byte-for-byte; no post-processing",
+      "listened": false,
+      "exportVerification": {
+        "voiceAndTranscriptMatchedInPlayer": true,
+        "settingsVerifiedInUIBeforeGeneration": true,
+        "download": "Normal Download control returned this exact local filename"
+      }
+    },
+    {
+      "id": "kitchen131-sandwiches-wash",
+      "farmer": "jay",
+      "voice": "Mike - Animation, Explainers & Gaming",
+      "text": "Rub our garden vegetables with your finger. Let's make them clean and shiny!",
+      "sourceFilename": "ElevenLabs_2026-12-08T00_13_44_Mike - Animation, Explainers & Gaming_pvc_s50_m2.mp3",
+      "sourcePath": "C:\\Users\\jrbwi\\Downloads\\ElevenLabs_2026-12-08T00_13_44_Mike - Animation, Explainers & Gaming_pvc_s50_m2.mp3",
+      "bytes": 84228,
+      "sha256": "a053c58f82b0d8bcf1e9f225751960b4651ccd7a76ef9ad7d61eba52f9e00b7e",
+      "model": "Eleven Multilingual v2",
+      "settings": {
+        "speed": 0.91,
+        "stability": 0.5,
+        "similarity": 0.75,
+        "style": 0,
+        "speakerBoost": true,
+        "model": "Eleven Multilingual v2"
+      },
+      "selectedGeneration": 1,
+      "processing": "Original provider MP3 copied byte-for-byte; no post-processing",
+      "listened": false,
+      "exportVerification": {
+        "voiceAndTranscriptMatchedInPlayer": true,
+        "settingsVerifiedInUIBeforeGeneration": true,
+        "download": "Normal Download control returned this exact local filename"
+      }
+    },
+    {
+      "id": "kitchen131-sandwiches-chop",
+      "farmer": "jay",
+      "voice": "Mike - Animation, Explainers & Gaming",
+      "text": "Follow the glowing lines. We'll make little pretend vegetable slices.",
+      "sourceFilename": "ElevenLabs_2026-12-08T00_13_48_Mike - Animation, Explainers & Gaming_pvc_s50_m2.mp3",
+      "sourcePath": "C:\\Users\\jrbwi\\Downloads\\ElevenLabs_2026-12-08T00_13_48_Mike - Animation, Explainers & Gaming_pvc_s50_m2.mp3",
+      "bytes": 80884,
+      "sha256": "cc6a05ae0466e9298173819612261e837a38c429f3d88aebbec28fddf61ea893",
+      "model": "Eleven Multilingual v2",
+      "settings": {
+        "speed": 0.91,
+        "stability": 0.5,
+        "similarity": 0.75,
+        "style": 0,
+        "speakerBoost": true,
+        "model": "Eleven Multilingual v2"
+      },
+      "selectedGeneration": 1,
+      "processing": "Original provider MP3 copied byte-for-byte; no post-processing",
+      "listened": false,
+      "exportVerification": {
+        "voiceAndTranscriptMatchedInPlayer": true,
+        "settingsVerifiedInUIBeforeGeneration": true,
+        "download": "Normal Download control returned this exact local filename"
+      }
+    },
+    {
+      "id": "kitchen131-sandwiches-spread",
+      "farmer": "jay",
+      "voice": "Mike - Animation, Explainers & Gaming",
+      "text": "Pick our picture spread, then cover the bread with your finger. Lovely spreading!",
+      "sourceFilename": "ElevenLabs_2026-12-08T00_14_06_Mike - Animation, Explainers & Gaming_pvc_s50_m2.mp3",
+      "sourcePath": "C:\\Users\\jrbwi\\Downloads\\ElevenLabs_2026-12-08T00_14_06_Mike - Animation, Explainers & Gaming_pvc_s50_m2.mp3",
+      "bytes": 90915,
+      "sha256": "c8565205b14d98e1268fdda4fe17261cc765472ef716732a8e8cf1c3dd381ed6",
+      "model": "Eleven Multilingual v2",
+      "settings": {
+        "speed": 0.91,
+        "stability": 0.5,
+        "similarity": 0.75,
+        "style": 0,
+        "speakerBoost": true,
+        "model": "Eleven Multilingual v2"
+      },
+      "selectedGeneration": 1,
+      "processing": "Original provider MP3 copied byte-for-byte; no post-processing",
+      "listened": false,
+      "exportVerification": {
+        "voiceAndTranscriptMatchedInPlayer": true,
+        "settingsVerifiedInUIBeforeGeneration": true,
+        "download": "Normal Download control returned this exact local filename"
+      }
+    },
+    {
+      "id": "kitchen131-sandwiches-layers",
+      "farmer": "jay",
+      "voice": "Mike - Animation, Explainers & Gaming",
+      "text": "Look at the next picture. Stack that ingredient on our sandwich.",
+      "sourceFilename": "ElevenLabs_2026-12-08T00_14_10_Mike - Animation, Explainers & Gaming_pvc_s50_m2.mp3",
+      "sourcePath": "C:\\Users\\jrbwi\\Downloads\\ElevenLabs_2026-12-08T00_14_10_Mike - Animation, Explainers & Gaming_pvc_s50_m2.mp3",
+      "bytes": 73361,
+      "sha256": "6e61239bf0c0d7f2fdecfaff06fffa746a8e56935867107df9843343a20c46d1",
+      "model": "Eleven Multilingual v2",
+      "settings": {
+        "speed": 0.91,
+        "stability": 0.5,
+        "similarity": 0.75,
+        "style": 0,
+        "speakerBoost": true,
+        "model": "Eleven Multilingual v2"
+      },
+      "selectedGeneration": 1,
+      "processing": "Original provider MP3 copied byte-for-byte; no post-processing",
+      "listened": false,
+      "exportVerification": {
+        "voiceAndTranscriptMatchedInPlayer": true,
+        "settingsVerifiedInUIBeforeGeneration": true,
+        "download": "Normal Download control returned this exact local filename"
+      }
+    },
+    {
+      "id": "kitchen131-sandwiches-press",
+      "farmer": "jay",
+      "voice": "Mike - Animation, Explainers & Gaming",
+      "text": "Slide the top bread down. Give our sandwich a gentle little squeeze.",
+      "sourceFilename": "ElevenLabs_2026-12-08T00_14_15_Mike - Animation, Explainers & Gaming_pvc_s50_m2.mp3",
+      "sourcePath": "C:\\Users\\jrbwi\\Downloads\\ElevenLabs_2026-12-08T00_14_15_Mike - Animation, Explainers & Gaming_pvc_s50_m2.mp3",
+      "bytes": 84228,
+      "sha256": "7d98a095c3cc5612c40e4f0ef614ff33f2af968c1a5eaa25db80e800d3be18c8",
+      "model": "Eleven Multilingual v2",
+      "settings": {
+        "speed": 0.91,
+        "stability": 0.5,
+        "similarity": 0.75,
+        "style": 0,
+        "speakerBoost": true,
+        "model": "Eleven Multilingual v2"
+      },
+      "selectedGeneration": 1,
+      "processing": "Original provider MP3 copied byte-for-byte; no post-processing",
+      "listened": false,
+      "exportVerification": {
+        "voiceAndTranscriptMatchedInPlayer": true,
+        "settingsVerifiedInUIBeforeGeneration": true,
+        "download": "Normal Download control returned this exact local filename"
+      }
+    },
+    {
+      "id": "kitchen131-sandwiches-wrap",
+      "farmer": "jay",
+      "voice": "Mike - Animation, Explainers & Gaming",
+      "text": "Fold the left paper in, then fold the right paper over. All wrapped up!",
+      "sourceFilename": "ElevenLabs_2026-12-08T00_14_32_Mike - Animation, Explainers & Gaming_pvc_s50_m2.mp3",
+      "sourcePath": "C:\\Users\\jrbwi\\Downloads\\ElevenLabs_2026-12-08T00_14_32_Mike - Animation, Explainers & Gaming_pvc_s50_m2.mp3",
+      "bytes": 89661,
+      "sha256": "53f84f51152ac047c098b46fe00d600375ebf6d8406533afc84beca8df107242",
+      "model": "Eleven Multilingual v2",
+      "settings": {
+        "speed": 0.91,
+        "stability": 0.5,
+        "similarity": 0.75,
+        "style": 0,
+        "speakerBoost": true,
+        "model": "Eleven Multilingual v2"
+      },
+      "selectedGeneration": 1,
+      "processing": "Original provider MP3 copied byte-for-byte; no post-processing",
+      "listened": false,
+      "exportVerification": {
+        "voiceAndTranscriptMatchedInPlayer": true,
+        "settingsVerifiedInUIBeforeGeneration": true,
+        "download": "Normal Download control returned this exact local filename"
+      }
+    },
+    {
+      "id": "kitchen131-sandwiches-pack",
+      "farmer": "jay",
+      "voice": "Mike - Animation, Explainers & Gaming",
+      "text": "Slide our wrapped sandwich into the picnic basket. Ready for our adventure!",
+      "sourceFilename": "ElevenLabs_2026-12-08T00_14_36_Mike - Animation, Explainers & Gaming_pvc_s50_m2.mp3",
+      "sourcePath": "C:\\Users\\jrbwi\\Downloads\\ElevenLabs_2026-12-08T00_14_36_Mike - Animation, Explainers & Gaming_pvc_s50_m2.mp3",
+      "bytes": 93423,
+      "sha256": "f587b37142444643ba88e64a0ae8a62c69b18df15150a2db2094887e977839f0",
+      "model": "Eleven Multilingual v2",
+      "settings": {
+        "speed": 0.91,
+        "stability": 0.5,
+        "similarity": 0.75,
+        "style": 0,
+        "speakerBoost": true,
+        "model": "Eleven Multilingual v2"
+      },
+      "selectedGeneration": 1,
+      "processing": "Original provider MP3 copied byte-for-byte; no post-processing",
+      "listened": false,
+      "exportVerification": {
+        "voiceAndTranscriptMatchedInPlayer": true,
+        "settingsVerifiedInUIBeforeGeneration": true,
+        "download": "Normal Download control returned this exact local filename"
+      }
+    },
+    {
+      "id": "kitchen131-sandwiches-done",
+      "farmer": "jay",
+      "voice": "Mike - Animation, Explainers & Gaming",
+      "text": "You made our picnic! What a brilliant little helper. Well done!",
+      "sourceFilename": "ElevenLabs_2026-12-08T00_14_40_Mike - Animation, Explainers & Gaming_pvc_s50_m2.mp3",
+      "sourcePath": "C:\\Users\\jrbwi\\Downloads\\ElevenLabs_2026-12-08T00_14_40_Mike - Animation, Explainers & Gaming_pvc_s50_m2.mp3",
+      "bytes": 77541,
+      "sha256": "cdcabd50026101a596f23523ade4a838c69aca764938a22965a9a513a9f67628",
+      "model": "Eleven Multilingual v2",
+      "settings": {
+        "speed": 0.91,
+        "stability": 0.5,
+        "similarity": 0.75,
+        "style": 0,
+        "speakerBoost": true,
+        "model": "Eleven Multilingual v2"
+      },
+      "selectedGeneration": 1,
+      "processing": "Original provider MP3 copied byte-for-byte; no post-processing",
+      "listened": false,
+      "exportVerification": {
+        "voiceAndTranscriptMatchedInPlayer": true,
+        "settingsVerifiedInUIBeforeGeneration": true,
+        "download": "Normal Download control returned this exact local filename"
+      }
+    }
+  ]
+}
