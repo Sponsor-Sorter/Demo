@@ -6,6 +6,7 @@ const a=require('assert/strict'),M=require('../meadow-market-littles/scene-ads.j
  check(M.geometry({room:'farm',cam:{x:NaN,scale:1},width:844,height:384})===null);
  check(M.geometry({room:'farm',cam:{x:400,scale:.6},width:1280,height:720}).ground===480,'Billboard posts meet the actual farm ground on taller screens');
  check(M.stationX(785,844)===759,'The outside doorway stays reachable at the landscape right edge');check(M.stationX(25,844)===85);check(M.stationX(-1,844)===null);check(M.stationX(845,844)===null);
+ check(!M.toysBusy({items:[],bubbles:[]},'lounge'));check(M.toysBusy({items:[],bubbles:[{room:'lounge'}]},'lounge'),'Floating bubble targets cannot sit behind a native ad');const toy={room:'lounge',owner:null,vx:100,vy:0,vz:0};check(M.toysBusy({items:[toy],bubbles:[]},'lounge'));check(!M.toysBusy({items:[toy],bubbles:[]},'farm'));check(M.toysBusy(null,'farm'),'Unknown toy state fails closed');
  let time=100000,c={allowed:true,home:true,demoOnly:false},s={open:true,visible:true,room:'lounge',rect:shape.rect},calls=[],height=0;
  const ads={beginSceneBanners:async()=>({contract:M.CONTRACT,owner:'native-owner',width:360,height:100}),setSceneBannerState:async x=>{calls.push(x);}};
  const controller=M.create({ads,conditions:()=>c,scene:()=>s,now:()=>time,homeHeight:n=>{height=n;}});check(await controller.start());check(calls.at(-1).mode==='lounge');

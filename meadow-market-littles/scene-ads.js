@@ -3,6 +3,7 @@
  const CONTRACT='littles-scene-banner-v1',WIDTH=360,HEIGHT=100;
  const overlaps=(a,b,gap=0)=>a.x<b.x+b.width+gap&&a.x+a.width>b.x-gap&&a.y<b.y+b.height+gap&&a.y+a.height>b.y-gap;
  const stationX=(x,width)=>!Number.isFinite(x)||!Number.isFinite(width)||width<194||x<0||x>width?null:Math.max(85,Math.min(width-85,x));
+ function toysBusy(model,room){if(!model||!Array.isArray(model.items)||!Array.isArray(model.bubbles))return true;return model.bubbles.some(b=>b.room===room)||model.items.some(i=>i.room===room&&(!!i.owner||i.pouring===true||[i.vx,i.vy,i.vz].some(v=>!Number.isFinite(v)||Math.abs(v)>5)));}
  function geometry({room,cam,width,height,offsetX=0,offsetY=0,viewportWidth=width,viewportHeight=height}){
   if(!['lounge','farm'].includes(room)||![cam?.x,cam?.scale,width,height,offsetX,offsetY,viewportWidth,viewportHeight].every(Number.isFinite)||cam.scale<=0)return null;
   const x=((room==='lounge'?1960:1760)-cam.x)*cam.scale-WIDTH/2,y=(room==='lounge'?190:230)*cam.scale;
@@ -35,5 +36,5 @@
   if(picture){ctx.save();ctx.beginPath();ctx.rect(r.x+19,r.y+20,r.width-38,r.height-40);ctx.clip();const scale=Math.max((r.width-38)/picture.width,(r.height-40)/picture.height);ctx.drawImage(picture,r.x+(r.width-picture.width*scale)/2,r.y+(r.height-picture.height*scale)/2,picture.width*scale,picture.height*scale);ctx.restore();}
   if(frame)ctx.drawImage(frame,r.x,r.y,r.width,r.height);ctx.restore();
  }
- const api={CONTRACT,WIDTH,HEIGHT,geometry,overlaps,stationX,create,paint};if(typeof module==='object'&&module.exports)module.exports=api;else root.meadowSceneAds=api;
+ const api={CONTRACT,WIDTH,HEIGHT,geometry,overlaps,stationX,toysBusy,create,paint};if(typeof module==='object'&&module.exports)module.exports=api;else root.meadowSceneAds=api;
 })(typeof window==='undefined'?globalThis:window);
