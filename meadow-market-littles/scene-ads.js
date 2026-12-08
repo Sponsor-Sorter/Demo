@@ -6,7 +6,7 @@
  function toysBusy(model,room){if(!model||!Array.isArray(model.items)||!Array.isArray(model.bubbles))return true;return model.bubbles.some(b=>b.room===room)||model.items.some(i=>i.room===room&&(!!i.owner||i.pouring===true||[i.vx,i.vy,i.vz].some(v=>!Number.isFinite(v)||Math.abs(v)>5)));}
  function geometry({room,cam,width,height,offsetX=0,offsetY=0,viewportWidth=width,viewportHeight=height}){
   if(!['lounge','farm'].includes(room)||![cam?.x,cam?.scale,width,height,offsetX,offsetY,viewportWidth,viewportHeight].every(Number.isFinite)||cam.scale<=0)return null;
-  const x=((room==='lounge'?1960:1760)-cam.x)*cam.scale-WIDTH/2,y=(room==='lounge'?190:230)*cam.scale;
+  const x=((room==='lounge'?1960:1760)-cam.x)*cam.scale-WIDTH/2,y=(room==='lounge'?190:210)*cam.scale;
   const rect={x:x+offsetX,y:y+offsetY,width:WIDTH,height:HEIGHT,viewportWidth,viewportHeight};
   const fits=x>=12&&x+WIDTH<=width-12&&y>=58&&y+HEIGHT<height*.66&&y+HEIGHT<=height-24;
   return {rect,local:{x,y,width:WIDTH,height:HEIGHT},ground:800*cam.scale,fits};
