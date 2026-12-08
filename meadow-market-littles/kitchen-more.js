@@ -38,9 +38,9 @@
  else if(['chop','slice'].includes(phase))act(()=>C.cut(s,d.points));
  else if(phase==='press')act(()=>C.press(s,(p.y-d.start.y)/h),{type:'press',duration:500});
  else if(phase==='wrap'){const dx=(p.x-d.start.x)/b.size;if(d.start.x<w*.5&&dx>.18)act(()=>C.fold(s,0),{type:'fold',index:0,duration:550});else if(d.start.x>w*.5&&dx<-.18)act(()=>C.fold(s,1),{type:'fold',index:1,duration:550});}
- else if(phase==='pack'&&p.x>w*.65)serve('pack');else if(phase==='serve'&&p.x>w*.68)serve();
- else if(phase==='oven_load'&&p.x>w*.52&&p.y>h*.15&&p.y<h*.82)act(()=>C.oven(s,'load'),{type:'load',duration:650});else if(phase==='oven_out'&&p.x<w*.48)act(()=>C.oven(s,'out'),{type:'out',duration:650});refresh(false);}
- function serve(type='serve'){if(!run||!['serve','pack'].includes(state().phase))return;const out=document.createElement('canvas');out.width=out.height=320;R.food(out.getContext('2d'),images,state(),160,160,280,{baked:true,wrapped:kind==='sandwiches'});run.served.push(out);if(!act(()=>C.serve(state()),{type,duration:700}))run.served.pop();}
+ else if(phase==='pack'&&p.x>w*.65)serve('pack',p);else if(phase==='serve'&&p.x>w*.68)serve('serve',p);
+ else if(phase==='oven_load'&&p.x>w*.52&&p.y>h*.15&&p.y<h*.82)act(()=>C.oven(s,'load'),{type:'load',from:p,duration:650});else if(phase==='oven_out'&&p.x<w*.48)act(()=>C.oven(s,'out'),{type:'out',from:p,duration:650});refresh(false);}
+ function serve(type='serve',from){if(!run||!['serve','pack'].includes(state().phase))return;const out=document.createElement('canvas');out.width=out.height=320;R.food(out.getContext('2d'),images,state(),160,160,280,{baked:true,wrapped:kind==='sandwiches'});run.served.push(out);if(!act(()=>C.serve(state()),{type,from,duration:700}))run.served.pop();}
  function draw(t){if(g&&run)R.draw(g,images,C,state(),w,h,t,{drag,motion:run.motion,door:run.door,stir:run.stir});}
  function tick(t){frame=0;if(!run||run.paused||run.awarded||document.hidden)return;const dt=last?Math.min(.06,(t-last)/1000):0;last=t;run.door+=(Number(state().ovenOpen)-run.door)*Math.min(1,dt*10);if(run.motion&&t-run.motion.start>=run.motion.duration){run.motion=null;selected=null;if(state().completed){win();return;}refresh();speak();}if(!run.motion){const before=state().phase;if(before==='pour'&&drag&&drag.p.x>w*.12&&drag.p.x<w*.55&&drag.p.y>h*.05&&drag.p.y<h*.8)C.pour(state(),dt);C.tick(state(),dt);if(state().phase!==before){stop();refresh();speak();}}draw(t);placeOven();start();}
  function start(){if(!frame&&run&&!run.paused&&!run.awarded&&!document.hidden)frame=requestAnimationFrame(tick);}

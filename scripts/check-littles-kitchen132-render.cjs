@@ -1,0 +1,22 @@
+'use strict';
+// Exercise actual renderer callbacks and sprite positions at the animation boundary.
+const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm'),path=require('node:path'),C=require('../meadow-market-littles/kitchen-more-core.js');
+const events=[],stack=[],g=new Proxy({x:0,y:0,save(){stack.push([this.x,this.y]);},restore(){[this.x,this.y]=stack.pop();},translate(x,y){this.x+=x;this.y+=y;},clearRect(){events.push({type:'clear'});},drawImage(image,sx,sy){events.push({type:'image',image,sx,sy,x:this.x,y:this.y});}},{get(o,k){return k in o?o[k]:(()=>{});}});
+const old={width:500,height:400},props={width:400,height:400},images=new Map([['assets/generated/kitchen128/props.png',old],['assets/generated/kitchen131/props.png',props]]),texture=[];
+const R={liquidTexture(_g,data){texture.push(data);},spoon(_g,data){data.liquid();},ovenLayout(){return{x:710,y:282,b:300,tray:{x:290,y:330,size:210}};},ovenFrame(_g,data){data.contents?.();}};
+const context={window:{meadowKitchenMoreCore:C,meadowKitchenRender:R},document:{createElement(){return{width:0,height:0,getContext(){return g;}};}}};
+vm.runInNewContext(fs.readFileSync(path.join(__dirname,'../meadow-market-littles/kitchen-more-render.js'),'utf8'),context);
+const draw=(s,extra={})=>{events.length=0;context.window.meadowKitchenMoreRender.draw(g,images,C,s,1000,600,0,extra);};
+const bowl=C.create('pancakes');bowl.phase='mix';draw(bowl,{stir:1.4});assert.equal(texture.length,2,'Batter behind the submerged spoon uses the same texture');assert.deepEqual(texture[0],texture[1]);
+const pizza=C.create('pizza');pizza.phase='oven_out';
+const trays=()=>events.filter(e=>e.type==='image'&&e.image===old&&e.sx===300&&e.sy===100);
+draw(pizza);assert.equal(trays().length,1,'Waiting pizza stays in the oven');
+draw(pizza,{drag:{p:{x:620,y:320}}});assert.equal(trays().length,1,'Dragging the board removes the stationary duplicate');assert.equal(trays()[0].x,620);
+draw(pizza,{motion:{type:'out',before:pizza,start:0,duration:650}});assert.equal(trays().length,1,'Settling board is drawn once');assert.equal(trays()[0].y,312,'Board begins at the inside-tray height');
+draw(pizza,{motion:{type:'out',before:pizza,from:{x:300,y:340},start:0,duration:650}});assert.equal(trays().length,1);assert.equal(trays()[0].x,300,'Removal continues at the release point');assert.equal(trays()[0].y,340);
+pizza.phase='oven_load';draw(pizza,{motion:{type:'load',before:pizza,from:{x:690,y:310},start:0,duration:650}});assert.equal(trays().length,1);assert.equal(trays()[0].x,690,'Loading continues at the release point');assert.equal(trays()[0].y,310);
+const pancakes=C.create('pancakes');pancakes.phase='serve';pancakes.stacked=3;
+draw(pancakes,{motion:{type:'serve',before:pancakes,from:{x:790,y:390},start:0,duration:700}});let last=events.findLastIndex(e=>e.type==='clear');assert(events.slice(last+1).some(e=>e.type==='image'&&e.image===props&&e.sx===100&&e.sy===0&&e.x===790),'Serving begins at the actual finger release position');
+const sandwich=C.create('sandwiches');sandwich.phase='pack';images.set('assets/generated/kitchen131/materials.png',{width:200,height:200});
+draw(sandwich,{motion:{type:'pack',before:sandwich,from:{x:780,y:366},start:0,duration:700}});assert(events.some(e=>e.type==='image'&&e.sx===100&&e.sy===100&&e.x===780&&e.y===366),'Packing begins at the actual finger release position');
+console.log('Cooking132: textured spoon occlusion, one oven board, and continuous serving/packing PASS');

@@ -1,6 +1,6 @@
 # More hands-on cooking at the kitchen counter
 
-Candidate131 adds three games to the existing grouped cooking counter. Public130 remains the accepted release until source checks, six installed-app rounds and physical linked-device acceptance pass.
+Candidate131 adds three games to the existing grouped cooking counter. Follow-up132 fixes rendering defects found during private phone acceptance. Public130 remains the accepted release until source checks, six installed-app rounds and physical linked-device acceptance pass.
 
 - **Fluffy Farm Pancakes / Jade–Hope:** picture ingredients, submerged spoon mixing, controlled batter pouring, both cooking sides, an upward spatula flip, a three/four-pancake stack, matching fruit and a persistent honey drizzle. Two easy orders or three harder orders.
 - **Garden Pizza Bakers / Rhys–Noah:** roll dough through real finger coverage, reveal textured tomato sauce inside the crust, follow a four/six-topping order, physically open/load/close/bake/open/remove the pizza board, follow two/four cutting guides and serve visibly separated slices. Two/three orders.
@@ -15,3 +15,5 @@ Narration uses the approved original Hope, Noah and Mike voices and existing app
 Artwork: original built-in image generation, `assets/generated/kitchen131/generation.json`; the transparent4×4 utensil/food atlas and three illustrated activity previews are copied unchanged into the project. Existing room/oven/character images remain.
 
 Release gates: model action-order and invalid-input checks; six full pointer/browser rounds including compact phone/tablet, hints, painting and pause/resize retention; original130 kitchen regression; exact original voice hashes; all required branch/Main CI; guarded private delivery to the existing Samsung; six full easy/harder installed-app rounds; real Samsung↔physical computer LAN pairing, all three farmer choices and full new-game kitchen returns; public CAS clearing the cohort; ordinary public cold/save acceptance. No new production test accounts, save injection, purchases, OS changes or native reinstall is needed.
+
+The132 correction redraws the same textured liquid around the submerged spoon, removes the stationary duplicate while the pizza board is dragged out, aligns the oven removal height, and starts serving/packing motion at the actual release point. A callback/sprite-position regression exercises these boundaries. Rules, IDs, recordings, artwork, character atlases and earned records are unchanged. A distinct service-worker cache delivers the corrections through the ordinary update path; these notes do not claim132 has completed phone or linked-device acceptance.
