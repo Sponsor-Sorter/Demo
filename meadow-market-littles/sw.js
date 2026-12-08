@@ -1,4 +1,4 @@
-const CACHE='meadow-littles-v131',FILES=["./assets/generated/kitchen131/materials.png",
+const CACHE='meadow-littles-v131',FILES=["./assets/generated/kitchen131/bread-states.png","./assets/generated/kitchen131/materials.png",
 "./assets/audio/kitchen131-pancakes-intro.mp3?v=56",
 "./assets/audio/kitchen131-pancakes-pour.mp3?v=56",
 "./assets/audio/kitchen131-pancakes-cooking.mp3?v=56",

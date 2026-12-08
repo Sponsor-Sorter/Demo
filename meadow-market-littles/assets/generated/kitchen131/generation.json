@@ -30,5 +30,46 @@
     "source": "C:/Users/jrbwi/.codex/generated_images/01a15c4c-ab18-7e71-b610-3ae086f39918/exec-e16df2aa-114c-43f6-a5f1-1dba0ff94f92.png",
     "prompt": "A single production sprite-material atlas for a premium preschool farmhouse cooking game. Exactly 2 columns and 2 rows of equal square cells on a genuinely transparent background, no dividers or lettering. Warm richly shaded tactile storybook 3D illustration, cream/sage farm kitchen style. Each item centered with generous transparent margin and no object crossing its cell. TOP LEFT: one broad pale golden softened-butter smear, silky thick swirls with soft ridges and real highlights, almost filling its cell. TOP RIGHT: one broad fresh avocado spread smear, soft green with gentle darker flecks, creamy spreading ridges and highlights, almost filling its cell. BOTTOM LEFT: a square open sheet of warm ivory baking parchment, fine paper fibres, slight creases and curled corners, seen mostly from above, no food. BOTTOM RIGHT: a plump sandwich neatly wrapped in the same ivory parchment, believable overlapping folded flaps, softly rounded filled parcel volume, crinkled edges and soft contact shadow, a tiny round sage-green paper seal. Consistent elevated near-top-down camera. No hands, characters, plates, background, lettering, collage or watermark. Original detailed illustrated game props rather than flat geometric icons.",
     "processing": "Original transparent PNG copied unchanged"
+  },
+  "breadStates": {
+    "file": "bread-states.png",
+    "source": "C:/Users/jrbwi/.codex/generated_images/01a15c4c-ab18-7e71-b610-3ae086f39918/exec-c88bec21-d493-4486-9dad-e190ada41568.png",
+    "reference": "props.png bread cell",
+    "columns": 2,
+    "rows": 2,
+    "states": [
+      "plain",
+      "buttered",
+      "avocado",
+      "jam"
+    ],
+    "frames": [
+      [
+        0.11,
+        0.07,
+        0.85,
+        0.81
+      ],
+      [
+        0.05,
+        0.07,
+        0.86,
+        0.81
+      ],
+      [
+        0.11,
+        0.05,
+        0.85,
+        0.81
+      ],
+      [
+        0.05,
+        0.05,
+        0.86,
+        0.81
+      ]
+    ],
+    "prompt": "Production game sprite atlas, exactly 2 columns and 2 rows of equal square cells on genuine transparent alpha. Reference image is the approved kitchen prop atlas: use its lower-left bread slice as the design/style reference, but produce FOUR PRECISELY ALIGNED STATES OF THE SAME SINGLE BREAD SLICE, not separate piles of spread. One thick square farmhouse sandwich-bread slice with softly rounded top corners, a golden crust, porous cream crumb, near-top-down elevated 35-degree camera, very shallow visible front crust edge, soft warm light from upper left. Each cell has exactly the same bread shape, position, size, camera, lighting and crust, with generous transparent margins. TOP LEFT: plain slice, no spread. TOP RIGHT: the identical slice with a THIN natural layer of softened butter spread across its actual crumb surface, stopping just inside the crust, subtle shallow spreading strokes and tiny bread pores visible through the butter. Butter must lie flush on the bread's actual plane, never a thick slab, separate floating patch or square sticker. BOTTOM LEFT: identical slice with a thin fresh avocado spread conforming to the crumb surface, subtle tiny green flecks and shallow spreader strokes, no avocado chunks. BOTTOM RIGHT: identical slice with thin strawberry jam conforming to its crumb, gentle translucent red highlights. Premium warm richly shaded storybook farmhouse illustration with believable tactile food. No bowl, knife, hands, characters, labels, text, UI or extra objects. Transparent background, complete bread in each cell, no overlap between cells.",
+    "processing": "Original transparent PNG copied unchanged; registered source rectangles used only by runtime renderer"
   }
 }

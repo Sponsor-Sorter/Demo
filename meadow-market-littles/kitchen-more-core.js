@@ -22,7 +22,9 @@
  function flip(s,dy){if(s.completed||s.phase!=='flip'||!Number.isFinite(dy)||dy>-.18)return false;s.side=1;return phase(s,'cooking_again');}
  function stack(s){if(s.completed||s.phase!=='stack')return false;s.stacked++;s.pour=0;return phase(s,s.stacked>=(s.level>=7?4:3)?'toppings':'pour');}
  function work(s,x,y){if(s.completed||!valid(x,y)||!['roll','wash'].includes(s.phase))return false;if(s.phase==='roll'&&Math.hypot((x-.5)/.42,(y-.5)/.28)>1)return false;if(s.phase==='wash'&&Math.hypot((x-.5)/.38,(y-.5)/.29)>1)return false;const cells=s.phase==='roll'?s.rollCells:s.washCells,id=Math.floor(x*10)+Math.floor(y*10)*10;if(!cells.includes(id))cells.push(id);if(cells.length>=(s.phase==='roll'?(s.level>=7?27:20):(s.level>=7?22:16)))phase(s,s.phase==='roll'?'sauce':'chop');return true;}
- function inside(s,x,y){return valid(x,y)&&(s.kind==='sandwiches'?(x>=.22&&x<=.78&&y>=.19&&y<=.83):Math.hypot((x-.5)/.36,(y-.5)/.25)<=1);}
+ // The crumb follows the illustrated slice's receding upper edge and rounded corners.
+ const breadOutline=[[.18,.18],[.30,.08],[.45,.10],[.58,.08],[.80,.13],[.87,.25],[.84,.82],[.16,.82],[.12,.70],[.13,.32]];
+ function inside(s,x,y){if(!valid(x,y))return false;if(s.kind!=='sandwiches')return Math.hypot((x-.5)/.36,(y-.5)/.25)<=1;let hit=false;for(let i=0,j=breadOutline.length-1;i<breadOutline.length;j=i++){const a=breadOutline[i],b=breadOutline[j];if((a[1]>y)!==(b[1]>y)&&x<(b[0]-a[0])*(y-a[1])/(b[1]-a[1])+a[0])hit=!hit;}return hit;}
  function startStroke(s){if(!['sauce','spread','drizzle'].includes(s.phase)||s.phase==='spread'&&!s.spread||s.strokes.length>=100)return false;s.strokes.push({phase:s.phase,colour:s.phase==='sauce'?'#c94f35':s.phase==='drizzle'?'#e3a33b':s.spread==='avocado'?'#99b760':'#ffe39b',width:s.phase==='drizzle'?.055:.13,points:[]});s.stroke=s.strokes.length-1;return true;}
  function stop(s){s.stroke=null;s.lastAngle=null;}
  function brush(s,x,y){if(s.completed||!inside(s,x,y)||s.stroke===null)return false;const b=s.strokes[s.stroke];if(!b||b.points.length>=3000)return false;const prev=b.points.at(-1),steps=prev?Math.max(1,Math.ceil(Math.hypot(x-prev[0],y-prev[1])/.02)):1;for(let i=1;i<=steps;i++){const px=prev?prev[0]+(x-prev[0])*i/steps:x,py=prev?prev[1]+(y-prev[1])*i/steps:y;b.points.push([px,py]);for(let gy=0;gy<16;gy++)for(let gx=0;gx<20;gx++){const xx=(gx+.5)/20,yy=(gy+.5)/16;if(inside(s,xx,yy)&&Math.hypot(xx-px,yy-py)<b.width*.7){const id=gy*20+gx;if(!s.coverage.includes(id))s.coverage.push(id);}}}return true;}
@@ -35,5 +37,5 @@
  function fold(s,index){if(s.completed||s.phase!=='wrap'||!Number.isSafeInteger(index)||index<0||index>=2||s.folds.includes(index))return false;s.folds.push(index);if(s.folds.length===2)phase(s,'pack');return true;}
  function serve(s){if(s.completed||!['serve','pack'].includes(s.phase))return false;s.order++;if(s.order===s.total){s.completed=true;s.phase='done';return true;}next(s);return true;}
  function progress(s){return s.completed?1:s.order/s.total;}
- return{ids,recipes,ingredients,create,recipe,expected,choices,hint,choose,mix,pour,tick,flip,stack,work,inside,startStroke,stop,brush,coverage,finishPaint,lines,cut,oven,press,fold,serve,progress};
+ return{ids,recipes,ingredients,create,recipe,expected,choices,hint,choose,mix,pour,tick,flip,stack,work,inside,breadOutline,startStroke,stop,brush,coverage,finishPaint,lines,cut,oven,press,fold,serve,progress};
 });
