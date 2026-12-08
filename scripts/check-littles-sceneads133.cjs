@@ -5,6 +5,7 @@ const a=require('assert/strict'),M=require('../meadow-market-littles/scene-ads.j
  check(!M.geometry({room:'lounge',cam:{x:1900,scale:.6},width:320,height:720}).fits,'No cropped banner on narrow phone');check(M.geometry({room:'kitchen',cam:{x:0,scale:1},width:844,height:384})===null);
  check(M.geometry({room:'farm',cam:{x:NaN,scale:1},width:844,height:384})===null);
  check(M.geometry({room:'farm',cam:{x:400,scale:.6},width:1280,height:720}).ground===480,'Billboard posts meet the actual farm ground on taller screens');
+ check(M.stationX(785,844)===759,'The outside doorway stays reachable at the landscape right edge');check(M.stationX(25,844)===85);check(M.stationX(-1,844)===null);check(M.stationX(845,844)===null);
  let time=100000,c={allowed:true,home:true,demoOnly:false},s={open:true,visible:true,room:'lounge',rect:shape.rect},calls=[],height=0;
  const ads={beginSceneBanners:async()=>({contract:M.CONTRACT,owner:'native-owner',width:360,height:100}),setSceneBannerState:async x=>{calls.push(x);}};
  const controller=M.create({ads,conditions:()=>c,scene:()=>s,now:()=>time,homeHeight:n=>{height=n;}});check(await controller.start());check(calls.at(-1).mode==='lounge');
