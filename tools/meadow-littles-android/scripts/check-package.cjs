@@ -11,7 +11,7 @@ let entry=archive.readUInt32LE(end+16);
 for(let i=0;i<archive.readUInt16LE(end+10);i++){
   assert.equal(archive.readUInt32LE(entry),0x02014b50,'Invalid ZIP entry');
   const name=archive.toString('utf8',entry+46,entry+46+archive.readUInt16LE(entry+28));
-  if(/^(?:base\/dex\/)?classes\d*\.dex$|^(?:base\/manifest\/)?AndroidManifest\.xml$/.test(name)){
+  if(/^(?:base\/dex\/)?classes\d*\.dex$|^(?:base\/manifest\/)?AndroidManifest\.xml$|^(?:base\/)?assets\/scene-frame133\.png$/.test(name)){
     const local=archive.readUInt32LE(entry+42);
     assert.equal(archive.readUInt32LE(local),0x04034b50,'Invalid ZIP data');
     const offset=local+30+archive.readUInt16LE(local+26)+archive.readUInt16LE(local+28);
@@ -25,6 +25,9 @@ for(let i=0;i<archive.readUInt16LE(end+10);i++){
   entry+=46+archive.readUInt16LE(entry+28)+archive.readUInt16LE(entry+30)+archive.readUInt16LE(entry+32);
 }
 const classes=new Map();
+const frame=files.get('base/assets/scene-frame133.png')||files.get('assets/scene-frame133.png');
+assert(frame&&frame.length>10000,'Packaged scene frame missing');
+assert(frame.equals(fs.readFileSync(path.resolve(__dirname,'../android/app/src/main/assets/scene-frame133.png'))),'Packaged scene frame must match the reviewed original');
 for(const [name,data]of files){
   if(!name.endsWith('.dex'))continue;
   assert(/^dex\n0(?:35|37|38|39|40)\0$/.test(data.toString('ascii',0,8)),'Unsupported DEX header');
@@ -41,7 +44,7 @@ for(const [name,data]of files){
   }
 }
 const prefix='Lcom/meadowmarket/littles/';
-for(const name of ['MainActivity','MainActivity$PictureBridge','LittlesAdsPlugin','LittlesStorePlugin','LittlesPlayPlugin']){
+for(const name of ['MainActivity','MainActivity$PictureBridge','LittlesAdsPlugin','LittlesStorePlugin','LittlesPlayPlugin','SceneBannerLayout']){
   assert(classes.has(prefix+name+';'),'Missing compiled Littles class: '+name);
 }
 const launcher=classes.get(prefix+'MainActivity;');

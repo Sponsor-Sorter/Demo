@@ -1,0 +1,15 @@
+# Wall-frame and farm billboard adverts
+
+Candidate133 adds one clearly labelled, intact Google banner inside the lounge's wooden wall frame or the farm billboard. It requires Android21/1.0.8. Public132/native20 remains accepted until actual source, installed-phone, VIP and release gates pass.
+
+The original SDK creative is a fixed320×50dp AdView inside a360×100dp frame. Advertisement attribution is separate above it; advertiser text, AdChoices and other SDK controls are not cropped, restyled, captured, distorted or drawn into canvas. Empty frames display ordinary farm artwork. VIP never gets ad requests or attribution. Existing child-directed/G-rated/under-age consent settings, approved SDKs, server advertising flags and parent/purchase proof verification remain authoritative. No new ad provider, unit or billing setup is introduced.
+
+The native view is above the WebView but positioned from the same scene geometry. Fitting verifies actual root/WebView offsets, viewport scaling and every edge before display. A clipped or narrow placement stays decorative. Camera/actor movement, touch gestures, game shelves, games, other sheets, hidden/background activity and resize remove the native click target. It becomes eligible only after700ms of stable idle, away from controls and characters. A1400ms native visibility lease also removes a stranded view if JavaScript stops renewing it.
+
+The same scene AdView can remain cached while detached and is reused across the two rooms. Requests are not refreshed on every frame or step. Native owner nonce and monotonically increasing sequence reject old pages and out-of-order state. Destruction increments the existing asynchronous generation, so late SDK callbacks cannot restore a hidden/VIP advert. Failure retry is bounded to30seconds. The existing home banner remains available, with only one SDK banner instance at a time.
+
+Art assets were made with the built-in imagegen tool: matching Christmas/everyday lounge plates provide a clear central wall bay; an alpha wooden frame supplies both scene and native rendering. Original room and character assets are preserved. January–November uses the tree-free plate. The new frame is decoration when an ad is unavailable, suppressed or unsupported by an older wrapper.
+
+Qualification requires actual geometry/lifecycle checks, signed-proof/account regression, compact/landscape/tablet visuals, native SDK compilation and artifact/signer checks; then phone checks for both placements, movement/drawer/round/resume, native no-fill and real normal-account VIP suppression. Private delivery precedes public activation. Google Play submission and approval are separate observed states; no approval is inferred from a built AAB or a website update.
+
+Primary requirements: [Google banner sizing](https://developers.google.com/admob/android/banner/fixed-size), [Families ads](https://support.google.com/admob/answer/6223431), [Play Families policy](https://support.google.com/googleplay/android-developer/answer/9893335).

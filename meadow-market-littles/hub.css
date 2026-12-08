@@ -31,3 +31,6 @@
 @media(max-width:540px){#littles-hub.hub-hands-on .hub-bottom{display:block;top:86px}#littles-hub.hub-hands-on .hub-map,#littles-hub.hub-hands-on .hub-link{position:absolute;left:0;max-width:145px}#littles-hub.hub-hands-on .hub-link{top:57px}#littles-hub.hub-hands-on .hub-tip{max-width:80%}}
 @media(max-width:540px),(max-height:470px){#littles-hub .hub-station-icon{width:44px;height:40px}#littles-hub.hub-hands-on .hub-spot{min-width:64px;padding:5px 8px}}
 @media(max-height:300px){#littles-hub.hub-hands-on .hub-bottom{inset:auto 80px 14px;display:flex;align-items:center;justify-content:space-between;height:44px;gap:12px}#littles-hub.hub-hands-on .hub-map,#littles-hub.hub-hands-on .hub-link{position:static;min-height:44px;max-width:145px;padding:7px 10px}#littles-hub.hub-hands-on .hub-tip{display:none}}
+
+/* Keep the frame clear of decorative navigation dots. */
+#littles-hub.hub-scene-frames .hub-location-strip{display:none}
