@@ -1,13 +1,13 @@
 {
-  "build": 115,
-  "version": "1.0.0.115",
-  "url": "https://sponsorsorter.com/frontlines/builds/115/",
-  "notes": "V1.0.0.115: Practise two-front card blocking with captures, a separate fortify and the five-turn cardless defeat rule. Adds optional non-Steam review choices with account-bound Later and Don\u2019t ask. Approved menu art, private screenshot reports, fullscreen, graphics quality, accounts and saves are preserved.",
+  "build": 116,
+  "version": "1.0.0.116",
+  "url": "https://sponsorsorter.com/frontlines/builds/116/",
+  "notes": "V1.0.0.116: Training lessons are freely selectable, with a direct two-front Card Blocking drill. Desktop improvements target music transitions, earned cards and opening preparation. Google Play editions add background update downloads and menu Restart.",
   "networkBuild": 105,
-  "androidBuild": 115,
-  "windowsBuild": 115,
+  "androidBuild": 116,
+  "windowsBuild": 116,
   "downloadsUrl": "https://sponsorsorter.com/frontlines/downloads/",
   "mapsManifestUrl": "https://sponsorsorter.com/frontlines/maps/visual110/manifest-final.json",
   "mapsVisualRevision": 110,
-  "windowsNotes": "V1.0.0.115: Practise two-front card blocking with captures, a separate fortify and the five-turn cardless defeat rule. Adds optional non-Steam review choices with account-bound Later and Don\u2019t ask. Approved menu art, private screenshot reports, fullscreen, graphics quality, accounts and saves are preserved."
+  "windowsNotes": "V1.0.0.116: Training lessons are freely selectable, with a direct two-front Card Blocking drill. Desktop improvements target music transitions, earned cards and opening preparation. Google Play editions add background update downloads and menu Restart."
 }
