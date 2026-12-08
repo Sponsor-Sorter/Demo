@@ -131,11 +131,11 @@
       "title": "Frontlines: World in Conflict",
       "type": "Game",
       "tagline": "Six factions. Twelve battlefields. One world to conquer.",
-      "description": "Play Frontlines on Windows, Android or in your browser. V1.0.0.115: Practise two-front card blocking with captures, a separate fortify and the five-turn cardless defeat rule. Adds optional non-Steam review choices with account-bound Later and Don’t ask. Approved menu art, private screenshot reports, fullscreen, graphics quality, accounts and saves are preserved.",
+      "description": "Play Frontlines on Windows, Android or in your browser. V1.0.0.116: Training lessons are freely selectable, with a direct two-front Card Blocking drill. Desktop improvements target music transitions, earned cards and opening preparation. Google Play editions add background update downloads and menu Restart.",
       "image": "./frontlines/media/icon.png",
       "imageAlt": "Frontlines: World in Conflict game artwork",
       "status": "Public testing · browser, Android & Windows",
-      "build": "V1.0.0.115 Windows / Android / browser",
+      "build": "V1.0.0.116 Windows / Android / browser",
       "requirements": "WebGL2 and WebAssembly browser, Android7.0+ (64-bit ARM), or Windows10/11 (64-bit Intel/AMD). Internet is needed for first load, online play and updates. Phone play is best in landscape.",
       "instructionsTitle": "How to play",
       "instructions": [
@@ -155,15 +155,15 @@
           "url": "https://play.google.com/store/apps/details?id=com.frontlines.worldinconflict"
         },
         {
-          "label": "Download Windows115 setup EXE",
-          "url": "https://github.com/Sponsor-Sorter/Demo/releases/download/frontlines-public115/frontlines-1.0.0.115-windows-setup.exe"
+          "label": "Download Windows116 setup EXE",
+          "url": "https://github.com/Sponsor-Sorter/Demo/releases/download/frontlines-public116/frontlines-1.0.0.116-windows-setup.exe"
         },
         {
           "label": "Installation and update guide",
           "url": "https://sponsorsorter.com/frontlines/downloads/"
         }
       ],
-      "notes": "V1.0.0.115: Practise two-front card blocking with captures, a separate fortify and the five-turn cardless defeat rule. Adds optional non-Steam review choices with account-bound Later and Don’t ask. Approved menu art, private screenshot reports, fullscreen, graphics quality, accounts and saves are preserved.",
+      "notes": "V1.0.0.116: Training lessons are freely selectable, with a direct two-front Card Blocking drill. Desktop improvements target music transitions, earned cards and opening preparation. Google Play editions add background update downloads and menu Restart.",
       "releaseManifest": "./frontlines/release.json"
     }
   ]
