@@ -550,7 +550,7 @@
   "files": [
     {
       "file": "meadow-market-littles/animal-care.js",
-      "sha256": "1ff11ca544aa3ea432a520551e15c62a3e8fa8c10a467c7093aaa484c9713106",
+      "sha256": "546fe830a448b8d42a328200f234db267ef10e1590a1c6e87821a6b243d5127a",
       "families": [
         "shared-minigames"
       ],
@@ -646,6 +646,12 @@
           "signals": [
             "done",
             "paused"
+          ]
+        },
+        {
+          "line": 51,
+          "signals": [
+            "done"
           ]
         },
         {
@@ -12536,7 +12542,7 @@
     },
     {
       "file": "meadow-market-littles/sw.js",
-      "sha256": "e65844d683876c90f919e2705e5a6c631f40b143f7bd0d5ce7c17bc44715a577",
+      "sha256": "8e18c34fdea7520547e799d992d37c37b92f714980fd27fdf9cce23a366f5b5e",
       "families": [
         "web-update"
       ],
