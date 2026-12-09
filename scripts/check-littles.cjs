@@ -115,3 +115,4 @@ require('./check-littles-kitchen131.cjs');
 
 require('./check-littles-art-fill134.cjs');
 require('./check-littles-care-end-state136.cjs');
+require('./check-littles-pip-hit136.cjs');
