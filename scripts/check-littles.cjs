@@ -17,6 +17,8 @@ require("./check-littles-art.cjs");
 
 
 require("./check-littles-together.cjs");
+require('./inventory-littles-state-machines.cjs').inventory();
+require('./check-littles-lan-lifecycle.cjs').check().catch(error=>{console.error(error);process.exitCode=1;});
 
 require("./check-littles-state.cjs");
 require("./check-littles-recovery.cjs");
@@ -110,3 +112,5 @@ require('./check-littles-hub127.cjs');
 
 require('./check-littles-kitchen128.cjs');
 require('./check-littles-kitchen131.cjs');
+
+require('./check-littles-art-fill134.cjs');
