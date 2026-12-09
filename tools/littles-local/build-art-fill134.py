@@ -22,6 +22,8 @@ for scene in catalogue:
  preview=np.array(Image.open(p+'-preview.webp').convert('RGB').resize((512,512),Image.Resampling.LANCZOS)).astype(np.int32)
  wall=np.array(Image.fromarray(((np.min(np.array(line),axis=2)<170)*255).astype('uint8')).filter(ImageFilter.MaxFilter(3)))>0
  core=np.array(Image.fromarray(((~wall)*255).astype('uint8')).filter(ImageFilter.MinFilter(13)))>0
+ # Pillow extends edge pixels during erosion; the canvas edge is a real boundary.
+ core[:8,:]=False;core[-8:,:]=False;core[:,:8]=False;core[:,-8:]=False
  labels=np.zeros((512,512),dtype=np.int32);areas=[];n=0
  for y in range(512):
   for x in range(512):

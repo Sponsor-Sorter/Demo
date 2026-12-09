@@ -5,8 +5,8 @@ module.exports=async function artUI({page,url,out}){
  const cases=[];
  async function open(game,sheet){
   await page.goto(url+'/qa/hub119-home?quality=134',{waitUntil:'domcontentloaded',timeout:45000});
-  await page.getByRole('button',{name:'All games',exact:true}).click();
-  await page.locator('[data-play="'+game+'"]').click();await page.locator('#mini-start').click();
+  await page.locator('[data-hub-library]').click();
+  await page.locator('[data-hub-game="'+game+'"]').click();await page.locator('#mini-start').click();
   await page.locator('[data-art-scene="'+sheet+'"]').click();await page.locator('#art-canvas').waitFor();
   await page.locator('[data-art-tool="bucket"]').click();
  }
