@@ -680,7 +680,7 @@
     },
     {
       "file": "meadow-market-littles/app.js",
-      "sha256": "545db654c0f20fae0695b948e4e92cd25bdb7db7a5a9ca4392182c40bc4d0c24",
+      "sha256": "cdd1158b2f6e21d0d20065f13970d0d070bbcb3e4fae399225bf3d5757172a76",
       "families": [
         "app-navigation",
         "web-update"
@@ -1899,7 +1899,7 @@
     },
     {
       "file": "meadow-market-littles/celebration.js",
-      "sha256": "cc9d0d4d0fa7a1a8498d97842450e94dfd9154b663fecae837cc33ea566c8e28",
+      "sha256": "208bca4c04e13a9c858c052f0df7a06f68468017a0a5bbdc4b11cad3897f303c",
       "families": [
         "guide-celebration"
       ],
@@ -5232,7 +5232,7 @@
     },
     {
       "file": "meadow-market-littles/farm-adventures.js",
-      "sha256": "73015d40ba94ad71668ab0c6788fdc2d20913d1aa994585e5fbd7fd1a47dd5f1",
+      "sha256": "86143efc67a862ccaa67646d9bac494d50254ccc0eea1862bed8ec9fb009a306",
       "families": [
         "farm-worlds"
       ],
@@ -5396,7 +5396,8 @@
             "session",
             "busy",
             "status",
-            "done"
+            "done",
+            "completed"
           ]
         },
         {
@@ -12535,7 +12536,7 @@
     },
     {
       "file": "meadow-market-littles/sw.js",
-      "sha256": "0e8e754e68076ce01e8b8f36602167a481616c29a5cd3d270600c04c5ab879e1",
+      "sha256": "720e2dfd9fa8d4c1965cfe701d2a4a2f7676dc54bf9b1ce233731e2f1de0977a",
       "families": [
         "web-update"
       ],
