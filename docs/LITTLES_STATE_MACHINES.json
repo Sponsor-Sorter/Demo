@@ -12542,7 +12542,7 @@
     },
     {
       "file": "meadow-market-littles/sw.js",
-      "sha256": "82477e373b1e0ea14df639f0a1e66afd46fbb521b7098c88c2d384c4ddc6a696",
+      "sha256": "8c2aa79f65782d0e2f977edacf8d7016dad5f1cc2170357abcb6853781abad43",
       "families": [
         "web-update"
       ],
@@ -13025,7 +13025,7 @@
     },
     {
       "file": "meadow-market-littles/together.js",
-      "sha256": "64ae7f2e77d076ceccf1c83be159a2864aa711a5482132b956cee25c20d49a48",
+      "sha256": "23031ca495eba1a43871cde4dbcfba7fc1ce4ff42680871ad92454491fb4bd48",
       "families": [
         "together-pairing-ui",
         "together-round"
@@ -13052,38 +13052,38 @@
           ]
         },
         {
-          "line": 11,
+          "line": 12,
           "signals": [
             "ready"
           ]
         },
         {
-          "line": 12,
+          "line": 13,
           "signals": [
             "mode",
             "waiting"
           ]
         },
         {
-          "line": 13,
+          "line": 14,
           "signals": [
             "waiting"
           ]
         },
         {
-          "line": 14,
+          "line": 15,
           "signals": [
             "busy"
           ]
         },
         {
-          "line": 16,
+          "line": 17,
           "signals": [
             "mode"
           ]
         },
         {
-          "line": 17,
+          "line": 18,
           "signals": [
             "status",
             "connecting",
@@ -13091,7 +13091,7 @@
           ]
         },
         {
-          "line": 18,
+          "line": 19,
           "signals": [
             "mode",
             "ready",
@@ -13099,82 +13099,70 @@
           ]
         },
         {
-          "line": 19,
+          "line": 20,
           "signals": [
             "status"
           ]
         },
         {
-          "line": 22,
+          "line": 23,
           "signals": [
             "status"
           ]
         },
         {
-          "line": 24,
+          "line": 25,
           "signals": [
             "waiting",
-            "mode"
-          ]
-        },
-        {
-          "line": 28,
-          "signals": [
-            "mode",
-            "ready"
-          ]
-        },
-        {
-          "line": 29,
-          "signals": [
             "mode"
           ]
         },
         {
           "line": 30,
           "signals": [
+            "mode",
             "ready"
           ]
         },
         {
+          "line": 31,
+          "signals": [
+            "mode"
+          ]
+        },
+        {
           "line": 32,
+          "signals": [
+            "ready"
+          ]
+        },
+        {
+          "line": 34,
           "signals": [
             "waiting",
             "paused"
           ]
         },
         {
-          "line": 35,
+          "line": 37,
           "signals": [
             "ready"
           ]
         },
         {
-          "line": 38,
+          "line": 40,
           "signals": [
             "waiting"
           ]
         },
         {
-          "line": 43,
+          "line": 45,
           "signals": [
             "mode"
           ]
         },
         {
-          "line": 44,
-          "signals": [
-            "revision"
-          ]
-        },
-        {
           "line": 46,
-          "signals": [
-            "waiting"
-          ]
-        },
-        {
-          "line": 47,
           "signals": [
             "revision"
           ]
@@ -13186,7 +13174,19 @@
           ]
         },
         {
-          "line": 54,
+          "line": 49,
+          "signals": [
+            "revision"
+          ]
+        },
+        {
+          "line": 50,
+          "signals": [
+            "waiting"
+          ]
+        },
+        {
+          "line": 56,
           "signals": [
             "waiting",
             "mode",
@@ -13196,52 +13196,52 @@
           ]
         },
         {
-          "line": 58,
+          "line": 60,
           "signals": [
             "revision"
           ]
         },
         {
-          "line": 59,
+          "line": 61,
           "signals": [
             "mode",
             "done"
           ]
         },
         {
-          "line": 60,
+          "line": 62,
           "signals": [
             "phase"
           ]
         },
         {
-          "line": 61,
+          "line": 63,
           "signals": [
             "done"
           ]
         },
         {
-          "line": 65,
+          "line": 67,
           "signals": [
             "done",
             "waiting"
           ]
         },
         {
-          "line": 67,
+          "line": 69,
           "signals": [
             "status",
             "done"
           ]
         },
         {
-          "line": 68,
+          "line": 70,
           "signals": [
             "mode"
           ]
         },
         {
-          "line": 70,
+          "line": 72,
           "signals": [
             "ready",
             "mode",
@@ -13249,37 +13249,25 @@
           ]
         },
         {
-          "line": 72,
+          "line": 74,
           "signals": [
             "waiting"
           ]
         },
         {
-          "line": 75,
+          "line": 77,
           "signals": [
             "phase"
           ]
         },
         {
-          "line": 76,
-          "signals": [
-            "phase"
-          ]
-        },
-        {
-          "line": 81,
+          "line": 78,
           "signals": [
             "phase"
           ]
         },
         {
           "line": 83,
-          "signals": [
-            "phase"
-          ]
-        },
-        {
-          "line": 84,
           "signals": [
             "phase"
           ]
@@ -13309,7 +13297,19 @@
           ]
         },
         {
-          "line": 92,
+          "line": 89,
+          "signals": [
+            "phase"
+          ]
+        },
+        {
+          "line": 90,
+          "signals": [
+            "phase"
+          ]
+        },
+        {
+          "line": 94,
           "signals": [
             "phase",
             "done",
@@ -13317,13 +13317,13 @@
           ]
         },
         {
-          "line": 99,
+          "line": 101,
           "signals": [
             "ready"
           ]
         },
         {
-          "line": 101,
+          "line": 103,
           "signals": [
             "waiting"
           ]
