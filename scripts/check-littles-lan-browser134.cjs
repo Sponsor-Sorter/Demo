@@ -13,7 +13,7 @@ async function pair(host,guest){
 (async()=>{a(q&&(lease||process.env.CI==='true'));guard('browser',lease,30000);fs.mkdirSync(q,{recursive:true});const port=await new Promise(resolve=>{const s=net.createServer();s.listen(0,'127.0.0.1',()=>{const p=s.address().port;s.close(()=>resolve(p));});}),url='http://127.0.0.1:'+port;
  server=cp.spawn(process.execPath,[root+'/tools/littles-local/serve-bug-picnic.cjs'],{env:{...process.env,LITTLES_QA_PORT:String(port),LITTLES_QA_FALLBACK:process.env.LITTLES_QA_FALLBACK},windowsHide:true,stdio:'ignore'});
  for(let i=0;i<60;i++){try{const r=await fetch(url+'/qa/lan134');if(r.ok)break;}catch{}await new Promise(r=>setTimeout(r,100));}
- browser=await chromium.launch({headless:true,executablePath:process.env.CHROME_BIN||(process.platform==='win32'?'C:/Program Files/Google/Chrome/Application/chrome.exe':'google-chrome')});const pages=[];
+ browser=await chromium.launch({headless:true,executablePath:process.env.CHROME_BIN||(process.platform==='win32'?'C:/Program Files/Google/Chrome/Application/chrome.exe':'/usr/bin/google-chrome')});const pages=[];
  for(const viewport of [{width:844,height:390},{width:1024,height:768}]){const context=await browser.newContext({viewport,serviceWorkers:'block'});await context.route('**/*',route=>{const u=new URL(route.request().url());if(u.hostname==='127.0.0.1'||['data:','blob:'].includes(u.protocol))return route.continue();outbound.push(u.origin);return route.abort();});context.setDefaultTimeout(12000);const p=await context.newPage();p.on('pageerror',e=>errors.push(e.message));await p.goto(url+'/qa/lan134',{waitUntil:'domcontentloaded',timeout:45000});pages.push(p);}
  const [host,guest]=pages;
  // Real asynchronous gathering cancelled through ordinary close input.
