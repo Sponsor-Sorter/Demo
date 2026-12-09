@@ -6886,7 +6886,7 @@
     },
     {
       "file": "meadow-market-littles/harvest-journey.js",
-      "sha256": "56481a0cebb78ffe55985353d186ee2edf00a827f8f674deee1fc93c0338382d",
+      "sha256": "1968a44ab64f5eb1ffdd6c0229623034b1de63255b3530035c31b9c253c456e8",
       "families": [
         "harvest-rounds"
       ],
@@ -12542,7 +12542,7 @@
     },
     {
       "file": "meadow-market-littles/sw.js",
-      "sha256": "7c2515ef1a82941956172cf61c0cc6c1052c85de0d47044a055c9dc1527a7812",
+      "sha256": "82477e373b1e0ea14df639f0a1e66afd46fbb521b7098c88c2d384c4ddc6a696",
       "families": [
         "web-update"
       ],
