@@ -12,3 +12,7 @@ window.meadowArtScenes.push(...[
  {id:'19-rhys-pony-carrot',title:'Rhys shares a carrot with a pony',people:['rhys'],guest:false,characterLabel:'Farmer Rhys',packedMask:true},
  {id:'20-sunflower-and-bee',title:'Bee visits the sunflower',guest:false,characterLabel:'Farm scene',packedMask:true}
 ]);
+
+// Complexity is discoverable without fetching every picture before the gallery opens.
+const meadowArtAreaCounts={"01-farmer-jade":41,"02-farmer-rhys":44,"03-farmer-jay":40,"04-daisy-cow":32,"05-sheep-meadow":25,"06-goat-apples":26,"07-pony-stable":33,"08-duck-pond":17,"09-apple-harvest":30,"10-bee-garden":31,"jade-garden":43,"dairy-barn":40,"sheep-meadow":33,"jay-coop":42,"rhys-tractor":44,"goat-bridge":27,"alpaca-paddock":30,"apple-orchard":28,"bee-garden":30,"market-stall":34,"bakery":63,"duck-pond":24,"family-well":39,"pumpkins":38,"seaside":25,"woodland":41,"strawberries":60,"cornfield":45,"flower-cart":34,"pony-stable":46,"harvest-wagon":35,"rabbit-garden":41,"lavender":25,"farm-festival":60,"guest-gardener":48,"visiting-hen-keeper":39,"village-mechanic":30,"11-jade-pumpkin-patch":32,"12-alpaca-flower-crown":22,"13-little-farm-windmill":36,"14-apple-market-cart":16,"15-duck-pond-friends":6,"16-hen-chick-egg":10,"17-lamb-and-daisy":23,"18-tractor-hay-bale":21,"19-rhys-pony-carrot":26,"20-sunflower-and-bee":23};
+window.meadowArtScenes=window.meadowArtScenes.map(scene=>({...scene,paintAreas:meadowArtAreaCounts[scene.id]||0}));

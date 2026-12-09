@@ -4,6 +4,8 @@ Standalone farm game collection for children aged roughly3–6. Updated15 Novemb
 
 ## Publishing
 
+State-machine source audit: `docs/LITTLES_STATE_MACHINES.json` classifies every owned runtime JavaScript and native bridge module, with source hashes, line evidence, domain invariants and the next migration priorities. Regenerate it with `node scripts/inventory-littles-state-machines.cjs --write`; use `--check` to detect drift. The local transport now has a declared transition table and per-attempt cancellation; `node scripts/check-littles-lan-lifecycle.cjs` exercises lifecycle and pairing-screen races without network or new accounts. `meadowTogetherLAN.getStatus()` contains only a bounded copy of transition names/generations, never pairing or account data. This audit is a source candidate, not an activated release. Before shipping these linked-play changes, apply normal cache/release versioning and perform installed-phone plus two-device acceptance.
+
 - Public URL: https://sponsorsorter.com/meadow-market-littles/
 - Same GitHub repository and GitHub Pages publication as Meadow Markets.
 - Independent folder, `release.json`, service-worker cache, PWA identity and Android package `com.meadowmarket.littles`.
@@ -29,3 +31,12 @@ Plus uses the native Google Play product `ml_plus`/`monthly`, reference price A$
 The Weekly Farm Fair is public:3/8/15 completed rounds earn bronze/silver/gold trophies and2/3/5 additional completed rounds for every game for that UTC week. Bonuses are used after the normal free allowance; Plus never spends them. Only the first five completions per game per UTC day earn ranking points for everyone. Sharing is off by default, parent-controlled and uses generated farm nicknames.
 
 Production native ads use the configured child-directed G-rated AdMob home banner. Games and dialogs hide the measured banner dock; acceptance builds use Google’s demo unit. Account approval and production integration are complete, but app-store linkage/AdMob review depends on the public Play listing. On the latest authenticated check, corrected Play14/1.0.1 remains in Google review with managed publishing off. These provider statuses must be rechecked before claiming a public store launch or unrestricted ad serving. No store submission or monetisation setting changes are part of the content66 game work.
+
+
+### Colour fill134 candidate
+
+The original47 outline/preview/thumb files, artwork draft keys and revisions remain unchanged. Separate `art-fill134` geometry follows closed ink contours. Tiny details share a matching-colour parent area to avoid pixel-sized independent targets; the first gallery page contains the20 simpler scenes, with all47 available through More detailed pictures. New masks and lifecycle changes remain behind quality134 until installed-phone and two-device acceptance. Saved PNG pixels are restored under the same keys; display/export covers the old unpainted ink fringe without overwriting stored artwork. Save writes capture immutable snapshots and serialize per run so an older asynchronous save cannot clear a newer edit.
+
+Regeneration: export the existing `meadowArtScenes` catalogue to JSON, then run `python tools/littles-local/build-art-fill134.py --catalogue <catalogue.json> --output <separate-output>` with Pillow/NumPy. Review the47-sheet contact sheet before copying reviewed geometry to `assets/generated/art-fill134`. Run the art-core, all-sheet Chromium and actual art UI tests; source tests do not replace native full rounds and the physical linked-device gate.
+
+The134 geometry metadata and masks are packed into one versioned `art-fill134/bundle.json` critical asset so code/data install atomically within the existing startup request budget. Released geometry bundles are immutable; use a new versioned folder for future geometry changes. The individual47 mask/JSON pairs remain reviewed authoring inputs. A painting captures its quality decision when loading begins so a later quality response cannot mix old/new data during that load.
