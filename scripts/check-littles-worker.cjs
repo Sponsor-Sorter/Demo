@@ -15,6 +15,12 @@ function fixture(options={}){
 }
 async function check(){const results=[];
  let f=fixture();await f.lifecycle('install');assert(f.calls.length>50&&f.calls.length<200);assert(f.calls.every(u=>f.self.fixture.SHELL.map(url).includes(u)));assert.equal(f.stores.get(CACHE_NAME).entries.size,f.self.fixture.SHELL.length);await f.lifecycle('activate');assert.equal(f.counts.claim,1);results.push('matching critical bundle installs without optional network downloads');
+ const geometry='assets/generated/art-fill134/bundle.json?v=134';
+ assert(f.self.fixture.SHELL.includes('./'+geometry),'Matching geometry data is part of the atomic code bundle');
+ assert.equal(f.self.fixture.SHELL.filter(x=>x.includes('/art-fill134/')).length,1,'All47 masks/data use one startup request');
+ f=fixture({failUrl:url(geometry)});await f.cache('meadow-littles-v133').put(url('app.js?v=133'),new Response('previous-code133'));await assert.rejects(f.lifecycle('install'));assert.equal(f.stores.get(CACHE_NAME).entries.size,0);assert.equal(await(await f.cache('meadow-littles-v133').match(url('app.js?v=133'))).text(),'previous-code133');results.push('missing matching geometry aborts atomically and preserves the old adventure');
+ f=fixture();await f.lifecycle('install');f.options.poison=true;f.calls.length=0;const installedGeometry=await f.fetchEvent(new Request(url(geometry)));assert.equal(await installedGeometry.text(),BUNDLE+url(geometry));assert.equal(f.calls.length,0);results.push('installed geometry is pinned with its matching code and never replaced by network data');
+
  f=fixture({failUrl:url(APP)});await f.cache('meadow-littles-v91').put(url('app.js?v=92'),new Response('old-code92'));await assert.rejects(f.lifecycle('install'));assert.equal(f.stores.get(CACHE_NAME).entries.size,0);assert.equal(await(await f.cache('meadow-littles-v91').match(url('app.js?v=92'))).text(),'old-code92');assert.equal(f.counts.claim,0);results.push('one missing critical file fails atomically and leaves the old bundle intact');
  const picture='assets/generated/solo85/bridge-creek.webp';
  f=fixture({failUrl:url(picture)});await f.cache('meadow-littles-v91').put(url(picture),new Response('previous-picture'));await f.lifecycle('install');await f.lifecycle('activate');const art=await f.fetchEvent(new Request(url(picture)));assert.equal(art.status,200);assert.equal(await art.text(),'previous-picture');assert.equal(f.calls.filter(u=>u===url(picture)).length,1);results.push('optional HTTP503 cannot block install and falls back to the earlier picture');

@@ -7,6 +7,7 @@
 - Async results must belong to the same account, run, view and resource generation that started them. Cancel pending work and remove listeners on exit/replacement; cancellation is not a child's incorrect answer or a completed round.
 - For local-link changes run `node scripts/check-littles-lan-lifecycle.cjs` with the existing local-only network guard. `window.meadowTogetherLAN.getStatus()` returns a copied, bounded transition history; never add SDP, pairing codes, addresses, identities, tokens or message bodies to diagnostics.
 - Source/VM checks do not replace installed-phone and two-device acceptance before publishing linked-play changes. Keep new work as a source candidate until those normal release gates pass.
+- Versioned `art-fillNNN` bundles are immutable after release. Keep the matching geometry data atomic with its code and inside the existing startup request budget; do not raise that budget to hide per-sheet startup downloads. Future geometry changes need a new versioned bundle. Preserve picture keys/revisions and original artwork; tiny details must not become independent pixel-sized tasks.
 
 These are the user's standing requirements for this children's game, for ages roughly3–6.
 

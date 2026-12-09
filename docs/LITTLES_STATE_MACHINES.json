@@ -831,7 +831,7 @@
     },
     {
       "file": "meadow-market-littles/art-studio.js",
-      "sha256": "f9dfd49231d5d6b33defc67744a68327beb1cb9994b041df7ec92d317e58c961",
+      "sha256": "49a800999a258e9433ed8c072334c93eb181fd35cc96b8ba91c3a7da93af3b83",
       "families": [
         "art-freeplay"
       ],
@@ -850,61 +850,49 @@
           ]
         },
         {
-          "line": 12,
+          "line": 17,
           "signals": [
             "mode",
             "revision"
-          ]
-        },
-        {
-          "line": 15,
-          "signals": [
-            "active"
-          ]
-        },
-        {
-          "line": 17,
-          "signals": [
-            "active",
-            "mode",
-            "done"
-          ]
-        },
-        {
-          "line": 18,
-          "signals": [
-            "mode",
-            "done"
-          ]
-        },
-        {
-          "line": 19,
-          "signals": [
-            "active"
           ]
         },
         {
           "line": 20,
           "signals": [
+            "active"
+          ]
+        },
+        {
+          "line": 22,
+          "signals": [
+            "active",
+            "mode",
+            "done"
+          ]
+        },
+        {
+          "line": 23,
+          "signals": [
+            "mode",
+            "done"
+          ]
+        },
+        {
+          "line": 24,
+          "signals": [
+            "active"
+          ]
+        },
+        {
+          "line": 25,
+          "signals": [
             "active",
             "mode",
             "revision"
           ]
         },
         {
-          "line": 21,
-          "signals": [
-            "mode"
-          ]
-        },
-        {
-          "line": 22,
-          "signals": [
-            "status"
-          ]
-        },
-        {
-          "line": 23,
+          "line": 26,
           "signals": [
             "mode"
           ]
@@ -912,45 +900,57 @@
         {
           "line": 27,
           "signals": [
+            "status"
+          ]
+        },
+        {
+          "line": 28,
+          "signals": [
+            "mode"
+          ]
+        },
+        {
+          "line": 32,
+          "signals": [
             "paused",
             "done",
             "active"
           ]
         },
         {
-          "line": 31,
+          "line": 36,
           "signals": [
             "paused"
           ]
         },
         {
-          "line": 32,
+          "line": 37,
           "signals": [
             "paused"
           ]
         },
         {
-          "line": 40,
+          "line": 45,
           "signals": [
             "paused",
             "ready"
           ]
         },
         {
-          "line": 41,
+          "line": 46,
           "signals": [
             "paused"
           ]
         },
         {
-          "line": 43,
+          "line": 48,
           "signals": [
             "mode",
             "active"
           ]
         },
         {
-          "line": 44,
+          "line": 49,
           "signals": [
             "active"
           ]
@@ -12535,38 +12535,32 @@
     },
     {
       "file": "meadow-market-littles/sw.js",
-      "sha256": "47f1e105b8309919b889ab58e56bfa6484e501f524d0cadaeb259b0a4c6ab36f",
+      "sha256": "68a2eb1569f87231469d830199b603960494e118e53c3fff562eb26421305a53",
       "families": [
         "web-update"
       ],
       "evidence": [
         {
-          "line": 18,
+          "line": 1,
           "signals": [
-            "ready"
+            "ready",
+            "done"
           ]
         },
         {
-          "line": 30,
-          "signals": [
-            "done",
-            "ready"
-          ]
-        },
-        {
-          "line": 86,
+          "line": 57,
           "signals": [
             "mode"
           ]
         },
         {
-          "line": 92,
+          "line": 63,
           "signals": [
             "status"
           ]
         },
         {
-          "line": 104,
+          "line": 75,
           "signals": [
             "status"
           ]

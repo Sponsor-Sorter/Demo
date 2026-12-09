@@ -2,9 +2,9 @@
 window.art134QA={rows:[],done:false,error:null};
 const picture=src=>new Promise((resolve,reject)=>{const image=new Image();image.onload=()=>resolve(image);image.onerror=()=>reject(Error('Image unavailable '+src));image.src=src;});
 document.querySelector('#audit').onclick=async()=>{try{
- const core=window.meadowArtCore,N=core.size;
+ const core=window.meadowArtCore,N=core.size,bundle=await fetch('assets/generated/art-fill134/bundle.json?v=134').then(r=>r.json());if(bundle.contract!=='littles-art-fill-v134')throw Error('Wrong geometry bundle');
  for(const scene of window.meadowArtScenes.filter(s=>!s.drawingOnly)){
-  const root='assets/generated/'+(scene.detailed?'art-scenes':'art-simple')+'/'+scene.id,[data,maskImage,line]=await Promise.all([fetch('assets/generated/art-fill134/'+scene.id+'.json').then(r=>{if(!r.ok)throw Error('Metadata unavailable');return r.json();}),picture('assets/generated/art-fill134/'+scene.id+'-mask.png'),picture(root+'-line.webp')]);
+  const root='assets/generated/'+(scene.detailed?'art-scenes':'art-simple')+'/'+scene.id,[data,maskImage,line]=await Promise.all([Promise.resolve(bundle.sheets[scene.id].data),picture(bundle.sheets[scene.id].mask),picture(root+'-line.webp')]);
   const work=document.createElement('canvas');work.width=work.height=N;const c=work.getContext('2d',{willReadFrequently:true});c.drawImage(maskImage,0,0,N,N);const bytes=c.getImageData(0,0,N,N).data,mask=scene.packedMask?Uint16Array.from({length:N*N},(_,i)=>bytes[i*4]+bytes[i*4+1]*256):Uint16Array.from({length:N*N},(_,i)=>bytes[i*4]);
   const coverage=core.fillCoverage(mask),anchors=core.labelAnchors(mask),paint=new Uint8ClampedArray(N*N*4),run={mask,coverage,paint,mode:'matchpainting',tool:'bucket',data,color:0};if(!coverage)throw Error('No playable regions '+scene.id);
   for(const region of data.regions){const at=anchors[region.id];if(!at||mask[at.y*N+at.x]!==region.id||at.radius<4)throw Error('Missing reachable number guide '+scene.id+'/'+region.id);run.color=region.paint;core.stamp(run,at.x,at.y);}

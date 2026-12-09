@@ -1,6 +1,7 @@
 from PIL import Image,ImageFilter
 import numpy as np,json,os,hashlib,time
 from collections import deque,Counter
+import base64
 # Engineering masks only; original line/preview/thumb artwork and draft revisions are preserved.
 # Requires Pillow and NumPy. Pass a reviewed art catalogue JSON and a separate output directory.
 import argparse
@@ -13,7 +14,7 @@ ROOT=str(Path(__file__).resolve().parents[2]/'meadow-market-littles/assets/gener
 OUT=args.output
 os.makedirs(OUT,exist_ok=True)
 catalogue=json.load(open(args.catalogue))
-rows=[]
+rows=[];sheets={}
 for scene in catalogue:
  if scene.get('drawingOnly'):continue
  name=scene['id'];folder='art-scenes' if scene.get('detailed') else 'art-simple';p=f'{ROOT}/{folder}/{name}'
@@ -55,6 +56,8 @@ for scene in catalogue:
  rgb=np.zeros((512,512,3),dtype=np.uint8);rgb[:,:,0]=mapped%256;rgb[:,:,1]=mapped//256
  Image.fromarray(rgb).save(f'{dest}/{name}-mask.png',optimize=True)
  json.dump(result,open(f'{dest}/{name}.json','w'),separators=(',',':'))
+ sheets[name]={'data':result,'mask':'data:image/png;base64,'+base64.b64encode(open(f'{dest}/{name}-mask.png','rb').read()).decode('ascii')}
  rows.append({'id':name,'folder':folder,'oldRegions':len(data['regions']),'regions':len(regions),'inkComponents':len(areas),'groupedSmallComponents':len(areas)-len(large),'maskPixels':int(np.count_nonzero(mapped))})
  print(name,len(regions),flush=True)
 json.dump(rows,open(OUT+'/manifest.json','w'),indent=2)
+json.dump({'contract':'littles-art-fill-v134','sheets':dict(sorted(sheets.items()))},open(OUT+'/bundle.json','w',encoding='utf-8'),separators=(',',':'),ensure_ascii=False)
