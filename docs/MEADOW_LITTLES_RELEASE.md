@@ -40,3 +40,9 @@ The original47 outline/preview/thumb files, artwork draft keys and revisions rem
 Regeneration: export the existing `meadowArtScenes` catalogue to JSON, then run `python tools/littles-local/build-art-fill134.py --catalogue <catalogue.json> --output <separate-output>` with Pillow/NumPy. Review the47-sheet contact sheet before copying reviewed geometry to `assets/generated/art-fill134`. Run the art-core, all-sheet Chromium and actual art UI tests; source tests do not replace native full rounds and the physical linked-device gate.
 
 The134 geometry metadata and masks are packed into one versioned `art-fill134/bundle.json` critical asset so code/data install atomically within the existing startup request budget. Released geometry bundles are immutable; use a new versioned folder for future geometry changes. The individual47 mask/JSON pairs remain reviewed authoring inputs. A painting captures its quality decision when loading begins so a later quality response cannot mix old/new data during that load.
+
+
+### Pairing view135 candidate
+
+Installed134 testing found black rendering when reopening the reused pairing dialog after a peer disconnect. Candidate135 retires the closed dialog and builds a new attached container on entry, while retaining a connected transport when leaving a game. Eighteen offline lifecycle cases cover repeated disposal, late completions and connected-device reuse. Native re-pairing/linked drawing and public activation remain pending;134 was never publicly enabled. The immutable art-fill134 bundle, all original artwork and native21 remain unchanged.
+

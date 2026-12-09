@@ -98,16 +98,16 @@ test('quality unavailable never opts a public client into the new implementation
 });
 function viewFixture(){
  class Node{
-  open=false;nodes=new Map();textContent='';
+  open=false;isConnected=false;nodes=new Map();textContent='';
   set innerHTML(html){this.html=html;this.nodes.clear();}get innerHTML(){return this.html||'';}
   querySelector(key){if(!this.nodes.has(key))this.nodes.set(key,new Node());return this.nodes.get(key);}
   querySelectorAll(){return [];}
-  showModal(){this.open=true;}close(){this.open=false;}addEventListener(){}
+  showModal(){this.open=true;}close(){this.open=false;}remove(){this.isConnected=false;}addEventListener(){}
  }
- const dialog=new Node(),offers=[],qr=[],notices=[],window={meadowWeeklyFair:{getQualityBuild:()=>134},meadowTogetherCore:{games:{connectfour:{name:'Four in a row',text:'Take turns'}}},meadowLittlesApp:{notify:text=>notices.push(text)},meadowLocalQR:{draw:(node,code)=>{qr.push(code);return Promise.resolve();}},meadowTogetherLAN:{connected:false,role:'host',on:()=>()=>{},send:()=>false,close(){},offer(){const d=deferred();offers.push(d);return d.promise;}}};
- vm.runInNewContext(fs.readFileSync(path.join(root,'together.js'),'utf8'),{window,document:{createElement:()=>dialog,body:{append(){}}},cancelAnimationFrame(){},navigator:{},console},{filename:'together.js'});
+ let dialog;const offers=[],qr=[],notices=[],window={meadowWeeklyFair:{getQualityBuild:()=>134},meadowTogetherCore:{games:{connectfour:{name:'Four in a row',text:'Take turns'}}},meadowLittlesApp:{notify:text=>notices.push(text)},meadowLocalQR:{draw:(node,code)=>{qr.push(code);return Promise.resolve();}},meadowTogetherLAN:{connected:false,role:'host',on:()=>()=>{},send:()=>false,close(){},offer(){const d=deferred();offers.push(d);return d.promise;}}};
+ vm.runInNewContext(fs.readFileSync(path.join(root,'together.js'),'utf8'),{window,document:{createElement:()=>dialog=new Node(),body:{append(node){node.isConnected=true;}}},cancelAnimationFrame(){},navigator:{},console},{filename:'together.js'});
  const node=key=>dialog.querySelector(key),host=()=>{window.meadowTogether.open('connectfour');node('#local-host').onclick();return node('#colour-ready').onclick();};
- return {window,dialog,node,offers,qr,notices,host};
+ return {window,get dialog(){return dialog;},node,offers,qr,notices,host};
 }
 test('leaving and reopening pairing cannot render an old QR or unlock a newer pending request',async()=>{
  const f=viewFixture(),old=f.host();f.window.meadowTogether.close();const next=f.host();f.offers[0].resolve('old-code');await old;
@@ -116,6 +116,17 @@ test('leaving and reopening pairing cannot render an old QR or unlock a newer pe
 });
 test('late pairing failure cannot overwrite the replacement screen with an obsolete error',async()=>{
  const f=viewFixture(),old=f.host();f.window.meadowTogether.close();f.window.meadowTogether.open('connectfour');const note=f.node('#together-note');note.textContent='Choose your adventure';f.offers[0].reject(Error('obsolete failure'));await old;assert.equal(note.textContent,'Choose your adventure');assert.equal(f.notices.length,0);
+});
+test('each cancelled pairing view is detached; repeated entry owns one fresh view and rejects old completions',async()=>{
+ const f=viewFixture(),oldViews=[],pending=[];
+ for(let i=0;i<8;i++){pending.push(f.host());oldViews.push(f.dialog);assert.equal(f.dialog.isConnected,true);f.window.meadowTogether.close();assert.equal(f.dialog.open,false);assert.equal(f.dialog.isConnected,false);}
+ f.window.meadowTogether.open('connectfour');const current=f.dialog;assert.equal(current.isConnected,true);assert(!oldViews.includes(current));
+ for(const request of f.offers)request.resolve('retired-code');await Promise.all(pending);assert.equal(f.qr.length,0);assert.equal(f.dialog,current);assert.match(current.innerHTML,/Choose an adventure for two/);
+});
+test('retiring a connected game view preserves its transport and reopening reuses the same linked devices',async()=>{
+ const f=viewFixture();f.window.meadowTogetherLAN.connected=true;f.window.meadowTogether.open('connectfour');const first=f.dialog;
+ f.window.meadowTogether.close();assert.equal(first.isConnected,false);assert.equal(f.window.meadowTogetherLAN.connected,true);
+ f.window.meadowTogether.open('connectfour');assert.notEqual(f.dialog,first);assert.equal(f.dialog.isConnected,true);assert.match(f.dialog.innerHTML,/Already linked!/);assert.equal(f.offers.length,0);
 });
 async function check(){let failed=0;const selected=tests.filter(t=>!process.env.LITTLES_LAN_CASE||t.name.includes(process.env.LITTLES_LAN_CASE));assert(selected.length,'No matching lifecycle scenarios');for(const {name,fn} of selected){try{await fn();console.log('PASS '+name);}catch(e){failed++;console.error('FAIL '+name+'\n'+e.stack);}}if(failed)throw Error(`${failed}/${selected.length} local lifecycle scenarios failed`);console.log(`Littles LAN: ${selected.length} offline lifecycle scenarios passed; no production network or accounts.`);}
 if(require.main===module)check().catch(e=>{console.error(e.message);process.exitCode=1;});module.exports={check};
