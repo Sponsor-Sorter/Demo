@@ -1,5 +1,6 @@
 {
   "schemaVersion": 1,
+  "hashNormalization": "UTF-8 with CRLF normalized to LF",
   "scope": "All owned top-level Littles JavaScript (including worker) and Android bridge Java sources; referenced vendor libraries recorded separately. Backend services and third-party SDK internals are boundaries, not audited implementations.",
   "method": "Manually grouped behavioral families plus deterministic source coverage/hashes and lexical evidence. Family state descriptions are audit summaries, not exhaustive formal state sets. Only local-transport has a fully enforced transition table in this change.",
   "decision": {
@@ -549,7 +550,7 @@
   "files": [
     {
       "file": "meadow-market-littles/animal-care.js",
-      "sha256": "651d239862cc4e34f71efa056ae7cbe9fafd075af3a1e95e0e4d37fe08b5b401",
+      "sha256": "1ff11ca544aa3ea432a520551e15c62a3e8fa8c10a467c7093aaa484c9713106",
       "families": [
         "shared-minigames"
       ],
@@ -788,7 +789,7 @@
     },
     {
       "file": "meadow-market-littles/art-core.js",
-      "sha256": "c3c63c851e73e28ef7971f84c1f6339450168de347dce2191321f05c646c24aa",
+      "sha256": "35d626295f03b98a8d0c52644cd034bd5451bcb3475b5419b3b2db41ef9d81e1",
       "families": [
         "art-freeplay"
       ],
@@ -822,7 +823,7 @@
     },
     {
       "file": "meadow-market-littles/art-scenes.js",
-      "sha256": "4e30f37d8fbc25f1d1df980333c1e6bb0f4dcfe8c14fe4d025bfa1dcf0af65cb",
+      "sha256": "bcfc1adb30e57ebdd0f0a7a18dc0f523f8bdce1eaa4e6beaa6da34feece5bac8",
       "families": [
         "static-catalogues"
       ],
@@ -830,7 +831,7 @@
     },
     {
       "file": "meadow-market-littles/art-studio.js",
-      "sha256": "9241d5ce2d03fab24fd4564e89da388c0fde12ce306acdf93e8d1b5879b9bbd8",
+      "sha256": "f9dfd49231d5d6b33defc67744a68327beb1cb9994b041df7ec92d317e58c961",
       "families": [
         "art-freeplay"
       ],
@@ -958,7 +959,7 @@
     },
     {
       "file": "meadow-market-littles/audio.js",
-      "sha256": "88b25e2efc75d69fe4e90c11f68f801b75363000210955b2f08c59dacbf75fdb",
+      "sha256": "9420b8fe1879c3f32948c0f01994ed91f54f192d7ca21a6c463e00bb1cfcbb22",
       "families": [
         "audio-narration"
       ],
@@ -985,7 +986,7 @@
     },
     {
       "file": "meadow-market-littles/bee-shelter-core.js",
-      "sha256": "8e51b55142aa2a01e4874529dae2b6164cf033110b6445ddb1e5f674acb4bb10",
+      "sha256": "a533cc33576fd3df36c0db081cefac4d59233623c49cce2bf5bf4c9123631dfc",
       "families": [
         "bee-physics"
       ],
@@ -993,7 +994,7 @@
     },
     {
       "file": "meadow-market-littles/bee-shelter.js",
-      "sha256": "61cf6b5540eed14ef8af54f3c670269b4933d3a5f6ee4e652081b8bc846edb8f",
+      "sha256": "d091bf55a7291fbfb490e2654f787fa764dabb22b69f14779b99750bd2b81ef7",
       "families": [
         "bee-physics"
       ],
@@ -1051,7 +1052,7 @@
     },
     {
       "file": "meadow-market-littles/bug-picnic-core.js",
-      "sha256": "01105fb49ae3b52e0a4142c35383c6010da0120cc1936ece160e31e5ef0a9d5e",
+      "sha256": "501906d08e75e4406b65ebdcde53220e1c03675c6a8fae5c7274ff50789f65d6",
       "families": [
         "bug-rounds"
       ],
@@ -1209,7 +1210,7 @@
     },
     {
       "file": "meadow-market-littles/bug-picnic-paint.js",
-      "sha256": "9cb17e7ba0e9e6419a3287e14dd527bd0bc6ab046c7e1e9b5d64f0088f6ecf06",
+      "sha256": "c45404862d31930829a4b2ab9db8f9fb854aa4340c22b1868ad78ddfc765ccef",
       "families": [
         "render-resources"
       ],
@@ -1254,7 +1255,7 @@
     },
     {
       "file": "meadow-market-littles/bug-picnic.js",
-      "sha256": "b24ac084040ac363fb4f2640911d82fd3efe2b5f7c8ca4102259d2de8d922014",
+      "sha256": "0c43605b0ff4fb162e777b65cd12247e9894cc7cfc78f42bbf283baf5f9743ce",
       "families": [
         "bug-rounds"
       ],
@@ -1495,7 +1496,7 @@
     },
     {
       "file": "meadow-market-littles/bug-smash-core.js",
-      "sha256": "5c52ca584b88fd6807b3ff52e9a36422b875999897e3a48b9dd9b148a9ca7924",
+      "sha256": "0579229063a2af59077bfd5bbf7d7722933032795d00a1e44718cad5de8d4f8e",
       "families": [
         "bug-rounds"
       ],
@@ -1633,7 +1634,7 @@
     },
     {
       "file": "meadow-market-littles/bug-smash-paint.js",
-      "sha256": "6fae6ad067f1037d8d6ae66e2bbf07e87d352905c42f2fc4538d994f820d949b",
+      "sha256": "1008d3e89773c4c272420fc457a7a6c66ac5f7757cb09b93287cd8a8713eadd3",
       "families": [
         "render-resources"
       ],
@@ -1678,7 +1679,7 @@
     },
     {
       "file": "meadow-market-littles/bug-smash.js",
-      "sha256": "79c50c6dcb9a085ea437e835c54ff48d323963f4cbbebac15c4bd8a464280032",
+      "sha256": "87b8b2bd2b495610e4b585618772ea2181d98069600c316c327d34edbc917d18",
       "families": [
         "bug-rounds"
       ],
@@ -1898,7 +1899,7 @@
     },
     {
       "file": "meadow-market-littles/celebration.js",
-      "sha256": "ec69de6a18c2eeaac52d662d987756314ec71926161015d512d3d443251e7b4b",
+      "sha256": "cc9d0d4d0fa7a1a8498d97842450e94dfd9154b663fecae837cc33ea566c8e28",
       "families": [
         "guide-celebration"
       ],
@@ -3285,7 +3286,7 @@
     },
     {
       "file": "meadow-market-littles/classic-core.js",
-      "sha256": "4dbc48c1650d0cac7d004f8e21471ed87173a9300c33928810dea76707721364",
+      "sha256": "c35bb66267d7b907c0c3de79b679a43f98a8aec7fbd2b90970702777332d1175",
       "families": [
         "classic-farm-rounds"
       ],
@@ -3998,7 +3999,7 @@
     },
     {
       "file": "meadow-market-littles/commerce-config.js",
-      "sha256": "4a474c7005eb41977fa21456492c375d92f6e4139aedf0984ddc6685c115fdb3",
+      "sha256": "e474040b81d38b239bb7462d40c00c7e1498147046705d30f134e55de364e850",
       "families": [
         "static-catalogues"
       ],
@@ -4006,7 +4007,7 @@
     },
     {
       "file": "meadow-market-littles/commerce.js",
-      "sha256": "9e29d2663fff3de97cbfa54cafba0c293261bf253a3479088fcb77d3b8438b84",
+      "sha256": "90d056d948c98ada552b74f03660f5fdaccfb84b0ae5408fff710fb286301b2d",
       "families": [
         "parent-commerce-entitlement",
         "scene-ad-placement"
@@ -4275,7 +4276,7 @@
     },
     {
       "file": "meadow-market-littles/coop-build.js",
-      "sha256": "8f2b818e20bdee4ce8250b6f8f5770f2c5dc2fe3d2077cc229a3c3b4e37f4e33",
+      "sha256": "5e47b596f89549a28ed4c0610cdbe526d2597021339241133192247f4169a68d",
       "families": [
         "farm-worlds"
       ],
@@ -4465,7 +4466,7 @@
     },
     {
       "file": "meadow-market-littles/creative-play.js",
-      "sha256": "d185a6e78a8491de092308a3633cab9f2d6e27304624d9e239e869a3c0fea430",
+      "sha256": "5af1ca050071afbcb302895b449e702c77a6641a77bee39ac9d5a978b7708e52",
       "families": [
         "art-freeplay"
       ],
@@ -4492,7 +4493,7 @@
     },
     {
       "file": "meadow-market-littles/creative-scenes.js",
-      "sha256": "92ad11cf6979904726a40f8cdb8cbd7f95b365574c4587b9f4d9df2d9001303b",
+      "sha256": "e0f5a34e2dd1b54b931897e69f60c4775da0e6b49296d26e3609f792fd68a0f4",
       "families": [
         "art-freeplay"
       ],
@@ -4646,7 +4647,7 @@
     },
     {
       "file": "meadow-market-littles/discovery-core.js",
-      "sha256": "77656f3329b08fbc683c89c19d4f32edeec394c042b766a4d2c4b5c0daec23ce",
+      "sha256": "8cd44104588b39c406e382ded02d94e597fcb0866ea820d8424c24f6284b8164",
       "families": [
         "learning-rounds"
       ],
@@ -4718,7 +4719,7 @@
     },
     {
       "file": "meadow-market-littles/discovery-play.js",
-      "sha256": "aeee529c8deb162296fd945cba16bc8d18694e20be10d71b34013d3e19543b2e",
+      "sha256": "2f527a1b3ce36d05f34b4cf73088f92d492f5869e170060c9d20a95bdd0d83f0",
       "families": [
         "learning-rounds"
       ],
@@ -5231,7 +5232,7 @@
     },
     {
       "file": "meadow-market-littles/farm-adventures.js",
-      "sha256": "b0ebf341099b700f3538ac8f54ed9fe2afee2e666461cb4bf12a88f7d33d97e1",
+      "sha256": "73015d40ba94ad71668ab0c6788fdc2d20913d1aa994585e5fbd7fd1a47dd5f1",
       "families": [
         "farm-worlds"
       ],
@@ -5542,7 +5543,7 @@
     },
     {
       "file": "meadow-market-littles/farm-journeys.js",
-      "sha256": "61f4b744a019e9842686f31f4d69c2da85126887213ae9dbd11bf2aea20a8246",
+      "sha256": "29f292e1248b4af9ec8ab9273e6d54e0b67aed3571416d75350a875148876f09",
       "families": [
         "farm-worlds"
       ],
@@ -5821,7 +5822,7 @@
     },
     {
       "file": "meadow-market-littles/farm-neighbours.js",
-      "sha256": "9de17da339d08e5cd5e41462af6b090d6527beebd4d00bc1b68e4d047b766233",
+      "sha256": "4cdcb5a90469275d136d6915ec5ec25406f5725296ac92c12516391f955c9117",
       "families": [
         "farm-worlds"
       ],
@@ -5923,7 +5924,7 @@
     },
     {
       "file": "meadow-market-littles/farmers-market.js",
-      "sha256": "53d6ac1b20b3cc0b5712d6754bb5ad10e871322ab7f53ac2c466333c3e8bc09f",
+      "sha256": "89377d82c3083215fc46d701eb89cf607f6a0d19a9be8a25097532fed01b3213",
       "families": [
         "shared-minigames"
       ],
@@ -5981,7 +5982,7 @@
     },
     {
       "file": "meadow-market-littles/find-adventure.js",
-      "sha256": "7626a9c6577cba00bd78bd1198bacf476bb8eb81913f32b9edb2b45aec770f4a",
+      "sha256": "e5e6fba2d7996e3451711818453b6af842484782172aececae7de063f77bae45",
       "families": [
         "farm-worlds"
       ],
@@ -6060,7 +6061,7 @@
     },
     {
       "file": "meadow-market-littles/friends-core.js",
-      "sha256": "8c50128308d151ef3c36b44c25e5f3856a549807826cd512fc286fcdafddb5fe",
+      "sha256": "14e2516b4ce85b3319ef619299709d6aacf44add1aea376bb5fd70abfb35603f",
       "families": [
         "learning-rounds"
       ],
@@ -6368,7 +6369,7 @@
     },
     {
       "file": "meadow-market-littles/friends-play.js",
-      "sha256": "efb71ac22b628befb079a9d7669b5c3957e4d1d3cd13b372f02ca0b17e623757",
+      "sha256": "61c797f8ef332ed9e7e2320ac600342e11edbe818de3661b51c5bd17528db63e",
       "families": [
         "learning-rounds"
       ],
@@ -6653,7 +6654,7 @@
     },
     {
       "file": "meadow-market-littles/game-previews.js",
-      "sha256": "ea94a96722fd4e4dd64ce27098c9903be5ed3c1f91ea701c0db2172946806422",
+      "sha256": "421c11fc01259e999782f0c7b4c5c2267370a39e37fad3b198f60dad58592332",
       "families": [
         "static-catalogues"
       ],
@@ -6661,7 +6662,7 @@
     },
     {
       "file": "meadow-market-littles/gift-codes.js",
-      "sha256": "093aaa1e392f247ee6ff805b2fba81118bd6c1f2e28b0c6a6fb22ffdc346a9e9",
+      "sha256": "948e8b03ed8da1fb750d947454f92756dd876477ba29bda340719e8f1597be9e",
       "families": [
         "gift-redemption"
       ],
@@ -6878,7 +6879,7 @@
     },
     {
       "file": "meadow-market-littles/harvest-journey.js",
-      "sha256": "371825aed8974b91791d1349169dc32255d1892abe571ddb9de887a13316ebf8",
+      "sha256": "56481a0cebb78ffe55985353d186ee2edf00a827f8f674deee1fc93c0338382d",
       "families": [
         "harvest-rounds"
       ],
@@ -7111,7 +7112,7 @@
     },
     {
       "file": "meadow-market-littles/harvest-slice-core.js",
-      "sha256": "ffb8a4f3a25b33c621e8ff5bd71ab2e15132ebf21903d9d2e5c75d51112b36dd",
+      "sha256": "58682411ad38654bd1107c0a5e00654558e2d8cf41a142489a8bb0d65510c5c0",
       "families": [
         "harvest-rounds"
       ],
@@ -7164,7 +7165,7 @@
     },
     {
       "file": "meadow-market-littles/harvest-slice.js",
-      "sha256": "710b4e689ab6059664f4fd016b34a8d0e8b0275213cf2cac56bfce06f373abcf",
+      "sha256": "44ae3403f17e92a0161c7e484c40b6b3ba20acb9914379856e8e7a737c78683e",
       "families": [
         "harvest-rounds"
       ],
@@ -7358,7 +7359,7 @@
     },
     {
       "file": "meadow-market-littles/harvest58-core.js",
-      "sha256": "7e9fa6f421bacd58716e940ea7ce70b41e6382282357c1e5b27af6075230c397",
+      "sha256": "7cb563b4dd0a0b31f732a8d6a9535f5d4129058614143f8655ac62f3c65df5ae",
       "families": [
         "harvest-rounds"
       ],
@@ -7421,7 +7422,7 @@
     },
     {
       "file": "meadow-market-littles/harvest58-play.js",
-      "sha256": "22d88e1276627cee998150ee54cc31841f6ee143fc167e1d80089cc2b0ad4ca4",
+      "sha256": "a39842cae5941ff2274f3c18eb1e2daffe76be5dbcb197281831740dbb8f04d2",
       "families": [
         "harvest-rounds"
       ],
@@ -7618,7 +7619,7 @@
     },
     {
       "file": "meadow-market-littles/harvest58-views.js",
-      "sha256": "54d7399ec753eefbfd314f15d9454a1ef81366d90b57c9f9302aa67c4243c369",
+      "sha256": "46c3e8329d85da6b6711062c9a6a48ade09af6a3e6f4e8c42e8a3c6f149b0f2e",
       "families": [
         "render-resources"
       ],
@@ -7652,7 +7653,7 @@
     },
     {
       "file": "meadow-market-littles/hub-core.js",
-      "sha256": "24118cd0d1d11b8bb4a263aff31e1fed74fea14f846930544619d8ff4c6c5ac5",
+      "sha256": "3704ac02a25708fd1ca9f60063380afcd9657f4fe2908f7b609cabe83fc1b4c6",
       "families": [
         "hub-navigation-presence"
       ],
@@ -8162,7 +8163,7 @@
     },
     {
       "file": "meadow-market-littles/internal-ad-testing.js",
-      "sha256": "945e1799cf1f20b88e96ed838554858da08f922909daae30f1a63294602e6206",
+      "sha256": "5c060ca4ae992b4fd779f6f245c5575713860ac25514c08df22221aa8f86df1d",
       "families": [
         "rewarded-round"
       ],
@@ -8225,7 +8226,7 @@
     },
     {
       "file": "meadow-market-littles/journey-audio.js",
-      "sha256": "07ba61aa3ff3945babf151b4decee0a589b6b629868e2591fe44abc191147292",
+      "sha256": "c03d7ca8b6e50222c65537b344fc0c77819875c5fdc2f4f21aa0d68a57f53138",
       "families": [
         "audio-narration"
       ],
@@ -9170,7 +9171,7 @@
     },
     {
       "file": "meadow-market-littles/learning-adventures.js",
-      "sha256": "7ee007c1f62d71eb918f461299ff3308cd14d68e62068c2d3f74180c6f70c0df",
+      "sha256": "ac52ca7f713113e30d0b5eff068dee2a892bcef60963b36221788ac1fe6ed3a2",
       "families": [
         "learning-rounds"
       ],
@@ -9311,7 +9312,7 @@
     },
     {
       "file": "meadow-market-littles/learning-core.js",
-      "sha256": "03cc2e0117bb1eff2d6f4d634aff7b5c08f75303190b5bffae99d371733b0f12",
+      "sha256": "5d2dbe476521933dcdf369c8f19dbd778b141e67f842f8fec7fcfc13ffda9937",
       "families": [
         "learning-rounds"
       ],
@@ -10216,7 +10217,7 @@
     },
     {
       "file": "meadow-market-littles/learning-play.js",
-      "sha256": "ee60a1c51e4402ef83b6ee2612ba6b5a90145193c72b1358337d986f26556837",
+      "sha256": "0deea57e5704f9424463d1f2ac082213cb520acc7639997e62cd86952b54af5c",
       "families": [
         "learning-rounds"
       ],
@@ -10433,7 +10434,7 @@
     },
     {
       "file": "meadow-market-littles/learning-views.js",
-      "sha256": "d62386953b18105f5ce4df3a836eee7ecd078585f2d1731d3def933c163db3ef",
+      "sha256": "18c204543eef13cceab267b73c4a1ee04210ade41c17f4806171c26426436444",
       "families": [
         "render-resources"
       ],
@@ -10478,7 +10479,7 @@
     },
     {
       "file": "meadow-market-littles/littles-cloud.js",
-      "sha256": "106dbe5bf5a01a2aaff2dbb4ca335a9b37cf9d3168c92f045b81b21d53918bb7",
+      "sha256": "3adf6cc05bc7601bdaf5cfa7e63c5296452ad58f1dd350f81c9302e4ec0b77e7",
       "families": [
         "cloud-identity-save"
       ],
@@ -11007,7 +11008,7 @@
     },
     {
       "file": "meadow-market-littles/minigames.js",
-      "sha256": "9ca716415f521720e93525c2d694447200e0bb74695dd3af65adc981a94f80d5",
+      "sha256": "24833bdf71df6e533c4cecf87a3411a5120a4c30806b30a0ec7b9948a46f5775",
       "families": [
         "shared-minigames"
       ],
@@ -11128,7 +11129,7 @@
     },
     {
       "file": "meadow-market-littles/next-games.js",
-      "sha256": "d28a373c8b69ea3398fe5cdd60159e6037f496a7ac1f0c7b1c68c4c85447f4e8",
+      "sha256": "e7fec1a459e67abe9d15574bed065c0c78597815813317f207d07be6169a5597",
       "families": [
         "shared-minigames"
       ],
@@ -11280,7 +11281,7 @@
     },
     {
       "file": "meadow-market-littles/pip-day.js",
-      "sha256": "c26a7ff54870812c047270f751fdd431f87dc1e51a602d2eb6f9a39643eb147a",
+      "sha256": "5cbc5ca5e25a2037f0e22ce32520030d63e9d233da650a2a1ec0e44d2b73621d",
       "families": [
         "farm-worlds"
       ],
@@ -11494,7 +11495,7 @@
     },
     {
       "file": "meadow-market-littles/play-access.js",
-      "sha256": "6d05a282d050958c6f170ab53adf249480ce4344dad9d267a1606c5bd53d6dff",
+      "sha256": "8cff6bb1ffab7a266e9268f27c500d5ffa4208bdf5c24b17f428908f99ac87e5",
       "families": [
         "round-access"
       ],
@@ -11516,7 +11517,7 @@
     },
     {
       "file": "meadow-market-littles/play-guide.js",
-      "sha256": "a5b774f1299e4325490d00926e70598a52e52d13820d72d0ff6a11f0d270d3d1",
+      "sha256": "a64956692f262c073289505949d2799a528423464e3bda2531ae02738d22d092",
       "families": [
         "guide-celebration"
       ],
@@ -11531,7 +11532,7 @@
     },
     {
       "file": "meadow-market-littles/play-levels.js",
-      "sha256": "820d89245c9982e0a164a6ccc2a4ea2f97dbb4b632285ffaa77619df41dae2b1",
+      "sha256": "949cce77191c94de71f663b40ff2f303c5f20237517c61da31491a94d13306ea",
       "families": [
         "static-catalogues"
       ],
@@ -11787,7 +11788,7 @@
     },
     {
       "file": "meadow-market-littles/rewarded-round-core.js",
-      "sha256": "6ea72665605a2563c743d8777f2310deec2389205b7b8a090227a4192c013878",
+      "sha256": "f0d04c8f86aa8611c6c7d77e0635e23f139a9406afb7234e3ebd732604618dee",
       "families": [
         "rewarded-round"
       ],
@@ -12023,7 +12024,7 @@
     },
     {
       "file": "meadow-market-littles/rewarded-rounds.js",
-      "sha256": "ac1a2005cbb9a005cf2c86e59aa5b4ab26bdafb0feb99bbb5b86444db5a7bfb9",
+      "sha256": "ffb8bb3a8ba332708c250231e8bcf1d81ce2a8271c727df3000781644d8b323f",
       "families": [
         "rewarded-round"
       ],
@@ -12113,7 +12114,7 @@
     },
     {
       "file": "meadow-market-littles/save-state.js",
-      "sha256": "73aa73b54ca572a89bcb974ed639fe0636f17c573530b25663b9e515a774fb88",
+      "sha256": "bcba3e1d58660782d310ecb670aa71aa60ea007adae3992e70da46bcc1d3f308",
       "families": [
         "local-save"
       ],
@@ -12192,7 +12193,7 @@
     },
     {
       "file": "meadow-market-littles/sliding-picture.js",
-      "sha256": "cd27f99447e5af095579148e2ec0f9d65ba8d2bdc3d59cc200240d1d00f0c07d",
+      "sha256": "6c348b5e773228cde7aef9eb672be3bde67eb2ad0ca2a500c6779228addbc3f8",
       "families": [
         "word-picture-puzzles"
       ],
@@ -12240,7 +12241,7 @@
     },
     {
       "file": "meadow-market-littles/solo-core.js",
-      "sha256": "b7c069acf334bfeb5a7a7c7d78398287ea0ecd151b564d69d10c233a69b2446d",
+      "sha256": "e9245724ed03dbc3665ff9e78c3e56dec64da32f23395de6db56c45a747e3a3f",
       "families": [
         "learning-rounds"
       ],
@@ -12322,7 +12323,7 @@
     },
     {
       "file": "meadow-market-littles/solo-play.js",
-      "sha256": "b79c2ef7fe2b20edfad87271c2e01e698fad5445c84935c6149f83ffced3ea50",
+      "sha256": "50c96476881031a262ca03d97d5d555cc1edfc84f07aeea07643358455a86f21",
       "families": [
         "learning-rounds"
       ],
@@ -12534,7 +12535,7 @@
     },
     {
       "file": "meadow-market-littles/sw.js",
-      "sha256": "dadf7a3934005e71083028b3fc6c0215818fd5b6f26a84ddc5ed2ec6c0e166cd",
+      "sha256": "47f1e105b8309919b889ab58e56bfa6484e501f524d0cadaeb259b0a4c6ab36f",
       "families": [
         "web-update"
       ],
@@ -12574,7 +12575,7 @@
     },
     {
       "file": "meadow-market-littles/together-core.js",
-      "sha256": "cd033806da2c16821aeda8d41474a01dcc0633c9dac364240c5054c185dd6eff",
+      "sha256": "324151a2ec6ea56d913be8a8887c721462bca918c80a40adb915c28ad9652241",
       "families": [
         "together-round"
       ],
@@ -12811,7 +12812,7 @@
     },
     {
       "file": "meadow-market-littles/together-lan.js",
-      "sha256": "97eb718cf3d0f54d1f62dd9e90a0e75c975dd0a0504443e1928fa9a46e9baea4",
+      "sha256": "bfebefa9519fb66b0fc7ea1497fc06c556d8207cce6e83caf156a805af7a165c",
       "families": [
         "local-transport"
       ],
@@ -12915,7 +12916,7 @@
     },
     {
       "file": "meadow-market-littles/together-scenes.js",
-      "sha256": "fb23d64bbeb9b2a9302148adcc7f443a05fee03b87bf0deb5b8718d55697677b",
+      "sha256": "1bb4e933fe825b7b23215188c0989c7a9d416f729f7839cd9fe8b8d16e6ea049",
       "families": [
         "together-round"
       ],
@@ -13023,7 +13024,7 @@
     },
     {
       "file": "meadow-market-littles/together.js",
-      "sha256": "d4a1a52bb112a0161a64abfb0b24c21299ccde1928109725228e84dbad5a56fc",
+      "sha256": "e2b62da1ba0ffef0adfcc8d689e555868cf708d7eee933abfa7a90a991c4f764",
       "families": [
         "together-pairing-ui",
         "together-round"
@@ -13338,7 +13339,7 @@
     },
     {
       "file": "meadow-market-littles/tractor-repair.js",
-      "sha256": "c1c3779140877343654c08b5e3965cfa52c49bdd3abc7820960ef1fe7c4cff17",
+      "sha256": "3833145280e54b30cb55e70155e6842e20be5e4971e19328648154dd1b9e548a",
       "families": [
         "shared-minigames"
       ],
@@ -13371,7 +13372,7 @@
     },
     {
       "file": "meadow-market-littles/vip-stickers.js",
-      "sha256": "5d67695ff824e5ba0c74bf6932ccf6d5614a01a765bb3a20f8c5f05e713d4b54",
+      "sha256": "b51ea4ab680239c4f0433c30661701f888ff2831eab6c5660582b7de10737ab2",
       "families": [
         "vip-offer"
       ],
@@ -13379,7 +13380,7 @@
     },
     {
       "file": "meadow-market-littles/weekly-fair.js",
-      "sha256": "65a9e52b1053687c860da99adc8ec2970360d70312a266e80cfa74b7c627a4df",
+      "sha256": "0cba6c894d9a07cdfa6aacc08582b68c5fb8bb5dcf49d86d5cdb283b352be0bb",
       "families": [
         "weekly-fair"
       ],
@@ -13482,7 +13483,7 @@
     },
     {
       "file": "meadow-market-littles/word-search.js",
-      "sha256": "a4e5026d986249aad0accbe13c093acf89538fb007f5649bb4cbe9c53522cc21",
+      "sha256": "42eda1ebd77c563d60ad5540a1505f80b897ebe581494f1232cd6cf42c486242",
       "families": [
         "word-picture-puzzles"
       ],
@@ -13516,7 +13517,7 @@
     },
     {
       "file": "meadow-market-littles/world-play.js",
-      "sha256": "54b2d68c18eccfc8c11e6718f85fe91df45c14e66563123fe553215c7ae2b1a2",
+      "sha256": "9a34f438efba936b21ac8ea4be6cf5af1dc04529fb85aca141f26b7b93b6e0ec",
       "families": [
         "farm-worlds"
       ],
@@ -13675,7 +13676,7 @@
     },
     {
       "file": "meadow-market-littles/writing-game.js",
-      "sha256": "13655b8a6ec67941f48eaae87a842b124f814ba5871590660559361875af522b",
+      "sha256": "9f2fdf2923375e8b1a8a558bc7f6568edb624d2c9a856e125bfcc55e916b11dd",
       "families": [
         "writing-tracing"
       ],

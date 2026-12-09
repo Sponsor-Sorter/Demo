@@ -57,6 +57,8 @@ jobs:
         run: node --require ./tools/littles-local/qa-network.cjs --test tools/littles-local/reviews117.test.cjs tools/littles-local/reviews117-transport.test.cjs
       - name: Check scene ad geometry, lifecycle and signed VIP suppression
         run: node scripts/check-littles-sceneads133.cjs && node scripts/check-littles-sceneads133-commerce.cjs
+      - name: Verify complete state inventory source hashes
+        run: node scripts/inventory-littles-state-machines.cjs --check
       - run: node scripts/check-littles.cjs
       - name: Check real browser Bug Smash input gestures
         run: node scripts/check-littles-bug-input-browser.cjs
