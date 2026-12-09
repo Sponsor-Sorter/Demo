@@ -4,6 +4,8 @@ Standalone farm game collection for children aged roughly3–6. Updated15 Novemb
 
 ## Publishing
 
+Private candidate136 keeps highlighted result-button hit areas stationary while preserving glow and celebration artwork. The104-entry full-round, continue/replay and return audit is tracked separately; this source stage does not claim completed native or linked acceptance. Public quality remains135 until that acceptance finishes.
+
 State-machine source audit: `docs/LITTLES_STATE_MACHINES.json` classifies every owned runtime JavaScript and native bridge module, with source hashes, line evidence, domain invariants and the next migration priorities. Regenerate it with `node scripts/inventory-littles-state-machines.cjs --write`; use `--check` to detect drift. The local transport now has a declared transition table and per-attempt cancellation; `node scripts/check-littles-lan-lifecycle.cjs` exercises lifecycle and pairing-screen races without network or new accounts. `meadowTogetherLAN.getStatus()` contains only a bounded copy of transition names/generations, never pairing or account data. This audit is a source candidate, not an activated release. Before shipping these linked-play changes, apply normal cache/release versioning and perform installed-phone plus two-device acceptance.
 
 - Public URL: https://sponsorsorter.com/meadow-market-littles/
