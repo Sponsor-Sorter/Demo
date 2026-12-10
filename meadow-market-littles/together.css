@@ -45,3 +45,20 @@
 
 /* Keep board controls clear of the landscape side scoreboard. */
 @media(orientation:landscape) and (max-height:550px){.together-world:not(:has(.coop-play))>.together-score{width:min(20vw,calc((100vw - 350px)/2));max-width:260px;box-sizing:border-box;margin:0}.four-board{width:330px;max-width:none;box-sizing:border-box;grid-template-columns:repeat(7,44px);grid-auto-rows:44px;gap:1px;padding:4px;border-width:4px;aspect-ratio:auto}.four-drops{width:330px;max-width:none;box-sizing:border-box;grid-template-columns:repeat(7,44px);gap:1px;padding:0 8px;margin-bottom:2px}.four-drops button{min-height:44px}}
+
+/* Keep the whole race and its die inside short landscape viewports. */
+@media (orientation:landscape) and (max-height:550px){
+ .together-world[data-board-game="meadowrace"]{height:calc(100dvh - 58px);min-height:0;display:grid;grid-template-columns:minmax(90px,19vw) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;gap:4px 8px;padding:4px 10px;overflow:hidden}
+ .together-world[data-board-game="meadowrace"]>.together-game-name{position:static;grid-column:1/-1;grid-row:1;width:auto;margin:0;font-size:16px;line-height:1.1}
+ .together-world[data-board-game="meadowrace"]>.together-score{position:static;grid-column:1;grid-row:2;display:flex;flex-direction:column;align-self:center;justify-self:stretch;gap:6px;width:100%;max-width:none;margin:0;padding:6px;font-size:12px;box-sizing:border-box}
+ .together-world[data-board-game="meadowrace"]>.together-score strong{font-size:18px}
+ .together-world[data-board-game="meadowrace"]>#together-board{grid-column:2;grid-row:2;min-height:0;min-width:0;height:100%;display:grid;place-items:center}
+ .together-world[data-board-game="meadowrace"] .race-game{width:100%;height:100%;min-height:0;min-width:0;box-sizing:border-box;grid-template-rows:minmax(0,1fr) auto;gap:4px;padding:0}
+ .together-world[data-board-game="meadowrace"] .meadow-track{width:min(100%,calc((100dvh - 188px)*2.33333));max-height:100%;height:auto;aspect-ratio:7/3;grid-template-rows:repeat(3,minmax(0,1fr));gap:3px}
+ .together-world[data-board-game="meadowrace"] .race-step{min-height:0;min-width:0;border-width:2px;border-radius:12px}
+ .together-world[data-board-game="meadowrace"] .race-step>span{margin-top:9px}
+ .together-world[data-board-game="meadowrace"] .race-controls{display:flex;align-items:center;justify-content:center;gap:8px;max-width:100%;box-sizing:border-box;padding:4px 8px;border-radius:14px}
+ .together-world[data-board-game="meadowrace"] .race-controls p{max-width:140px;margin:0;font-size:12px;line-height:1.1}
+ .together-world[data-board-game="meadowrace"] .race-controls button{min-width:78px;min-height:44px;padding:4px 8px;font-size:18px}
+ .together-world[data-board-game="meadowrace"]>#together-note{position:static;grid-column:1/-1;grid-row:3;justify-self:center;max-width:100%;width:max-content;margin:0;padding:2px 6px;font-size:10px;line-height:1.1}
+}

@@ -1,0 +1,8 @@
+{
+  "sourceHead": "95d3cb37b438a362f167cfd0b0490c6e7268cc8c",
+  "file": "legacy139-together.css",
+  "bytes": 21261,
+  "sha256": "33091fc7a4e690fd62824cd3ef933f6183d8106c5065a1441c4850f5caed072e",
+  "gitBlob": "5127fd23877e0f36e788baabca0e84258971c9b9",
+  "purpose": "Exact native-reproduced clipped race control; regression fixture only"
+}
