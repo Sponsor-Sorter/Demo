@@ -686,7 +686,7 @@
     },
     {
       "file": "meadow-market-littles/app.js",
-      "sha256": "cdd1158b2f6e21d0d20065f13970d0d070bbcb3e4fae399225bf3d5757172a76",
+      "sha256": "f52fbb1e024fbc0742026102e79d46907c5cb332c533bdce288c7302077fb17e",
       "families": [
         "app-navigation",
         "web-update"
@@ -12542,7 +12542,7 @@
     },
     {
       "file": "meadow-market-littles/sw.js",
-      "sha256": "8c2aa79f65782d0e2f977edacf8d7016dad5f1cc2170357abcb6853781abad43",
+      "sha256": "23c5441582af49516bc3c4402e7304369c5bde9728397fefdab2186c9e5d6c90",
       "families": [
         "web-update"
       ],
