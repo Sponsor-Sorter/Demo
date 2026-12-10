@@ -15,7 +15,10 @@
  async function coherent(target,op,{repair=false}={}){
   const service=navigator.serviceWorker,first=service.controller;let status=await probe(first,op);current(op);
   if(status?.build>=target)return {build:status.build,changed:false};
-  transition('updating');registration ||= await owned(service.getRegistration(),op);current(op);
+  transition('updating');
+  try{registration ||= await owned(service.getRegistration(),op);}
+  catch(error){current(op);if(!service.controller){managed=false;return {unsupported:true};}throw error;}
+  current(op);
   let updateStarted=false,repairStarted=false;const until=Date.now()+95000;
   while(Date.now()<until){
    current(op);const controlled=service.controller,activeStatus=await inspect(controlled,op);current(op);if(activeStatus?.build>=target)return {build:activeStatus.build,changed:controlled!==first};
