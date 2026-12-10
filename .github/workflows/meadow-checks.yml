@@ -82,6 +82,10 @@ jobs:
       - run: node scripts/check-meadow-arcade-gestures278.cjs
       - run: node scripts/check-meadow-arcade-lifecycle278.cjs
       - run: node --test scripts/check-meadow-flexible279.cjs
+      - name: Install pinned Meadow browser regression driver
+        run: npm ci --ignore-scripts --no-audit --no-fund --prefix tools/meadow-ui-tests
+      - name: Keep preview exit controls visible on short screens
+        run: node scripts/check-meadow-ad-preview280.cjs
       - run: node scripts/check-meadow-arcade-edge273.cjs
       - run: node --test scripts/check-meadow-reviews274.cjs
       - run: deno test --no-config scripts/check-meadow-arcade-records273.ts

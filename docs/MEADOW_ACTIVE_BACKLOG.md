@@ -1,4 +1,10 @@
-# Candidate279 — flexible Android updates, 7 December 2026
+# Candidate280 — short-screen preview and physical arcade checks,10December2026
+
+Public279/native19 is accepted; actual Google Play read-back10December confirms19/1.7.9 Available on Google Play across178regions. Natural weekly awards are now observed: five receipts delivered2300gold on7December, zero eligible unclaimed prizes and both jobs healthy. Farmer/hired-worker well cycles and map switching remain completed acceptance.
+
+Candidate280 fixes the labelled QA preview's clipped return controls. All eight actual-browser popup/rewarded layouts pass, including568×320, with countdown enforcement and no scrolling/provider traffic. Full actual Samsung Meadow Mysteries20/20 win,5145verifiedpoints/145gold, manual scene/list scrolling and normal returns passed on public279. Moving-action winning rounds, physical simultaneous pinch and subjective audio listening remain pending. Native Android advisories and the shared hosting-capacity follow-up stay separate. See MEADOW_PREVIEW280.md; no280 publication is claimed by this entry.
+
+# Candidate279 — flexible Android updates, 7 December 2026 (accepted; historical preparation)
 
 Public278/Play17 remains accepted. Candidate279 adds Play-owned background downloads, actual byte progress in Settings, safe-break restart/Later, resumed-download recovery, explicit store fallback and a save/command-drain guard before restart. The previous native prompt's DOM idle check is corrected. Existing browser/content and direct-APK update channels remain compatible. Focused JS and shipping-Java controlled callback checks pass; exact CI, optimized signed bundle, real two-version Play Samsung update and production submission are pending. See MEADOW_FLEXIBLE_UPDATES279.md. No new artwork, paid audio, farms or commerce configuration changes.
 
