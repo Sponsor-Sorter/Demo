@@ -1,0 +1,16 @@
+{
+  "source": "Actual accepted baseline1c4 hosted bodies; isolated cache regression only",
+  "commit": "1c4ef0cedbae02de492486697860aebd9b032325",
+  "files": [
+    {
+      "path": "legacy136-sw.js",
+      "bytes": 66865,
+      "sha256": "1f9f0609c24fa1c7cfb6e387abce7dd571bd3275c5f61f532e3f43a7f4c16222"
+    },
+    {
+      "path": "legacy136-app.js",
+      "bytes": 24431,
+      "sha256": "cdd1158b2f6e21d0d20065f13970d0d070bbcb3e4fae399225bf3d5757172a76"
+    }
+  ]
+}

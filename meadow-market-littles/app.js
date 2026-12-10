@@ -1,5 +1,5 @@
 (() => {'use strict';
-const $=s=>document.querySelector(s),key='meadow-littles-save-v1',build=137,saveRules=window.meadowLittlesSaveState;let stateLoad=saveRules.load(localStorage,key),state=stateLoad.state,stateWritable=stateLoad.writable,category='all',installPrompt,toastTimer;
+const $=s=>document.querySelector(s),key='meadow-littles-save-v1',build=138,saveRules=window.meadowLittlesSaveState;let stateLoad=saveRules.load(localStorage,key),state=stateLoad.state,stateWritable=stateLoad.writable,category='all',installPrompt,toastTimer;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function notify(text){$('#toast').textContent=text;$('#toast').classList.add('visible');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('#toast').classList.remove('visible'),3200)}
 function save(){if(!saveRules.write(localStorage,key,state,stateWritable)){if(!stateWritable)$('#save-state').textContent=stateLoad.message;else $('#save-state').textContent='Device storage is full';$('#star-total').textContent='✦ '+state.stars;return false}$('#save-state').textContent='Saved on this device';window.meadowLittlesCloud?.queueSave?.(state);$('#star-total').textContent='✦ '+state.stars;return true}
@@ -50,10 +50,11 @@ window.meadowLittlesApp={getState:()=>stateWritable?state:null,applyState:s=>{co
 window.meadowLittlesReviews?.init({completedRounds:()=>Object.values(state.minigames.records).reduce((sum,record)=>sum+(Number.isSafeInteger(record?.wins)?record.wins:0),0)});
 window.meadowLittlesCommerce.init({install:installLittles,playGame:id=>games.find(g=>g.id===id)?.open(),gameName:id=>games.find(g=>g.id===id)?.name});
 window.meadowLittlesHub?.attach({games,christmas:()=>window.meadowChristmasPlay.available()});
-if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});
+if('serviceWorker'in navigator&&!window.meadowLittlesBoot?.managed)navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).catch(()=>{});
 function updateBreak(){const open=[...document.querySelectorAll('dialog[open]')];return !open.length||(open.length===1&&open[0].id==='littles-hub'&&window.meadowLittlesHub?.canOfferUpdate?.()===true);}
-async function updates(){if(!updateBreak())return;try{const r=await fetch('./release.json?t='+Date.now(),{cache:'no-store'}),data=await r.json();if(data.build>build&&updateBreak())$('#littles-update').showModal()}catch{}}
+async function updates(){if(!updateBreak())return;try{const r=await fetch('./release.json?t='+Date.now(),{cache:'no-store'}),data=await r.json();if(Number.isInteger(data.build)&&data.build>build&&updateBreak()){offeredBuild=data.build;$('#littles-update').showModal()}}catch{}}
 // Keep failed or cancelled worker installs from leaving a permanent update offer.
+let offeredBuild=build;
 const updateDialog=$('#littles-update'),updateButton=$('#update-now'),updateMessage=updateDialog.querySelector('p'),updateDefaultMessage=updateMessage.textContent;
 let updateAttempt=null;
 function updateStep(promise,signal){return new Promise((resolve,reject)=>{const stop=()=>{signal.removeEventListener('abort',abort)},abort=()=>{stop();reject(new Error('Update cancelled'))};if(signal.aborted)return abort();signal.addEventListener('abort',abort,{once:true});Promise.resolve(promise).then(value=>{stop();resolve(value)},error=>{stop();reject(error)})})}
@@ -71,7 +72,7 @@ updateButton.onclick=async()=>{
  const attempt={controller:new AbortController(),timedOut:false,timer:null};updateAttempt=attempt;const signal=attempt.controller.signal;
  updateButton.disabled=true;updateButton.textContent='Getting update ready…';updateDialog.setAttribute('aria-busy','true');updateMessage.setAttribute('role','status');updateMessage.textContent='Getting the new adventure ready. This may take a little while. Your progress stays safe.';
  attempt.timer=setTimeout(()=>{attempt.timedOut=true;attempt.controller.abort()},120000);
- try{try{if(save()===false)throw new Error('Progress could not be saved')}catch(error){attempt.saveFailed=true;throw error}const service=navigator.serviceWorker,previous=service?.controller,registration=service?await updateStep(service.getRegistration(),signal):null;if(registration){await updateStep(registration.update(),signal);const worker=registration.waiting||registration.installing||(registration.active!==previous?registration.active:null);if(worker)await activateUpdateWorker(service,worker,previous,signal)}if(!signal.aborted)location.reload()}
+ try{try{if(save()===false)throw new Error('Progress could not be saved')}catch(error){attempt.saveFailed=true;throw error}if(window.meadowLittlesBoot?.managed){await window.meadowLittlesBoot.installUpdate(offeredBuild,signal)}else{const service=navigator.serviceWorker,previous=service?.controller,registration=service?await updateStep(service.getRegistration(),signal):null;if(registration){await updateStep(registration.update(),signal);const worker=registration.installing||registration.waiting||(registration.active!==previous?registration.active:null);if(worker)await activateUpdateWorker(service,worker,previous,signal)}}if(!signal.aborted)location.reload()}
  catch{if(!signal.aborted||attempt.timedOut){updateButton.textContent='Try update again';updateMessage.textContent=attempt.saveFailed?'We could not save your latest progress. Keep the app open and try the update again once saving works.':attempt.timedOut?'The update is still getting ready. Try again shortly, or choose Later to keep playing.':'The update could not finish. Check the connection and try again. Your progress stays safe.'}}
  finally{clearTimeout(attempt.timer);if(updateAttempt===attempt){updateAttempt=null;updateButton.disabled=false;updateDialog.removeAttribute('aria-busy');if(signal.aborted&&!attempt.timedOut){updateButton.textContent='Install update';updateMessage.textContent=updateDefaultMessage}}}
 };setInterval(updates,60000);

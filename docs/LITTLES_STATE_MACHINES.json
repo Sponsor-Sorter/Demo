@@ -25,7 +25,7 @@
     "rollout": "Lifecycle, pairing UI and contour-mask colouring corrections require quality134. Picture saves capture immutable pixels and serialize writes per run. Keep active rooms pinned to their selected transport. Source evidence is separate from installed-phone, two-device and public activation receipts."
   },
   "familyCount": 40,
-  "ownedFileCount": 111,
+  "ownedFileCount": 112,
   "externalEntryScripts": [
     "vendor/local-qr.js",
     "vendor/matter-0.20.0.min.js"
@@ -46,13 +46,14 @@
       "id": "web-update",
       "files": [
         "meadow-market-littles/app.js",
-        "meadow-market-littles/sw.js"
+        "meadow-market-littles/sw.js",
+        "meadow-market-littles/startup.js"
       ],
       "representation": "mixed",
       "priority": "next",
-      "states": "idle / offered / saving / installing / activating / retry / cancelled",
+      "states": "idle / probing / updating / activating / reloading / loading-runtime / running / offered / saving / retry / cancelled",
       "events": "release check, Install, Later, worker change, timeout, hide",
-      "invariants": "Save before reload; cancellation removes listeners; failed installation offers a retry."
+      "invariants": "Verify the complete version-owned bundle before runtime; legacy cleanup never removes current/future bundles; save before reload; cancellation removes listeners; failure retains progress and offers retry."
     },
     {
       "id": "local-save",
@@ -686,7 +687,7 @@
     },
     {
       "file": "meadow-market-littles/app.js",
-      "sha256": "f52fbb1e024fbc0742026102e79d46907c5cb332c533bdce288c7302077fb17e",
+      "sha256": "8b7b892ad13ad7c2bdeabb771255bdf8f2b8a0470a95e3aa3b9422b1b2b90863",
       "families": [
         "app-navigation",
         "web-update"
@@ -723,19 +724,13 @@
           ]
         },
         {
-          "line": 58,
+          "line": 59,
           "signals": [
             "updateAttempt"
           ]
         },
         {
-          "line": 66,
-          "signals": [
-            "updateAttempt"
-          ]
-        },
-        {
-          "line": 70,
+          "line": 67,
           "signals": [
             "updateAttempt"
           ]
@@ -749,26 +744,32 @@
         {
           "line": 72,
           "signals": [
+            "updateAttempt"
+          ]
+        },
+        {
+          "line": 73,
+          "signals": [
             "ready",
             "busy",
             "status"
           ]
         },
         {
-          "line": 74,
+          "line": 75,
           "signals": [
             "waiting",
             "active"
           ]
         },
         {
-          "line": 75,
+          "line": 76,
           "signals": [
             "ready"
           ]
         },
         {
-          "line": 76,
+          "line": 77,
           "signals": [
             "updateAttempt",
             "busy"
@@ -12473,6 +12474,53 @@
       ]
     },
     {
+      "file": "meadow-market-littles/startup.js",
+      "sha256": "547a4b21a64fc342eef9be9449e6c49bc01616cddaa24bead411e05f911ce862",
+      "families": [
+        "web-update"
+      ],
+      "evidence": [
+        {
+          "line": 13,
+          "signals": [
+            "done",
+            "phase",
+            "ready"
+          ]
+        },
+        {
+          "line": 16,
+          "signals": [
+            "status"
+          ]
+        },
+        {
+          "line": 17,
+          "signals": [
+            "status"
+          ]
+        },
+        {
+          "line": 23,
+          "signals": [
+            "waiting"
+          ]
+        },
+        {
+          "line": 27,
+          "signals": [
+            "waiting"
+          ]
+        },
+        {
+          "line": 51,
+          "signals": [
+            "ready"
+          ]
+        }
+      ]
+    },
+    {
       "file": "meadow-market-littles/sticker-book-core.js",
       "sha256": "5bfdbb106c16e523ed013ebce2020294a3da458117a736ea53fe7f975e516ffa",
       "families": [
@@ -12542,7 +12590,7 @@
     },
     {
       "file": "meadow-market-littles/sw.js",
-      "sha256": "23c5441582af49516bc3c4402e7304369c5bde9728397fefdab2186c9e5d6c90",
+      "sha256": "d90a587a4d0c6306c0f5c6bc14756f8b9a7c21d9cdd618819377b7d906f87a8a",
       "families": [
         "web-update"
       ],
@@ -12555,19 +12603,41 @@
           ]
         },
         {
-          "line": 57,
+          "line": 11,
+          "signals": [
+            "done",
+            "phase",
+            "ready",
+            "status",
+            "waiting"
+          ]
+        },
+        {
+          "line": 70,
+          "signals": [
+            "phase"
+          ]
+        },
+        {
+          "line": 71,
+          "signals": [
+            "ready"
+          ]
+        },
+        {
+          "line": 77,
           "signals": [
             "mode"
           ]
         },
         {
-          "line": 63,
+          "line": 83,
           "signals": [
             "status"
           ]
         },
         {
-          "line": 75,
+          "line": 95,
           "signals": [
             "status"
           ]

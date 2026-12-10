@@ -85,6 +85,16 @@ jobs:
         run: node --require ./tools/littles-local/qa-network.cjs scripts/check-littles-writing-sql.cjs
       - name: Install pinned kitchen browser test driver
         run: npm ci --ignore-scripts --prefix tools/littles-kitchen-tests
+      - name: Check real update-cache upgrades and recovery
+        run: node scripts/build-littles-bundle.cjs && node scripts/check-littles-update-browser138.cjs
+        env:
+          LITTLES_UPDATE_OUTPUT: ${{ runner.temp }}/littles-update138
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: littles-update138-recovery
+          if-no-files-found: ignore
+          path: ${{ runner.temp }}/littles-update138/REAL-WORKER138-RESULT.json
       - name: Check all47 colouring fills and real two-endpoint local linking
         run: node scripts/check-littles-art-browser134.cjs && node scripts/check-littles-lan-browser134.cjs
         env:
