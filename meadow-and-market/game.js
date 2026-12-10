@@ -847,7 +847,7 @@
     client:()=>cloudClient,command:()=>window.meadowCommandUI?.active()?window.meadowCommandUI:null,
     club:()=>window.meadowClub,uuid:()=>crypto.randomUUID(),modal:openModal
   }));
-  const currentBuild=279;
+  const currentBuild=280;
   async function saveBeforeNativeUpdate(restarting){const owner=cloudUser?.id;save();if(!restarting)return;if(window.meadowCommandUI?.active()){await window.meadowCommandUI.flush();const s=window.meadowCommandUI.status();if(s?.pending||s?.conflict)throw Error('Finish saving your farm before restarting.');}else if(cloudReady&&cloudWriter&&cloudUser){clearTimeout(cloudSaveTimer);const result=await cloudWriter.enqueue(owner,state);if(result?.error)throw Error('Could not sync your farm. Keep playing and try the update later.');await cloudWriter.flush();}if(replacingFarm||cloudUser?.id!==owner)throw Error('Your farm account changed. Check the update again.');}
   window.meadowNativeUpdates?.attach({save:saveBeforeNativeUpdate,notify,canPrompt:()=>gameUpdateCanPrompt({hidden:document.hidden,modal:$$('dialog[open]').some(d=>d.id!=='native-update-dialog'),build:state.mode==='build',pointers:uiPointers.size,visit:!!activeVisit,travelling:cameraScene.classList.contains('travelling'),busy:replacingFarm||!!window.meadowCommandUI?.status()?.busy||!!window.meadowCommandUI?.status()?.pending||!!window.meadowCommandUI?.status()?.conflict,snoozedUntil:0})});
   if('serviceWorker'in navigator&&location.hostname!=='localhost'&&!commandQA)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?build='+currentBuild,{scope:'./',updateViaCache:'none'}).then(reg=>{

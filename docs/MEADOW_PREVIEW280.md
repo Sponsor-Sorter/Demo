@@ -1,0 +1,11 @@
+# Short-screen test-ad preview
+
+Build280 keeps the existing labelled internal preview, original HD market artwork, five-second countdown and verified reward path. The popup and rewarded return buttons stay in a dedicated grid row; the artwork yields space instead of pushing either control below the viewport. Short landscape uses artwork on the left and copy/controls on the right. Safe-area insets,44px targets, portrait and tablet layouts are retained. Public provider ads and purchase settings are unchanged.
+
+The regression executes the actual shipping preview function with all game styles and a pinned Chromium driver, without accounts or provider traffic. The previous568×320 popup placed its button at y325.8, below the320px screen. All eight corrected cases pass:320×568,568×320,844×393 and1024×768, both popup and rewarded variants. The countdown remains enforced, closing removes the dialog, original artwork loads, no internal scroll is needed and no production request or real ad occurs.
+
+Run `npm ci --ignore-scripts --no-audit --no-fund --prefix tools/meadow-ui-tests`, then `node scripts/check-meadow-ad-preview280.cjs`. CI retains all prior checks and adds this layout regression. Existing33 adult arcade rule cases,14 ad-policy cases, replay lifecycle and pinch/wheel invariants pass. Generated farming rules differ only in the build fingerprint.
+
+Actual public279/native19 Samsung follow-up completed a20/20 Meadow Mysteries round with normal taps, full vertical scene exploration and horizontal target-list scrolling. The server confirmed5145points and145gold saved to the retained farm; replay/menu/farm returns worked. The same session reproduced the old preview clipping and normally dismissed it after scrolling. Android reports the game's AAudio stream started and unmuted. This is not a claim of subjective speaker listening, physical two-finger acceptance or completed Harvest Rush/Garden Guard wins.
+
+Build280 is a source candidate until qualified hosting, exact served-file verification and normal retained-app acceptance. The shared hosting owner coordinates publication; no new Android binary is required for this CSS/content update. Preserve accepted native19, other games, farms, HD artwork, approved Hope/Noah/Mike recordings and existing ad/payment configuration.
