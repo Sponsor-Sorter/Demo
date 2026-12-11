@@ -2,13 +2,14 @@
   "schemaVersion": 1,
   "hashNormalization": "UTF-8 with CRLF normalized to LF",
   "scope": "All owned top-level Littles JavaScript (including worker) and Android bridge Java sources; referenced vendor libraries recorded separately. Backend services and third-party SDK internals are boundaries, not audited implementations.",
-  "method": "Manually grouped behavioral families plus deterministic source coverage/hashes and lexical evidence. Family state descriptions are audit summaries, not exhaustive formal state sets. Only local-transport has a fully enforced transition table in this change.",
+  "method": "Manually grouped behavioral families plus deterministic source coverage/hashes and lexical evidence. Family state descriptions are audit summaries, not exhaustive formal state sets. Local transport has an enforced transition table; native banner resources have a separate owner-bound lifetime and display-request guard. Other family descriptions remain source summaries.",
   "decision": {
     "approach": "Keep domain machines separate. Make cancellation and ownership explicit at asynchronous boundaries; retain existing pure game cores. No new runtime dependency or global mega-machine.",
     "implemented": [
       "local-transport",
       "together-pairing-ui",
-      "art-freeplay"
+      "art-freeplay",
+      "android-ad-lifecycle"
     ],
     "next": [
       "cloud-identity-save",
@@ -25,7 +26,7 @@
     "rollout": "Lifecycle, pairing UI and contour-mask colouring corrections require quality134. Picture saves capture immutable pixels and serialize writes per run. Keep active rooms pinned to their selected transport. Source evidence is separate from installed-phone, two-device and public activation receipts."
   },
   "familyCount": 40,
-  "ownedFileCount": 112,
+  "ownedFileCount": 113,
   "externalEntryScripts": [
     "vendor/local-qr.js",
     "vendor/matter-0.20.0.min.js"
@@ -527,13 +528,14 @@
       "id": "android-ad-lifecycle",
       "files": [
         "tools/meadow-littles-android/android/app/src/main/java/com/meadowmarket/littles/LittlesAdsPlugin.java",
-        "tools/meadow-littles-android/android/app/src/main/java/com/meadowmarket/littles/AdLifecycle.java"
+        "tools/meadow-littles-android/android/app/src/main/java/com/meadowmarket/littles/AdLifecycle.java",
+        "tools/meadow-littles-android/android/app/src/main/java/com/meadowmarket/littles/BannerViewState.java"
       ],
       "representation": "native-callbacks",
       "priority": "maintain",
-      "states": "consent / initializing / loading / visible / hidden / expired / destroyed; rewarded loading / showing / earned / terminal",
+      "states": "consent / initializing; owner-bound banner loading / hidden / visible / retired with requested visibility; rewarded loading / showing / earned / terminal",
       "events": "native lifecycle, provider callback, JavaScript call",
-      "invariants": "VIP suppression begins in verified client policy; native owner/sequence/lease reject stale display and reward callbacks."
+      "invariants": "VIP suppression begins in verified client policy; native owner/sequence/lease and requested-visibility guards reject stale display. Ordinary round hides pause cached banner slots; owner/format/consent/failure/Activity retirement detaches before exactly-once SDK destruction. Reward callbacks keep their separate generation."
     },
     {
       "id": "android-ad-layout",
@@ -14033,18 +14035,88 @@
       "evidence": []
     },
     {
-      "file": "tools/meadow-littles-android/android/app/src/main/java/com/meadowmarket/littles/LittlesAdsPlugin.java",
-      "sha256": "0126b26bf86354712e6778a3d68d73bcc84bcb58c6abb7cc55fcf981a8755125",
+      "file": "tools/meadow-littles-android/android/app/src/main/java/com/meadowmarket/littles/BannerViewState.java",
+      "sha256": "4e8395b7f10385772e2cec63b71d8d6a4813c3c232437cb8dbf3b52e7bd1fa47",
       "families": [
         "android-ad-lifecycle"
       ],
       "evidence": [
         {
-          "line": 32,
+          "line": 7,
           "signals": [
-            "generation"
+            "phase"
           ]
         },
+        {
+          "line": 11,
+          "signals": [
+            "phase"
+          ]
+        },
+        {
+          "line": 13,
+          "signals": [
+            "phase"
+          ]
+        },
+        {
+          "line": 15,
+          "signals": [
+            "loaded",
+            "phase"
+          ]
+        },
+        {
+          "line": 23,
+          "signals": [
+            "phase"
+          ]
+        },
+        {
+          "line": 27,
+          "signals": [
+            "loaded"
+          ]
+        },
+        {
+          "line": 31,
+          "signals": [
+            "phase"
+          ]
+        },
+        {
+          "line": 36,
+          "signals": [
+            "phase"
+          ]
+        },
+        {
+          "line": 37,
+          "signals": [
+            "phase"
+          ]
+        },
+        {
+          "line": 41,
+          "signals": [
+            "phase"
+          ]
+        },
+        {
+          "line": 43,
+          "signals": [
+            "phase"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "tools/meadow-littles-android/android/app/src/main/java/com/meadowmarket/littles/LittlesAdsPlugin.java",
+      "sha256": "adfa9cb249ec29b837e853e7220c278dedb3c38080d28255c3946302c9cf13df",
+      "families": [
+        "android-ad-lifecycle"
+      ],
+      "evidence": [
         {
           "line": 64,
           "signals": [
@@ -14058,127 +14130,145 @@
           ]
         },
         {
-          "line": 70,
+          "line": 71,
           "signals": [
             "stage"
           ]
         },
         {
-          "line": 72,
+          "line": 73,
           "signals": [
             "status"
           ]
         },
         {
-          "line": 81,
+          "line": 82,
           "signals": [
-            "generation"
+            "paused"
+          ]
+        },
+        {
+          "line": 83,
+          "signals": [
+            "epoch"
+          ]
+        },
+        {
+          "line": 85,
+          "signals": [
+            "epoch"
+          ]
+        },
+        {
+          "line": 92,
+          "signals": [
+            "phase"
+          ]
+        },
+        {
+          "line": 93,
+          "signals": [
+            "epoch"
+          ]
+        },
+        {
+          "line": 107,
+          "signals": [
+            "phase"
           ]
         },
         {
           "line": 110,
           "signals": [
-            "ready"
+            "paused"
           ]
         },
         {
-          "line": 113,
+          "line": 123,
           "signals": [
-            "generation"
+            "phase"
           ]
         },
         {
-          "line": 131,
+          "line": 143,
           "signals": [
-            "generation"
+            "loaded"
           ]
         },
         {
-          "line": 132,
+          "line": 164,
           "signals": [
-            "generation"
-          ]
-        },
-        {
-          "line": 138,
-          "signals": [
-            "generation"
-          ]
-        },
-        {
-          "line": 141,
-          "signals": [
-            "generation"
-          ]
-        },
-        {
-          "line": 148,
-          "signals": [
-            "mode"
-          ]
-        },
-        {
-          "line": 150,
-          "signals": [
-            "mode"
-          ]
-        },
-        {
-          "line": 151,
-          "signals": [
-            "mode"
-          ]
-        },
-        {
-          "line": 152,
-          "signals": [
-            "mode"
-          ]
-        },
-        {
-          "line": 153,
-          "signals": [
-            "mode"
-          ]
-        },
-        {
-          "line": 155,
-          "signals": [
-            "ready"
-          ]
-        },
-        {
-          "line": 156,
-          "signals": [
-            "mode"
+            "phase"
           ]
         },
         {
           "line": 168,
           "signals": [
-            "generation"
+            "paused"
           ]
         },
         {
-          "line": 177,
+          "line": 180,
+          "signals": [
+            "ready"
+          ]
+        },
+        {
+          "line": 211,
+          "signals": [
+            "phase"
+          ]
+        },
+        {
+          "line": 222,
+          "signals": [
+            "mode"
+          ]
+        },
+        {
+          "line": 224,
+          "signals": [
+            "mode"
+          ]
+        },
+        {
+          "line": 225,
+          "signals": [
+            "mode"
+          ]
+        },
+        {
+          "line": 226,
+          "signals": [
+            "mode"
+          ]
+        },
+        {
+          "line": 228,
+          "signals": [
+            "ready"
+          ]
+        },
+        {
+          "line": 229,
+          "signals": [
+            "mode"
+          ]
+        },
+        {
+          "line": 277,
           "signals": [
             "generation"
           ]
         },
         {
-          "line": 204,
+          "line": 287,
           "signals": [
             "generation"
           ]
         },
         {
-          "line": 214,
-          "signals": [
-            "generation"
-          ]
-        },
-        {
-          "line": 220,
+          "line": 293,
           "signals": [
             "ready"
           ]
@@ -14316,7 +14406,7 @@
     },
     {
       "file": "tools/meadow-littles-android/android/app/src/main/java/com/meadowmarket/littles/MainActivity.java",
-      "sha256": "f72de9388911efa5307aadfed3eb9ba8fa1e6b800f1d886ba7502bfe27e40110",
+      "sha256": "1ace78e3f1181ac558c6c6fbd1f5e0b89c414d4481d65d7b42279247e0acd0b2",
       "families": [
         "android-bridge"
       ],

@@ -13,6 +13,9 @@ import java.util.function.*;
 public class ConsentHarness {
  private ConsentInformation consent;
  private boolean adsInitialized=false;
+ private int bannerOwnerEpoch=0,retirements=0;
+ private String sceneMode="home";
+ private void releaseAllBanners(){retirements++;}
  private Object getContext(){return this;}
  private Object getActivity(){return this;}
  private void trusted(PluginCall c,Runnable action){action.run();}
@@ -49,7 +52,8 @@ public class ConsentHarness {
   test("form failure retains SDK-approved prior consent",()->{ConsentHarness p=fresh(true);PluginCall c=new PluginCall();p.consent(c);finishInfo();finishForm(new FormError(4));result(c,true);check(MobileAds.initialized==1,"Initialize permitted SDK");check("form".equals(c.result.get("consentErrorStage")),"Form-stage projection");});
   test("update failure with no permission stays unavailable",()->{ConsentHarness p=fresh(false);PluginCall c=new PluginCall();p.consent(c);UserMessagingPlatform.info.failure.accept(new FormError(2));result(c,false);check(MobileAds.initialized==0,"No unauthorized init");});
   test("form failure with no permission stays unavailable",()->{ConsentHarness p=fresh(false);PluginCall c=new PluginCall();p.consent(c);finishInfo();finishForm(new FormError(4));result(c,false);check(MobileAds.initialized==0,"No unauthorized init");});
-  test("successful check does not override denied SDK permission",()->{ConsentHarness p=fresh(false);PluginCall c=new PluginCall();p.consent(c);finishInfo();finishForm(null);result(c,false);check(MobileAds.initialized==0,"No unauthorized init");});
+  test("successful check does not override denied SDK permission",()->{ConsentHarness p=fresh(false);PluginCall c=new PluginCall();p.consent(c);finishInfo();finishForm(null);result(c,false);check(MobileAds.initialized==0,"No unauthorized init");check(p.bannerOwnerEpoch==1&&p.retirements==1&&"none".equals(p.sceneMode),"Denied permission invalidates and retires every banner");});
+  test("revoked consent retires prior permitted banner resources",()->{ConsentHarness p=fresh(true);PluginCall a=new PluginCall();p.consent(a);finishInfo();finishForm(null);check(p.retirements==0,"Allowed refresh retains banners");UserMessagingPlatform.info.allow=false;PluginCall b=new PluginCall();p.consent(b);finishInfo();finishForm(null);result(b,false);check(p.bannerOwnerEpoch==1&&p.retirements==1&&"none".equals(p.sceneMode),"Revocation is terminal for prior owner");});
   test("later retry recovers without an app restart",()->{ConsentHarness p=fresh(false);PluginCall a=new PluginCall();p.consent(a);UserMessagingPlatform.info.failure.accept(new FormError(2));result(a,false);UserMessagingPlatform.info.allow=true;PluginCall b=new PluginCall();p.consent(b);finishInfo();finishForm(null);result(b,true);check(MobileAds.initialized==1,"One recovered init");});
   test("repeated permitted checks do not reinitialize SDK",()->{ConsentHarness p=fresh(true);PluginCall a=new PluginCall();p.consent(a);finishInfo();finishForm(null);PluginCall b=new PluginCall();p.consent(b);UserMessagingPlatform.info.failure.accept(new FormError(2));result(a,true);result(b,true);check(MobileAds.initialized==1,"SDK init exactly once");});
   test("required privacy entry point is preserved on error",()->{ConsentHarness p=fresh(false);UserMessagingPlatform.info.privacy=true;PluginCall c=new PluginCall();p.consent(c);UserMessagingPlatform.info.failure.accept(new FormError(1));result(c,false);check(Boolean.TRUE.equals(c.result.get("privacyOptionsRequired")),"Keep required privacy choice");});
