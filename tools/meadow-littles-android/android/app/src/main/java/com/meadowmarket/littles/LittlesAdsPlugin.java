@@ -73,7 +73,30 @@ public class LittlesAdsPlugin extends LittlesPlayPlugin {
         call.resolve(value);
     }
     private void detachBanner(){if(panel!=null&&panel.getParent() instanceof ViewGroup){((ViewGroup)panel.getParent()).removeView(panel);JSObject value=new JSObject();value.put("kind",bannerKind);notifyListeners("bannerHidden",value);}}
-    private void hide(){boolean existed=panel!=null;sceneTimer.removeCallbacks(expireScene);generation++;bannerLoaded=false;if(banner!=null){banner.destroy();banner=null;}detachBanner();panel=null;bannerKind="";if(existed)notifyListeners("bannerHidden",new JSObject());}
+    private void hide(){
+        final LinearLayout oldPanel=panel;
+        final AdView oldBanner=banner;
+        final String oldKind=bannerKind;
+        sceneTimer.removeCallbacks(expireScene);
+        generation++;
+        bannerLoaded=false;
+        panel=null;
+        banner=null;
+        bannerKind="";
+        // Invalidate old callbacks and detach the native view before releasing SDK graphics.
+        if(oldBanner!=null){
+            oldBanner.setAdListener(null);
+            if(oldBanner.getParent() instanceof ViewGroup)
+                ((ViewGroup)oldBanner.getParent()).removeView(oldBanner);
+        }
+        if(oldPanel!=null&&oldPanel.getParent() instanceof ViewGroup)
+            ((ViewGroup)oldPanel.getParent()).removeView(oldPanel);
+        if(oldBanner!=null)oldBanner.destroy();
+        if(oldPanel!=null){
+            JSObject value=new JSObject();value.put("kind",oldKind);
+            notifyListeners("bannerHidden",value);
+        }
+    }
     private void bannerFailed(){hide();notifyListeners("bannerUnavailable",new JSObject());}
     @PluginMethod public void hideBanner(PluginCall call){trusted(call,()->{hide();call.resolve();});}
     @PluginMethod public void showBanner(PluginCall call){trusted(call,()->{

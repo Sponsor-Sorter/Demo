@@ -14033,7 +14033,7 @@
     },
     {
       "file": "tools/meadow-littles-android/android/app/src/main/java/com/meadowmarket/littles/LittlesAdsPlugin.java",
-      "sha256": "c44c7b1c94e9e3be6ce995d063c54a2ed1cee43b928caff6672cbb383e5b636a",
+      "sha256": "0126b26bf86354712e6778a3d68d73bcc84bcb58c6abb7cc55fcf981a8755125",
       "families": [
         "android-ad-lifecycle"
       ],
@@ -14069,115 +14069,115 @@
           ]
         },
         {
-          "line": 76,
+          "line": 81,
           "signals": [
             "generation"
           ]
         },
         {
-          "line": 87,
+          "line": 110,
           "signals": [
             "ready"
           ]
         },
         {
-          "line": 90,
+          "line": 113,
           "signals": [
             "generation"
           ]
         },
         {
-          "line": 108,
+          "line": 131,
           "signals": [
             "generation"
-          ]
-        },
-        {
-          "line": 109,
-          "signals": [
-            "generation"
-          ]
-        },
-        {
-          "line": 115,
-          "signals": [
-            "generation"
-          ]
-        },
-        {
-          "line": 118,
-          "signals": [
-            "generation"
-          ]
-        },
-        {
-          "line": 125,
-          "signals": [
-            "mode"
-          ]
-        },
-        {
-          "line": 127,
-          "signals": [
-            "mode"
-          ]
-        },
-        {
-          "line": 128,
-          "signals": [
-            "mode"
-          ]
-        },
-        {
-          "line": 129,
-          "signals": [
-            "mode"
-          ]
-        },
-        {
-          "line": 130,
-          "signals": [
-            "mode"
           ]
         },
         {
           "line": 132,
           "signals": [
-            "ready"
+            "generation"
           ]
         },
         {
-          "line": 133,
+          "line": 138,
+          "signals": [
+            "generation"
+          ]
+        },
+        {
+          "line": 141,
+          "signals": [
+            "generation"
+          ]
+        },
+        {
+          "line": 148,
           "signals": [
             "mode"
           ]
         },
         {
-          "line": 145,
+          "line": 150,
+          "signals": [
+            "mode"
+          ]
+        },
+        {
+          "line": 151,
+          "signals": [
+            "mode"
+          ]
+        },
+        {
+          "line": 152,
+          "signals": [
+            "mode"
+          ]
+        },
+        {
+          "line": 153,
+          "signals": [
+            "mode"
+          ]
+        },
+        {
+          "line": 155,
+          "signals": [
+            "ready"
+          ]
+        },
+        {
+          "line": 156,
+          "signals": [
+            "mode"
+          ]
+        },
+        {
+          "line": 168,
           "signals": [
             "generation"
           ]
         },
         {
-          "line": 154,
+          "line": 177,
           "signals": [
             "generation"
           ]
         },
         {
-          "line": 181,
+          "line": 204,
           "signals": [
             "generation"
           ]
         },
         {
-          "line": 191,
+          "line": 214,
           "signals": [
             "generation"
           ]
         },
         {
-          "line": 197,
+          "line": 220,
           "signals": [
             "ready"
           ]
