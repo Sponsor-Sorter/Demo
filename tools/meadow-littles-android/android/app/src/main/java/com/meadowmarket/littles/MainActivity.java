@@ -22,7 +22,23 @@ public class MainActivity extends BridgeActivity {
         registerPlugin(LittlesAdsPlugin.class);
         super.onCreate(state);
         getBridge().getWebView().addJavascriptInterface(new PictureBridge(), "LittlesPictures");
+        configureGraphicsComposition();
         enterImmersiveMode();
+    }
+
+    private void configureGraphicsComposition() {
+        // Internal candidate for the confirmed Samsung Android14 graphics crash.
+        // A GPU-backed layer retains the original pixel resolution and assets.
+        // Crash containment still requires sustained physical acceptance.
+        if (android.os.Build.VERSION.SDK_INT == 34
+                && "samsung".equalsIgnoreCase(android.os.Build.MANUFACTURER)) {
+            android.webkit.WebView web = getBridge().getWebView();
+            web.setLayerType(android.view.View.LAYER_TYPE_HARDWARE, null);
+            web.post(() -> android.util.Log.i("LittlesRenderer",
+                    "native=" + BuildConfig.VERSION_CODE
+                    + " mainLayer=" + web.getLayerType()
+                    + " hardware=" + web.isHardwareAccelerated()));
+        }
     }
 
     public final class PictureBridge {

@@ -14315,7 +14315,7 @@
     },
     {
       "file": "tools/meadow-littles-android/android/app/src/main/java/com/meadowmarket/littles/MainActivity.java",
-      "sha256": "fe8db754f51c12c6cb2e8ca3b6f797e791caa245ad74472102a7355fbdb6461c",
+      "sha256": "f72de9388911efa5307aadfed3eb9ba8fa1e6b800f1d886ba7502bfe27e40110",
       "families": [
         "android-bridge"
       ],
