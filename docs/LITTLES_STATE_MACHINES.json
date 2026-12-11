@@ -2,13 +2,14 @@
   "schemaVersion": 1,
   "hashNormalization": "UTF-8 with CRLF normalized to LF",
   "scope": "All owned top-level Littles JavaScript (including worker) and Android bridge Java sources; referenced vendor libraries recorded separately. Backend services and third-party SDK internals are boundaries, not audited implementations.",
-  "method": "Manually grouped behavioral families plus deterministic source coverage/hashes and lexical evidence. Family state descriptions are audit summaries, not exhaustive formal state sets. Only local-transport has a fully enforced transition table in this change.",
+  "method": "Manually grouped behavioral families plus deterministic source coverage/hashes and lexical evidence. Family state descriptions are audit summaries, not exhaustive formal state sets. Local transport has an enforced transition table; native banner resources have a separate owner-bound lifetime and display-request guard. Other family descriptions remain source summaries.",
   "decision": {
     "approach": "Keep domain machines separate. Make cancellation and ownership explicit at asynchronous boundaries; retain existing pure game cores. No new runtime dependency or global mega-machine.",
     "implemented": [
       "local-transport",
       "together-pairing-ui",
-      "art-freeplay"
+      "art-freeplay",
+      "android-ad-lifecycle"
     ],
     "next": [
       "cloud-identity-save",
@@ -25,7 +26,7 @@
     "rollout": "Lifecycle, pairing UI and contour-mask colouring corrections require quality134. Picture saves capture immutable pixels and serialize writes per run. Keep active rooms pinned to their selected transport. Source evidence is separate from installed-phone, two-device and public activation receipts."
   },
   "familyCount": 40,
-  "ownedFileCount": 111,
+  "ownedFileCount": 113,
   "externalEntryScripts": [
     "vendor/local-qr.js",
     "vendor/matter-0.20.0.min.js"
@@ -46,13 +47,14 @@
       "id": "web-update",
       "files": [
         "meadow-market-littles/app.js",
-        "meadow-market-littles/sw.js"
+        "meadow-market-littles/sw.js",
+        "meadow-market-littles/startup.js"
       ],
       "representation": "mixed",
       "priority": "next",
-      "states": "idle / offered / saving / installing / activating / retry / cancelled",
+      "states": "idle / probing / updating / activating / reloading / loading-runtime / running / offered / saving / retry / cancelled",
       "events": "release check, Install, Later, worker change, timeout, hide",
-      "invariants": "Save before reload; cancellation removes listeners; failed installation offers a retry."
+      "invariants": "Verify the complete version-owned bundle before runtime; legacy cleanup never removes current/future bundles; save before reload; cancellation removes listeners; failure retains progress and offers retry."
     },
     {
       "id": "local-save",
@@ -526,13 +528,14 @@
       "id": "android-ad-lifecycle",
       "files": [
         "tools/meadow-littles-android/android/app/src/main/java/com/meadowmarket/littles/LittlesAdsPlugin.java",
-        "tools/meadow-littles-android/android/app/src/main/java/com/meadowmarket/littles/AdLifecycle.java"
+        "tools/meadow-littles-android/android/app/src/main/java/com/meadowmarket/littles/AdLifecycle.java",
+        "tools/meadow-littles-android/android/app/src/main/java/com/meadowmarket/littles/BannerViewState.java"
       ],
       "representation": "native-callbacks",
       "priority": "maintain",
-      "states": "consent / initializing / loading / visible / hidden / expired / destroyed; rewarded loading / showing / earned / terminal",
+      "states": "consent / initializing; owner-bound banner loading / hidden / visible / retired with requested visibility; rewarded loading / showing / earned / terminal",
       "events": "native lifecycle, provider callback, JavaScript call",
-      "invariants": "VIP suppression begins in verified client policy; native owner/sequence/lease reject stale display and reward callbacks."
+      "invariants": "VIP suppression begins in verified client policy; native owner/sequence/lease and requested-visibility guards reject stale display. Ordinary round hides pause cached banner slots; owner/format/consent/failure/Activity retirement detaches before exactly-once SDK destruction. Reward callbacks keep their separate generation."
     },
     {
       "id": "android-ad-layout",
@@ -550,7 +553,7 @@
   "files": [
     {
       "file": "meadow-market-littles/animal-care.js",
-      "sha256": "1ff11ca544aa3ea432a520551e15c62a3e8fa8c10a467c7093aaa484c9713106",
+      "sha256": "546fe830a448b8d42a328200f234db267ef10e1590a1c6e87821a6b243d5127a",
       "families": [
         "shared-minigames"
       ],
@@ -649,6 +652,12 @@
           ]
         },
         {
+          "line": 51,
+          "signals": [
+            "done"
+          ]
+        },
+        {
           "line": 52,
           "signals": [
             "done",
@@ -680,7 +689,7 @@
     },
     {
       "file": "meadow-market-littles/app.js",
-      "sha256": "cdd1158b2f6e21d0d20065f13970d0d070bbcb3e4fae399225bf3d5757172a76",
+      "sha256": "a462a1d43806bbceebdb714faefbb2cee8be07544e00b02f40ec468ebcaade23",
       "families": [
         "app-navigation",
         "web-update"
@@ -717,19 +726,13 @@
           ]
         },
         {
-          "line": 58,
+          "line": 59,
           "signals": [
             "updateAttempt"
           ]
         },
         {
-          "line": 66,
-          "signals": [
-            "updateAttempt"
-          ]
-        },
-        {
-          "line": 70,
+          "line": 67,
           "signals": [
             "updateAttempt"
           ]
@@ -743,26 +746,32 @@
         {
           "line": 72,
           "signals": [
+            "updateAttempt"
+          ]
+        },
+        {
+          "line": 73,
+          "signals": [
             "ready",
             "busy",
             "status"
           ]
         },
         {
-          "line": 74,
+          "line": 75,
           "signals": [
             "waiting",
             "active"
           ]
         },
         {
-          "line": 75,
+          "line": 76,
           "signals": [
             "ready"
           ]
         },
         {
-          "line": 76,
+          "line": 77,
           "signals": [
             "updateAttempt",
             "busy"
@@ -4276,7 +4285,7 @@
     },
     {
       "file": "meadow-market-littles/coop-build.js",
-      "sha256": "5e47b596f89549a28ed4c0610cdbe526d2597021339241133192247f4169a68d",
+      "sha256": "3effb0bef0391cef92bfb8fdccaad773fd32bedce0b60e5adaa11fbbe3950e99",
       "families": [
         "farm-worlds"
       ],
@@ -4323,8 +4332,8 @@
         {
           "line": 37,
           "signals": [
-            "phase",
-            "done"
+            "done",
+            "phase"
           ]
         },
         {
@@ -4433,31 +4442,32 @@
           ]
         },
         {
-          "line": 64,
+          "line": 79,
           "signals": [
-            "phase"
+            "phase",
+            "done"
           ]
         },
         {
-          "line": 65,
+          "line": 80,
           "signals": [
             "active"
           ]
         },
         {
-          "line": 66,
+          "line": 81,
           "signals": [
             "paused"
           ]
         },
         {
-          "line": 67,
+          "line": 82,
           "signals": [
             "active"
           ]
         },
         {
-          "line": 68,
+          "line": 83,
           "signals": [
             "phase"
           ]
@@ -6880,7 +6890,7 @@
     },
     {
       "file": "meadow-market-littles/harvest-journey.js",
-      "sha256": "56481a0cebb78ffe55985353d186ee2edf00a827f8f674deee1fc93c0338382d",
+      "sha256": "1968a44ab64f5eb1ffdd6c0229623034b1de63255b3530035c31b9c253c456e8",
       "families": [
         "harvest-rounds"
       ],
@@ -8599,21 +8609,15 @@
     },
     {
       "file": "meadow-market-littles/kitchen-more-render.js",
-      "sha256": "d86cf604cdac8998a5871d7b369172bddd8795d7601f704ca1b2373e4bfa4b98",
+      "sha256": "0e8c6a1298a8635cca3ed1505f171c87476faa6af283d3a11df4061608bdc3d7",
       "families": [
         "render-resources"
       ],
       "evidence": [
         {
-          "line": 19,
+          "line": 20,
           "signals": [
             "done"
-          ]
-        },
-        {
-          "line": 21,
-          "signals": [
-            "phase"
           ]
         },
         {
@@ -8647,7 +8651,19 @@
           ]
         },
         {
+          "line": 27,
+          "signals": [
+            "phase"
+          ]
+        },
+        {
           "line": 28,
+          "signals": [
+            "phase"
+          ]
+        },
+        {
+          "line": 30,
           "signals": [
             "phase"
           ]
@@ -8656,7 +8672,7 @@
     },
     {
       "file": "meadow-market-littles/kitchen-more.js",
-      "sha256": "0e55bbf006ddfa31dc8e142447d53c2ba24dd53e136d9c869ed388c372e04876",
+      "sha256": "3b32d35cadf1f588903baf1235c71482246c00fdc93807d8ad293e7320cb29d2",
       "families": [
         "kitchen-rounds"
       ],
@@ -8923,7 +8939,7 @@
     },
     {
       "file": "meadow-market-littles/kitchen.js",
-      "sha256": "704dff17f3326d4d05aab9e50db1d56e1d86ec1666a66ad6949dd248f840a9da",
+      "sha256": "76f6342d77e04635b7582459df413e420cee577b8b2a0b3054a7e7bdf19fa2db",
       "families": [
         "kitchen-rounds"
       ],
@@ -9056,76 +9072,76 @@
           ]
         },
         {
-          "line": 43,
+          "line": 73,
           "signals": [
             "phase"
           ]
         },
         {
-          "line": 48,
+          "line": 80,
           "signals": [
             "phase"
           ]
         },
         {
-          "line": 51,
+          "line": 83,
           "signals": [
             "phase"
           ]
         },
         {
-          "line": 52,
+          "line": 84,
           "signals": [
             "phase",
             "ready"
           ]
         },
         {
-          "line": 53,
+          "line": 85,
           "signals": [
             "phase"
           ]
         },
         {
-          "line": 54,
+          "line": 86,
           "signals": [
             "phase"
           ]
         },
         {
-          "line": 55,
+          "line": 87,
           "signals": [
             "phase"
           ]
         },
         {
-          "line": 58,
+          "line": 90,
           "signals": [
             "phase",
             "paused"
           ]
         },
         {
-          "line": 59,
+          "line": 91,
           "signals": [
             "paused",
             "phase"
           ]
         },
         {
-          "line": 60,
+          "line": 92,
           "signals": [
             "phase"
           ]
         },
         {
-          "line": 64,
+          "line": 96,
           "signals": [
             "phase"
           ]
         },
         {
-          "line": 67,
+          "line": 99,
           "signals": [
             "paused",
             "completed",
@@ -9133,34 +9149,34 @@
           ]
         },
         {
-          "line": 68,
+          "line": 100,
           "signals": [
             "paused",
             "completed"
           ]
         },
         {
-          "line": 69,
+          "line": 101,
           "signals": [
             "paused",
             "completed"
           ]
         },
         {
-          "line": 70,
+          "line": 102,
           "signals": [
             "completed",
             "done"
           ]
         },
         {
-          "line": 71,
+          "line": 103,
           "signals": [
             "paused"
           ]
         },
         {
-          "line": 72,
+          "line": 104,
           "signals": [
             "status",
             "phase",
@@ -11282,32 +11298,32 @@
     },
     {
       "file": "meadow-market-littles/pip-day.js",
-      "sha256": "5cbc5ca5e25a2037f0e22ce32520030d63e9d233da650a2a1ec0e44d2b73621d",
+      "sha256": "58bdceddf239f12f20151dbd35cfb4bf9e760f9aa8dab714cf5af7af4a54a37e",
       "families": [
         "farm-worlds"
       ],
       "evidence": [
         {
-          "line": 38,
+          "line": 39,
           "signals": [
             "active"
           ]
         },
         {
-          "line": 39,
+          "line": 40,
           "signals": [
             "active",
             "paused"
           ]
         },
         {
-          "line": 43,
+          "line": 44,
           "signals": [
             "status"
           ]
         },
         {
-          "line": 45,
+          "line": 46,
           "signals": [
             "phase",
             "done",
@@ -11315,14 +11331,14 @@
           ]
         },
         {
-          "line": 46,
+          "line": 47,
           "signals": [
             "active",
             "paused"
           ]
         },
         {
-          "line": 50,
+          "line": 51,
           "signals": [
             "status",
             "phase",
@@ -11330,7 +11346,7 @@
           ]
         },
         {
-          "line": 51,
+          "line": 52,
           "signals": [
             "done",
             "busy",
@@ -11339,17 +11355,11 @@
           ]
         },
         {
-          "line": 53,
+          "line": 54,
           "signals": [
             "phase",
             "done",
             "busy"
-          ]
-        },
-        {
-          "line": 54,
-          "signals": [
-            "phase"
           ]
         },
         {
@@ -11361,36 +11371,33 @@
         {
           "line": 56,
           "signals": [
+            "phase"
+          ]
+        },
+        {
+          "line": 57,
+          "signals": [
             "phase",
             "status"
           ]
         },
         {
-          "line": 59,
+          "line": 60,
           "signals": [
             "status",
             "done"
-          ]
-        },
-        {
-          "line": 60,
-          "signals": [
-            "phase"
           ]
         },
         {
           "line": 61,
           "signals": [
-            "busy",
-            "done"
+            "phase"
           ]
         },
         {
           "line": 62,
           "signals": [
-            "phase",
             "busy",
-            "status",
             "done"
           ]
         },
@@ -11398,27 +11405,29 @@
           "line": 63,
           "signals": [
             "phase",
-            "busy"
+            "busy",
+            "status",
+            "done"
           ]
         },
         {
           "line": 64,
           "signals": [
             "phase",
-            "status"
+            "busy"
           ]
         },
         {
           "line": 65,
           "signals": [
             "phase",
-            "done"
+            "status"
           ]
         },
         {
-          "line": 67,
+          "line": 66,
           "signals": [
-            "busy",
+            "phase",
             "done"
           ]
         },
@@ -11432,28 +11441,27 @@
         {
           "line": 69,
           "signals": [
+            "busy",
+            "done"
+          ]
+        },
+        {
+          "line": 70,
+          "signals": [
             "phase",
             "status",
             "done"
           ]
         },
         {
-          "line": 73,
-          "signals": [
-            "phase"
-          ]
-        },
-        {
           "line": 74,
           "signals": [
-            "done",
             "phase"
           ]
         },
         {
-          "line": 76,
+          "line": 75,
           "signals": [
-            "busy",
             "done",
             "phase"
           ]
@@ -11461,24 +11469,32 @@
         {
           "line": 77,
           "signals": [
+            "busy",
             "done",
             "phase"
           ]
         },
         {
-          "line": 79,
+          "line": 78,
           "signals": [
-            "active"
+            "done",
+            "phase"
           ]
         },
         {
           "line": 80,
           "signals": [
-            "paused"
+            "active"
           ]
         },
         {
           "line": 81,
+          "signals": [
+            "paused"
+          ]
+        },
+        {
+          "line": 82,
           "signals": [
             "active",
             "busy",
@@ -11487,7 +11503,7 @@
           ]
         },
         {
-          "line": 82,
+          "line": 83,
           "signals": [
             "phase"
           ]
@@ -12467,6 +12483,53 @@
       ]
     },
     {
+      "file": "meadow-market-littles/startup.js",
+      "sha256": "9736c0dbfa0ffecc3ada7144f015cc17db9ee9ab7124842d3580d757f5a66d56",
+      "families": [
+        "web-update"
+      ],
+      "evidence": [
+        {
+          "line": 13,
+          "signals": [
+            "done",
+            "phase",
+            "ready"
+          ]
+        },
+        {
+          "line": 16,
+          "signals": [
+            "status"
+          ]
+        },
+        {
+          "line": 17,
+          "signals": [
+            "status"
+          ]
+        },
+        {
+          "line": 26,
+          "signals": [
+            "waiting"
+          ]
+        },
+        {
+          "line": 30,
+          "signals": [
+            "waiting"
+          ]
+        },
+        {
+          "line": 54,
+          "signals": [
+            "ready"
+          ]
+        }
+      ]
+    },
+    {
       "file": "meadow-market-littles/sticker-book-core.js",
       "sha256": "5bfdbb106c16e523ed013ebce2020294a3da458117a736ea53fe7f975e516ffa",
       "families": [
@@ -12536,7 +12599,7 @@
     },
     {
       "file": "meadow-market-littles/sw.js",
-      "sha256": "e65844d683876c90f919e2705e5a6c631f40b143f7bd0d5ce7c17bc44715a577",
+      "sha256": "adb959caa359d27c93c60e547ffb50c8d003d915a79cd06e9efc9c74f8270938",
       "families": [
         "web-update"
       ],
@@ -12549,19 +12612,41 @@
           ]
         },
         {
-          "line": 57,
+          "line": 11,
+          "signals": [
+            "done",
+            "phase",
+            "ready",
+            "status",
+            "waiting"
+          ]
+        },
+        {
+          "line": 70,
+          "signals": [
+            "phase"
+          ]
+        },
+        {
+          "line": 71,
+          "signals": [
+            "ready"
+          ]
+        },
+        {
+          "line": 77,
           "signals": [
             "mode"
           ]
         },
         {
-          "line": 63,
+          "line": 83,
           "signals": [
             "status"
           ]
         },
         {
-          "line": 75,
+          "line": 95,
           "signals": [
             "status"
           ]
@@ -13019,7 +13104,7 @@
     },
     {
       "file": "meadow-market-littles/together.js",
-      "sha256": "64ae7f2e77d076ceccf1c83be159a2864aa711a5482132b956cee25c20d49a48",
+      "sha256": "23031ca495eba1a43871cde4dbcfba7fc1ce4ff42680871ad92454491fb4bd48",
       "families": [
         "together-pairing-ui",
         "together-round"
@@ -13046,38 +13131,38 @@
           ]
         },
         {
-          "line": 11,
+          "line": 12,
           "signals": [
             "ready"
           ]
         },
         {
-          "line": 12,
+          "line": 13,
           "signals": [
             "mode",
             "waiting"
           ]
         },
         {
-          "line": 13,
+          "line": 14,
           "signals": [
             "waiting"
           ]
         },
         {
-          "line": 14,
+          "line": 15,
           "signals": [
             "busy"
           ]
         },
         {
-          "line": 16,
+          "line": 17,
           "signals": [
             "mode"
           ]
         },
         {
-          "line": 17,
+          "line": 18,
           "signals": [
             "status",
             "connecting",
@@ -13085,7 +13170,7 @@
           ]
         },
         {
-          "line": 18,
+          "line": 19,
           "signals": [
             "mode",
             "ready",
@@ -13093,82 +13178,70 @@
           ]
         },
         {
-          "line": 19,
+          "line": 20,
           "signals": [
             "status"
           ]
         },
         {
-          "line": 22,
+          "line": 23,
           "signals": [
             "status"
           ]
         },
         {
-          "line": 24,
+          "line": 25,
           "signals": [
             "waiting",
-            "mode"
-          ]
-        },
-        {
-          "line": 28,
-          "signals": [
-            "mode",
-            "ready"
-          ]
-        },
-        {
-          "line": 29,
-          "signals": [
             "mode"
           ]
         },
         {
           "line": 30,
           "signals": [
+            "mode",
             "ready"
           ]
         },
         {
+          "line": 31,
+          "signals": [
+            "mode"
+          ]
+        },
+        {
           "line": 32,
+          "signals": [
+            "ready"
+          ]
+        },
+        {
+          "line": 34,
           "signals": [
             "waiting",
             "paused"
           ]
         },
         {
-          "line": 35,
+          "line": 37,
           "signals": [
             "ready"
           ]
         },
         {
-          "line": 38,
+          "line": 40,
           "signals": [
             "waiting"
           ]
         },
         {
-          "line": 43,
+          "line": 45,
           "signals": [
             "mode"
           ]
         },
         {
-          "line": 44,
-          "signals": [
-            "revision"
-          ]
-        },
-        {
           "line": 46,
-          "signals": [
-            "waiting"
-          ]
-        },
-        {
-          "line": 47,
           "signals": [
             "revision"
           ]
@@ -13180,7 +13253,19 @@
           ]
         },
         {
-          "line": 54,
+          "line": 49,
+          "signals": [
+            "revision"
+          ]
+        },
+        {
+          "line": 50,
+          "signals": [
+            "waiting"
+          ]
+        },
+        {
+          "line": 56,
           "signals": [
             "waiting",
             "mode",
@@ -13190,52 +13275,52 @@
           ]
         },
         {
-          "line": 58,
+          "line": 60,
           "signals": [
             "revision"
           ]
         },
         {
-          "line": 59,
+          "line": 61,
           "signals": [
             "mode",
             "done"
           ]
         },
         {
-          "line": 60,
+          "line": 62,
           "signals": [
             "phase"
           ]
         },
         {
-          "line": 61,
+          "line": 63,
           "signals": [
             "done"
           ]
         },
         {
-          "line": 65,
+          "line": 67,
           "signals": [
             "done",
             "waiting"
           ]
         },
         {
-          "line": 67,
+          "line": 69,
           "signals": [
             "status",
             "done"
           ]
         },
         {
-          "line": 68,
+          "line": 70,
           "signals": [
             "mode"
           ]
         },
         {
-          "line": 70,
+          "line": 72,
           "signals": [
             "ready",
             "mode",
@@ -13243,37 +13328,25 @@
           ]
         },
         {
-          "line": 72,
+          "line": 74,
           "signals": [
             "waiting"
           ]
         },
         {
-          "line": 75,
+          "line": 77,
           "signals": [
             "phase"
           ]
         },
         {
-          "line": 76,
-          "signals": [
-            "phase"
-          ]
-        },
-        {
-          "line": 81,
+          "line": 78,
           "signals": [
             "phase"
           ]
         },
         {
           "line": 83,
-          "signals": [
-            "phase"
-          ]
-        },
-        {
-          "line": 84,
           "signals": [
             "phase"
           ]
@@ -13303,7 +13376,19 @@
           ]
         },
         {
-          "line": 92,
+          "line": 89,
+          "signals": [
+            "phase"
+          ]
+        },
+        {
+          "line": 90,
+          "signals": [
+            "phase"
+          ]
+        },
+        {
+          "line": 94,
           "signals": [
             "phase",
             "done",
@@ -13311,13 +13396,13 @@
           ]
         },
         {
-          "line": 99,
+          "line": 101,
           "signals": [
             "ready"
           ]
         },
         {
-          "line": 101,
+          "line": 103,
           "signals": [
             "waiting"
           ]
@@ -13956,18 +14041,88 @@
       "evidence": []
     },
     {
-      "file": "tools/meadow-littles-android/android/app/src/main/java/com/meadowmarket/littles/LittlesAdsPlugin.java",
-      "sha256": "c44c7b1c94e9e3be6ce995d063c54a2ed1cee43b928caff6672cbb383e5b636a",
+      "file": "tools/meadow-littles-android/android/app/src/main/java/com/meadowmarket/littles/BannerViewState.java",
+      "sha256": "4e8395b7f10385772e2cec63b71d8d6a4813c3c232437cb8dbf3b52e7bd1fa47",
       "families": [
         "android-ad-lifecycle"
       ],
       "evidence": [
         {
-          "line": 32,
+          "line": 7,
           "signals": [
-            "generation"
+            "phase"
           ]
         },
+        {
+          "line": 11,
+          "signals": [
+            "phase"
+          ]
+        },
+        {
+          "line": 13,
+          "signals": [
+            "phase"
+          ]
+        },
+        {
+          "line": 15,
+          "signals": [
+            "loaded",
+            "phase"
+          ]
+        },
+        {
+          "line": 23,
+          "signals": [
+            "phase"
+          ]
+        },
+        {
+          "line": 27,
+          "signals": [
+            "loaded"
+          ]
+        },
+        {
+          "line": 31,
+          "signals": [
+            "phase"
+          ]
+        },
+        {
+          "line": 36,
+          "signals": [
+            "phase"
+          ]
+        },
+        {
+          "line": 37,
+          "signals": [
+            "phase"
+          ]
+        },
+        {
+          "line": 41,
+          "signals": [
+            "phase"
+          ]
+        },
+        {
+          "line": 43,
+          "signals": [
+            "phase"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "tools/meadow-littles-android/android/app/src/main/java/com/meadowmarket/littles/LittlesAdsPlugin.java",
+      "sha256": "adfa9cb249ec29b837e853e7220c278dedb3c38080d28255c3946302c9cf13df",
+      "families": [
+        "android-ad-lifecycle"
+      ],
+      "evidence": [
         {
           "line": 64,
           "signals": [
@@ -13981,127 +14136,145 @@
           ]
         },
         {
-          "line": 70,
+          "line": 71,
           "signals": [
             "stage"
           ]
         },
         {
-          "line": 72,
+          "line": 73,
           "signals": [
             "status"
           ]
         },
         {
-          "line": 76,
+          "line": 82,
           "signals": [
-            "generation"
+            "paused"
           ]
         },
         {
-          "line": 87,
+          "line": 83,
           "signals": [
-            "ready"
+            "epoch"
           ]
         },
         {
-          "line": 90,
+          "line": 85,
           "signals": [
-            "generation"
+            "epoch"
           ]
         },
         {
-          "line": 108,
+          "line": 92,
           "signals": [
-            "generation"
+            "phase"
           ]
         },
         {
-          "line": 109,
+          "line": 93,
           "signals": [
-            "generation"
+            "epoch"
           ]
         },
         {
-          "line": 115,
+          "line": 107,
           "signals": [
-            "generation"
+            "phase"
           ]
         },
         {
-          "line": 118,
+          "line": 110,
           "signals": [
-            "generation"
+            "paused"
           ]
         },
         {
-          "line": 125,
+          "line": 123,
           "signals": [
-            "mode"
+            "phase"
           ]
         },
         {
-          "line": 127,
+          "line": 143,
           "signals": [
-            "mode"
+            "loaded"
           ]
         },
         {
-          "line": 128,
+          "line": 164,
           "signals": [
-            "mode"
+            "phase"
           ]
         },
         {
-          "line": 129,
+          "line": 168,
           "signals": [
-            "mode"
+            "paused"
           ]
         },
         {
-          "line": 130,
-          "signals": [
-            "mode"
-          ]
-        },
-        {
-          "line": 132,
+          "line": 180,
           "signals": [
             "ready"
           ]
         },
         {
-          "line": 133,
+          "line": 211,
+          "signals": [
+            "phase"
+          ]
+        },
+        {
+          "line": 222,
           "signals": [
             "mode"
           ]
         },
         {
-          "line": 145,
+          "line": 224,
+          "signals": [
+            "mode"
+          ]
+        },
+        {
+          "line": 225,
+          "signals": [
+            "mode"
+          ]
+        },
+        {
+          "line": 226,
+          "signals": [
+            "mode"
+          ]
+        },
+        {
+          "line": 228,
+          "signals": [
+            "ready"
+          ]
+        },
+        {
+          "line": 229,
+          "signals": [
+            "mode"
+          ]
+        },
+        {
+          "line": 277,
           "signals": [
             "generation"
           ]
         },
         {
-          "line": 154,
+          "line": 287,
           "signals": [
             "generation"
           ]
         },
         {
-          "line": 181,
-          "signals": [
-            "generation"
-          ]
-        },
-        {
-          "line": 191,
-          "signals": [
-            "generation"
-          ]
-        },
-        {
-          "line": 197,
+          "line": 293,
           "signals": [
             "ready"
           ]
@@ -14239,7 +14412,7 @@
     },
     {
       "file": "tools/meadow-littles-android/android/app/src/main/java/com/meadowmarket/littles/MainActivity.java",
-      "sha256": "fe8db754f51c12c6cb2e8ca3b6f797e791caa245ad74472102a7355fbdb6461c",
+      "sha256": "1ace78e3f1181ac558c6c6fbd1f5e0b89c414d4481d65d7b42279247e0acd0b2",
       "families": [
         "android-bridge"
       ],

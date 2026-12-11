@@ -1,6 +1,7 @@
 (() => {
   'use strict';
   const mud = [[380,342],[445,310],[508,350],[410,403],[485,412],[552,396]];
+  function pickBrushPatch(p,values){const skipDone=Number(window.meadowWeeklyFair?.getQualityBuild?.())>=136;return mud.findIndex(([x,y],i)=>(!skipDone||values[i]<100)&&Math.hypot(x-p.x,y-p.y)<65);}
   const distance = (p,a,b) => { const dx=b.x-a.x,dy=b.y-a.y,t=Math.max(0,Math.min(1,((p.x-a.x)*dx+(p.y-a.y)*dy)/(dx*dx+dy*dy||1))); return Math.hypot(p.x-a.x-t*dx,p.y-a.y-t*dy); };
   // Count movement across wool, never elapsed time or repeated stationary taps.
   function brushPatch(values,a,b) { if(Math.hypot(b.x-a.x,b.y-a.y)<2)return values; return values.map((v,i)=>{const next=Math.min(100,v+(distance({x:mud[i][0],y:mud[i][1]},a,b)<53?Math.min(25,Math.hypot(b.x-a.x,b.y-a.y)*.45):0));return next>=85?100:next;}); }
@@ -66,7 +67,7 @@
     }
     function select(node){if(!canPlay()||s.busy||s.done)return;s.selected=node;props.querySelectorAll('.pip-prop').forEach(e=>e.classList.toggle('selected',e===node));}
     world.addEventListener('pointerdown',event=>{if(!canPlay()||s.busy||s.done||s.drag||event.button>0)return;const node=event.target.closest('[data-prop]'),p=point(event);if(!p)return;
-      if(!node&&s.selected){if(s.phase===1){const i=mud.findIndex(([x,y])=>Math.hypot(x-p.x,y-p.y)<65);if(i>=0){s.brush[i]=100;h.$('.pip-mud').querySelector('[data-mud="'+i+'"]').style.opacity=0;effect(p.x,p.y,'✦');status();if(s.brush.every(v=>v>=100)){props.innerHTML='';done();}}}else accept(s.selected,p);return;}
+      if(!node&&s.selected){if(s.phase===1){const i=pickBrushPatch(p,s.brush);if(i>=0){s.brush[i]=100;h.$('.pip-mud').querySelector('[data-mud="'+i+'"]').style.opacity=0;effect(p.x,p.y,'✦');status();if(s.brush.every(v=>v>=100)){props.innerHTML='';done();}}}else accept(s.selected,p);return;}
       if(!node){if(event.target.closest('.pip-pet')){animate('pip-delighted');effect(p.x,p.y);window.meadowAudio?.play('sheep');}return;}
       event.preventDefault();select(node);node.dataset.home ||= node.getAttribute('transform');s.drag={node,id:event.pointerId,last:p,start:p,moved:false};world.setPointerCapture(event.pointerId);
     },{signal});
