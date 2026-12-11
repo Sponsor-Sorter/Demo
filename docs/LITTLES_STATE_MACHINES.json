@@ -689,7 +689,7 @@
     },
     {
       "file": "meadow-market-littles/app.js",
-      "sha256": "e16378796d5e985a57aad17c6be6749f088b9c4533a51e06c26f66ca36858a69",
+      "sha256": "a462a1d43806bbceebdb714faefbb2cee8be07544e00b02f40ec468ebcaade23",
       "families": [
         "app-navigation",
         "web-update"
@@ -8609,21 +8609,15 @@
     },
     {
       "file": "meadow-market-littles/kitchen-more-render.js",
-      "sha256": "d86cf604cdac8998a5871d7b369172bddd8795d7601f704ca1b2373e4bfa4b98",
+      "sha256": "0e8c6a1298a8635cca3ed1505f171c87476faa6af283d3a11df4061608bdc3d7",
       "families": [
         "render-resources"
       ],
       "evidence": [
         {
-          "line": 19,
+          "line": 20,
           "signals": [
             "done"
-          ]
-        },
-        {
-          "line": 21,
-          "signals": [
-            "phase"
           ]
         },
         {
@@ -8657,7 +8651,19 @@
           ]
         },
         {
+          "line": 27,
+          "signals": [
+            "phase"
+          ]
+        },
+        {
           "line": 28,
+          "signals": [
+            "phase"
+          ]
+        },
+        {
+          "line": 30,
           "signals": [
             "phase"
           ]
@@ -8666,7 +8672,7 @@
     },
     {
       "file": "meadow-market-littles/kitchen-more.js",
-      "sha256": "0e55bbf006ddfa31dc8e142447d53c2ba24dd53e136d9c869ed388c372e04876",
+      "sha256": "3b32d35cadf1f588903baf1235c71482246c00fdc93807d8ad293e7320cb29d2",
       "families": [
         "kitchen-rounds"
       ],
@@ -12478,7 +12484,7 @@
     },
     {
       "file": "meadow-market-littles/startup.js",
-      "sha256": "79e4406ec14cc9fdfcf37fcfefe3b50e4dd2336ae37671256338c2cfca753b3e",
+      "sha256": "9736c0dbfa0ffecc3ada7144f015cc17db9ee9ab7124842d3580d757f5a66d56",
       "families": [
         "web-update"
       ],
@@ -12593,7 +12599,7 @@
     },
     {
       "file": "meadow-market-littles/sw.js",
-      "sha256": "b0919ac62456044cd22318c1ef7d2f73bcaab39582284f6eb988563b1b622d3e",
+      "sha256": "adb959caa359d27c93c60e547ffb50c8d003d915a79cd06e9efc9c74f8270938",
       "families": [
         "web-update"
       ],
