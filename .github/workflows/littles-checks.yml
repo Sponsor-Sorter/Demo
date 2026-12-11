@@ -86,12 +86,13 @@ jobs:
       - name: Install pinned kitchen browser test driver
         run: npm ci --ignore-scripts --prefix tools/littles-kitchen-tests
       - name: Check real update-cache upgrades and recovery
-        run: node scripts/build-littles-bundle.cjs && node scripts/check-littles-result-layout139.cjs && node scripts/check-littles-race-layout140.cjs && node scripts/check-littles-toast141.cjs && node scripts/check-littles-update-browser138.cjs
+        run: node scripts/build-littles-bundle.cjs && node scripts/check-littles-result-layout139.cjs && node scripts/check-littles-race-layout140.cjs && node scripts/check-littles-toast141.cjs && node scripts/check-littles-update-browser138.cjs && node scripts/check-littles-coop142.cjs
         env:
           LITTLES_UPDATE_OUTPUT: ${{ runner.temp }}/littles-update138
           LITTLES_RESULT_OUTPUT: ${{ runner.temp }}/littles-update138/result-layout139
           LITTLES_RACE_OUTPUT: ${{ runner.temp }}/littles-update138/race-layout140
           LITTLES_TOAST_OUTPUT: ${{ runner.temp }}/littles-update138/toast141
+          LITTLES_COOP_OUTPUT: ${{ runner.temp }}/littles-update138/coop142
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -102,6 +103,7 @@ jobs:
             ${{ runner.temp }}/littles-update138/result-layout139/RESULT139-LAYOUT.json
             ${{ runner.temp }}/littles-update138/race-layout140
             ${{ runner.temp }}/littles-update138/toast141
+            ${{ runner.temp }}/littles-update138/coop142
       - name: Check all47 colouring fills and real two-endpoint local linking
         run: node scripts/check-littles-art-browser134.cjs && node scripts/check-littles-lan-browser134.cjs
         env:
