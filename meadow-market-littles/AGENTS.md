@@ -20,6 +20,11 @@ These are the user's standing requirements for this children's game, for ages ro
 - Before public activation, run meaningful rules/input checks, inspect compact phone and tablet layouts, and play complete rounds in the installed phone app. Include advanced difficulty and actual incorrect guesses/hints. Coordinate the shared phone and publishing windows; preserve other apps, device settings, accounts and saved data.
 - Changes can be deployed behind the existing private quality gate for native acceptance. Clear the private cohort only after acceptance, then verify ordinary public access and an app restart. Do not claim Google Play approval when the listing remains in review.
 
+- Published content delivery numbers and strict code caches are immutable, including device-test stages. Keep the app number, HTML asset URLs, release marker and worker bundle aligned for release. The quality cohort gates gameplay features; it does not make a global release.json offer private. Hold the public release marker during candidate testing, then advance it only after normal phone and linked-device acceptance.
+- Startup must verify its version-owned complete code bundle before executing game scripts. An older waiting worker must not erase a current/future bundle. Test actual CacheStorage upgrades with an older waiting worker, cache loss, offline recovery and cancellation; VM-only cache fakes do not qualify installed updates.
+
+- After a critical-code or startup change, align the new content delivery metadata, run `node scripts/build-littles-bundle.cjs --write`, then `--check` and regenerate the lifecycle inventory. Keep the complete raw source checkout for byte/hash qualification; a sparse checkout is not full source-integrity proof.
+
 ## Production accounts during QA
 
 - Reuse the existing Samsung and browser QA identities and their persistent storage. Do not create fresh production anonymous users for test permutations, retries, isolated browser profiles or public smoke checks. Do not run the archived live signup factories or their `init` / `fresh-public` provisioning modes.

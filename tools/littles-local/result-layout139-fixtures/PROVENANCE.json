@@ -1,0 +1,8 @@
+{
+  "sourceHead": "cf2392a927754196e6bb4bd89bd7baba9b5df625",
+  "file": "legacy138-celebration.css",
+  "bytes": 3144,
+  "sha256": "3dca11fe18bcb727d1700983daddd61ac375cd419b4ceb711a60a04aec4cb571",
+  "gitBlob": "4b097476e400a3b73cccb9eb885d0b6406521088",
+  "purpose": "Exact native-reproduced regression control; not deployed runtime"
+}

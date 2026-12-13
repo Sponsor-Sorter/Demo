@@ -22,7 +22,16 @@ public class MainActivity extends BridgeActivity {
         registerPlugin(LittlesAdsPlugin.class);
         super.onCreate(state);
         getBridge().getWebView().addJavascriptInterface(new PictureBridge(), "LittlesPictures");
+        logGraphicsState();
         enterImmersiveMode();
+    }
+
+    private void logGraphicsState() {
+        android.webkit.WebView web = getBridge().getWebView();
+        web.post(() -> android.util.Log.i("LittlesRenderer",
+                "native=" + BuildConfig.VERSION_CODE
+                + " mainLayer=" + web.getLayerType()
+                + " hardware=" + web.isHardwareAccelerated()));
     }
 
     public final class PictureBridge {

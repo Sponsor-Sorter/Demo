@@ -22,3 +22,11 @@
 /* Keep live paint feedback from resizing the SVG and cancelling a stroke. */
 @media(max-width:600px){.coop-day[data-step="4"] .coop-guide{width:calc(100% - 24px)}.coop-day[data-step="4"] .coop-title{min-height:2.3em}.coop-day[data-step="4"] .coop-detail{height:3.75em;min-height:3.75em;line-height:1.25}}
 @media(prefers-reduced-motion:reduce){.coop-day *{animation:none!important;transition:none!important}.coop-sparkle{display:none}}
+/* Keep the compact layout's ordinary controls comfortable for small fingers. */
+.coop-guide .coop-listen{width:44px;height:44px;min-width:44px;min-height:44px}
+.coop-day .coop-next,.coop-day .coop-palette button{min-height:44px}
+#minigames-dialog[data-game="coopmath"] #mini-pause{min-height:44px}
+
+@media(max-height:500px) and (orientation:landscape){.coop-day .coop-next{max-width:125px}.coop-day.coop-step-complete .coop-guide{align-self:flex-start;margin-left:12px;max-width:calc(100% - 161px)}}
+
+#minigames-dialog[data-game="coopmath"] #mini-close{width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important}

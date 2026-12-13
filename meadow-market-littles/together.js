@@ -7,6 +7,7 @@ async function safe(fn){if(busy)return;const stamp=viewEpoch,current=()=>!lifecy
 // Pairing and shape live only in this running app. No database or saved room.
 let intent=null,peerIntent=null;
 const lifecycleEnabled=()=>{const n=window.meadowWeeklyFair?.getQualityBuild?.();return Number.isSafeInteger(n)&&n>=134&&n<=9999;};
+const sessionSequenceEnabled=()=>{const n=window.meadowWeeklyFair?.getQualityBuild?.();return Number.isSafeInteger(n)&&n>=136&&n<=9999;};
 const matches=()=>!!intent&&!!peerIntent&&intent.game===peerIntent.game&&intent.colour===peerIntent.colour;
 function announce(){lan.send('hello',{ready:!!intent,game:intent?.game,colour:intent?.colour});matchGame()}
 function matchGame(){if(!lan.connected||!dialog?.open||!matches()){if(intent)error('Waiting for your friend to choose '+core.games[game].name+' and the same shape.');return}if(mode==='host'){if(!state)start(intent.game);else{waiting=false;render();broadcast()}}else error('Matched! Starting with your friend…')}
@@ -21,10 +22,11 @@ function readCode(kind){shell('<main class="together-pair"><h2>'+(kind==='offer'
 async function processCode(code,kind){const stamp=viewEpoch;stopScan();if(kind==='offer'){error('Preparing your reply…');const reply=await lan.accept(code,selected);if(lifecycleEnabled()&&(stamp!==viewEpoch||!dialog?.open))return;you=2;showCode(reply,'guest')}else{error('Connecting directly over your Wi-Fi…');await lan.finish(code)}}
 function showCode(code,role){shell('<main class="together-pair"><h2>'+(role==='host'?'1. Join this local room':'2. Send your reply back')+'</h2><p>'+(role==='host'?'On the second device: Join on this Wi-Fi, choose '+selected+', then scan this QR.':'On the host device: tap Read reply, then scan this QR.')+'</p><canvas id="pair-qr" aria-label="Local pairing QR code"></canvas><details><summary>Copy pairing code instead</summary><textarea id="pair-code-output" readonly rows="3"></textarea><button id="pair-copy" class="small-button">Copy code</button></details>'+(role==='host'?'<button id="pair-read-reply" class="primary-button">Read reply QR</button>':'<p>Keep this page open while the host reads your reply.</p>')+'<p id="together-note" role="status">Waiting for your local friend…</p></main>');$('#pair-code-output').value=code;const stamp=viewEpoch;window.meadowLocalQR.draw($('#pair-qr'),code).catch(()=>{if(!lifecycleEnabled()||stamp===viewEpoch&&dialog?.open)error('Use Copy code if this QR is too large.')});$('#pair-copy').onclick=()=>safe(async current=>{await navigator.clipboard.writeText(code);if(current())error('Pairing code copied. Paste it on the other device.')});if(role==='host')$('#pair-read-reply').onclick=()=>readCode('answer')}
 async function scan(){if(!navigator.mediaDevices?.getUserMedia)throw Error('Camera scanning needs a supported secure browser. Paste the pairing code instead.');stopScan();const token=scannerToken,stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}},audio:false});if(token!==scannerToken||!dialog.open){stream.getTracks().forEach(t=>t.stop());return}scanStream=stream;const video=$('#pair-camera');if(!video){stopScan();return}video.hidden=false;video.srcObject=scanStream;await video.play();const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d',{willReadFrequently:true});const frame=()=>{if(!scanStream||!video.isConnected){stopScan();return}if(video.readyState>=2){canvas.width=Math.min(720,video.videoWidth);canvas.height=Math.round(video.videoHeight*canvas.width/video.videoWidth);ctx.drawImage(video,0,0,canvas.width,canvas.height);const found=window.meadowLocalQR.read(ctx.getImageData(0,0,canvas.width,canvas.height).data,canvas.width,canvas.height);if(found){$('#pair-code').value=found;stopScan();safe(()=>processCode(found,pendingPair));return}}scanFrame=requestAnimationFrame(frame)};frame()}
-function start(id){accessRound='';window.meadowTogetherScenes?.cancel();visualBusy=false;game=id;state=core.fresh(id);localRpsPlayer=1;hideChoice=false;awarded=false;waiting=false;seq=0;lastSeq=0;render();if(mode==='host')broadcast();help()}
+function start(id){accessRound='';window.meadowTogetherScenes?.cancel();visualBusy=false;game=id;state=core.fresh(id);localRpsPlayer=1;hideChoice=false;awarded=false;waiting=false;if(!sessionSequenceEnabled()){seq=0;lastSeq=0;}render();if(mode==='host')broadcast();help()}
 function event(type,data){
  if(type==='message'&&data?.type==='hub')return; // Walking presence never changes a game intent/action/state.
  if(type==='connected'){
+  if(sessionSequenceEnabled()){seq=0;lastSeq=null;}
   if(mode==='local'&&state){lan.send('hello',{ready:false});return}sound('care');mode=lan.role;you=mode==='host'?1:2;
   if(dialog?.open){if(!state)colourChoice(mode,true,false);intent={game,colour:selected};announce()}
   else lan.send('hello',{ready:false});
@@ -41,7 +43,7 @@ function event(type,data){
   if(data.type==='leave'){peerIntent=null;if(intent){state=null;colourChoice(lan.role,true,false);error('Your friend is choosing another game. Pick the same game and shape.')}return}
   if(!dialog?.open||!intent||!matches())return;
   if(mode==='host'){
-   if(data.type==='action'&&state&&Number.isSafeInteger(data.seq)&&data.seq>lastSeq&&data.seq<=lastSeq+10&&data.revision===state.revision){lastSeq=data.seq;act(2,data.action)}
+   if(data.type==='action'&&state&&Number.isSafeInteger(data.seq)&&data.seq>0&&(lastSeq===null||data.seq>lastSeq&&data.seq<=lastSeq+10)&&data.revision===state.revision){lastSeq=data.seq;act(2,data.action)}
    else if(data.type==='action'&&state)broadcast();
    else if(data.type==='rematch'&&state?.winner){state=core.fresh(game,state.round+1,state.scores);awarded=false;waiting=false;render();broadcast()}
   }else if(data.type==='state'&&data.state?.game===intent.game&&core.validView(data.state)&&(!state||data.state.round!==state.round||data.state.revision>=state.revision)){

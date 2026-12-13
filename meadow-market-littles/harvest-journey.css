@@ -21,3 +21,6 @@
 @media(prefers-reduced-motion:reduce){.hj-full-basket,.hj-basket-stars,.hj-basket-ready .hj-primary{animation:none}}
 
 .hj-collected canvas[hidden]{display:none}
+
+.hj-stable-results .hj-basket-ready .hj-primary,.hj-stable-results .hj-result .hj-primary{animation-name:hj-invite-stable}
+@keyframes hj-invite-stable{0%,100%{filter:brightness(1)}50%{filter:brightness(1.12)}}
