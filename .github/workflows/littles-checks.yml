@@ -140,7 +140,7 @@ jobs:
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /meadow-market-littles/
-            /scripts/check-littles-kitchen131-browser.cjs --quality137
+            /scripts/check-littles-kitchen131-browser.cjs
             /tools/littles-local/
             /tools/littles-kitchen-tests/
       - uses: actions/setup-node@v4
