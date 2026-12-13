@@ -689,7 +689,7 @@
     },
     {
       "file": "meadow-market-littles/app.js",
-      "sha256": "fddd09cd16af4710b5a50da33726db1cce1046f5f5b8d4a05d1b0b35b46c0a92",
+      "sha256": "6b9f3b609237057ff4f3be2e33f0ea92a7127fe5453b58750bf800b7a6f211d1",
       "families": [
         "app-navigation",
         "web-update"
@@ -7989,7 +7989,7 @@
     },
     {
       "file": "meadow-market-littles/hub.js",
-      "sha256": "41b4bc9eba05ae3e92ae3f80b35c31ae3e2e595be7532463a2312c5ac59ed144",
+      "sha256": "bb62913fe1a4f3dfda517d1dcc524054fd2f11bad87a8b287a2ff66e9539834a",
       "families": [
         "hub-screen",
         "hub-navigation-presence"
@@ -12503,7 +12503,7 @@
     },
     {
       "file": "meadow-market-littles/startup.js",
-      "sha256": "77e1dcaadb3b4e1e94c087fa85ae298d600e73b4cb262edae7b64e5f61f595b2",
+      "sha256": "b263343f9f4f51a899f3d1bc9597bf89a16dede43183af4910a3335a4c882591",
       "families": [
         "web-update"
       ],
@@ -12618,7 +12618,7 @@
     },
     {
       "file": "meadow-market-littles/sw.js",
-      "sha256": "347473120ae0284e672d72a1a854790fe2f922649766289911f7d15864a658e9",
+      "sha256": "3e7b91c7c03e54625a7acd28f9c4b0e00cecf7eb02d83e5b4ca20069390bfd28",
       "families": [
         "web-update"
       ],

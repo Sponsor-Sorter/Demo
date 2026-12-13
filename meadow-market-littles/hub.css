@@ -34,3 +34,6 @@
 
 /* Keep the frame clear of decorative navigation dots. */
 #littles-hub.hub-scene-frames .hub-location-strip{display:none}
+
+/* Covered rooms keep their animation phase without repainting behind games. */
+#littles-hub.hub-suspended,#littles-hub.hub-suspended *,#littles-hub.hub-suspended *::before,#littles-hub.hub-suspended *::after{animation-play-state:paused!important}

@@ -33,3 +33,9 @@ the retained physical linked peer, both end controls and warm/cold returns. Reco
 battery charging state, starting thermal state, sustained load and temperature
 trend. Never attribute another app's existing heat to this candidate. Keep artwork,
 resolution, voices, game IDs and progress intact; do not publish until acceptance.
+
+Content146 additionally pauses the covered hub’s CSS animation timelines. The
+full-app regression enters a real kitchen through the room, checks intro, washing
+and static spreading, then returns and reopens the room. It reproduces the legacy
+136 glow and verifies that137 suspends it without changing visible animations.
+The earlier private145 delivery remains immutable;146 needs its own acceptance.
