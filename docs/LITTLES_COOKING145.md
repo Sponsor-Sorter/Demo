@@ -39,3 +39,12 @@ full-app regression enters a real kitchen through the room, checks intro, washin
 and static spreading, then returns and reopens the room. It reproduces the legacy
 136 glow and verifies that137 suspends it without changing visible animations.
 The earlier private145 delivery remains immutable;146 needs its own acceptance.
+
+Native146 inspection exposed a further recipe-cup defect: flat food layers painted
+over the glass face and stem. Content147 registers the food against the approved
+glass bowl, renders a continuous creamy filling and fruit inside that volume, and
+restores the original glass reflections above it. The renderer is pure, uses the
+original assets, and stays bound to each round’s existing projection2. A pinned
+native146 reproduction and all four recipe variants check stem containment and
+exact public136 pixel parity. This new immutable candidate needs fresh native
+full-round, linked-peer, result-button and ordinary public-update acceptance.

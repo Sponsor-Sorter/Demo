@@ -32,5 +32,19 @@
   const face=door>.42?inner:front,src=door>.42?sources.inner:sources.front;
   g.save();if(door<.08){const hole=new Path2D();hole.rect(L.x-L.b,L.y-L.b,L.b*2,L.b*2);hole.roundRect(L.x-L.b*.285,L.y-L.b*.06,L.b*.57,L.b*.225,L.b*.03);g.clip(hole,'evenodd');panel(g,face,src,L.quad);g.restore();g.save();clipRect(g,{x:L.x-L.b*.285,y:L.y-L.b*.06,w:L.b*.57,h:L.b*.225});g.globalAlpha=.20;panel(g,face,src,L.quad);}else panel(g,face,src,L.quad);g.restore();
  }
- window.meadowKitchenRender={icing,liquidTexture,spoon,spreader,ovenLayout,oven,ovenFrame,sources};
+ // The approved glass tile includes a stem. Food belongs only in its bowl.
+ function snackInterior(g,x,y,size){const px=n=>x+(n-.5)*size*.86,py=n=>y+(n-.5)*size*.86;g.beginPath();g.moveTo(px(.21),py(.24));g.bezierCurveTo(px(.28),py(.17),px(.75),py(.17),px(.84),py(.24));g.bezierCurveTo(px(.825),py(.40),px(.67),py(.54),px(.525),py(.555));g.bezierCurveTo(px(.38),py(.54),px(.225),py(.40),px(.21),py(.24));g.closePath();}
+ function snack(g,{x,y,size,layers,glass,slice,hasFruit}){
+  glass();if(!layers.length)return;
+  const fruit=layers.filter(hasFruit),honey=layers.includes('honey'),cx=x+size*.0215,top=-.11-Math.min(2,fruit.length)*.045-(honey?.015:0);
+  g.save();snackInterior(g,x,y,size);g.clip();
+  const cream=g.createLinearGradient(0,y+size*top,0,y+size*.055);cream.addColorStop(0,layers.includes('milk')?'#fffbed':'#fff5df');cream.addColorStop(.55,'#eee0c0');cream.addColorStop(1,'#d2c29d');g.fillStyle=cream;g.fillRect(x-size*.34,y+size*top,size*.70,size*.50);
+  const surface=g.createLinearGradient(0,y+size*(top-.045),0,y+size*(top+.035));surface.addColorStop(0,'#fffdf0');surface.addColorStop(1,'#eadcbb');g.fillStyle=surface;ellipse(g,cx,y+size*top,size*.245,size*.043);g.fill();
+  const shade=g.createLinearGradient(x-size*.28,0,x+size*.30,0);shade.addColorStop(0,'#9f8a5940');shade.addColorStop(.30,'#ffffff00');shade.addColorStop(.68,'#ffffff00');shade.addColorStop(1,'#9f8a5940');g.fillStyle=shade;g.fillRect(x-size*.34,y+size*(top-.05),size*.70,size*.50);
+  for(let i=0;i<fruit.length;i++){const id=fruit[i],row=top+.025+(fruit.length-1-i)*.060;for(let j=0;j<2;j++){const xx=cx+size*(j? .10:-.115),yy=y+size*(row+(j?.015:-.010));g.save();g.translate(xx,yy);g.rotate(j?.13:-.16);g.globalAlpha*=i===fruit.length-1?1:.92;g.shadowColor='#80633d35';g.shadowBlur=size*.006;g.shadowOffsetY=size*.005;slice(g,id,0,0,size*(id==='banana'?.13:.15));g.restore();}}
+  if(honey){g.strokeStyle='#be812d';g.lineWidth=size*.014;g.lineCap='round';g.beginPath();g.ellipse(cx,y+size*(top-.009),size*.13,size*.022,-.12,.15,Math.PI*1.85);g.stroke();g.strokeStyle='#ffe4a39c';g.lineWidth=size*.004;g.stroke();}
+  // Restore the original glass fluting over the ingredients, without hiding them.
+  g.save();g.globalAlpha*=.18;glass();g.restore();g.strokeStyle='#fffdf0b0';g.lineWidth=Math.max(1,size*.006);g.lineCap='round';g.beginPath();g.moveTo(x-size*.205,y-size*.16);g.quadraticCurveTo(x-size*.18,y-size*.035,x-size*.11,y+size*.01);g.stroke();g.strokeStyle='#fffdf070';g.beginPath();g.moveTo(x+size*.21,y-size*.18);g.quadraticCurveTo(x+size*.20,y-size*.05,x+size*.13,y+size*.005);g.stroke();g.restore();
+ }
+ window.meadowKitchenRender={icing,liquidTexture,spoon,spreader,ovenLayout,oven,ovenFrame,snack,sources};
 })();

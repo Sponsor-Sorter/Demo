@@ -689,7 +689,7 @@
     },
     {
       "file": "meadow-market-littles/app.js",
-      "sha256": "6b9f3b609237057ff4f3be2e33f0ea92a7127fe5453b58750bf800b7a6f211d1",
+      "sha256": "4af9f102c77302971b83d27812c8947a2d0ea69ab4f9be9673f9581883de0a76",
       "families": [
         "app-navigation",
         "web-update"
@@ -8913,7 +8913,7 @@
     },
     {
       "file": "meadow-market-littles/kitchen-render.js",
-      "sha256": "6795ef5b73c85a5e04bdaaa1b40242607970d79d938735912cd51529c9fb2d74",
+      "sha256": "794a1572dee49b7a5f7def79a5519535de7abca3df1db36b3878928a56b8edd4",
       "families": [
         "render-resources"
       ],
@@ -8952,7 +8952,7 @@
     },
     {
       "file": "meadow-market-littles/kitchen.js",
-      "sha256": "47460293e0592e5dd1159830773105be5540b892fd873cd9d19c62dee53f2cc0",
+      "sha256": "f1c75cbe3a849ffc4f85c215ebe541497ba924c5f0b6007acb1c398de6016ddb",
       "families": [
         "kitchen-rounds"
       ],
@@ -12503,7 +12503,7 @@
     },
     {
       "file": "meadow-market-littles/startup.js",
-      "sha256": "b263343f9f4f51a899f3d1bc9597bf89a16dede43183af4910a3335a4c882591",
+      "sha256": "30729baa0bc08aa325d2a909c3dc3de2b1c56b610617c0c50691b67d45c0fbb5",
       "families": [
         "web-update"
       ],
@@ -12618,7 +12618,7 @@
     },
     {
       "file": "meadow-market-littles/sw.js",
-      "sha256": "3e7b91c7c03e54625a7acd28f9c4b0e00cecf7eb02d83e5b4ca20069390bfd28",
+      "sha256": "7549151a291c09265b7db59281cfde4c01bbb08c9020b9761c2e51441cc0e68b",
       "families": [
         "web-update"
       ],
