@@ -119,7 +119,7 @@ jobs:
             ${{ runner.temp }}/littles-state134-art
             ${{ runner.temp }}/littles-state134-lan
       - name: Play six complete kitchen rounds with actual pointer input
-        run: node --require ./tools/littles-local/qa-network.cjs scripts/check-littles-kitchen-browser.cjs
+        run: node --require ./tools/littles-local/qa-network.cjs scripts/check-littles-kitchen-browser.cjs --quality137
         env:
           KITCHEN_QA_OUTPUT: ${{ runner.temp }}/littles-kitchen128
       - uses: actions/upload-artifact@v4
@@ -140,7 +140,7 @@ jobs:
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /meadow-market-littles/
-            /scripts/check-littles-kitchen131-browser.cjs
+            /scripts/check-littles-kitchen131-browser.cjs --quality137
             /tools/littles-local/
             /tools/littles-kitchen-tests/
       - uses: actions/setup-node@v4
@@ -149,7 +149,7 @@ jobs:
       - name: Install pinned kitchen browser test driver
         run: npm ci --ignore-scripts --prefix tools/littles-kitchen-tests
       - name: Play six complete pancake pizza and sandwich rounds
-        run: node --require ./tools/littles-local/qa-network.cjs scripts/check-littles-kitchen131-browser.cjs
+        run: node --require ./tools/littles-local/qa-network.cjs scripts/check-littles-kitchen131-browser.cjs --quality137
         env:
           KITCHEN_QA_OUTPUT: ${{ runner.temp }}/littles-kitchen131
       - uses: actions/upload-artifact@v4
