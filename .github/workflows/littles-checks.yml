@@ -99,6 +99,17 @@ jobs:
         run: node scripts/check-littles-hub-thermal146.cjs
         env:
           LITTLES_HUB146_OUTPUT: ${{ runner.temp }}/littles-hub146
+      - name: Check farmer foreground and wall and billboard placement
+        run: node scripts/check-littles-hub148-browser.cjs
+        env:
+          LITTLES_HUB148_OUTPUT: ${{ runner.temp }}/littles-hub148
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: littles-hub148-foreground-placements
+          retention-days: 2
+          if-no-files-found: ignore
+          path: ${{ runner.temp }}/littles-hub148
       - uses: actions/upload-artifact@v4
         if: always()
         with:
