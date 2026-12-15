@@ -80,7 +80,7 @@
  function farmerLayout(who,x,y,facing,moving,time,stride=0,actorRole='host',friend=false){
   const pic=images.get(walkerPath(who));if(!pic?.resolved)return null;
   const whole=wholeBody()&&who!=='jade',rig=upgraded()&&!whole&&who!=='jade',scale=cam.scale,depth=.94+(y/C.H-.72)*.32,size=350*depth*scale,sx=(x-cam.x)*scale,sy=y*scale,index=whole?C.wholeWalkIndex(stride,moving):upgraded()?window.meadowHubRig.pose(facing,stride,moving).index:(moving?Math.floor(time/120)%8:0),f=C.walkFrame(anchors,who,facing,index);if(!f)return null;
-  const unit=size/128*f.scale,action=handsOn()?window.meadowHubPlay.pose(actorRole):{bend:0,lean:0},flip=f.flip&&!rig,bounds=window.meadowSceneAds.spriteBounds({x:sx,y:sy,unit,width:f.sw,height:f.sh,originX:f.originX,footY:f.footY,flip,lean:action.lean,bend:action.bend});
+  const unit=size/128*f.scale,action=handsOn()?window.meadowHubPlay.pose(actorRole):{bend:0,lean:0},flip=f.flip&&!rig,bounds=window.meadowSceneAds?.spriteBounds?.({x:sx,y:sy,unit,width:f.sw,height:f.sh,originX:f.originX,footY:f.footY,flip,lean:action.lean,bend:action.bend});
   let label=null;if(friend){const fontSize=Math.max(12,18*scale),font='800 '+fontSize+'px sans-serif';ctx.save();ctx.font=font;const labelWidth=ctx.measureText(names[who]+' · friend').width+8;ctx.restore();label={font,x:sx,y:sy-f.footY*unit+12,width:labelWidth,height:fontSize+8};if(bounds){const left=Math.min(bounds.x,sx-labelWidth/2),top=Math.min(bounds.y,label.y-fontSize-4),right=Math.max(bounds.x+bounds.width,sx+labelWidth/2),bottom=Math.max(bounds.y+bounds.height,label.y+4);Object.assign(bounds,{x:left,y:top,width:right-left,height:bottom-top});}}
   return {pic:pic.resolved,f,rig,scale,size,sx,sy,unit,action,flip,bounds,label,index};
  }
