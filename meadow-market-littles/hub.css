@@ -41,4 +41,5 @@
 
 /* The outdoor banner must not sit under the Link devices control. */
 #littles-hub.hub-foreground .hub-link{position:absolute;left:auto;right:0;top:auto;bottom:0}
+#littles-hub.hub-foreground .hub-tip{left:0;right:170px;width:auto;max-width:none;transform:none}
 @media(max-height:470px) and (min-width:541px){#littles-hub.hub-foreground .hub-hud{right:max(4px,env(safe-area-inset-right))}#littles-hub.hub-foreground .hub-avatars{gap:3px}}

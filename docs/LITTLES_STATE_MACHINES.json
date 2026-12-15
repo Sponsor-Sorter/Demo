@@ -12618,7 +12618,7 @@
     },
     {
       "file": "meadow-market-littles/sw.js",
-      "sha256": "b08f9b487d6ff6006db4da5a6a067b66b9a1d7f161f8245f6b8f36432ce637c5",
+      "sha256": "6e4ed6fbfbc1dbc34ad4b0084f301f425ce4e59ac231f71d788fca9138b8adb0",
       "families": [
         "web-update"
       ],
