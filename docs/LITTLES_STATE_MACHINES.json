@@ -7679,7 +7679,7 @@
     },
     {
       "file": "meadow-market-littles/hub-life.js",
-      "sha256": "778c05046806ce1ab7b0148c4484fc2d78aa848f4082f1e799660408505dd682",
+      "sha256": "e99a2c239741096a4ce6f70d794e5fb89383f8540923a6d16220bed334dfbe38",
       "families": [
         "hub-animation"
       ],
@@ -12158,7 +12158,7 @@
     },
     {
       "file": "meadow-market-littles/scene-ads.js",
-      "sha256": "e99ef82c8fbff033dc7104e99e4cad3e2e3d5cb0c906690b530f314b1c7a240f",
+      "sha256": "3ea792da8c67ce00476bdf0a5e1640b01f14264bdbac8f1691a32d6adaf4c353",
       "families": [
         "scene-ad-placement"
       ],
@@ -12618,7 +12618,7 @@
     },
     {
       "file": "meadow-market-littles/sw.js",
-      "sha256": "63fd9b151778cd852b30d1518d6b06aa18f554a62c8051a7b481b7ca0c96791f",
+      "sha256": "b08f9b487d6ff6006db4da5a6a067b66b9a1d7f161f8245f6b8f36432ce637c5",
       "families": [
         "web-update"
       ],

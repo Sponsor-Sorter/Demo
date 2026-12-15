@@ -11,8 +11,9 @@ const a=require('assert/strict'),M=require('../meadow-market-littles/scene-ads.j
  check(!M.geometry({room:'lounge',cam:{x:400,scale:.25},width:844,height:300,clearLayout:true}).fits,'No banner covers artwork when the entire frame cannot fit');
  const smallPicture=M.geometry({room:'lounge',cam:{x:400,scale:.25},width:844,height:300,clearLayout:true});
  check(smallPicture.decor.width<360&&smallPicture.decor.x/.25+400>=1470&&(smallPicture.decor.x+smallPicture.decor.width)/.25+400<=2600,'Unsupported small screens keep a proportionate ordinary picture inside the same clear wall');
- for(const scale of [.325,.64]){const board=M.geometry({room:'farm',cam:{x:1000,scale},width:1600,height:1200*scale,clearLayout:true});check(Math.abs(board.ground-board.local.y-board.local.height-70)<.001,'Billboard has proportionate supports on phone and tablet');}
- const phoneBoard=M.geometry({room:'farm',cam:{x:0,scale:.32},width:797,height:384,clearLayout:true});check(phoneBoard.fits&&!M.overlaps(phoneBoard.rect,{x:731,y:164,width:54,height:54}), 'Native-sized billboard clears the ordinary right walking control');
+ for(const scale of [.325,.64]){const board=M.geometry({room:'farm',cam:{x:1000,scale},width:1600,height:1200*scale,clearLayout:true});check(Math.abs(board.ground-board.local.y-board.local.height-88)<.001,'Billboard has proportionate supports on phone and tablet');}
+ const phoneBoard=M.geometry({room:'farm',cam:{x:591,scale:.32},width:797,height:384,clearLayout:true});check(phoneBoard.fits&&!M.overlaps(phoneBoard.rect,{x:731,y:164,width:54,height:54}), 'Native-sized billboard clears the ordinary right walking control');
+ check(!M.overlaps(phoneBoard.local,{x:(1450-591-145)*.32,y:(925-380)*.32,width:290*.32,height:380*.32},6),'The complete native frame clears the full windmill sail sweep');
  const sprite={x:100,y:200,unit:2,width:20,height:30,originX:5,footY:25};
  a.deepEqual(M.spriteBounds(sprite),{x:90,y:150,width:40,height:60});count++;
  a.deepEqual(M.spriteBounds({...sprite,flip:true}),{x:70,y:150,width:40,height:60});count++;

@@ -13,17 +13,17 @@
  function toysBusy(model,room){if(!model||!Array.isArray(model.items)||!Array.isArray(model.bubbles))return true;return model.bubbles.some(b=>b.room===room)||model.items.some(i=>i.room===room&&(!!i.owner||i.pouring===true||[i.vx,i.vy,i.vz].some(v=>!Number.isFinite(v)||Math.abs(v)>5)));}
  function geometry({room,cam,width,height,offsetX=0,offsetY=0,viewportWidth=width,viewportHeight=height,clearLayout=false}){
   if(!['lounge','farm'].includes(room)||![cam?.x,cam?.scale,width,height,offsetX,offsetY,viewportWidth,viewportHeight].every(Number.isFinite)||cam.scale<=0)return null;
-  const anchor=room==='lounge'?(clearLayout?2035:1960):(clearLayout?1670:1760),ground=800*cam.scale;
-  const x=(anchor-cam.x)*cam.scale-WIDTH/2,y=clearLayout&&room==='farm'?Math.max(58,ground-HEIGHT-70):(room==='lounge'?190:210)*cam.scale;
+  const anchor=room==='lounge'?(clearLayout?2035:1960):(clearLayout?2000:1760),ground=800*cam.scale;
+  const x=(anchor-cam.x)*cam.scale-WIDTH/2,y=clearLayout&&room==='farm'?Math.max(58,ground-HEIGHT-88):(room==='lounge'?190:210)*cam.scale;
   const rect={x:x+offsetX,y:y+offsetY,width:WIDTH,height:HEIGHT,viewportWidth,viewportHeight};
   // Reserve the approved blank wall, rather than covering the easel/window.
   // Short screens keep the ordinary picture when an intact SDK banner cannot fit.
-  const clearsArtwork=!clearLayout||(room==='lounge'?anchor-WIDTH/(2*cam.scale)>=1470&&anchor+WIDTH/(2*cam.scale)<=2600&&190+HEIGHT/cam.scale<=520:ground>=y+HEIGHT+70);
+  const clearsArtwork=!clearLayout||(room==='lounge'?anchor-WIDTH/(2*cam.scale)>=1470&&anchor+WIDTH/(2*cam.scale)<=2600&&190+HEIGHT/cam.scale<=520:ground>=y+HEIGHT+88);
   const fits=clearsArtwork&&x>=12&&x+WIDTH<=width-12&&y>=58&&y+HEIGHT<height*.66&&y+HEIGHT<=height-24;
   // Same untouched 320x50 SDK creative as SceneBannerLayout, inside the frame.
   const creative={x:rect.x+20,y:rect.y+25,width:320,height:50};
   let decor;
-  if(clearLayout){const shrink=Math.max(0,Math.min(1,(width-24)/WIDTH,...(room==='lounge'?[(2600-1470)*cam.scale/WIDTH,(520-190)*cam.scale/HEIGHT]:[(ground-58)/(HEIGHT+70)])));decor={x:(anchor-cam.x)*cam.scale-WIDTH*shrink/2,y:room==='farm'?ground-(HEIGHT+70)*shrink:y,width:WIDTH*shrink,height:HEIGHT*shrink};}
+  if(clearLayout){const shrink=Math.max(0,Math.min(1,(width-24)/WIDTH,...(room==='lounge'?[(2600-1470)*cam.scale/WIDTH,(520-190)*cam.scale/HEIGHT]:[(ground-58)/(HEIGHT+88)])));decor={x:(anchor-cam.x)*cam.scale-WIDTH*shrink/2,y:room==='farm'?ground-(HEIGHT+88)*shrink:y,width:WIDTH*shrink,height:HEIGHT*shrink};}
   return {rect,creative,local:{x,y,width:WIDTH,height:HEIGHT},decor,ground,fits};
  }
  function create({ads,conditions,scene,homeHeight=()=>{},now=()=>Date.now()}){
