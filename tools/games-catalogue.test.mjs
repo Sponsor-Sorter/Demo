@@ -14,6 +14,17 @@ test('all products have distinct stable entries and complete instructions',()=>{
 test('each entry renders version, actions, instructions and local QR',()=>{
  for(const entry of data.entries){const html=renderEntry(entry);assert.ok(html.includes(entry.id+'-title'));assert.ok(html.includes(escape(entry.build)));assert.ok(html.includes('Open on your phone'));assert.ok(existsSync(new URL(`../games-assets/${entry.id}-qr.svg`,import.meta.url)));}
 });
+test('Orchard Twist and Drift & Bloom open their browser games directly',()=>{
+ for(const id of ['orchard-twist','drift-and-bloom']){
+  const game=data.entries.find(e=>e.id===id);
+  assert.ok(game && !game.preview);
+  const url='https://sponsorsorter.com/'+id+'/';
+  assert.deepEqual(game.actions.filter(a=>a.primary),[{label:'Play in browser',url,primary:true}]);
+  assert.ok(renderEntry(game).includes('href="'+url+'">Play in browser</a>'));
+ }
+ assert.ok(data.entries.find(e=>e.id==='orchard-twist').actions.some(a=>
+   a.url==='https://play.google.com/store/apps/details?id=com.sponsorsorter.orchardtwist'));
+});
 test('every game has real local shots and preview games offer no installation',()=>{
  for(const game of data.entries.filter(e=>e.type==='Game')){
   assert.ok(game.shots.length>=2);

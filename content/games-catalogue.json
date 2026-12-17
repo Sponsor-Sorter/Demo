@@ -5,25 +5,29 @@
       "id": "orchard-twist",
       "title": "Orchard Twist",
       "type": "Game",
-      "status": "Available on Android",
-      "build": "Google Play",
+      "status": "Browser & Android",
+      "build": "108 story puzzles · 300 Grand Orchard boards",
       "tagline": "Puzzle",
-      "description": "One tap turns four fruits. Can you give each row its own fruit? Play 108 story puzzles or unlock 300 larger Grand Orchard boards after your first three puzzles.",
+      "description": "One tap turns four fruits. Can you give each row its own fruit? Finish the first three puzzles to unlock Grand Orchard.",
       "image": "./games-assets/screens/orchard-twist.png",
       "imageAlt": "Orchard Twist icon",
-      "requirements": "Free to play on Android. Optional in-app purchases.",
+      "requirements": "On iPhone, open the game in Safari. Your progress is saved in this browser.",
       "instructionsTitle": "How to play",
       "instructions": [
         "Choose a puzzle on the Orchard Trail.",
-        "Tap a group of four fruits to rotate it and line up the rows.",
+        "Tap a round arrow to turn the four fruits around it clockwise.",
         "Finish within the move target to improve your result."
       ],
-      "notes": "Try VIP in practice mode with 500 practice coins. Exit the preview to return to your own progress.",
+      "notes": "Undo and restart as often as you like. The Android app also offers optional purchases.",
       "actions": [
         {
-          "label": "Get it on Google Play",
-          "url": "https://play.google.com/store/apps/details?id=com.sponsorsorter.orchardtwist",
+          "label": "Play in browser",
+          "url": "https://sponsorsorter.com/orchard-twist/",
           "primary": true
+        },
+        {
+          "label": "Get it on Google Play",
+          "url": "https://play.google.com/store/apps/details?id=com.sponsorsorter.orchardtwist"
         }
       ],
       "genre": "Puzzle",
@@ -200,22 +204,27 @@
       "id": "drift-and-bloom",
       "title": "Drift & Bloom",
       "type": "Game",
-      "status": "In development",
-      "build": "Gameplay preview",
+      "status": "Play in your browser",
+      "build": "9 island gardens · Cloud Rush",
       "tagline": "Arcade",
-      "description": "Guide a little cloud through island gardens. Gather dew, water the flowers and catch the wind. In Cloud Rush, race five rivals to grow the biggest cloud before time runs out.",
+      "description": "Can you grow the biggest cloud before time runs out? Catch the wind, gather dew and make the islands bloom.",
       "image": "./games-assets/screens/drift-and-bloom.png",
       "imageAlt": "Smiling cloud from Drift & Bloom",
-      "requirements": "The Android playtest is private.",
-      "instructionsTitle": "Inside the game",
+      "requirements": "Play free on iPhone, Android or desktop. Keep using the same browser to pick up where you left off.",
+      "instructionsTitle": "How to play",
       "instructions": [
-        "Follow the Island Trail through nine gardens.",
-        "Grow your cloud to collect larger groups of dew.",
-        "Switch to Cloud Rush for an 80-second race."
+        "Tap a destination or drag to glide. Collect the blue dew drops.",
+        "Stop over a seed bed to water it. Bloom every bed to finish the island.",
+        "Pick Cloud Rush to race five other clouds for 80 seconds."
       ],
-      "notes": "Screenshots show the game running in a browser during development.",
-      "preview": true,
-      "actions": [],
+      "notes": "Collect six drops to pick up triple dew. Watering a bed uses dew but keeps your cloud big.",
+      "actions": [
+        {
+          "label": "Play in browser",
+          "url": "https://sponsorsorter.com/drift-and-bloom/",
+          "primary": true
+        }
+      ],
       "genre": "Arcade",
       "portrait": true,
       "shots": [
