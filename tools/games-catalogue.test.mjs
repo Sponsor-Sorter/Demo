@@ -10,9 +10,23 @@ import {validateCatalogue,renderEntry,escape} from './build-games-catalogue.mjs'
 import {browserBuildLabel} from '../js/gamesCatalogue.mjs';
 const data=JSON.parse(readFileSync(new URL('../content/games-catalogue.json',import.meta.url),'utf8'));
 const page=readFileSync(new URL('../games.html',import.meta.url),'utf8');
-test('all products have distinct stable entries and complete instructions',()=>{assert.equal(validateCatalogue(data),data);assert.equal(data.entries.length,5);});
+test('all products have distinct stable entries and complete instructions',()=>{assert.equal(validateCatalogue(data),data);assert.equal(data.entries.length,8);assert.equal(data.entries.filter(e=>e.type==='Game').length,6);});
 test('each entry renders version, actions, instructions and local QR',()=>{
  for(const entry of data.entries){const html=renderEntry(entry);assert.ok(html.includes(entry.id+'-title'));assert.ok(html.includes(escape(entry.build)));assert.ok(html.includes('Open on your phone'));assert.ok(existsSync(new URL(`../games-assets/${entry.id}-qr.svg`,import.meta.url)));}
+});
+test('every game has real local shots and preview games offer no installation',()=>{
+ for(const game of data.entries.filter(e=>e.type==='Game')){
+  assert.ok(game.shots.length>=2);
+  for(const shot of game.shots){
+    assert.ok(existsSync(new URL('../'+shot.src,import.meta.url)));
+    assert.match(renderEntry(game),new RegExp(shot.src));
+  }
+  if(game.preview)assert.deepEqual(game.actions,[]);
+ }
+ const bad=structuredClone(data);bad.entries[0].shots[0].src='https://example.org/image.jpg';
+ assert.throws(()=>validateCatalogue(bad));
+ const expired=structuredClone(data);expired.gifts[0].expires='not-a-date';
+ assert.throws(()=>validateCatalogue(expired));
 });
 test('catalogue content is escaped at HTML boundaries',()=>{
  const html=renderEntry({...data.entries[0],description:'<img src=x onerror="bad">',title:'<Title>'});assert.ok(html.includes('&lt;img'));assert.ok(html.includes('&lt;Title&gt;'));assert.ok(!html.includes('<img src=x'));

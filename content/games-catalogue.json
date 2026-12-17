@@ -1,6 +1,48 @@
 {
-  "updated": "2026-11-26",
+  "updated": "2026-12-17",
   "entries": [
+    {
+      "id": "orchard-twist",
+      "title": "Orchard Twist",
+      "type": "Game",
+      "status": "Available on Android",
+      "build": "Google Play",
+      "tagline": "Puzzle",
+      "description": "One tap turns four fruits. Can you give each row its own fruit? Play 108 story puzzles or unlock 300 larger Grand Orchard boards after your first three puzzles.",
+      "image": "./games-assets/screens/orchard-twist.png",
+      "imageAlt": "Orchard Twist icon",
+      "requirements": "Free to play on Android. Optional in-app purchases.",
+      "instructionsTitle": "How to play",
+      "instructions": [
+        "Choose a puzzle on the Orchard Trail.",
+        "Tap a group of four fruits to rotate it and line up the rows.",
+        "Finish within the move target to improve your result."
+      ],
+      "notes": "Try VIP in practice mode with 500 practice coins. Exit the preview to return to your own progress.",
+      "actions": [
+        {
+          "label": "Get it on Google Play",
+          "url": "https://play.google.com/store/apps/details?id=com.sponsorsorter.orchardtwist",
+          "primary": true
+        }
+      ],
+      "genre": "Puzzle",
+      "portrait": true,
+      "shots": [
+        {
+          "src": "./games-assets/screens/orchard-twist-1.jpg",
+          "alt": "A five-by-five fruit puzzle in Grand Orchard"
+        },
+        {
+          "src": "./games-assets/screens/orchard-twist-2.jpg",
+          "alt": "Rotating apples, grapes and pears on a story board"
+        },
+        {
+          "src": "./games-assets/screens/orchard-twist-3.jpg",
+          "alt": "Choosing a level on the Orchard Trail"
+        }
+      ]
+    },
     {
       "id": "meadow-markets",
       "title": "Meadow Markets",
@@ -10,7 +52,7 @@
       "image": "./meadow-and-market/assets/icon-512.png",
       "imageAlt": "Meadow Markets game icon",
       "status": "Early access",
-      "build": "Browser build 275",
+      "build": "Browser build 280",
       "releaseManifest": "./meadow-and-market/release.json",
       "requirements": "Modern browser on phone, tablet or computer, or the Android app from Google Play. Internet access is needed for online features.",
       "instructionsTitle": "How to play",
@@ -31,7 +73,19 @@
           "url": "https://play.google.com/store/apps/details?id=com.meadowandmarket.game"
         }
       ],
-      "notes": "Early access. Browser and Android releases update separately; the browser build shown here is not an Android package build number. Install and update the Android app through Google Play."
+      "notes": "The screenshots show a developed demo farm. Your own farm grows as you play. Install Android updates through Google Play.",
+      "genre": "Farm simulation",
+      "portrait": false,
+      "shots": [
+        {
+          "src": "./games-assets/screens/meadow-markets-1.jpg",
+          "alt": "Market stalls and farm buildings near the river and stone bridge"
+        },
+        {
+          "src": "./games-assets/screens/meadow-markets-2.jpg",
+          "alt": "Farmhands working among the crop plots and flowers by the well"
+        }
+      ]
     },
     {
       "id": "meadow-market-littles",
@@ -42,7 +96,7 @@
       "image": "./meadow-market-littles/assets/icon-512.png",
       "imageAlt": "Meadow Market Littles game icon",
       "status": "Early access",
-      "build": "Browser build 136",
+      "build": "Browser build 144",
       "releaseManifest": "./meadow-market-littles/release.json",
       "requirements": "Modern browser on phone, tablet or computer, or the Android app from Google Play. Works in portrait or landscape. Internet access is needed for cloud saves and updates.",
       "instructionsTitle": "How to play and install",
@@ -64,7 +118,157 @@
           "url": "https://play.google.com/store/apps/details?id=com.meadowmarket.littles"
         }
       ],
-      "notes": "Early access. Install and update the Android app through Google Play. Local two-player games use QR pairing on the same Wi-Fi, without an internet game server. Open and cache the game before going offline. Some guest networks block device-to-device connections. Game progress remains separate from Meadow Markets."
+      "notes": "Early access. Install and update the Android app through Google Play. Local two-player games use QR pairing on the same Wi-Fi, without an internet game server. Open and cache the game before going offline. Some guest networks block device-to-device connections. Game progress remains separate from Meadow Markets.",
+      "genre": "Family games",
+      "portrait": false,
+      "shots": [
+        {
+          "src": "./games-assets/screens/meadow-market-littles-1.jpg",
+          "alt": "Exploring the farmhouse and choosing an activity"
+        },
+        {
+          "src": "./games-assets/screens/meadow-market-littles-2.jpg",
+          "alt": "Choosing toppings for a pizza in the kitchen"
+        },
+        {
+          "src": "./games-assets/screens/meadow-market-littles-3.jpg",
+          "alt": "A finished colour-by-number picture of a farmer holding a carrot"
+        }
+      ]
+    },
+    {
+      "id": "frontlines",
+      "title": "Frontlines: World in Conflict",
+      "type": "Game",
+      "tagline": "Six factions. Twelve battlefields. One world to conquer.",
+      "description": "Draft your forces, choose a commander and fight for territory. Learn card blocking in solo training, then test your strategy in a local or online match.",
+      "image": "./frontlines/media/icon.png",
+      "imageAlt": "Frontlines: World in Conflict game artwork",
+      "status": "Public testing · browser, Android & Windows",
+      "build": "V1.0.0.116 Windows / Android / browser",
+      "requirements": "WebGL2 and WebAssembly browser, Android7.0+ (64-bit ARM), or Windows10/11 (64-bit Intel/AMD). Internet is needed for first load, online play and updates. Phone play is best in landscape.",
+      "instructionsTitle": "How to play",
+      "instructions": [
+        "Choose Play in browser, install the Android app through Google Play, or download the Windows setup EXE for your device.",
+        "Install and update the Android app through Google Play. Keep the existing app installed when updating to retain its local data.",
+        "On Windows, use the setup EXE. The ZIP is an internal update payload verified by signed update metadata, not a portable game. The installer is not Authenticode certified and may show an unknown-publisher warning.",
+        "Use the current game version for new online rooms. Updated players can also join compatible older matches. After a completed online game, select a player card to open the report menu. Reports are reviewed; an allegation does not automatically punish a player."
+      ],
+      "actions": [
+        {
+          "label": "Play latest browser build",
+          "url": "https://sponsorsorter.com/frontlines/",
+          "primary": true
+        },
+        {
+          "label": "Get it on Google Play",
+          "url": "https://play.google.com/store/apps/details?id=com.frontlines.worldinconflict"
+        },
+        {
+          "label": "Get it on Steam",
+          "url": "https://store.steampowered.com/app/5540250/"
+        },
+        {
+          "label": "Download Windows116 setup EXE",
+          "url": "https://github.com/Sponsor-Sorter/Demo/releases/download/frontlines-public116/frontlines-1.0.0.116-windows-setup.exe"
+        },
+        {
+          "label": "Installation and update guide",
+          "url": "https://sponsorsorter.com/frontlines/downloads/"
+        }
+      ],
+      "notes": "V1.0.0.116: Training lessons are freely selectable, with a direct two-front Card Blocking drill. Desktop improvements target music transitions, earned cards and opening preparation. Google Play editions add background update downloads and menu Restart.",
+      "releaseManifest": "./frontlines/release.json",
+      "genre": "Strategy",
+      "portrait": false,
+      "shots": [
+        {
+          "src": "./games-assets/screens/frontlines-1.jpg",
+          "alt": "The Free Cities on the world map in round two"
+        },
+        {
+          "src": "./games-assets/screens/frontlines-2.jpg",
+          "alt": "Choosing territories for six commanders"
+        },
+        {
+          "src": "./games-assets/screens/frontlines-3.jpg",
+          "alt": "Planning a first move in training"
+        }
+      ]
+    },
+    {
+      "id": "drift-and-bloom",
+      "title": "Drift & Bloom",
+      "type": "Game",
+      "status": "In development",
+      "build": "Gameplay preview",
+      "tagline": "Arcade",
+      "description": "Guide a little cloud through island gardens. Gather dew, water the flowers and catch the wind. In Cloud Rush, race five rivals to grow the biggest cloud before time runs out.",
+      "image": "./games-assets/screens/drift-and-bloom.png",
+      "imageAlt": "Smiling cloud from Drift & Bloom",
+      "requirements": "The Android playtest is private.",
+      "instructionsTitle": "Inside the game",
+      "instructions": [
+        "Follow the Island Trail through nine gardens.",
+        "Grow your cloud to collect larger groups of dew.",
+        "Switch to Cloud Rush for an 80-second race."
+      ],
+      "notes": "Screenshots show the game running in a browser during development.",
+      "preview": true,
+      "actions": [],
+      "genre": "Arcade",
+      "portrait": true,
+      "shots": [
+        {
+          "src": "./games-assets/screens/drift-and-bloom-1.jpg",
+          "alt": "Racing rival clouds over the town in Cloud Rush"
+        },
+        {
+          "src": "./games-assets/screens/drift-and-bloom-2.jpg",
+          "alt": "Gathering dew on Clover Cay"
+        },
+        {
+          "src": "./games-assets/screens/drift-and-bloom-3.jpg",
+          "alt": "Guiding the cloud to a garden plot"
+        }
+      ]
+    },
+    {
+      "id": "hollow-crown",
+      "title": "Hollow Crown",
+      "type": "Game",
+      "status": "In development",
+      "build": "Gameplay preview",
+      "tagline": "Fantasy RPG",
+      "description": "Hunt monsters in the ruins, raise companions and rebuild your town. Head to the harbour to chart a voyage, practise a duel or lead your company into the Ashen Bastion.",
+      "image": "./games-assets/screens/hollow-crown.svg",
+      "imageAlt": "Gold crown from Hollow Crown",
+      "requirements": "No public release yet. Screenshots from the Android playtest.",
+      "instructionsTitle": "Inside the game",
+      "instructions": [
+        "Explore dungeons and choose when to defend or strike.",
+        "Capture creatures to join your roster.",
+        "Assign workers and rebuild the city between expeditions."
+      ],
+      "notes": "The harbour, Ashen Bastion and duel result shown here come from the Android playtest. Features may change before release.",
+      "preview": true,
+      "actions": [],
+      "genre": "Fantasy RPG",
+      "portrait": false,
+      "shots": [
+        {
+          "src": "./games-assets/screens/hollow-crown-1.jpg",
+          "alt": "Two companies advancing in the Ashen Bastion"
+        },
+        {
+          "src": "./games-assets/screens/hollow-crown-2.jpg",
+          "alt": "Choosing a voyage and cargo at the harbour"
+        },
+        {
+          "src": "./games-assets/screens/hollow-crown-3.jpg",
+          "alt": "The result of a one-on-one practice duel"
+        }
+      ]
     },
     {
       "id": "bargain-barge",
@@ -125,46 +329,24 @@
       ],
       "sha256": "F29286F2AED785A16EA987EE0AA491BF81BC786414DF6312DE4AF403E8282731",
       "notes": "The public download is build 8. Later test builds are not listed until accepted for release. On iPhone or iPad, use the website."
+    }
+  ],
+  "gifts": [
+    {
+      "game": "frontlines",
+      "code": "newyear2027",
+      "reward": "100 gems",
+      "expires": "2027-01-31T13:00:00Z",
+      "valid": "Through 31 January 2027 · Sydney time",
+      "where": "Open Commander Collection and choose Gift Codes."
     },
     {
-      "id": "frontlines",
-      "title": "Frontlines: World in Conflict",
-      "type": "Game",
-      "tagline": "Six factions. Twelve battlefields. One world to conquer.",
-      "description": "Play Frontlines on Windows, Android or in your browser. V1.0.0.116: Training lessons are freely selectable, with a direct two-front Card Blocking drill. Desktop improvements target music transitions, earned cards and opening preparation. Google Play editions add background update downloads and menu Restart.",
-      "image": "./frontlines/media/icon.png",
-      "imageAlt": "Frontlines: World in Conflict game artwork",
-      "status": "Public testing · browser, Android & Windows",
-      "build": "V1.0.0.116 Windows / Android / browser",
-      "requirements": "WebGL2 and WebAssembly browser, Android7.0+ (64-bit ARM), or Windows10/11 (64-bit Intel/AMD). Internet is needed for first load, online play and updates. Phone play is best in landscape.",
-      "instructionsTitle": "How to play",
-      "instructions": [
-        "Choose Play in browser, install the Android app through Google Play, or download the Windows setup EXE for your device.",
-        "Install and update the Android app through Google Play. Keep the existing app installed when updating to retain its local data.",
-        "On Windows, use the setup EXE. The ZIP is an internal update payload verified by signed update metadata, not a portable game. The installer is not Authenticode certified and may show an unknown-publisher warning.",
-        "Use the current game version for new online rooms. Updated players can also join compatible older matches. After a completed online game, select a player card to open the report menu. Reports are reviewed; an allegation does not automatically punish a player."
-      ],
-      "actions": [
-        {
-          "label": "Play latest browser build",
-          "url": "https://sponsorsorter.com/frontlines/",
-          "primary": true
-        },
-        {
-          "label": "Get it on Google Play",
-          "url": "https://play.google.com/store/apps/details?id=com.frontlines.worldinconflict"
-        },
-        {
-          "label": "Download Windows116 setup EXE",
-          "url": "https://github.com/Sponsor-Sorter/Demo/releases/download/frontlines-public116/frontlines-1.0.0.116-windows-setup.exe"
-        },
-        {
-          "label": "Installation and update guide",
-          "url": "https://sponsorsorter.com/frontlines/downloads/"
-        }
-      ],
-      "notes": "V1.0.0.116: Training lessons are freely selectable, with a direct two-front Card Blocking drill. Desktop improvements target music transitions, earned cards and opening preparation. Google Play editions add background update downloads and menu Restart.",
-      "releaseManifest": "./frontlines/release.json"
+      "game": "meadow-markets",
+      "code": "XMAS2026",
+      "reward": "50 gems",
+      "expires": null,
+      "valid": "Christmas welcome gift",
+      "where": "In Settings, choose Redeem gift code."
     }
   ]
 }
