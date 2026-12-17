@@ -1,14 +1,14 @@
 {
   "packageId": "com.frontlines.worldinconflict",
-  "versionName": "1.0.0.116",
-  "versionCode": 116,
-  "apkUrl": "https://github.com/Sponsor-Sorter/Demo/releases/download/frontlines-preview116-testing/frontlines-1.0.0-preview-build-116.apk",
-  "bytes": 230787813,
-  "sha256": "139a21b333af78338a610f1fb8d01d540286b148816dc5b615162c9ccfcab7a5",
+  "versionName": "1.0.0.118",
+  "versionCode": 118,
+  "apkUrl": "https://github.com/Sponsor-Sorter/Demo/releases/download/frontlines-preview118-testing/frontlines-1.0.0-preview-build-118.apk",
+  "bytes": 230804877,
+  "sha256": "23b0a7ae01eec95295819e76b5dd5944dc9f851976ba122f41eb60a82607c921",
   "certSHA": "47a74708896b299d59899fd8afdff17ebe8742491e2bf6af7bb78b69bdeb08b6",
   "minSdk": 24,
   "targetSdk": 36,
   "minimumAutoUpdateClientBuild": 50,
-  "manualSetupForOlderClientsUrl": "https://github.com/Sponsor-Sorter/Demo/releases/download/frontlines-public116/frontlines-1.0.0.116-android.apk",
-  "notes": "V1.0.0.116: Training lessons are freely selectable, with a direct two-front Card Blocking drill. Desktop improvements target music transitions, earned cards and opening preparation. Google Play editions add background update downloads and menu Restart."
+  "manualSetupForOlderClientsUrl": "https://github.com/Sponsor-Sorter/Demo/releases/download/frontlines-public118/frontlines-1.0.0.118-android.apk",
+  "notes": "V1.0.0.118: Smoother online orders and combat-panel opening, immediate pending-action feedback, and safer recovery after delayed responses. Full graphics, training, accounts and saves retained. Living World remains separate."
 }

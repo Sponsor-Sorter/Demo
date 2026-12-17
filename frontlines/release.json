@@ -1,13 +1,13 @@
 {
-  "build": 116,
-  "version": "1.0.0.116",
-  "url": "https://sponsorsorter.com/frontlines/builds/116/",
-  "notes": "V1.0.0.116: Training lessons are freely selectable, with a direct two-front Card Blocking drill. Desktop improvements target music transitions, earned cards and opening preparation. Google Play editions add background update downloads and menu Restart.",
+  "build": 118,
+  "version": "1.0.0.118",
+  "url": "https://sponsorsorter.com/frontlines/builds/118/",
+  "notes": "V1.0.0.118: Smoother online orders and combat-panel opening, immediate pending-action feedback, and safer recovery after delayed responses. Full graphics, training, accounts and saves retained. Living World remains separate.",
   "networkBuild": 105,
-  "androidBuild": 116,
-  "windowsBuild": 116,
+  "androidBuild": 118,
+  "windowsBuild": 118,
   "downloadsUrl": "https://sponsorsorter.com/frontlines/downloads/",
   "mapsManifestUrl": "https://sponsorsorter.com/frontlines/maps/visual110/manifest-final.json",
   "mapsVisualRevision": 110,
-  "windowsNotes": "V1.0.0.116: Training lessons are freely selectable, with a direct two-front Card Blocking drill. Desktop improvements target music transitions, earned cards and opening preparation. Google Play editions add background update downloads and menu Restart."
+  "windowsNotes": "V1.0.0.118: Smoother online orders and combat-panel opening, immediate pending-action feedback, and safer recovery after delayed responses. Full graphics, training, accounts and saves retained. Living World remains separate."
 }
