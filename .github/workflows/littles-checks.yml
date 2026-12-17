@@ -85,6 +85,37 @@ jobs:
         run: node --require ./tools/littles-local/qa-network.cjs scripts/check-littles-writing-sql.cjs
       - name: Install pinned kitchen browser test driver
         run: npm ci --ignore-scripts --prefix tools/littles-kitchen-tests
+      - name: Check approved glass geometry and food containment
+        run: node scripts/check-littles-recipe-glass147.cjs
+        env:
+          LITTLES_RECIPE_GLASS_OUTPUT: ${{ runner.temp }}/littles-glass147
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: littles-glass147-containment
+          if-no-files-found: ignore
+          path: ${{ runner.temp }}/littles-glass147
+      - name: Check full-app covered hub and cooking render lifecycle
+        run: node scripts/check-littles-hub-thermal146.cjs
+        env:
+          LITTLES_HUB146_OUTPUT: ${{ runner.temp }}/littles-hub146
+      - name: Check farmer foreground and wall and billboard placement
+        run: node scripts/check-littles-hub148-browser.cjs
+        env:
+          LITTLES_HUB148_OUTPUT: ${{ runner.temp }}/littles-hub148
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: littles-hub148-foreground-placements
+          retention-days: 2
+          if-no-files-found: ignore
+          path: ${{ runner.temp }}/littles-hub148
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: littles-hub146-lifecycle
+          if-no-files-found: ignore
+          path: ${{ runner.temp }}/littles-hub146
       - name: Check real update-cache upgrades and recovery
         run: node scripts/build-littles-bundle.cjs && node scripts/check-littles-result-layout139.cjs && node scripts/check-littles-race-layout140.cjs && node scripts/check-littles-toast141.cjs && node scripts/check-littles-update-browser138.cjs && node scripts/check-littles-coop142.cjs && node scripts/check-littles-oven143.cjs && node scripts/check-littles-kitchen-result144.cjs
         env:
@@ -119,7 +150,7 @@ jobs:
             ${{ runner.temp }}/littles-state134-art
             ${{ runner.temp }}/littles-state134-lan
       - name: Play six complete kitchen rounds with actual pointer input
-        run: node --require ./tools/littles-local/qa-network.cjs scripts/check-littles-kitchen-browser.cjs
+        run: node --require ./tools/littles-local/qa-network.cjs scripts/check-littles-kitchen-browser.cjs --quality137
         env:
           KITCHEN_QA_OUTPUT: ${{ runner.temp }}/littles-kitchen128
       - uses: actions/upload-artifact@v4
@@ -149,7 +180,7 @@ jobs:
       - name: Install pinned kitchen browser test driver
         run: npm ci --ignore-scripts --prefix tools/littles-kitchen-tests
       - name: Play six complete pancake pizza and sandwich rounds
-        run: node --require ./tools/littles-local/qa-network.cjs scripts/check-littles-kitchen131-browser.cjs
+        run: node --require ./tools/littles-local/qa-network.cjs scripts/check-littles-kitchen131-browser.cjs --quality137
         env:
           KITCHEN_QA_OUTPUT: ${{ runner.temp }}/littles-kitchen131
       - uses: actions/upload-artifact@v4
