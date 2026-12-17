@@ -145,11 +145,11 @@
       "title": "Frontlines: World in Conflict",
       "type": "Game",
       "tagline": "Six factions. Twelve battlefields. One world to conquer.",
-      "description": "Draft your forces, choose a commander and fight for territory. Learn card blocking in solo training, then test your strategy in a local or online match.",
+      "description": "Play Frontlines on Windows, Android or in your browser. V1.0.0.118: Smoother online orders and combat-panel opening, immediate pending-action feedback, and safer recovery after delayed responses. Full graphics, training, accounts and saves retained. Living World remains separate.",
       "image": "./frontlines/media/icon.png",
       "imageAlt": "Frontlines: World in Conflict game artwork",
       "status": "Public testing · browser, Android & Windows",
-      "build": "V1.0.0.116 Windows / Android / browser",
+      "build": "V1.0.0.118 Windows / Android / browser",
       "requirements": "WebGL2 and WebAssembly browser, Android7.0+ (64-bit ARM), or Windows10/11 (64-bit Intel/AMD). Internet is needed for first load, online play and updates. Phone play is best in landscape.",
       "instructionsTitle": "How to play",
       "instructions": [
@@ -173,15 +173,15 @@
           "url": "https://store.steampowered.com/app/5540250/"
         },
         {
-          "label": "Download Windows116 setup EXE",
-          "url": "https://github.com/Sponsor-Sorter/Demo/releases/download/frontlines-public116/frontlines-1.0.0.116-windows-setup.exe"
+          "label": "Download Windows118 setup EXE",
+          "url": "https://github.com/Sponsor-Sorter/Demo/releases/download/frontlines-public118/frontlines-1.0.0.118-windows-setup.exe"
         },
         {
           "label": "Installation and update guide",
           "url": "https://sponsorsorter.com/frontlines/downloads/"
         }
       ],
-      "notes": "V1.0.0.116: Training lessons are freely selectable, with a direct two-front Card Blocking drill. Desktop improvements target music transitions, earned cards and opening preparation. Google Play editions add background update downloads and menu Restart.",
+      "notes": "V1.0.0.118: Smoother online orders and combat-panel opening, immediate pending-action feedback, and safer recovery after delayed responses. Full graphics, training, accounts and saves retained. Living World remains separate.",
       "releaseManifest": "./frontlines/release.json",
       "genre": "Strategy",
       "portrait": false,

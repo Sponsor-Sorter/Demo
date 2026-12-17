@@ -1,0 +1,72 @@
+{
+  "format": 1,
+  "bytes": 103485876,
+  "sha256": "8fd71ea704ca5c2c6cb7664754b68f6b1f5263d0dda52fe59b2d400c8a0f3ec6",
+  "chunks": [
+    {
+      "file": "wardrobe.pck.part-00",
+      "bytes": 8388608,
+      "sha256": "797c7297e4e7c90ab78873c8c0f17a056d4566be7f1e30a832684dc1e3f71969"
+    },
+    {
+      "file": "wardrobe.pck.part-01",
+      "bytes": 8388608,
+      "sha256": "dca9cb1f8d37bca05e60e055be91d6f5c48cc201e590fab6d2cb20276508f901"
+    },
+    {
+      "file": "wardrobe.pck.part-02",
+      "bytes": 8388608,
+      "sha256": "d55ef5b799965a1fe11f5c77708595d042a860aa6c347dd180e8fbf18d088cb8"
+    },
+    {
+      "file": "wardrobe.pck.part-03",
+      "bytes": 8388608,
+      "sha256": "bc95748e581b2d82d86162de323f2ba3193673b4c9aec980a5a6cfd277fc7da4"
+    },
+    {
+      "file": "wardrobe.pck.part-04",
+      "bytes": 8388608,
+      "sha256": "cd26fae3ee2114d2bf7c679bcfc44986dd00b7b7fca387858c7a8768988d7c7c"
+    },
+    {
+      "file": "wardrobe.pck.part-05",
+      "bytes": 8388608,
+      "sha256": "123ab6da354f2ea229bfd6f0562b851a5adc4d1603a7fd8c6f2442fa1cf7cbff"
+    },
+    {
+      "file": "wardrobe.pck.part-06",
+      "bytes": 8388608,
+      "sha256": "840cd7c576cf5eb187b239ed87e02c0cec3b0195c1df61efd2079daca3546100"
+    },
+    {
+      "file": "wardrobe.pck.part-07",
+      "bytes": 8388608,
+      "sha256": "0c785884afcfcecd84393aea09cd4cab0e943c6a75a366235f2a379cf29dc63c"
+    },
+    {
+      "file": "wardrobe.pck.part-08",
+      "bytes": 8388608,
+      "sha256": "41ad32053abc34fd545e0d35ad11ecd75945df6ca965b8ca9fcdb333c4858a2a"
+    },
+    {
+      "file": "wardrobe.pck.part-09",
+      "bytes": 8388608,
+      "sha256": "4399a6df3fcaa5522bc6afca80ddafeed06baae9a890fd8f51c5eb1c305127f8"
+    },
+    {
+      "file": "wardrobe.pck.part-10",
+      "bytes": 8388608,
+      "sha256": "92628c4226d729e73741356fd622cdc45ef2ba79093d6bb2e55f56219a2ce7be"
+    },
+    {
+      "file": "wardrobe.pck.part-11",
+      "bytes": 8388608,
+      "sha256": "aa2ac9e1071e0c1c39e0ffb9c0c66433513363d4f0249bc22170ed29396cfbd7"
+    },
+    {
+      "file": "wardrobe.pck.part-12",
+      "bytes": 2822580,
+      "sha256": "2caf2167e0874237f1a34fb2bd6c35dfc7731ed5faea36c26acdd4a6ed83bee6"
+    }
+  ]
+}
