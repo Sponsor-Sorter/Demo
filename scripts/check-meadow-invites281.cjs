@@ -1,0 +1,31 @@
+'use strict';
+const assert=require('node:assert/strict'),C=require('../meadow-and-market/invite-core.js'),{create}=require('../meadow-and-market/invites.js');
+const code='MM-0123456789ABCDEFGHJKMNPQRS',second='MM-ZZZZZZZZZZZZZZZZZZZZZZZZZZ';
+const uuid='00000000-0000-4000-8000-000000000001';
+let checked=0;function check(fn){fn();checked++;}
+check(()=>assert.equal(C.code(code.toLowerCase()),code));check(()=>assert.equal(C.code('MEADOW-PUBLIC-CODE'),''));check(()=>assert.equal(C.code(code+'A'),''));check(()=>assert.equal(C.code('MM-OOOOOOOOOOOOOOOOOOOOOOOOOO'),''));
+check(()=>assert.equal(C.link(code),'https://sponsorsorter.com/meadow-and-market/#invite='+code));
+let scrub;check(()=>assert.equal(C.takeLink({hash:'#invite='+code+'&view=farm',pathname:'/meadow-and-market/',search:'?x=1'},{state:null,replaceState:(a,b,c)=>scrub=c}),code));check(()=>assert.equal(scrub,'/meadow-and-market/?x=1#view=farm'));
+check(()=>{C.takeLink({hash:'#invite=invalid',pathname:'/',search:''},{replaceState:(a,b,c)=>scrub=c});assert.equal(scrub,'/');});
+const status={version:1,eligible:true,accepted:false,bonus_paid:false,steps:[],acceptances:0,code:null,disabled:false,later_until:null};
+check(()=>assert.equal(C.state(status).code,''));check(()=>assert.throws(()=>C.state({...status,steps:['install']})));check(()=>assert.throws(()=>C.state({...status,acceptances:6})));
+const qualified={status,now:Date.now(),progress:{sessions:2,farmActivities:5},safe:true,online:true,shown:false};
+check(()=>assert.equal(C.eligible(qualified),true));for(const patch of [{safe:false},{online:false},{shown:true},{progress:{sessions:1,farmActivities:5}},{status:{...status,disabled:true}},{status:{...status,later_until:new Date(Date.now()+100000).toISOString()}}])check(()=>assert.equal(C.eligible({...qualified,...patch}),false));
+(async()=>{
+ const memory=new Map(),storage={getItem:k=>memory.get(k)||null,setItem:(k,v)=>memory.set(k,v),removeItem:k=>memory.delete(k)};
+ let who='farmer-a',online=true,ready=true,remote=status,calls=[],defer=null;
+ const client={auth:{getSession:async()=>({data:{session:{user:{id:who},access_token:'fixture-only'}}})}};
+ const fetch=async(url,options)=>{assert.equal(url,'https://ejavqlyozqhzqogflqzr.supabase.co/rest/v1/rpc/meadow_market_invites281');assert.equal(options.headers.Authorization,'Bearer fixture-only');const payload=JSON.parse(options.body);calls.push(payload);if(defer)return new Promise(resolve=>defer.resolve=value=>resolve({ok:true,json:async()=>value}));return{ok:true,json:async()=>remote};};
+ const setup=()=>create({owner:()=>who,client:()=>client,fetch,online:()=>online,ready:()=>ready,storage,uuid:()=>uuid});let api=setup();
+ check(()=>assert.equal(api.sessions(),1));check(()=>assert.equal(setup().sessions(),1));
+ await api.refresh();check(()=>assert.equal(calls.length,1));
+ online=false;await assert.rejects(()=>api.accept(code),/Connect/);check(()=>assert.equal(api.pending().request_id,uuid));check(()=>assert.equal(calls.length,1));
+ api=setup();check(()=>assert.equal(api.pending().code,code));await assert.rejects(()=>api.accept(second),/Retry or cancel/);
+ online=true;remote={...status,accepted:true};await api.accept(code);check(()=>assert.equal(calls.at(-1).p_data.request_id,uuid));check(()=>assert.equal(api.pending(),null));
+ await api.check();check(()=>assert.equal(calls.at(-1).p_op,'check'));
+ online=false;await assert.rejects(()=>api.accept(code));api.cancelPending();check(()=>assert.equal(api.pending(),null));online=true;
+ defer={};const inFlight=api.refresh();await new Promise(r=>setImmediate(r));who='farmer-b';defer.resolve(remote);const stale=await inFlight;check(()=>assert.equal(stale,null));check(()=>assert.equal(api.snapshot(),null));defer=null;
+ remote=status;api=setup();await api.refresh();check(()=>assert.equal(api.snapshot().accepted,false));
+ ready=false;await assert.rejects(()=>api.check(),/Connect/);check(()=>assert.equal(api.pending(),null));ready=true;
+ console.log('Meadow invites281: '+checked+' checks passed; success/offline/exact retry/cancel/account switch/persistence/privacy/reminder gates. No production requests.');
+})().catch(e=>{console.error(e);process.exitCode=1;});

@@ -88,6 +88,18 @@ jobs:
         run: node scripts/check-meadow-ad-preview280.cjs
       - run: node scripts/check-meadow-arcade-edge273.cjs
       - run: node --test scripts/check-meadow-reviews274.cjs
+      - run: node scripts/check-meadow-invites281.cjs
+      - name: Check private invitation flows and responsive artwork
+        env:
+          MEADOW_INVITE_OUTPUT: test-results/invites281
+        run: node scripts/check-meadow-invite-ui281.cjs
+      - name: Keep invitation and review layout evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: meadow-invite-ui281
+          path: test-results/invites281
+          if-no-files-found: ignore
       - run: deno test --no-config scripts/check-meadow-arcade-records273.ts
       - run: node scripts/check-meadow-crop-ground270.cjs
       - run: deno test --no-config --allow-read=meadow-and-market scripts/check-meadow-story266-integration.ts
