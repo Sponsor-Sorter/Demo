@@ -23,5 +23,28 @@ export const reviewGames={
     "play": "https://play.google.com/store/apps/details?id=com.meadowmarket.littles",
     "accent": "#93b9fa",
     "grownUp": true
+  },
+  "orchard": {
+    "name": "Orchard Twist",
+    "catalogue": "orchard-twist",
+    "image": "./games-assets/screens/orchard-twist.png",
+    "play": "https://play.google.com/store/apps/details?id=com.sponsorsorter.orchardtwist",
+    "accent": "#ffd471",
+    "starsOnly": true
+  },
+  "drift": {
+    "name": "Drift & Bloom",
+    "catalogue": "drift-and-bloom",
+    "image": "./games-assets/screens/drift-and-bloom.png",
+    "play": "https://play.google.com/store/apps/details?id=com.sponsorsorter.driftandbloom",
+    "accent": "#acdef7",
+    "starsOnly": true
+  },
+  "hollow": {
+    "name": "Hollow Crown",
+    "catalogue": "hollow-crown",
+    "image": "./games-assets/screens/hollow-crown.svg",
+    "accent": "#f4bc7f",
+    "starsOnly": true
   }
 };
