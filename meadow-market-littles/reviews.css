@@ -31,10 +31,23 @@
 .mml-invite-sheet [hidden]{display:none}
 .mml-invite-sheet [data-note],.mml-invite-earned{color:#2c542e;font-weight:750}
 @media(max-height:500px) and (min-width:621px){
- .mml-invitation .mml-invite-sheet{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr);align-content:center;justify-items:center;gap:8px 20px;padding:24px 8vw}
+ .mml-invitation .mml-invite-sheet{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr);grid-template-rows:auto auto auto;align-content:center;justify-items:center;gap:8px 18px;padding:max(44px,11vh) 9vw max(40px,10vh);font-size:15px;line-height:1.22}
  .mml-invite-sheet header{flex-direction:column;gap:4px;padding:0}
- .mml-invite-sheet header img{height:82px}
- .mml-invite-sheet [data-invite-body]{grid-column:2;grid-row:1/4;gap:8px}
+ .mml-invite-sheet header img{height:72px}
+ .mml-invite-sheet h2{font-size:clamp(25px,4vw,36px)}
+ .mml-invite-sheet [data-invite-body]{grid-column:2;grid-row:1/4;gap:6px}
+ .mml-invite-sheet form{gap:6px;padding-top:6px}
+ .mml-invite-sheet form label{gap:4px}
+ .mml-invite-sheet input,.mml-invite-sheet output{font-size:19px;padding:6px;min-height:46px}
+ .mml-invite-sheet button:not(.mml-review-close){padding:5px 12px;font-size:16px;min-height:46px}
+ .mml-invite-sheet .mml-invite-earned{font-size:14px}
  .mml-invite-sheet [data-note],.mml-invite-sheet [data-done]{grid-column:1}
 }
-@media(max-width:420px){.mml-invite-sheet header{padding:12px 0 0;gap:5px}.mml-invite-sheet header img{height:80px}.mml-invite-sheet .mml-review-eyebrow{font-size:12px}}
+@media(max-width:620px){
+ .mml-invitation .mml-invite-sheet{padding:clamp(60px,10vh,94px) 9vw 11vh;gap:9px;font-size:15px;line-height:1.25}
+ .mml-invite-sheet header{padding:0;gap:5px}
+ .mml-invite-sheet header img{height:65px}
+ .mml-invite-sheet .mml-review-eyebrow{font-size:12px}
+ .mml-invite-sheet :is(section,form){gap:8px}
+ .mml-invite-sheet h2{font-size:25px}
+}

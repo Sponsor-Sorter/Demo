@@ -11795,7 +11795,7 @@
     },
     {
       "file": "meadow-market-littles/reviews.js",
-      "sha256": "8c1ef1ad4ae6fb08e6b54c0bef4646bdab0bbba6b4d242e131c19d6bbe73d3ed",
+      "sha256": "36eec0485c0265e34a845a38d834f2d4db00fe0ec1b5759e1ee55a68962dfc11",
       "families": [
         "family-invitations",
         "review-preferences"
@@ -11976,12 +11976,6 @@
           "line": 120,
           "signals": [
             "busy"
-          ]
-        },
-        {
-          "line": 124,
-          "signals": [
-            "completed"
           ]
         },
         {
@@ -12875,7 +12869,7 @@
     },
     {
       "file": "meadow-market-littles/sw.js",
-      "sha256": "9fc06b33b2d8977fd49a1b3bc1af104bc981a1b3d3ce8753f8f22399a4ecb115",
+      "sha256": "8d9a65280575b52a1b3ed53c685193bbe6324e19a3d63535a06d638ba197d4ff",
       "families": [
         "web-update"
       ],

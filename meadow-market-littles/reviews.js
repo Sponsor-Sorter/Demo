@@ -120,13 +120,13 @@
    }finally{busy=false;body.inert=false;}
   }
   function showOptions(result){
-   body.innerHTML='<p>Earn 3 stars when a new family accepts. Up to five families. Codes last 14 days and must be entered within the first week of a new Littles account.</p>'+
-    (result.bonus?'<p>After a new Google Play installation and first completed online game, the new family can verify play here within seven days for 5 more stars each.</p>':'')+
-    '<button class="primary-button" data-create>Create or view my code</button>'+
+   body.innerHTML='<p>Earn 3 stars per new family, up to five. New families can join in their first week.</p>'+
+    (result.bonus?'<p>New Play install? Verify the first online game here within 7 days for 5 stars each.</p>':'')+
+    '<button class="primary-button" data-create>My invitation code</button>'+
     (result.joined?'<p>Invitation accepted.</p>':'<form><label>Have a friend’s code?<input type="text" maxlength="18" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="LIT-XXXX-XXXX-XXXX" required></label><button class="small-button">Accept invitation</button></form>')+
     (result.can_check?'<button class="small-button" data-check>Verify first game</button>':'')+
     '<p class="mml-invite-earned"></p>';
-   body.querySelector('.mml-invite-earned').textContent='Invitation stars in your total · '+stars();
+   body.querySelector('.mml-invite-earned').textContent='Invitation stars · '+stars();
    body.querySelector('[data-create]').onclick=()=>run('create');
    const form=body.querySelector('form');
    if(form)form.onsubmit=e=>{

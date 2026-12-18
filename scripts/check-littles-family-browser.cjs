@@ -74,7 +74,7 @@ async function run(){
    };
    await checkLayout();
    if(out)await p.screenshot({path:path.join(out,'parents-'+viewport.width+'.png')});
-   await p.locator('[data-create]').click();await p.locator('output').waitFor();await checkLayout();
+   await p.locator('[data-create]').click();await p.locator('.mml-invitation output').waitFor();await checkLayout();
    await p.locator('[data-share]').click();await p.getByText('Sharing cancelled.').waitFor();
    await p.locator('[data-copy]').click();
    const qa=await p.evaluate(()=>familyQA);assert.equal(qa.copies[0],qa.shares[0].text);
@@ -89,7 +89,7 @@ async function run(){
    assert.equal(await p.evaluate(()=>meadowLittlesApp.getState().stars),0);
    await p.evaluate(()=>{familyQA.online=false;});await open();await p.locator('[data-invite-body]').getByText('Try again',{exact:true}).waitFor();
    await p.evaluate(()=>{familyQA.online=true;});await p.locator('[data-invite-body] button').click();
-   await p.locator('[data-create]').click();await p.locator('output').waitFor();
+   await p.locator('[data-create]').click();await p.locator('.mml-invitation output').waitFor();
    await p.evaluate(()=>{familyQA.actor='b1000000-0000-4000-8000-000000000002';familyQA.ready=false;meadowLittlesReviews.accountChanged();});
    assert.equal(await p.locator('.mml-invitation').count(),0);
    assert.equal(await p.locator('#star-total').textContent(),'✦ 0');
