@@ -287,6 +287,7 @@ h1{font-size:25px;color:#103f61;letter-spacing:-.2px}p{margin:9px 0;font-size:14
 
 
 
+
 <style>.skyTabs{grid-template-columns:1fr 1fr}</style><meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Drift &amp; Bloom">
@@ -1015,7 +1016,7 @@ function pour(b,dt){
     player.dew-=b.need;score++;water=null;burst(b.x,b.y,42,world.theme.flower,1.4);
     mix.cue(score===world.beds.length?'win':'bloom',{gain:.76,dipFor:1.04,priority:3});
     if(score===world.beds.length){
-      endTime=runTime;SkyShop.earn(10);record.best[world.level]=Math.min(record.best[world.level]||Infinity,endTime);save();
+      endTime=runTime;window.Garden?.round({mode:'garden',island:world.level,seconds:Math.round(runTime*10)/10,dew:player.total,blooms:score});SkyShop.earn(10);record.best[world.level]=Math.min(record.best[world.level]||Infinity,endTime);save();
       resetInput();player.vx=player.vy=0;player.landedAt=anim;
     }
   }
@@ -5464,7 +5465,7 @@ const SkyShop=(()=>{
    record.gear[k]--;save();return true;
  }
  function earn(n){record.coins+=n;save();update()}
- return {init,open,settings,bindSettings,leave,hide,map,gear,earn,cancel};
+ return {init,open,settings,bindSettings,leave,hide,map,gear,earn,cancel,update,socialAge:()=>age,declineSocial:()=>{age=false;banners=false;hide()}};
 })();
 
 </script>
@@ -5510,7 +5511,7 @@ function options(){
   '<div><button aria-pressed="'+record[key]+'" data-setting="'+key+'">'+title+' · '+(record[key]?'On':'Off')+'</button>'+
   '<label><input type="range" min="0" max="100" aria-label="'+title+' level" data-volume="'+vol+'" value="'+Math.round(record[vol]*100)+'"><output>'+Math.round(record[vol]*100)+'%</output></label></div>').join('')+
   '<button data-setting="haptic" aria-pressed="'+record.haptic+'">Haptics · '+(record.haptic?'On':'Off')+'</button></div>'+
-  SkyShop.settings()+'<p>Music &amp; sound effects by ElevenLabs<br>elevenlabs.io</p><small>'+(persistent?'Saved on this device':'Storage unavailable')+'</small>',[['Home',home]]);
+  (window.Garden?.buttons()||'')+SkyShop.settings()+'<p>Music &amp; sound effects by ElevenLabs<br>elevenlabs.io</p><small>'+(persistent?'Saved on this device':'Storage unavailable')+'</small>',[['Home',home]]);
  SkyShop.bindSettings();
  for(const b of document.querySelectorAll('[data-setting]'))b.onclick=()=>{
   const k=b.dataset.setting;record[k]=!record[k];mix.refresh();save();options();buzz(1);
@@ -5563,6 +5564,7 @@ function done(){
  if(mode!=='rush')return;mode='finish';stopDrive();
  const a=sim.player,rank=sim.ranking.indexOf(a)+1,high=a.points>record.high[sim.zone];
  const unlock=cloudStyles.filter(c=>record.lifts<c[2]&&record.lifts+a.count>=c[2]);
+ window.Garden?.round({mode:'race',seconds:Math.round(sim.t),lifts:a.count,points:a.points});
  SkyShop.earn(rank===1?20:10);
  record.rounds++;record.lifts+=a.count;if(rank===1)record.wins++;if(high)record.high[sim.zone]=a.points;save();
  mix.cue(rank===1?'win':'finish',{priority:4,dipFor:1.43,gain:.85});buzz(2);
@@ -5600,6 +5602,7 @@ function steer(){
  sim.player.drive={x:dx/size,z:dz/size};
 }
 window.bloomBack=()=>{
+ if(window.Garden?.back())return true;
  switch(mode){
   case 'menu':return false;
   case 'bonus':SkyShop.cancel();break;
@@ -5790,6 +5793,269 @@ function playRace(now){
 $('town').addEventListener('webglcontextlost',e=>{e.preventDefault();renderTown=flatTown;$('town').hidden=true;if(mode==='rush')pauseRush()});
 $('town').addEventListener('webglcontextrestored',()=>{renderTown=null;$('town').hidden=false;try{renderTown=window.makeGlobe($('town'))}catch{renderTown=flatTown;$('town').hidden=true}});
 SkyShop.init();home();requestAnimationFrame(playRace);
+
+</script>
+<script>// One optional adult area per game. No ad SDK, contact access or billing calls.
+(()=>{
+'use strict';
+const orchard=!!document.getElementById('board'),game=orchard?'orchard':'drift';
+const name=orchard?'Orchard Twist':'Drift & Bloom',slug=orchard?'orchard-twist':'drift-and-bloom';
+const prefix=orchard?'OT-':'DB-',unit=orchard?'coins':'Cloud Coins',app=orchard?'orchardtwist':'driftandbloom';
+const web='https://sponsorsorter.com/',reviews=web+'game-reviews.html?game='+game,playStore='https://play.google.com/store/apps/details?id=com.sponsorsorter.'+app;
+const api='https://ejavqlyozqhzqogflqzr.supabase.co/functions/v1/garden-social';
+const native=orchard?window.OrchardStore:window.BloomStore;
+const preview=()=>orchard&&vipDemo;
+const user=()=>orchard?player:record,base=()=>orchard?state:record;
+const current=()=>user().fairplay??={plays:0};
+const admitted=new WeakMap(),calls=new Map();
+const storage='fairplay-'+game+'-device-v1';
+const adult=()=>{const ads=(orchard?adAccess:SkyShop).socialAge();return ads===false?false:admitted.get(user())??ads};
+const saveOK=()=>save()===true;
+const id=()=>Array.from(crypto.getRandomValues(new Uint8Array(16)),n=>n.toString(16).padStart(2,'0')).join('');
+const fresh=()=>!current().plays&&(orchard?!state.players.some(p=>Object.keys(p.best).length):!record.rounds&&!record.best.some(Boolean));
+const valid=s=>typeof s==='string'&&s.startsWith(prefix)&&/^[0-9A-F]{16}$/.test(s.slice(3));
+function credentials(){
+ let token=localStorage.getItem(storage);
+ if(!token){token=id()+id();localStorage.setItem(storage,token)}
+ if(!/^[a-f0-9]{64}$/.test(token))throw Error();
+ return token
+}
+window.gardenReply=(key,v)=>{const fn=calls.get(key);if(fn)fn(v)};
+async function remote(op,data={}){
+ if(adult()!==true||preview()||navigator.onLine===false)throw Error();
+ const who=user(),body=JSON.stringify({game,adult:true,op,...data});
+ let r;
+ if(native?.garden){
+  r=await new Promise((resolve,reject)=>{
+   const key=id(),timer=setTimeout(()=>{calls.delete(key);reject(Error())},34000);
+   calls.set(key,v=>{clearTimeout(timer);calls.delete(key);resolve(v)});
+   try{native.garden(key,body)}catch(e){clearTimeout(timer);calls.delete(key);reject(e)}
+  });
+ }else{
+  if(location.origin!=='https://sponsorsorter.com')throw Error();
+  const token=credentials(),abort=new AbortController(),timer=setTimeout(()=>abort.abort(),14500);
+  try{
+   const res=await fetch(api,{method:'POST',headers:{'Content-Type':'application/json','x-garden-proof':token,'x-garden-device':token},body,
+    signal:abort.signal,credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store',redirect:'error'});
+   if(!res.ok)throw Error();r=await res.json();
+  }finally{clearTimeout(timer)}
+ }
+ if(!r||who!==user()||adult()!==true)throw Error();
+ return r
+}
+function delivery(r){
+ const account=base(),wallet=user(),seen=account.fairplayGifts??=[],ids=[];
+ const prior=seen.length,before=wallet.coins;
+ for(const g of r.gifts||[]){
+  if(!/^[0-9a-f-]{36}$/.test(g.id)||![10,15].includes(g.amount))continue;
+  if(!seen.includes(g.id)){seen.push(g.id);wallet.coins+=g.amount}
+  ids.push(g.id);
+ }
+ if(!ids.length)return 0;
+ if(!saveOK()){wallet.coins=before;seen.length=prior;throw Error()}
+ if(orchard)updateWallet();else SkyShop.update();
+ remote('ack',{ids}).catch(()=>{});
+ return wallet.coins-before
+}
+let syncing;
+function sync(){
+ const who=user();
+ if(syncing?.who===who)return syncing.task;
+ const task=(async()=>{
+  const s=current();
+  let r=await remote('sync',{play:s.play||''});
+  if(r.result!=='ok')return r;
+  if(r.challenge&&s.play){
+   r=await remote('grant',{play:s.play,challenge:r.challenge});
+   if(r.result==='retry'){await new Promise(q=>setTimeout(q,2400));if(user()!==who)throw Error();r=await remote('grant',{play:s.play,challenge:r.challenge})}
+  }
+  const amount=delivery(r);
+  if(r.settled){s.joined=false;s.settled=true}
+  if(r.accepted&&!r.settled){s.joined=!!r.challenge;if(!r.challenge)r.result='expired'}
+  if(r.code&&valid(r.code))s.code=r.code;
+  if(amount)s.received=(s.received||0)+amount;
+  saveOK();
+  return {...r,amount};
+ })();
+ syncing={who,task};
+ const clear=()=>{if(syncing?.task===task)syncing=null};
+ task.then(clear,clear);
+ return task
+}
+const style=document.createElement('style');
+style.textContent="#gardenBox,.gardenLinks{--ink:#603512;--base:#fff1ca;--edge:#a75b26;--rim:#73421b;--top:#82c634;--low:#348721;--face:\"Trebuchet MS\",system-ui,sans-serif;color:var(--ink)}\n#gardenBox.drift,.gardenLinks.drift{--ink:#14375a;--base:#ebfaff;--edge:#227ab4;--rim:#164366;--top:#13c9b8;--low:#008b89;--face:Fredoka,Nunito,sans-serif}\n#gardenBox{position:fixed;inset:0;padding:0;margin:auto;width:min(91vw,390px);max-width:94vw;max-height:85dvh;overflow:auto;overscroll-behavior:contain;border:3px solid var(--rim);border-radius:27px;background:linear-gradient(163deg,#fffaf0,var(--base) 65%);box-shadow:inset 0 0 0 3px #ffce69,0 6px 0 var(--rim),0 18px 40px #15160560;text-align:center;user-select:none;font:700 16px/1.3 var(--face);box-sizing:border-box}\n#gardenBox[open]{display:block;animation:gardenOpen .2s ease-out}\n#gardenBox.drift{background:linear-gradient(#b8ecff,#f9ffff 42%,#e8faff);box-shadow:inset 0 0 0 3px #fff9,0 5px 0 #0f5074,0 18px 40px #06193a69}\n#gardenBox::backdrop{background:#0c1c35a6;backdrop-filter:blur(5px)}\n.gardenInner{padding:16px 20px 20px}\n#gardenBox .gardenArt,#gardenBox .gardenArt svg{margin:0 auto;display:block;width:68px;height:64px;object-fit:contain;filter:drop-shadow(0 3px 0 #62230022)}\n#gardenBox h2{font:900 clamp(22px,6.3vw,27px)/1.1 var(--face);letter-spacing:-.5px;color:var(--ink);margin:9px 0;text-shadow:0 2px white;text-transform:none}\n#gardenBox p,#gardenNote{font:700 15px/1.37 var(--face);color:var(--ink);margin:10px auto;text-shadow:none}\n#gardenNote:empty{display:none}#gardenNote:not(:empty){border-radius:14px;padding:9px;background:#fff9;margin-bottom:0}\n#gardenBox button,.gardenLinks button{border:2px solid var(--rim);border-radius:16px;width:100%;min-height:44px;margin:5px 0;padding:8px 5px;display:block;box-shadow:0 3px 0 var(--rim),inset 0 2px #fff9;background:linear-gradient(#fff,#ffe8b8);color:var(--ink);font:800 16px/1.12 var(--face);text-shadow:none;text-align:center;touch-action:manipulation;cursor:pointer;box-sizing:border-box}\n#gardenBox button.gold,.gardenLinks button{color:white;background:linear-gradient(var(--top),var(--low));text-shadow:0 1px 2px #0007}\n#gardenBox button:active,.gardenLinks button:active{transform:translateY(2px);box-shadow:none}\n#gardenBox button:disabled{opacity:.53}\n#gardenBox .gardenX{position:absolute;top:10px;right:10px;width:40px;min-height:40px;border-radius:50%;font-size:24px;line-height:1;padding:2px;margin:0}\n.gardenLinks,#gardenBox .gardenGrid{display:grid;grid-template-columns:1fr 1fr;gap:4px 9px;margin:10px 0}\n.gardenLinks button{font-size:15px;padding-inline:3px}\n#gardenBox .gardenStars{display:flex;justify-content:center;gap:1%;margin:12px 0}\n#gardenBox button[data-star]{flex:1;min-width:0;min-height:48px;font:800 min(9vw,35px)/1 system-ui;padding:0;color:#fff;background:#ded8cb;box-shadow:none;-webkit-text-stroke:1px var(--rim);border-color:#5d370d33}\n#gardenBox button.filled{background:#fff2b4;color:#ffae02;border-color:#e28d12}\n#gardenBox input,#gardenBox .gardenToken{font:700 clamp(15px,4.5vw,19px)/1.35 monospace;text-align:center;border-radius:14px;background:white;border:2px dashed var(--edge);padding:11px 3px;width:100%;box-sizing:border-box;color:var(--ink);user-select:text;-webkit-user-select:text;margin:9px 0}\n#gardenBox input{font-size:17px}\n@keyframes gardenOpen{from{transform:scale(.94);opacity:.4}to{transform:scale(1);opacity:1}}\n@media(max-height:490px){.gardenInner{padding:10px 16px 15px}#gardenBox .gardenArt,#gardenBox .gardenArt svg{height:39px;width:41px}#gardenBox p{font-size:14px}#gardenBox h2{font-size:22px}}\n@media(prefers-reduced-motion:reduce){#gardenBox[open]{animation:none}}\n";
+document.head.append(style);
+const box=document.createElement('dialog');box.id='gardenBox';box.setAttribute('aria-labelledby','gardenTitle');box.className=orchard?'orchard':'drift';
+document.body.append(box);
+const find=s=>box.querySelector(s);
+const action=(id,text,main=false)=>'<button type="button" data-do="'+id+'"'+(main?' class="gold"':'')+'>'+text+'</button>';
+const bind=(key,fn)=>{const el=find('[data-do="'+key+'"]');if(el)el.onclick=fn};
+const art=kind=>orchard?pic(kind==='rate'?'trophy':'map','gardenArt'):'<div class="gardenArt">'+(kind==='rate'?'<svg aria-hidden="true"><use href="#cup"/></svg>':'<svg aria-hidden="true"><use href="#petal"/></svg>')+'</div>';
+let generation=0;
+function close(){generation++;if(box.open)box.close()}
+box.oncancel=e=>{e.preventDefault();close()};
+function render(kind,title,body){
+ generation++;
+ box.innerHTML='<div class="gardenInner"><button class="gardenX" aria-label="Close" data-do="exit">×</button>'+
+  art(kind)+'<h2 id="gardenTitle">'+title+'</h2>'+body+'<div id="gardenNote" role="status" aria-live="polite"></div></div>';
+ bind('exit',close);bind('later',close);
+ if(!box.open)box.showModal();
+ box.scrollTop=0;
+ return generation
+}
+function note(s){if(box.open)find('#gardenNote').textContent=s}
+const later=()=>action('later','Not now');
+const unavailable='Can’t connect right now. Your game is safe. Try again when you’re online.';
+function gate(kind,go){
+ if(preview())return;
+ if(adult()===true)return go();
+ if(adult()===false)return render(kind,'Keep playing',"<p>These options are for adults. All levels are still available.</p>"+action('later','Back to the game'));
+ render(kind,'Your age group','<p>Choose your age group to see the available options. Your choice stays on this device for this session.</p>'+
+  '<div class="gardenGrid">'+['Under 13','13–15','16–17','18+'].map((s,i)=>action('age'+i,s)).join('')+'</div>'+action('age4','Prefer not to say')+later());
+ for(let i=0;i<5;i++)bind('age'+i,()=>{
+  admitted.set(user(),i===3);
+  if(i!==3)(orchard?adAccess:SkyShop).declineSocial();
+  gate(kind,go);
+ });
+}
+function open(link){
+ if(adult()!==true)return;
+ const href=link==='play'?playStore:reviews;
+ if(native?.gardenAction)native.gardenAction(link,'');
+ else{const a=document.createElement('a');a.href=href;a.target='_blank';a.rel='noopener noreferrer';a.click()}
+}
+const issue=r=>({account:'Use the original game profile for this invitation.',slow:'Please wait a minute before trying again.',play:'Finish a round first, then return here.',invalid:'Check that the code belongs to this game.',self:'You can’t accept your own invite.',returning:'Invites are for new players before their first round.',already:'This invitation has already been accepted.',expired:'This invitation has expired.',full:'This friend has filled all five places.',retry:unavailable}[r.result]||unavailable);
+function rating(){
+ render('rate','Rate this game','<p>How was your time '+(orchard?'in the orchard':'among the islands')+'?</p>'+
+  action('play','Review on Google Play',true)+action('stars','Rate on Fairplay')+action('read','Read Fairplay reviews')+later());
+ bind('read',()=>open('fairplay'));bind('play',()=>open('play'));bind('stars',stars);
+}
+async function stars(){
+ let token=render('rate','Fairplay rating','<p>Checking your rating…</p>'+later());
+ try{
+  const s=await sync();if(token!==generation)return;
+  if(!s.played)return render('rate','Fairplay rating','<p>'+issue(s.result==='ok'?{result:'play'}:s)+'</p>'+action('later','Close'));
+  const r=await remote('status');if(token!==generation)return;
+  if(r.result!=='ok')return render('rate','Fairplay rating','<p>'+issue(r)+'</p>'+action('later','Close'));
+  let choice=r.review?.rating||0;
+  const revision=r.review?.revision||0;
+  token=render('rate','Fairplay rating','<p>Choose one to five stars for '+name+'.</p>'+
+    '<div class="gardenStars" role="group" aria-label="Rating">'+[1,2,3,4,5].map(n=>'<button data-star="'+n+'" aria-label="'+n+' stars">★</button>').join('')+'</div>'+
+    '<b id="gardenValue"></b><p>Fairplay moderates ratings and edits before they count toward the public score.</p>'+
+    action('send',revision?'Update rating':'Submit rating',true)+later());
+  const button=find('[data-do="send"]');
+  const paint=()=>{
+   find('#gardenValue').textContent=choice?choice+' out of 5':'Choose a rating';
+   for(const b of box.querySelectorAll('[data-star]')){
+    b.classList.toggle('filled',Number(b.dataset.star)<=choice);b.setAttribute('aria-pressed',String(+b.dataset.star===choice));
+    b.onclick=()=>{choice=+b.dataset.star;paint()}
+   }
+   button.disabled=!choice||choice===r.review?.rating;
+  };
+  paint();if(r.review)note(({approved:'Published',pending:'Awaiting moderation',rejected:'Not published',hidden:'Hidden'})[r.review.status]||'Saved');
+  bind('send',async()=>{
+   if(!choice||button.disabled)return;
+   const local=current();
+   let q=local.pendingRating;
+   if(!q||q.expected_revision!==revision||q.rating!==choice)q=local.pendingRating={rating:choice,expected_revision:revision,request_id:crypto.randomUUID()};
+   button.disabled=true;for(const b of box.querySelectorAll('[data-star]'))b.disabled=true;
+   saveOK();
+   try{
+    const a=await remote('submit',q);
+    if(a.result==='ok'&&a.review?.rating===q.rating){
+     delete local.pendingRating;local.rated=true;saveOK();
+     if(generation===token)render('rate','Thank you','<p>Your rating was sent to Fairplay for moderation.</p>'+action('later','Back to the game',true));
+    }else if(generation===token)note(issue(a));
+   }catch{if(generation===token)note(unavailable)}
+   finally{if(generation===token){button.disabled=false;for(const b of box.querySelectorAll('[data-star]'))b.disabled=false}}
+  })
+ }catch{if(token===generation){render('rate','Fairplay rating','<p>'+unavailable+'</p>'+action('retry','Try again')+later());bind('retry',stars)}}
+}
+const link=code=>web+slug+'/#invite='+code;
+async function share(code,copy){
+ if(!valid(code)||adult()!==true)return;
+ if(native?.gardenAction){native.gardenAction(copy?'copy':'share',code);return}
+ try{
+  if(!copy&&navigator.share)await navigator.share({title:name,text:'Join me in '+name+'! Enter '+code+' before your first round. I can earn coins when you play.',url:link(code)});
+  else{await navigator.clipboard.writeText(copy?code:link(code));note(copy?'Code copied.':'Invite link copied.')}
+ }catch(e){if(e.name!=='AbortError')note('Select the code above to copy it.')}
+}
+function enter(prefill=''){
+ const token=render('invite','Join a friend','<p>Enter your code before your first round. Finish a '+(orchard?'story puzzle':'garden or race')+' within 48 hours to send your friend 10 '+unit+'. A verified new Play install earns you both 15 more.</p>'+
+  '<input id="gardenCode" aria-label="Invitation code" autocapitalize="characters" autocomplete="off" spellcheck="false" maxlength="19" placeholder="'+prefix+'…">'+action('accept','Accept invitation',true)+
+  (!native?'<p>Playing on Android instead? Copy your code and enter it in Settings → Invite friends in the app before playing.</p><div class="gardenGrid">'+action('copy','Copy code')+action('play','Google Play')+'</div>':'')+later());
+ const input=find('#gardenCode');input.value=prefill;
+ bind('play',()=>open('play'));
+ bind('copy',()=>share(input.value.trim().toUpperCase(),true));
+ bind('accept',async()=>{
+  const code=input.value.trim().toUpperCase();
+  if(!valid(code))return note('Enter a '+prefix+' code followed by 16 letters or digits.');
+  if(!fresh())return note(issue({result:'returning'}));
+  if(!saveOK())return note('Enable device storage to accept an invitation.');
+  const button=find('[data-do="accept"]');button.disabled=true;
+  try{
+   const r=await remote('accept',{code,fresh:true});
+   if(r.result==='reserved'||r.result==='already'&&r.challenge){
+    current().joined=true;saveOK();pendingLink='';
+    if(generation===token)render('invite','You’re connected!','<p>'+(orchard?'Clear the first puzzle':'Finish Clover Cay or a Cloud Rush race')+' within 48 hours. You can check your gifts in Settings.</p>'+action('later','Let’s play',true))
+   }else if(generation===token)note(issue(r));
+  }catch{if(generation===token)note(unavailable)}
+  finally{button.disabled=false}
+ })
+}
+async function invites(){
+ const token=render('invite','Invite friends','<p>Checking your invitations…</p>'+later());
+ try{
+  const data=await sync();if(generation!==token)return;
+  const s=current(),code=data.code;
+  if(!['ok','team','welcomed','already'].includes(data.result))return render('invite','Invite friends','<p>'+issue(data)+'</p>'+action('later','Close'));
+  render('invite','Invite friends','<p>Earn 10 '+unit+' when a new friend accepts and finishes a round within 48 hours. A verified first game on a new Google Play install adds 15 for each of you.</p>'+
+    (valid(code)?'<div class="gardenToken">'+code+'</div><div class="gardenGrid">'+action('share',native||navigator.share?'Share':'Copy link',true)+action('copy','Copy code')+'</div>':
+    '<p>'+(data.accepted?'Finish your first round to complete the invitation.':(orchard?'Clear a story puzzle to unlock your code.':'Finish an island or race to unlock your code.'))+'</p>')+
+    '<p>'+data.friends+' of 5 friends · '+(s.received||0)+' '+unit+' collected</p>'+
+    (data.accepted&&data.settled?'<p>Invitation complete</p>':'')+
+    (!data.accepted&&fresh()?action('enter','I have a code'):'')+action('later','Close'));
+  bind('enter',()=>enter(pendingLink));bind('copy',()=>share(code,true));bind('share',()=>share(code,false));
+  if(data.amount)note('Collected '+data.amount+' '+unit+'!');
+ }catch{if(generation===token){render('invite','Invite friends','<p>'+unavailable+'</p>'+action('retry','Try again')+later());bind('retry',invites)}}
+}
+let pendingLink='';
+function incoming(){
+ const s=location.hash.slice(8).toUpperCase();
+ if(!location.hash.startsWith('#invite='))return;
+ try{history.replaceState(null,'',location.pathname+location.search)}catch{}
+ if(valid(s)&&!preview()&&adult()!==false&&!(orchard?busy:mode!=='menu')){pendingLink=s;gate('invite',()=>enter(s))}
+}
+function milestone(){
+ const u=user(),s=current(),t=Date.now();
+ if(preview()||adult()===false||box.open||s.noMore||t-(s.lastAsk||0)<30*86400000)return;
+ const rate=s.plays>=4&&!s.rated&&(s.rateCount||0)<2,invite=s.plays>=7&&!s.askedFriends;
+ if(!rate&&!invite)return;
+ const kind=invite?'invite':'rate';
+ s.lastAsk=t;if(invite)s.askedFriends=true;else s.rateCount=(s.rateCount||0)+1;
+ if(!saveOK())return;
+ render(kind,invite?'Invite friends':'Rate this game','<p>'+(invite?(orchard?'Bring a friend to the orchard.':'Bring a friend to the islands.'):'Share your experience with '+name+'.')+'</p>'+
+  action('continue',invite?'Invite friends':'Rate this game',true)+later()+action('never','Don’t ask again'));
+ bind('continue',()=>gate(kind,invite?invites:rating));
+ bind('never',()=>{if(u===user()){s.noMore=true;saveOK()}close()});
+}
+function round(proof){
+ if(preview())return;
+ const s=current();s.plays++;
+ if(!s.play&&(!orchard||proof.moves.length<=1200)&&!(proof.mode==='race'&&!proof.lifts))s.play=JSON.stringify(proof);
+ if(s.joined&&adult()===true)setTimeout(()=>{if(s===current()&&adult()===true)sync().then(x=>{if(x.amount&&orchard)notify('Friend bonus · +'+x.amount+' coins');else if(x.amount)window.bloomMessage?.('Friend bonus · +'+x.amount+' Cloud Coins')}).catch(()=>{})},2400);
+ if(!orchard)setTimeout(()=>{if(['finish','win'].includes(mode))milestone()},950);
+}
+document.addEventListener('click',e=>{
+ const kind=e.target.closest?.('[data-garden]')?.dataset.garden;
+ if(kind)gate(kind,kind==='rate'?rating:invites);
+});
+addEventListener('hashchange',incoming);
+addEventListener('online',()=>{if(current().joined&&adult()===true)sync().catch(()=>{})});
+window.Garden={round,milestone,back:()=>{if(!box.open)return false;close();return true},
+ buttons:()=>preview()||adult()===false?'':'<div class="gardenLinks '+(orchard?'orchard':'drift')+'"><button data-garden="rate">Rate this game</button><button data-garden="invite">Invite friends</button></div>'};
+incoming();
+})();
 
 </script>
 <template id="licenses">Drift &amp; Bloom

@@ -27,7 +27,11 @@ function configure(){
  $('#in-game-rating').hidden=!stars;
  $('.paging').hidden=stars;
  $('#review-intro').textContent=stars?'See how players rate '+g.name+'. Ratings are submitted in the game and checked before publication.':originalIntro;
- const cta=$('.hero-actions .button.primary');
+ const store=$('#play-review'),cta=$('#website-review');
+ store.hidden=!g.play;
+ if(g.play)store.href=g.play;
+ else store.removeAttribute('href');
+ cta.className='button '+(g.play?'secondary':'primary');
  cta.href=stars?'#in-game-rating':'#your-review';
  cta.textContent=stars?'How to rate':'Write a website review';
  if(stars)$('#sign-in-form').reset();

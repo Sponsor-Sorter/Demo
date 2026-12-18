@@ -24,3 +24,21 @@ test('Star-only games have public aggregate reads but no credential collection, 
  assert.match(reviewGames.orchard.play,/com\.sponsorsorter\.orchardtwist$/);
  assert.match(reviewGames.drift.play,/com\.sponsorsorter\.driftandbloom$/);
 });
+
+test('Google Play is the first review action only for listed titles, and website feedback is independent',()=>{
+ const read=p=>fs.readFileSync(new URL('../'+p,import.meta.url),'utf8');
+ const games=JSON.parse(read('content/games-catalogue.json')).entries;
+ const html=read('game-reviews.html'),page=read('js/gameReviewsPage.mjs'),card=read('js/gameReviewsCatalogue.mjs');
+ assert.ok(html.includes('class="button primary" id="play-review"'));
+ assert.ok(html.indexOf('id="play-review"')<html.indexOf('id="website-review"'));
+ assert.ok(page.includes('store.hidden=!g.play')&&page.includes("store.removeAttribute('href')"));
+ assert.ok(card.includes('play.href=game.play')&&card.includes("play.className='button primary'"));
+ assert.ok(card.indexOf('actions.append(play)')<card.indexOf('actions.append(link)'));
+ const listed=Object.values(reviewGames).filter(g=>g.play);
+ assert.equal(listed.length,5);
+ for(const g of listed){
+  assert.equal(new URL(g.play).origin,'https://play.google.com');
+  assert.ok(games.find(e=>e.id===g.catalogue).actions.some(a=>a.url===g.play));
+ }
+ assert.equal(reviewGames.hollow.play,undefined);
+});

@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-17",
+  "updated": "2026-12-18",
   "entries": [
     {
       "id": "orchard-twist",
@@ -204,7 +204,7 @@
       "id": "drift-and-bloom",
       "title": "Drift & Bloom",
       "type": "Game",
-      "status": "Play in your browser",
+      "status": "Browser & Android",
       "build": "9 island gardens · Cloud Rush",
       "tagline": "Arcade",
       "description": "Can you grow the biggest cloud before time runs out? Catch the wind, gather dew and make the islands bloom.",
@@ -223,6 +223,10 @@
           "label": "Play in browser",
           "url": "https://sponsorsorter.com/drift-and-bloom/",
           "primary": true
+        },
+        {
+          "label": "Get it on Google Play",
+          "url": "https://play.google.com/store/apps/details?id=com.sponsorsorter.driftandbloom"
         }
       ],
       "genre": "Arcade",
