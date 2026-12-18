@@ -1,5 +1,5 @@
 (() => {'use strict';
-const $=s=>document.querySelector(s),key='meadow-littles-save-v1',build=151,saveRules=window.meadowLittlesSaveState;let stateLoad=saveRules.load(localStorage,key),state=stateLoad.state,stateWritable=stateLoad.writable,category='all',installPrompt,toastTimer;
+const $=s=>document.querySelector(s),key='meadow-littles-save-v1',build=152,saveRules=window.meadowLittlesSaveState;let stateLoad=saveRules.load(localStorage,key),state=stateLoad.state,stateWritable=stateLoad.writable,category='all',installPrompt,toastTimer;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function notify(text){$('#toast').textContent=text;$('#toast').classList.add('visible');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('#toast').classList.remove('visible'),3200)}
 const totalStars=()=>state.stars+(window.meadowLittlesReviews?.stars?.()||0);
