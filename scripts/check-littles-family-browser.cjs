@@ -27,6 +27,8 @@ function fixture(){
  Object.defineProperty(navigator,'clipboard',{value:{writeText:async text=>qa.copies.push(text)}});
 }
 async function gate(page){
+ await page.locator('#littles-hub[open] [data-hub-exit]').click();
+ await page.locator('#littles-hub[open]').waitFor({state:'detached'});
  await page.locator('#settings-button').click();
  const form=page.locator('[data-parent-gate]'),input=form.locator('input');
  await input.fill('1');await form.locator('button').click();
