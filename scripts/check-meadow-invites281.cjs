@@ -24,6 +24,7 @@ check(()=>assert.equal(C.eligible(qualified),true));for(const patch of [{safe:fa
  online=true;remote={...status,accepted:true};await api.accept(code);check(()=>assert.equal(calls.at(-1).p_data.request_id,uuid));check(()=>assert.equal(api.pending(),null));
  await api.check();check(()=>assert.equal(calls.at(-1).p_op,'check'));
  online=false;await assert.rejects(()=>api.accept(code));api.cancelPending();check(()=>assert.equal(api.pending(),null));online=true;
+ online=false;await assert.rejects(()=>api.accept(code));online=true;await api.refresh();check(()=>assert.equal(api.pending(),null,'authoritative accepted status clears a lost-response retry'));
  defer={};const inFlight=api.refresh();await new Promise(r=>setImmediate(r));who='farmer-b';defer.resolve(remote);const stale=await inFlight;check(()=>assert.equal(stale,null));check(()=>assert.equal(api.snapshot(),null));defer=null;
  remote=status;api=setup();await api.refresh();check(()=>assert.equal(api.snapshot().accepted,false));
  ready=false;await assert.rejects(()=>api.check(),/Connect/);check(()=>assert.equal(api.pending(),null));ready=true;
