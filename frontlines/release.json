@@ -1,13 +1,13 @@
 {
-  "build": 118,
-  "version": "1.0.0.118",
-  "url": "https://sponsorsorter.com/frontlines/builds/118/",
-  "notes": "V1.0.0.118: Smoother online orders and combat-panel opening, immediate pending-action feedback, and safer recovery after delayed responses. Full graphics, training, accounts and saves retained. Living World remains separate.",
+  "build": 119,
+  "version": "1.0.0.119",
+  "url": "https://sponsorsorter.com/frontlines/builds/119/",
+  "notes": "V1.0.0.119: Prepares the original Android battlefield before menu input to avoid the long first-map freeze, with more reliable online lobby entry. Online response fixes, full graphics, all training, accounts and saves are retained. Living World remains separate.",
   "networkBuild": 105,
-  "androidBuild": 118,
-  "windowsBuild": 118,
+  "androidBuild": 119,
+  "windowsBuild": 119,
   "downloadsUrl": "https://sponsorsorter.com/frontlines/downloads/",
   "mapsManifestUrl": "https://sponsorsorter.com/frontlines/maps/visual110/manifest-final.json",
   "mapsVisualRevision": 110,
-  "windowsNotes": "V1.0.0.118: Smoother online orders and combat-panel opening, immediate pending-action feedback, and safer recovery after delayed responses. Full graphics, training, accounts and saves retained. Living World remains separate."
+  "windowsNotes": "V1.0.0.119: Prepares the original Android battlefield before menu input to avoid the long first-map freeze, with more reliable online lobby entry. Online response fixes, full graphics, all training, accounts and saves are retained. Living World remains separate."
 }
