@@ -46,6 +46,7 @@
  async function open(){
   if(!api?.ready())return api?.notify('Connect your saved farm account for invitations.');
   if(document.querySelector('dialog[open]'))return api.notify('Close this window to open invitations.');
+  shown=true; // A manual visit counts too; do not immediately prompt again on close.
   if(!dialog){dialog=document.createElement('dialog');dialog.className='meadow-review meadow-invite';dialog.id='meadow-invite-dialog';dialog.setAttribute('aria-label','Invite farm friends');document.body.append(dialog);dialog.addEventListener('cancel',e=>{e.preventDefault();close();});}
   const u=api.owner();renderOwner=u;dialog.innerHTML=scene()+'<section class="review-paper"><header><small>FARM FRIENDS</small><button data-close aria-label="Return to farm">×</button></header><h2>Farm invitations</h2><p data-status role="status">Connecting your farm…</p><button data-invite-account hidden>Save farm / sign in</button></section>';dialog.querySelector('[data-close]').onclick=close;dialog.showModal();
   try{let s=accepted(await controller.refresh());if(!current()||u!==api.owner())return;if(s.eligible&&!s.code)s=await controller.issue();if(current()&&s)paint(s);}catch(e){if(current()){message(e.message||'Invitations are temporarily unavailable.');if(e.code==='SAVED_ACCOUNT_REQUIRED'&&root.meadowAccounts?.open){const b=dialog.querySelector('[data-invite-account]');b.hidden=false;b.onclick=()=>{close();root.meadowAccounts.open();};}}}
