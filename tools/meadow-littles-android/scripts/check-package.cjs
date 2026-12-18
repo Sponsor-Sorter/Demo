@@ -44,7 +44,7 @@ for(const [name,data]of files){
   }
 }
 const prefix='Lcom/meadowmarket/littles/';
-for(const name of ['MainActivity','MainActivity$PictureBridge','LittlesAdsPlugin','LittlesStorePlugin','LittlesPlayPlugin','SceneBannerLayout']){
+for(const name of ['MainActivity','MainActivity$PictureBridge','LittlesAdsPlugin','LittlesStorePlugin','LittlesInvitesPlugin','LittlesPlayPlugin','SceneBannerLayout']){
   assert(classes.has(prefix+name+';'),'Missing compiled Littles class: '+name);
 }
 const launcher=classes.get(prefix+'MainActivity;');

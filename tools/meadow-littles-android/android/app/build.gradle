@@ -29,8 +29,8 @@ android {
         }
         play {
             dimension 'distribution'
-            versionCode 24
-            versionName '1.0.11'
+            versionCode 25
+            versionName '1.0.12'
             manifestPlaceholders = [admobAppId: System.getenv('LITTLES_ADMOB_APP_ID') ?: 'ca-app-pub-3940256099942544~3347511713']
             buildConfigField 'boolean', 'LITTLES_ADS_DEMO', 'false'
             // Production Play builds always disable the internal ad diagnostic surface.
@@ -75,6 +75,8 @@ dependencies {
     androidTestImplementation "androidx.test.espresso:espresso-core:$androidxEspressoCoreVersion"
     implementation project(':capacitor-cordova-android-plugins')
     implementation 'com.android.billingclient:billing:8.3.0'
+    implementation 'com.android.installreferrer:installreferrer:2.2'
+    implementation 'com.google.android.play:integrity:1.7.0'
     implementation 'com.google.android.gms:play-services-ads:25.5.0'
     implementation 'com.google.android.ump:user-messaging-platform:4.0.0'
 }

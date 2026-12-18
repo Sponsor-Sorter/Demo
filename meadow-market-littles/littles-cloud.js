@@ -245,6 +245,41 @@
   if(authBusy||stamp!==giftAuthEpoch||client!==selected||after.id!==expected||after.is_anonymous||!after.email_confirmed_at)throw failure('LITTLES_ACCOUNT_CHANGED');
   if(!response.ok||data?.contract!=='littles-ad-round-v1'||data.user_id!==expected)throw failure('LITTLES_CONTROL_UNAVAILABLE');return data;
  }
+ // Only a verified parent can prepare or accept an invitation. Do not let
+ // the SDK reselect a different account between checking and sending.
+ async function invite(action,code){
+  const selected=client,stamp=giftAuthEpoch,expected=user?.id;
+  const valid=()=>selected&&client===selected&&stamp===giftAuthEpoch&&user?.id===expected&&giftIdentity().parentReady;
+  if(!valid()||!['status','create','accept','check'].includes(action))throw failure('LITTLES_SIGN_IN_REQUIRED');
+  if(action==='accept'?!/^LIT-([A-HJ-NP-Z2-9]{4}-){2}[A-HJ-NP-Z2-9]{4}$/.test(code):code!==undefined)throw failure('LITTLES_CONTROL_UNAVAILABLE');
+  const current=await actor(),session=await selected.auth.getSession(),bound=session.data?.session;
+  if(!valid()||current.id!==expected||session.error||bound?.user?.id!==expected||!bound.access_token)throw failure('LITTLES_ACCOUNT_CHANGED');
+  async function post(path,body){
+   if(!valid())throw failure('LITTLES_ACCOUNT_CHANGED');
+   const response=await fetch(CONFIG.url+path,{method:'POST',credentials:'omit',cache:'no-store',
+    headers:{apikey:CONFIG.key,Authorization:'Bearer '+bound.access_token,'Content-Type':'application/json'},
+    body:JSON.stringify(body),signal:AbortSignal.timeout(20000)});
+   const data=await response.json();
+   if(!valid())throw failure('LITTLES_ACCOUNT_CHANGED');
+   if(!response.ok)throw failure('LITTLES_CONTROL_UNAVAILABLE');
+   return data;
+  }
+  async function request(op){
+   const result=await post('/rest/v1/rpc/littles_family_invite',{p_action:op,...(op==='accept'?{p_code:code}:{})});
+   if(result?.contract!=='littles-invite-v1'||typeof result.enabled!=='boolean'||typeof result.result!=='string'||
+    !Number.isSafeInteger(result.stars)||result.stars<0||result.stars>45)throw failure('LITTLES_CONTROL_UNAVAILABLE');
+   return result;
+  }
+  if(action!=='check')return request(action);
+  const native=globalThis.Capacitor?.Plugins?.LittlesInvites;
+  if(!native?.proof)return {...await request('status'),result:'update_required'};
+  const pending=await request('challenge');
+  if(!pending.challenge||pending.result!=='ok')return pending;
+  const {integrityToken,installedAt,installHash,version}=await native.proof({challenge:pending.challenge});
+  const answer=await post('/functions/v1/littles-invite-play',{integrityToken,installedAt,installHash,version,challenge:pending.challenge});
+  if(answer?.verified!==true)return {...await request('status'),result:'not_verified'};
+  return request('status');
+ }
  async function reviews(op,data={}){
   const selected=client,expected=user?.id,stamp=giftAuthEpoch;
   if(!selected||!expected||authBusy||!['status','preferences'].includes(op))throw failure('LITTLES_SIGN_IN_REQUIRED');
@@ -261,5 +296,5 @@
   const after=await actor();if(authBusy||stamp!==giftAuthEpoch||client!==selected||after.id!==expected)throw failure('LITTLES_ACCOUNT_CHANGED');
   if(!response.ok||answer?.schema_version!==1||answer.game!=='littles'||op==='preferences'&&answer.ok!==true)throw failure('LITTLES_CONTROL_UNAVAILABLE');return answer;
  }
- globalThis.meadowLittlesCloud={init,reconnect,queueSave,flush,retryPending:flush,choose,openAccount,openUsername,linkEmail,verifyEmail,setPassword,signIn,recover,signOut,changeName,commerce,weekly,rewarded,gift,giftIdentity,reviews,getStatus:()=>({state:status,code:lastError,revision,userId:user?.id||null,displayName:profile?.display_name||null,isGuest:!!user?.is_anonymous,parentReady:!!user&&!user.is_anonymous&&!!user.email_confirmed_at&&status!=='auth_required'&&status!=='signed_out'})};
+ globalThis.meadowLittlesCloud={init,reconnect,queueSave,flush,retryPending:flush,choose,openAccount,openUsername,linkEmail,verifyEmail,setPassword,signIn,recover,signOut,changeName,commerce,weekly,rewarded,gift,giftIdentity,reviews,invite,getStatus:()=>({state:status,code:lastError,revision,userId:user?.id||null,displayName:profile?.display_name||null,isGuest:!!user?.is_anonymous,parentReady:!!user&&!user.is_anonymous&&!!user.email_confirmed_at&&status!=='auth_required'&&status!=='signed_out'})};
 })();

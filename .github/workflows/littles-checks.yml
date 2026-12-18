@@ -1,9 +1,9 @@
 name: Meadow Market Littles checks
 on:
   push:
-    paths: ['meadow-market-littles/**', 'scripts/check-littles*.cjs', 'tools/littles-local/**', 'tools/littles-kitchen-tests/**', 'tools/meadow-littles-android/**', 'supabase/functions/littles-play-*/**', 'supabase/functions/littles-ad-round*/**', 'supabase/functions/meadow-littles-fairplay/**', 'supabase/functions/_shared/littles-security95*', 'supabase/functions/_shared/fairplay-security-contract-v1.mjs', 'tools/littles-cloud-security95.test.cjs', 'tools/littles-rewarded-tests/**', 'supabase/migrations/*littles*', 'deno.lock', '.github/workflows/littles-checks.yml']
+    paths: ['meadow-market-littles/**', 'scripts/check-littles*.cjs', 'tools/littles-local/**', 'tools/littles-kitchen-tests/**', 'tools/meadow-littles-android/**', 'supabase/functions/littles-play-*/**', 'supabase/functions/littles-invite-play/**', 'supabase/functions/littles-ad-round*/**', 'supabase/functions/meadow-littles-fairplay/**', 'supabase/functions/_shared/littles-security95*', 'supabase/functions/_shared/fairplay-security-contract-v1.mjs', 'tools/littles-cloud-security95.test.cjs', 'tools/littles-rewarded-tests/**', 'supabase/migrations/*littles*', 'deno.lock', '.github/workflows/littles-checks.yml']
   pull_request:
-    paths: ['meadow-market-littles/**', 'scripts/check-littles*.cjs', 'tools/littles-local/**', 'tools/littles-kitchen-tests/**', 'tools/meadow-littles-android/**', 'supabase/functions/littles-play-*/**', 'supabase/functions/littles-ad-round*/**', 'supabase/functions/meadow-littles-fairplay/**', 'supabase/functions/_shared/littles-security95*', 'supabase/functions/_shared/fairplay-security-contract-v1.mjs', 'tools/littles-cloud-security95.test.cjs', 'tools/littles-rewarded-tests/**', 'supabase/migrations/*littles*', 'deno.lock', '.github/workflows/littles-checks.yml']
+    paths: ['meadow-market-littles/**', 'scripts/check-littles*.cjs', 'tools/littles-local/**', 'tools/littles-kitchen-tests/**', 'tools/meadow-littles-android/**', 'supabase/functions/littles-play-*/**', 'supabase/functions/littles-invite-play/**', 'supabase/functions/littles-ad-round*/**', 'supabase/functions/meadow-littles-fairplay/**', 'supabase/functions/_shared/littles-security95*', 'supabase/functions/_shared/fairplay-security-contract-v1.mjs', 'tools/littles-cloud-security95.test.cjs', 'tools/littles-rewarded-tests/**', 'supabase/migrations/*littles*', 'deno.lock', '.github/workflows/littles-checks.yml']
 permissions:
   contents: read
 jobs:
@@ -34,6 +34,10 @@ jobs:
         run: deno test --node-modules-dir=none --frozen --allow-env=SUPABASE_URL,SUPABASE_ANON_KEY,SUPABASE_PUBLISHABLE_KEY,SUPABASE_SERVICE_ROLE_KEY,GOOGLE_PLAY_SERVICE_ACCOUNT --deny-net supabase/functions/_shared/littles-security95_test.ts supabase/functions/meadow-littles-fairplay/security95_test.ts supabase/functions/littles-play-store/security95_test.ts supabase/functions/littles-play-store/service_test.ts supabase/functions/littles-play-store/rules_test.ts supabase/functions/meadow-littles-fairplay/contracts_test.ts
       - name: Typecheck both backend entrypoints
         run: deno check --node-modules-dir=none --frozen supabase/functions/meadow-littles-fairplay/index.ts supabase/functions/littles-play-store/index.ts
+      - name: Check Play first-game verification and token binding
+        run: |
+          deno check --node-modules-dir=none --frozen supabase/functions/littles-invite-play/index.ts
+          deno test --node-modules-dir=none --frozen supabase/functions/littles-invite-play/verify_test.ts
   billing-checks:
     runs-on: ubuntu-latest
     steps:
@@ -85,6 +89,11 @@ jobs:
         run: node --require ./tools/littles-local/qa-network.cjs scripts/check-littles-writing-sql.cjs
       - name: Install pinned kitchen browser test driver
         run: npm ci --ignore-scripts --prefix tools/littles-kitchen-tests
+      - name: Verify adult gate, family invitations, first play and star ledger
+        run: |
+          node --require ./tools/littles-local/qa-network.cjs --test tools/littles-local/invite149-transport.test.cjs
+          node --require ./tools/littles-local/qa-network.cjs scripts/check-littles-family-invites.cjs
+          node --require ./tools/littles-local/qa-network.cjs scripts/check-littles-family-browser.cjs
       - name: Check approved glass geometry and food containment
         run: node scripts/check-littles-recipe-glass147.cjs
         env:

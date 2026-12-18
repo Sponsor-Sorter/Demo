@@ -20,6 +20,7 @@ public class MainActivity extends BridgeActivity {
     public void onCreate(Bundle state) {
         registerPlugin(LittlesStorePlugin.class);
         registerPlugin(LittlesAdsPlugin.class);
+        registerPlugin(LittlesInvitesPlugin.class);
         super.onCreate(state);
         getBridge().getWebView().addJavascriptInterface(new PictureBridge(), "LittlesPictures");
         logGraphicsState();
