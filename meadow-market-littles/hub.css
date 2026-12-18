@@ -42,4 +42,13 @@
 /* The outdoor banner must not sit under the Link devices control. */
 #littles-hub.hub-foreground .hub-link{position:absolute;left:auto;right:0;top:auto;bottom:0}
 #littles-hub.hub-foreground .hub-tip{left:0;right:170px;width:auto;max-width:none;transform:none}
+/* Doorways move both walking arrows down. Give the right arrow its own
+   54px touch area and keep the instruction clear of both controls. */
+@media(min-height:301px){
+ #littles-hub.hub-foreground.hub-door-layout .hub-link{right:72px}
+ #littles-hub.hub-foreground.hub-door-layout .hub-tip{left:72px;right:229px}
+}
+@media(max-width:540px){
+ #littles-hub.hub-foreground.hub-door-layout .hub-tip{display:none}
+}
 @media(max-height:470px) and (min-width:541px){#littles-hub.hub-foreground .hub-hud{right:max(4px,env(safe-area-inset-right))}#littles-hub.hub-foreground .hub-avatars{gap:3px}}
