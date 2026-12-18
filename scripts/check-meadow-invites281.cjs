@@ -12,9 +12,11 @@ check(()=>assert.equal(C.state(status).code,''));check(()=>assert.throws(()=>C.s
 const qualified={status,now:Date.now(),progress:{sessions:2,farmActivities:5},safe:true,online:true,shown:false};
 check(()=>assert.equal(C.eligible(qualified),true));for(const patch of [{safe:false},{online:false},{shown:true},{progress:{sessions:1,farmActivities:5}},{status:{...status,disabled:true}},{status:{...status,later_until:new Date(Date.now()+100000).toISOString()}}])check(()=>assert.equal(C.eligible({...qualified,...patch}),false));
 (async()=>{
+ let clock=0,pollerOwner='a',snap={accepted:true,bonus_paid:false},queued=[],polls=0,settles=0;const poller=C.activityChecker({snapshot:()=>snap,owner:()=>pollerOwner,ready:()=>true,now:()=>clock,schedule:fn=>{queued.push(fn);return queued.length;},cancel:()=>queued=[],check:async()=>{polls++;return snap;},settle:()=>settles++});
+ for(let i=0;i<50;i++)poller.activity();check(()=>assert.equal(queued.length,1,'busy farm updates coalesce without postponing the check'));await queued.shift()();check(()=>assert.equal(polls,1));clock=5000;poller.activity();check(()=>assert.equal(queued.length,0,'metadata checks are throttled'));clock=16000;poller.activity();snap={accepted:true,bonus_paid:true};await queued.shift()();check(()=>assert.equal(settles,1));poller.activity();check(()=>assert.equal(queued.length,0));snap={accepted:true,bonus_paid:false};poller.reset();poller.activity();pollerOwner='b';await queued.shift()();check(()=>assert.equal(polls,2,'a scheduled check cannot follow an account switch'));
  const memory=new Map(),storage={getItem:k=>memory.get(k)||null,setItem:(k,v)=>memory.set(k,v),removeItem:k=>memory.delete(k)};
- let who='farmer-a',online=true,ready=true,remote=status,calls=[],defer=null;
- const client={auth:{getSession:async()=>({data:{session:{user:{id:who},access_token:'fixture-only'}}})}};
+ let who='farmer-a',online=true,ready=true,anonymous=false,remote=status,calls=[],defer=null;
+ const client={auth:{getSession:async()=>({data:{session:{user:{id:who,is_anonymous:anonymous},access_token:'fixture-only'}}})}};
  const fetch=async(url,options)=>{assert.equal(url,'https://ejavqlyozqhzqogflqzr.supabase.co/rest/v1/rpc/meadow_market_invites281');assert.equal(options.headers.Authorization,'Bearer fixture-only');const payload=JSON.parse(options.body);calls.push(payload);if(defer)return new Promise(resolve=>defer.resolve=value=>resolve({ok:true,json:async()=>value}));return{ok:true,json:async()=>remote};};
  const setup=()=>create({owner:()=>who,client:()=>client,fetch,online:()=>online,ready:()=>ready,storage,uuid:()=>uuid});let api=setup();
  check(()=>assert.equal(api.sessions(),1));check(()=>assert.equal(setup().sessions(),1));
@@ -28,5 +30,6 @@ check(()=>assert.equal(C.eligible(qualified),true));for(const patch of [{safe:fa
  defer={};const inFlight=api.refresh();await new Promise(r=>setImmediate(r));who='farmer-b';defer.resolve(remote);const stale=await inFlight;check(()=>assert.equal(stale,null));check(()=>assert.equal(api.snapshot(),null));defer=null;
  remote=status;api=setup();await api.refresh();check(()=>assert.equal(api.snapshot().accepted,false));
  ready=false;await assert.rejects(()=>api.check(),/Connect/);check(()=>assert.equal(api.pending(),null));ready=true;
+ anonymous=true;const priorCalls=calls.length;await assert.rejects(()=>api.refresh(),e=>e.code==='SAVED_ACCOUNT_REQUIRED');check(()=>assert.equal(calls.length,priorCalls,'anonymous account gets an actionable saved-account step without sending an invite request'));
  console.log('Meadow invites281: '+checked+' checks passed; success/offline/exact retry/cancel/account switch/persistence/privacy/reminder gates. No production requests.');
 })().catch(e=>{console.error(e);process.exitCode=1;});

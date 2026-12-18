@@ -14,5 +14,13 @@
   return {...value,code:value.code||'',steps:[...new Set(value.steps)]};
  }
  function eligible({status,now,progress,safe,online,shown}){return !!status&&!status.disabled&&status.eligible&&!shown&&safe&&online&&progress.sessions>=2&&progress.farmActivities>=5&&(!status.later_until||now>=Date.parse(status.later_until));}
- return {DAY,code,link,takeLink,state,eligible};
+ function activityChecker(a){
+  const now=a.now||Date.now,schedule=a.schedule||setTimeout,cancel=a.cancel||clearTimeout;let timer=0,flight=false,last=-Infinity;
+  function reset(){if(timer)cancel(timer);timer=0;last=-Infinity;}
+  function activity(){const s=a.snapshot(),who=a.owner();if(!s?.accepted||s.bonus_paid||timer||flight||now()-last<15000)return;
+   timer=schedule(async()=>{timer=0;if(a.owner()!==who||!a.ready())return;flight=true;last=now();try{const next=await a.check();if(a.owner()===who&&next?.bonus_paid){a.settle();a.changed?.(next);}}catch{}finally{flight=false;}},2000);
+  }
+  return {activity,reset};
+ }
+ return {DAY,code,link,takeLink,state,eligible,activityChecker};
 });

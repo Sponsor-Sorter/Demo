@@ -31,6 +31,7 @@ returns jsonb language sql stable security definer set search_path=pg_catalog,pu
   select distinct e->>'event' name from meadow_private.farm_command_receipts r
   cross join lateral jsonb_array_elements(coalesce(r.summary->'events','[]'::jsonb)) e
   where r.user_id=p_user and r.created_at>=p_since and e->>'event' in ('plant','water','harvest') and (e->>'amount')::numeric>0
+   and exists(select 1 from jsonb_array_elements(coalesce(r.summary->'results','[]'::jsonb)) action where action->>'type'='plot.'||(e->>'event'))
  ) q;
 $$;
 revoke all on function meadow_private.invite_steps281(uuid,timestamptz) from public,anon,authenticated;

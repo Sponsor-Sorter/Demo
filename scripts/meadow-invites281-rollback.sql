@@ -20,7 +20,7 @@ create function pg_temp.qa281_reject(op text,data jsonb) returns void language p
  raise exception 'QA281: expected rejection for %',op;
 end $$;
 do $$
-declare inviter uuid;newbie uuid;code text;r jsonb;req uuid:=extensions.gen_random_uuid();i int;n int;
+declare inviter uuid;newbie uuid;code text;r jsonb;req uuid:=extensions.gen_random_uuid();i int;n int;projected jsonb;receipt public.meadow_market_economy_receipts;
 begin
  perform pg_temp.qa281_assert(not has_function_privilege('anon','public.meadow_market_invites281(text,jsonb)','EXECUTE'),'anonymous RPC denied');
  perform pg_temp.qa281_assert(has_function_privilege('authenticated','public.meadow_market_invites281(text,jsonb)','EXECUTE'),'authenticated RPC available');
@@ -47,10 +47,13 @@ begin
  perform pg_temp.qa281_assert(not (public.meadow_market_invites281('check','{"installed":true,"onboarded":true}')->>'bonus_paid')::boolean,'forged flags do not grant');
  perform pg_temp.qa281_reject('accept',jsonb_build_object('request_id',extensions.gen_random_uuid(),'code',code));
  insert into meadow_private.farm_command_receipts(user_id,request_id,body_hash,revision,summary,created_at)
- values(newbie,extensions.gen_random_uuid(),repeat('0',64),1,'{"events":[{"event":"plant","amount":1},{"event":"water","amount":1}]}',clock_timestamp());
+ values(newbie,extensions.gen_random_uuid(),repeat('0',64),1,'{"events":[{"event":"plant","amount":1},{"event":"water","amount":1}],"results":[{"type":"plot.plant"},{"type":"plot.water"}]}',clock_timestamp());
  perform pg_temp.qa281_assert(not(public.meadow_market_invites281('check')->>'bonus_paid')::boolean,'partial onboarding held');
  insert into meadow_private.farm_command_receipts(user_id,request_id,body_hash,revision,summary,created_at)
- values(newbie,extensions.gen_random_uuid(),repeat('0',64),2,'{"events":[{"event":"harvest","amount":1}]}',clock_timestamp());
+ values(newbie,extensions.gen_random_uuid(),repeat('0',64),2,'{"events":[{"event":"harvest","amount":1}],"results":[{"type":"workers.step"}]}',clock_timestamp());
+ perform pg_temp.qa281_assert(not(public.meadow_market_invites281('check')->>'bonus_paid')::boolean,'background workers do not complete player onboarding');
+ insert into meadow_private.farm_command_receipts(user_id,request_id,body_hash,revision,summary,created_at)
+ values(newbie,extensions.gen_random_uuid(),repeat('0',64),3,'{"events":[{"event":"harvest","amount":1}],"results":[{"type":"plot.harvest"}]}',clock_timestamp());
  r:=public.meadow_market_invites281('check');perform pg_temp.qa281_assert((r->>'bonus_paid')::boolean,'authoritative first harvest');
  perform public.meadow_market_invites281('check');
  select count(*) into n from public.meadow_market_economy_receipts where user_id in(inviter,newbie) and kind='friend_first_harvest281';
@@ -65,5 +68,11 @@ begin
  select count(*) into n from public.meadow_market_economy_receipts where user_id=inviter and kind='friend_accept281';perform pg_temp.qa281_assert(n=5,'cap limits actual grants');
  perform pg_temp.qa281_assert(not exists(select 1 from public.meadow_market_wallets where user_id in(select u from qa281_ids) and (gems>0 or vip_xp>0)),'no premium wallet grants');
  perform pg_temp.qa281_assert(not exists(select 1 from public.meadow_market_saves where user_id in(select u from qa281_ids) and save_data->>'coins'<>'250'),'no direct farm overwrite');
+ select save_data into projected from public.meadow_market_saves where user_id=inviter;
+ for receipt in select * from public.meadow_market_economy_receipts where user_id=inviter order by created_at,id loop projected:=meadow_private.apply_farm_receipt(projected,receipt);end loop;
+ perform pg_temp.qa281_assert((projected->>'coins')::int=600,'existing protected receipt projection delivers inviter gold');
+ select save_data into projected from public.meadow_market_saves where user_id=newbie;
+ for receipt in select * from public.meadow_market_economy_receipts where user_id=newbie order by created_at,id loop projected:=meadow_private.apply_farm_receipt(projected,receipt);end loop;
+ perform pg_temp.qa281_assert((projected->>'coins')::int=350,'existing protected receipt projection delivers new farmer gold');
  perform set_config('request.jwt.claims','{"role":"anon"}',true);perform pg_temp.qa281_reject('status','{}');
 end $$;
