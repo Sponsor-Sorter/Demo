@@ -5,7 +5,8 @@
 .kitchen-game .kitchen-work canvas{position:relative;inset:auto;z-index:0}
 /* Give the caption the width of the card, without stretching the artwork. */
 .kitchen-game .kitchen-choice{min-width:64px;container-type:inline-size}
-.kitchen-choice:is([data-item="strawberry"],[data-item="cucumber"],[data-item="sprinkles"],[data-item="chocolate"],[data-item="rolling-pin"])>span{font-size:10px;font-size:clamp(10px,19cqi,12px)}
+.kitchen-game .kitchen-choice[data-item="strawberry"]{min-width:76px}
+.kitchen-choice:is([data-item="strawberry"],[data-item="cucumber"],[data-item="sprinkles"],[data-item="chocolate"],[data-item="rolling-pin"])>span{font-size:10px;font-size:clamp(10px,17cqi,12px)}
 .kitchen-game .kitchen-recipe,.kitchen-game .kitchen-target{z-index:2}
 .kitchen-game .kitchen-target:hover,.kitchen-game .kitchen-target:focus-visible{transform:translate(-50%,-50%)}.kitchen-game .kitchen-target:active{transform:translate(-50%,calc(-50% + 2px))}
 
