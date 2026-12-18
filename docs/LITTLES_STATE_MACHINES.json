@@ -712,7 +712,7 @@
     },
     {
       "file": "meadow-market-littles/app.js",
-      "sha256": "1af0423e6cf8634b81e5281601bacb2db8a91691040c6f51fc448ec18d810e03",
+      "sha256": "9c9c547941522aadefd24be927097fb262f3c4dd83d3ffd988851011fe041bc5",
       "families": [
         "app-navigation",
         "web-update"
@@ -12409,69 +12409,69 @@
     },
     {
       "file": "meadow-market-littles/scene-ads.js",
-      "sha256": "3ea792da8c67ce00476bdf0a5e1640b01f14264bdbac8f1691a32d6adaf4c353",
+      "sha256": "37b342802c7b884ff80909e71e8aec14881b1221de999c5e723dce279ea8e38d",
       "families": [
         "scene-ad-placement"
       ],
       "evidence": [
         {
-          "line": 30,
-          "signals": [
-            "ready"
-          ]
-        },
-        {
-          "line": 31,
-          "signals": [
-            "ready"
-          ]
-        },
-        {
-          "line": 33,
-          "signals": [
-            "ready",
-            "mode"
-          ]
-        },
-        {
-          "line": 34,
-          "signals": [
-            "mode"
-          ]
-        },
-        {
-          "line": 35,
-          "signals": [
-            "mode"
-          ]
-        },
-        {
-          "line": 37,
-          "signals": [
-            "mode"
-          ]
-        },
-        {
-          "line": 38,
-          "signals": [
-            "mode"
-          ]
-        },
-        {
-          "line": 39,
-          "signals": [
-            "mode"
-          ]
-        },
-        {
           "line": 44,
           "signals": [
-            "ready",
-            "mode"
+            "ready"
           ]
         },
         {
           "line": 45,
+          "signals": [
+            "ready"
+          ]
+        },
+        {
+          "line": 47,
+          "signals": [
+            "ready",
+            "mode"
+          ]
+        },
+        {
+          "line": 48,
+          "signals": [
+            "mode"
+          ]
+        },
+        {
+          "line": 49,
+          "signals": [
+            "mode"
+          ]
+        },
+        {
+          "line": 51,
+          "signals": [
+            "mode"
+          ]
+        },
+        {
+          "line": 52,
+          "signals": [
+            "mode"
+          ]
+        },
+        {
+          "line": 53,
+          "signals": [
+            "mode"
+          ]
+        },
+        {
+          "line": 58,
+          "signals": [
+            "ready",
+            "mode"
+          ]
+        },
+        {
+          "line": 59,
           "signals": [
             "ready"
           ]
@@ -12754,7 +12754,7 @@
     },
     {
       "file": "meadow-market-littles/startup.js",
-      "sha256": "c4a79a11897e4de3c1e167328690000ddf67365946b42aa705900c3f4478b858",
+      "sha256": "5e7a7f9ecabbaa36d0fc3560497ee3a422c1b317bd77259c5bbb0c42604780dc",
       "families": [
         "web-update"
       ],
@@ -12869,7 +12869,7 @@
     },
     {
       "file": "meadow-market-littles/sw.js",
-      "sha256": "8d9a65280575b52a1b3ed53c685193bbe6324e19a3d63535a06d638ba197d4ff",
+      "sha256": "79bf2a433e63eba3632010339b67f8c802da8f2397063c7780cd66841580e4fd",
       "families": [
         "web-update"
       ],

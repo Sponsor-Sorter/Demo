@@ -13,6 +13,21 @@ const a=require('assert/strict'),M=require('../meadow-market-littles/scene-ads.j
  check(smallPicture.decor.width<360&&smallPicture.decor.x/.25+400>=1470&&(smallPicture.decor.x+smallPicture.decor.width)/.25+400<=2600,'Unsupported small screens keep a proportionate ordinary picture inside the same clear wall');
  for(const scale of [.325,.64]){const board=M.geometry({room:'farm',cam:{x:1000,scale},width:1600,height:1200*scale,clearLayout:true});check(Math.abs(board.ground-board.local.y-board.local.height-88)<.001,'Billboard has proportionate supports on phone and tablet');}
  const phoneBoard=M.geometry({room:'farm',cam:{x:591,scale:.32},width:797,height:384,clearLayout:true});check(phoneBoard.fits&&!M.overlaps(phoneBoard.rect,{x:731,y:164,width:54,height:54}), 'Native-sized billboard clears the ordinary right walking control');
+ for(const [width,height] of [[797,384],[844,390],[812,390],[896,414]]){
+  const scale=height/1200;
+  const card=x=>M.geometry({room:'farm',cam:{x,scale},width,height,clearLayout:true});
+  const atDoor=card(0),arrow={x:width-68,y:height/2-27,width:54,height:54};
+  check(atDoor.fits&&!M.overlaps(atDoor.rect,arrow)&&!M.overlaps(atDoor.creative,arrow,18),'Farm entry has a safe, complete billboard before walking');
+  check(atDoor.creative.width===320&&atDoor.creative.height===50&&atDoor.local.y+100+6<=545*scale,'Native banner stays whole above the rotating sails');
+  const maxPan=3600-width/scale,far=card(maxPan),games={x:12,y:88,width:145,height:48};
+  check(far.local.x<atDoor.local.x,'Billboard must move with the scenery');
+  for(let i=0;i<=20;i++){
+   const pos=card(maxPan*i/20);
+   check(pos.fits&&!M.overlaps(pos.rect,arrow)&&!M.overlaps(pos.rect,games)&&!M.overlaps(pos.creative,games,18),'All games and walk controls clear for whole pan');
+   check(Math.abs(pos.local.x-(atDoor.local.x+(far.local.x-atDoor.local.x)*i/20))<.001,'Constant pan without jumps');
+   check(Math.abs(pos.decor.x-pos.local.x)<.001&&pos.decor.y===pos.local.y,'Ordinary picture matches the banner location');
+  }
+ }
  check(!M.overlaps(phoneBoard.local,{x:(1450-591-145)*.32,y:(925-380)*.32,width:290*.32,height:380*.32},6),'The complete native frame clears the full windmill sail sweep');
  const sprite={x:100,y:200,unit:2,width:20,height:30,originX:5,footY:25};
  a.deepEqual(M.spriteBounds(sprite),{x:90,y:150,width:40,height:60});count++;

@@ -13,8 +13,22 @@
  function toysBusy(model,room){if(!model||!Array.isArray(model.items)||!Array.isArray(model.bubbles))return true;return model.bubbles.some(b=>b.room===room)||model.items.some(i=>i.room===room&&(!!i.owner||i.pouring===true||[i.vx,i.vy,i.vz].some(v=>!Number.isFinite(v)||Math.abs(v)>5)));}
  function geometry({room,cam,width,height,offsetX=0,offsetY=0,viewportWidth=width,viewportHeight=height,clearLayout=false}){
   if(!['lounge','farm'].includes(room)||![cam?.x,cam?.scale,width,height,offsetX,offsetY,viewportWidth,viewportHeight].every(Number.isFinite)||cam.scale<=0)return null;
-  const anchor=room==='lounge'?(clearLayout?2035:1960):(clearLayout?2000:1760),ground=800*cam.scale;
-  const x=(anchor-cam.x)*cam.scale-WIDTH/2,y=clearLayout&&room==='farm'?Math.max(58,ground-HEIGHT-88):(room==='lounge'?190:210)*cam.scale;
+  const ground=800*cam.scale;
+  // At the farmhouse doorway the camera is at the left edge. Keep both the
+  // frame and its posts clear of the right arrow (14px inset + 54px button).
+  // Reserve the full All games control on the left, including its shadow.
+  const leftClearance=168;
+  const entryAnchor=(width-72-WIDTH/2)/cam.scale;
+  const sailTop=(925-380)*cam.scale;
+  const entryTop=Math.min(ground-HEIGHT-88,sailTop-HEIGHT-6);
+  const atDoor=clearLayout&&room==='farm'&&entryAnchor<2000&&width>WIDTH+72+leftClearance&&
+   height<=420&&width>=height*1.7&&entryTop>=68;
+  const anchor=room==='lounge'?(clearLayout?2035:1960):(clearLayout?(atDoor?entryAnchor:2000):1760);
+  // Paint the distant sign with constant parallax across the 3600-unit farm.
+  // The picture, posts and native slot share one centre throughout the pan.
+  const panRange=3600*cam.scale-width;
+  const depth=atDoor&&panRange>0?Math.min(1,(width-72-WIDTH-leftClearance)/panRange):1;
+  const x=(anchor-cam.x*depth)*cam.scale-WIDTH/2,y=atDoor?entryTop:clearLayout&&room==='farm'?Math.max(58,ground-HEIGHT-88):(room==='lounge'?190:210)*cam.scale;
   const rect={x:x+offsetX,y:y+offsetY,width:WIDTH,height:HEIGHT,viewportWidth,viewportHeight};
   // Reserve the approved blank wall, rather than covering the easel/window.
   // Short screens keep the ordinary picture when an intact SDK banner cannot fit.
@@ -23,7 +37,7 @@
   // Same untouched 320x50 SDK creative as SceneBannerLayout, inside the frame.
   const creative={x:rect.x+20,y:rect.y+25,width:320,height:50};
   let decor;
-  if(clearLayout){const shrink=Math.max(0,Math.min(1,(width-24)/WIDTH,...(room==='lounge'?[(2600-1470)*cam.scale/WIDTH,(520-190)*cam.scale/HEIGHT]:[(ground-58)/(HEIGHT+88)])));decor={x:(anchor-cam.x)*cam.scale-WIDTH*shrink/2,y:room==='farm'?ground-(HEIGHT+88)*shrink:y,width:WIDTH*shrink,height:HEIGHT*shrink};}
+  if(clearLayout){const shrink=Math.max(0,Math.min(1,(width-24)/WIDTH,...(room==='lounge'?[(2600-1470)*cam.scale/WIDTH,(520-190)*cam.scale/HEIGHT]:[(ground-58)/(HEIGHT+88)])));decor={x:x+WIDTH*(1-shrink)/2,y:room==='farm'&&shrink<1?ground-(HEIGHT+88)*shrink:y,width:WIDTH*shrink,height:HEIGHT*shrink};}
   return {rect,creative,local:{x,y,width:WIDTH,height:HEIGHT},decor,ground,fits};
  }
  function create({ads,conditions,scene,homeHeight=()=>{},now=()=>Date.now()}){
