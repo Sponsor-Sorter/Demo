@@ -1,14 +1,14 @@
 {
   "packageId": "com.frontlines.worldinconflict",
-  "versionName": "1.0.0.119",
-  "versionCode": 119,
-  "apkUrl": "https://github.com/Sponsor-Sorter/Demo/releases/download/frontlines-preview119-testing/frontlines-1.0.0-preview-build-119.apk",
-  "bytes": 230809148,
-  "sha256": "e6312ba79fd2dfbb8416ef57a5191adc8feb3579c4745994eeebab065e87b130",
+  "versionName": "1.0.0.120",
+  "versionCode": 120,
+  "apkUrl": "https://github.com/Sponsor-Sorter/Demo/releases/download/frontlines-preview120-testing/frontlines-1.0.0-preview-build-120.apk",
+  "bytes": 230838480,
+  "sha256": "3cc4207b2dab93e7b4704e83db60de71cf8f34cd9e710eafb891277668edc25b",
   "certSHA": "47a74708896b299d59899fd8afdff17ebe8742491e2bf6af7bb78b69bdeb08b6",
   "minSdk": 24,
   "targetSdk": 36,
   "minimumAutoUpdateClientBuild": 50,
-  "manualSetupForOlderClientsUrl": "https://github.com/Sponsor-Sorter/Demo/releases/download/frontlines-public119/frontlines-1.0.0.119-android.apk",
-  "notes": "V1.0.0.119: Prepares the original Android battlefield before menu input to avoid the long first-map freeze, with more reliable online lobby entry. Online response fixes, full graphics, all training, accounts and saves are retained. Living World remains separate."
+  "manualSetupForOlderClientsUrl": "https://github.com/Sponsor-Sorter/Demo/releases/download/frontlines-public120/frontlines-1.0.0.120-android.apk",
+  "notes": "V1.0.0.120: Optional Google Play-first review choices in applicable editions, and separate private adult commander invitations with server-confirmed rewards. Existing online responsiveness, faster map entry, all training, full graphics, accounts and saves are retained. Living World remains separate."
 }
