@@ -1,13 +1,13 @@
 {
-  "build": 119,
-  "version": "1.0.0.119",
-  "url": "https://sponsorsorter.com/frontlines/builds/119/",
-  "notes": "V1.0.0.119: Prepares the original Android battlefield before menu input to avoid the long first-map freeze, with more reliable online lobby entry. Online response fixes, full graphics, all training, accounts and saves are retained. Living World remains separate.",
+  "build": 120,
+  "version": "1.0.0.120",
+  "url": "https://sponsorsorter.com/frontlines/builds/120/",
+  "notes": "V1.0.0.120: Optional Google Play-first review choices in applicable editions, and separate private adult commander invitations with server-confirmed rewards. Existing online responsiveness, faster map entry, all training, full graphics, accounts and saves are retained. Living World remains separate.",
   "networkBuild": 105,
-  "androidBuild": 119,
-  "windowsBuild": 119,
+  "androidBuild": 120,
+  "windowsBuild": 120,
   "downloadsUrl": "https://sponsorsorter.com/frontlines/downloads/",
   "mapsManifestUrl": "https://sponsorsorter.com/frontlines/maps/visual110/manifest-final.json",
   "mapsVisualRevision": 110,
-  "windowsNotes": "V1.0.0.119: Prepares the original Android battlefield before menu input to avoid the long first-map freeze, with more reliable online lobby entry. Online response fixes, full graphics, all training, accounts and saves are retained. Living World remains separate."
+  "windowsNotes": "V1.0.0.120: Optional Google Play-first review choices in applicable editions, and separate private adult commander invitations with server-confirmed rewards. Existing online responsiveness, faster map entry, all training, full graphics, accounts and saves are retained. Living World remains separate."
 }
