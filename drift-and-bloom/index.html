@@ -288,6 +288,7 @@ h1{font-size:25px;color:#103f61;letter-spacing:-.2px}p{margin:9px 0;font-size:14
 
 
 
+
 <style>.skyTabs{grid-template-columns:1fr 1fr}</style><meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Drift &amp; Bloom">
@@ -920,11 +921,12 @@ function announce(text,seconds=2){
 }
 function play(){
   SkyShop.hide();
-  mode='playing';$('veil').hidden=true;
+  mode='playing';window.GardenPresence?.refresh();$('veil').hidden=true;
   for(const id of ['choose','pause'])$(id).disabled=false;
   resetInput();mix.pause(false);
 }
 function popup(title,html,buttons){
+  window.GardenPresence?.refresh();
   if(mode!=='select')SkyShop.hide();
   resetInput();$('veil').dataset.panel=mode;$('veil').hidden=false;
   for(const id of ['choose','pause'])$(id).disabled=true;
@@ -5277,7 +5279,7 @@ const SkyShop=(()=>{
    if($('bannerSetting'))$('bannerSetting').onclick=()=>ask(()=>{banners=age===true&&!banners;options()});
    if($('adChoices'))$('adChoices').onclick=()=>ask(()=>{options();if(age===true)ads.privacy(true);else ping('Ads are off for this session.')});
    $('policy').onclick=()=>{
-     mode='privacy';popup('Privacy & purchases','<p>Progress and earned coins stay on this device. Google Play handles payment. A private wallet identifies purchases and unspent paid coins.</p>'+
+     mode='privacy';popup('Privacy & purchases','<p>Fairplay sees a temporary guest while this game is active online. Status updates every 15 seconds and expires after 35 seconds without an update.</p><p>Progress and earned coins stay on this device. Google Play handles payment. A private wallet identifies purchases and unspent paid coins.</p>'+
      '<p>Ads are optional and available only to players who indicate they are 18 or older. Google may use network, device and activity information for non-personalized ads. Review ad choices in Settings.</p>'+
      '<p>Keep your recovery code private. Never send it to support.</p><small>FairplayGaming@sponsorsorter.com</small>',
      [['Back',options],...(play?[['Full privacy policy',()=>play.privacy()]]:[])]);
@@ -5484,7 +5486,7 @@ const say=(id,x)=>{const node=$(id);if(node.textContent!==String(x))node.textCon
 function buzz(n=0){if(record.haptic)window.BloomDevice?.tick(n)}
 function home(){
  SkyShop.leave();
- mainScreen.dataset.screen='home';mode='menu';mix.scene('harbour','sea');mix.pause(false);resetInput();stick=null;
+ mainScreen.dataset.screen='home';mode='menu';window.GardenPresence?.refresh();mix.scene('harbour','sea');mix.pause(false);resetInput();stick=null;
  $('veil').hidden=true;say('place',zoneNames[record.arena]);say('wins',record.wins);
  say('totalStars',starTotal()+' / 27 stars · 9 islands');
 }
@@ -5540,7 +5542,7 @@ addEventListener('pointerdown',e=>{
 function stopDrive(){stick=null;keys.clear();if(sim){sim.player.drive={x:0,z:0};sim.player.target=null}}
 function race(i){
  SkyShop.hide();
- mode='rush';mainScreen.dataset.screen='rush';$('veil').hidden=true;
+ mode='rush';window.GardenPresence?.refresh();mainScreen.dataset.screen='rush';$('veil').hidden=true;
  sim=Squall.make(i,421+record.rounds*19);record.arena=i;save();
  sim.skin=record.skin;const other=sim.pilots[record.skin];
  other.color=sim.player.color;sim.player.color=['#17eefa','#ff6194','#ffcf29','#ad89ff','#44f1ab','#ff8a3c'][record.skin];
@@ -5558,7 +5560,7 @@ function pauseRush(){
  '<p>Drag to steer or tap a destination. Start with blue dew. Each growth spurt lets you lift bigger objects.</p><p>Boost every 5 seconds. Tag a smaller rival to take some of their points. Grab a gold star for 125 points and a temporary shield.</p>',
  [['Resume',resumeRush],['Restart race',()=>race(sim.zone)],['Home',home]]);
 }
-function resumeRush(){mode='rush';lastTick=0;$('veil').hidden=true;mix.pause(false);listen()}
+function resumeRush(){mode='rush';window.GardenPresence?.refresh();lastTick=0;$('veil').hidden=true;mix.pause(false);listen()}
 $('halt').onclick=pauseRush;
 function done(){
  if(mode!=='rush')return;mode='finish';stopDrive();
@@ -6055,6 +6057,122 @@ addEventListener('online',()=>{if(current().joined&&adult()===true)sync().catch(
 window.Garden={round,milestone,back:()=>{if(!box.open)return false;close();return true},
  buttons:()=>preview()||adult()===false?'':'<div class="gardenLinks '+(orchard?'orchard':'drift')+'"><button data-garden="rate">Rate this game</button><button data-garden="invite">Invite friends</button></div>'};
 incoming();
+})();
+
+</script>
+<script>// No persistent identifiers or payment access. One tracker per live game document.
+(()=>{
+ 'use strict';
+ const origin=location.origin,android=origin==='https://appassets.androidplatform.net';
+ if(window.GardenPresence||(!android&&origin!=='https://sponsorsorter.com'))return;
+ const orchard=!!document.getElementById('board'),game=orchard?'orchard':'drift';
+ const endpoint='https://ejavqlyozqhzqogflqzr.supabase.co/functions/v1/garden-presence';
+ const uuid=()=>{
+   if(crypto.randomUUID)return crypto.randomUUID();
+   const b=crypto.getRandomValues(new Uint8Array(16));
+   b[6]=(b[6]&15)|64;b[8]=(b[8]&63)|128;
+   return Array.from(b,(v,i)=>([4,6,8,10].includes(i)?'-':'')+v.toString(16).padStart(2,'0')).join('');
+ };
+ let active=false,shown=true,awake=true,hasWindow=true,session=null,pending=null,timer=0,errors=0;
+ function identity(){
+   const profile=orchard?player:record;
+   const w=orchard&&!vipDemo&&profile.world;
+   const verified=w&&!w.leaving&&!w.edit&&w.data?.score>0&&/^[a-f0-9]{64}$/.test(w.token);
+   return {profile,world:verified?w.token:null,label:verified?w.name:null};
+ }
+ function visible(){
+   if(!shown||!awake||!hasWindow||document.visibilityState!=='visible'||navigator.onLine===false||document.prerendering)return false;
+   if(android&&!window.GardenGate?.foreground())return false;
+   return orchard||!['pause','rushPause'].includes(mode);
+ }
+ function request(data,signal,keepalive=false){
+   return fetch(endpoint,{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},
+     body:JSON.stringify(data),signal,keepalive,credentials:'omit',redirect:'error',cache:'no-store',referrerPolicy:'no-referrer'});
+ }
+ function pulse(s,online){
+   return {game,session:s.id,ticket:s.ticket,seq:++s.seq,online};
+ }
+ function stop(){
+   clearTimeout(timer);timer=0;
+   if(pending){pending.abort();pending=null}
+   const s=session;
+   if(active&&s?.ticket&&s.sent){
+     s.sent=false;
+     try{request(pulse(s,false),undefined,true).catch(()=>{})}catch{}
+   }
+   active=false;
+ }
+ function schedule(delay){
+   clearTimeout(timer);timer=setTimeout(()=>update(true),delay);
+ }
+ async function beat(s){
+   const controller=pending=new AbortController();
+   const cutoff=setTimeout(()=>controller.abort(),8500);
+   const live=()=>pending===controller&&session===s&&active;
+   const post=async data=>{
+     const response=await request(data,controller.signal);
+     if(response.status===401&&live()){s.ticket=null;return null}
+     if(!response.ok)throw Error();
+     return response.json();
+   };
+   try{
+     // A long suspension can outlive a ticket. Re-open once, with the next sequence.
+     for(let attempt=0;attempt<2;attempt++){
+       if(!s.ticket){
+         const hello=await post({game,session:s.id,open:true,...(s.world?{world:s.world}:{})});
+         if(!live())return;
+         if(!hello?.ok||typeof hello.ticket!=='string'||!hello.ticket)throw Error();
+         s.ticket=hello.ticket;
+       }
+       if(!live())return;
+       if(!visible()){stop();return}
+       s.sent=true;
+       const reply=await post(pulse(s,true));
+       if(!live())return;
+       if(reply===null&&!attempt)continue;
+       if(!reply?.ok)throw Error();
+       if(typeof reply.ticket==='string')s.ticket=reply.ticket;
+       errors=0;return;
+     }
+   }catch{
+     if(live()){
+       errors=Math.min(5,errors+1);
+       schedule(Math.min(120000,7500*2**(errors-1)));
+     }
+   }finally{
+     clearTimeout(cutoff);
+     if(pending===controller)pending=null;
+   }
+ }
+ function update(tick=false,change=false){
+   try{
+     const who=identity();
+     if(session&&(change||who.profile!==session.profile||who.world!==session.world||who.label!==session.label)){
+       stop();session=null;errors=0;
+     }
+     if(!visible()){stop();return}
+     if(pending||active&&!tick)return;
+     if(!session)session={...who,id:uuid(),seq:0,ticket:null,sent:false};
+     active=true;schedule(15000);
+     void beat(session);
+   }catch{stop()}
+ }
+ const refresh=()=>update();
+ const lifecycle=value=>{awake=!!value;refresh()};
+ window.GardenPresence={refresh,lifecycle,switchPlayer:()=>update(false,true)};
+ document.addEventListener('visibilitychange',refresh);
+ document.addEventListener('prerenderingchange',refresh);
+ document.addEventListener('freeze',()=>{shown=false;stop()});
+ document.addEventListener('resume',()=>{shown=true;refresh()});
+ addEventListener('pagehide',()=>{shown=false;stop()});
+ addEventListener('pageshow',()=>{shown=true;refresh()});
+ addEventListener('offline',stop);
+ addEventListener('online',refresh);
+ if(!android){
+   addEventListener('blur',()=>{hasWindow=false;stop()});
+   addEventListener('focus',()=>{hasWindow=true;refresh()});
+ }
+ refresh();
 })();
 
 </script>

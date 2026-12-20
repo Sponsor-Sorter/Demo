@@ -212,6 +212,7 @@ button,button *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:
 
 
 
+
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Orchard Twist">
@@ -819,6 +820,7 @@ const World=(()=>{
         w.queue.shift();
       }
       w.data={month:data.month,score:data.score,rank:data.rank,standings:data.standings};
+      if(p===player)window.GardenPresence?.refresh();
       save();
       for(const gift of data.gifts){
         if(w.leaving||p.world!==w)return;
@@ -851,7 +853,7 @@ const World=(()=>{
   const tabs=world=>'<div class="tabs"><button id="localTab" class="'+(world?'':'on')+'">Friends</button><button id="worldTab" class="'+(world?'on':'')+'">World · Monthly</button></div>';
   function info(){
     dialog('Privacy & online play','<h3>Your game stays on this device</h3><p>Progress, inventory and local profile names are saved here. Clearing app data removes your progress and the key to your world score.</p>'+
-    '<h3>Optional world ranking</h3><p>When you join, Supabase receives a random player key, public alias, region and puzzle moves to check each clear. Players see your alias, region and monthly score. We store a hash of your key. Standings reset each month. Uncollected prizes stay available for up to 12 months.</p>'+
+    '<h3>Live game status</h3><p>Fairplay sees a temporary guest while you play online, or your public World alias if you have a current score. Status updates every 15 seconds and expires after 35 seconds without an update.</p><h3>Optional world ranking</h3><p>When you join, Supabase receives a random player key, public alias, region and puzzle moves to check each clear. Players see your alias, region and monthly score. We store a hash of your key. Standings reset each month. Uncollected prizes stay available for up to 12 months.</p>'+
     '<p>To delete your online entries before removing this app, open Ranks, choose Edit or leave, then Leave and delete. Score codes share your local name and region only when you give the code to someone.</p>'+
     Store.disclosure()+'<button id="backInfo" class="minor">Back to settings</button>');
     $('backInfo').onclick=settings;
@@ -881,14 +883,14 @@ const World=(()=>{
       $('deleteRank').onclick=async()=>{
         if(w.leaving)return;
         $('deleteRank').disabled=true;
-        Object.defineProperty(w,'leaving',{value:true,writable:true});
+        Object.defineProperty(w,'leaving',{value:true,writable:true});window.GardenPresence?.refresh();
         try{
           await jobs.get(w);
           const reply=await rpc(w,'leave');
           if(!reply.removed)throw Error();
           delete p.world;save();
           if($('panel').open&&$('deleteRank'))leaderboard();
-        }catch{w.leaving=false;if($('deleteRank'))$('deleteRank').disabled=false;notify('Connect and retry to remove your entry.')}
+        }catch{w.leaving=false;window.GardenPresence?.refresh();if($('deleteRank'))$('deleteRank').disabled=false;notify('Connect and retry to remove your entry.')}
       };
     };
   }
@@ -1729,7 +1731,7 @@ function settings(){
   dialog('How to play','<p>Tap an arrow to turn four fruits clockwise. Fill each row with a single fruit, in any order.</p><p class="fine">Match the target for a bonus. Undo and restarts are free. Restarting clears moves and active freezes. Used items stay spent.</p>'+
     mixer.map(([id,label,volume])=>'<div class="mixer"><button class="minor" id="'+id+'">'+label+' · '+(state[id]?'On':'Off')+'</button><input id="'+volume+'" type="range" aria-label="'+label+' volume" value="'+Math.round(state[volume]*100)+'" min="0" max="100"></div>').join('')+
     '<button class="minor" id="manage">Player profiles</button><button class="minor" id="dailyShortcut">Daily rewards & quests</button>'+
-    (window.Garden?.buttons()||'')+Store.privacy()+'<button class="minor" id="privacy">Privacy & online play</button><p class="fine">Music &amp; sound effects by ElevenLabs · elevenlabs.io</p><p class="fine">Orchard Twist 1.4.0 · Progress saved on this device</p>');
+    (window.Garden?.buttons()||'')+Store.privacy()+'<button class="minor" id="privacy">Privacy & online play</button><p class="fine">Music &amp; sound effects by ElevenLabs · elevenlabs.io</p><p class="fine">Orchard Twist 1.4.1 · Progress saved on this device</p>');
   for(const [id,,volume] of mixer){
     $(id).onclick=()=>{state[id]=!state[id];Music.apply();save();settings();if(id==='sound')sound([659,988])};
     $(volume).oninput=e=>{state[volume]=Number(e.target.value)/100;Music.apply();save()};
@@ -1755,7 +1757,7 @@ function profiles(){
     b.innerHTML=pic(fruit[p.face])+'<strong></strong><span></span>';
     b.querySelector('strong').textContent=p.name;
     b.querySelector('span').textContent=p.region+' · '+cleared(p);
-    b.onclick=()=>{state.active=i;player=p;loadLevel(player.level);World.sync(player)};
+    b.onclick=()=>{state.active=i;player=p;window.GardenPresence?.refresh();loadLevel(player.level);World.sync(player)};
     $('people').append(b);
   });
   $('edit').onclick=()=>editor(false);
@@ -1775,7 +1777,7 @@ function editor(create){
     if(state.players.some(p=>(create||p!==player)&&p.name.toLowerCase()===name.toLowerCase()))return notify('That player name is already in use.');
     if(create){
       player=newPlayer(name,region,chosen);
-      state.active=state.players.push(player)-1;loadLevel(0);
+      state.active=state.players.push(player)-1;window.GardenPresence?.refresh();loadLevel(0);
     }else{
       Object.assign(player,{name,region,face:chosen});save();updateWallet();dismiss();
     }
@@ -2123,6 +2125,122 @@ addEventListener('online',()=>{if(current().joined&&adult()===true)sync().catch(
 window.Garden={round,milestone,back:()=>{if(!box.open)return false;close();return true},
  buttons:()=>preview()||adult()===false?'':'<div class="gardenLinks '+(orchard?'orchard':'drift')+'"><button data-garden="rate">Rate this game</button><button data-garden="invite">Invite friends</button></div>'};
 incoming();
+})();
+
+</script>
+<script>// No persistent identifiers or payment access. One tracker per live game document.
+(()=>{
+ 'use strict';
+ const origin=location.origin,android=origin==='https://appassets.androidplatform.net';
+ if(window.GardenPresence||(!android&&origin!=='https://sponsorsorter.com'))return;
+ const orchard=!!document.getElementById('board'),game=orchard?'orchard':'drift';
+ const endpoint='https://ejavqlyozqhzqogflqzr.supabase.co/functions/v1/garden-presence';
+ const uuid=()=>{
+   if(crypto.randomUUID)return crypto.randomUUID();
+   const b=crypto.getRandomValues(new Uint8Array(16));
+   b[6]=(b[6]&15)|64;b[8]=(b[8]&63)|128;
+   return Array.from(b,(v,i)=>([4,6,8,10].includes(i)?'-':'')+v.toString(16).padStart(2,'0')).join('');
+ };
+ let active=false,shown=true,awake=true,hasWindow=true,session=null,pending=null,timer=0,errors=0;
+ function identity(){
+   const profile=orchard?player:record;
+   const w=orchard&&!vipDemo&&profile.world;
+   const verified=w&&!w.leaving&&!w.edit&&w.data?.score>0&&/^[a-f0-9]{64}$/.test(w.token);
+   return {profile,world:verified?w.token:null,label:verified?w.name:null};
+ }
+ function visible(){
+   if(!shown||!awake||!hasWindow||document.visibilityState!=='visible'||navigator.onLine===false||document.prerendering)return false;
+   if(android&&!window.GardenGate?.foreground())return false;
+   return orchard||!['pause','rushPause'].includes(mode);
+ }
+ function request(data,signal,keepalive=false){
+   return fetch(endpoint,{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},
+     body:JSON.stringify(data),signal,keepalive,credentials:'omit',redirect:'error',cache:'no-store',referrerPolicy:'no-referrer'});
+ }
+ function pulse(s,online){
+   return {game,session:s.id,ticket:s.ticket,seq:++s.seq,online};
+ }
+ function stop(){
+   clearTimeout(timer);timer=0;
+   if(pending){pending.abort();pending=null}
+   const s=session;
+   if(active&&s?.ticket&&s.sent){
+     s.sent=false;
+     try{request(pulse(s,false),undefined,true).catch(()=>{})}catch{}
+   }
+   active=false;
+ }
+ function schedule(delay){
+   clearTimeout(timer);timer=setTimeout(()=>update(true),delay);
+ }
+ async function beat(s){
+   const controller=pending=new AbortController();
+   const cutoff=setTimeout(()=>controller.abort(),8500);
+   const live=()=>pending===controller&&session===s&&active;
+   const post=async data=>{
+     const response=await request(data,controller.signal);
+     if(response.status===401&&live()){s.ticket=null;return null}
+     if(!response.ok)throw Error();
+     return response.json();
+   };
+   try{
+     // A long suspension can outlive a ticket. Re-open once, with the next sequence.
+     for(let attempt=0;attempt<2;attempt++){
+       if(!s.ticket){
+         const hello=await post({game,session:s.id,open:true,...(s.world?{world:s.world}:{})});
+         if(!live())return;
+         if(!hello?.ok||typeof hello.ticket!=='string'||!hello.ticket)throw Error();
+         s.ticket=hello.ticket;
+       }
+       if(!live())return;
+       if(!visible()){stop();return}
+       s.sent=true;
+       const reply=await post(pulse(s,true));
+       if(!live())return;
+       if(reply===null&&!attempt)continue;
+       if(!reply?.ok)throw Error();
+       if(typeof reply.ticket==='string')s.ticket=reply.ticket;
+       errors=0;return;
+     }
+   }catch{
+     if(live()){
+       errors=Math.min(5,errors+1);
+       schedule(Math.min(120000,7500*2**(errors-1)));
+     }
+   }finally{
+     clearTimeout(cutoff);
+     if(pending===controller)pending=null;
+   }
+ }
+ function update(tick=false,change=false){
+   try{
+     const who=identity();
+     if(session&&(change||who.profile!==session.profile||who.world!==session.world||who.label!==session.label)){
+       stop();session=null;errors=0;
+     }
+     if(!visible()){stop();return}
+     if(pending||active&&!tick)return;
+     if(!session)session={...who,id:uuid(),seq:0,ticket:null,sent:false};
+     active=true;schedule(15000);
+     void beat(session);
+   }catch{stop()}
+ }
+ const refresh=()=>update();
+ const lifecycle=value=>{awake=!!value;refresh()};
+ window.GardenPresence={refresh,lifecycle,switchPlayer:()=>update(false,true)};
+ document.addEventListener('visibilitychange',refresh);
+ document.addEventListener('prerenderingchange',refresh);
+ document.addEventListener('freeze',()=>{shown=false;stop()});
+ document.addEventListener('resume',()=>{shown=true;refresh()});
+ addEventListener('pagehide',()=>{shown=false;stop()});
+ addEventListener('pageshow',()=>{shown=true;refresh()});
+ addEventListener('offline',stop);
+ addEventListener('online',refresh);
+ if(!android){
+   addEventListener('blur',()=>{hasWindow=false;stop()});
+   addEventListener('focus',()=>{hasWindow=true;refresh()});
+ }
+ refresh();
 })();
 
 </script>
