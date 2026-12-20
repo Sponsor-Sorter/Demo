@@ -89,6 +89,7 @@ jobs:
       - run: node scripts/check-meadow-arcade-edge273.cjs
       - run: node --test scripts/check-meadow-reviews274.cjs
       - run: node scripts/check-meadow-invites281.cjs
+      - run: node scripts/check-meadow-presence284.cjs
       - name: Check private invitation flows and responsive artwork
         env:
           MEADOW_INVITE_OUTPUT: test-results/invites281
