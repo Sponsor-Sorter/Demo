@@ -1,13 +1,13 @@
 {
-  "build": 120,
-  "version": "1.0.0.120",
-  "url": "https://sponsorsorter.com/frontlines/builds/120/",
-  "notes": "V1.0.0.120: Optional Google Play-first review choices in applicable editions, and separate private adult commander invitations with server-confirmed rewards. Existing online responsiveness, faster map entry, all training, full graphics, accounts and saves are retained. Living World remains separate.",
+  "build": 121,
+  "version": "1.0.0.121",
+  "url": "https://sponsorsorter.com/frontlines/builds/121/",
+  "notes": "V1.0.0.121: Foreground commander status for authorised staff, using independent bounded reports that never wait on the match queue. Existing online responsiveness, faster map entry, all training, community options, full graphics, accounts and saves are retained. Living World and competitive changes remain separate.",
   "networkBuild": 105,
-  "androidBuild": 120,
-  "windowsBuild": 120,
+  "androidBuild": 121,
+  "windowsBuild": 121,
   "downloadsUrl": "https://sponsorsorter.com/frontlines/downloads/",
   "mapsManifestUrl": "https://sponsorsorter.com/frontlines/maps/visual110/manifest-final.json",
   "mapsVisualRevision": 110,
-  "windowsNotes": "V1.0.0.120: Optional Google Play-first review choices in applicable editions, and separate private adult commander invitations with server-confirmed rewards. Existing online responsiveness, faster map entry, all training, full graphics, accounts and saves are retained. Living World remains separate."
+  "windowsNotes": "V1.0.0.121: Foreground commander status for authorised staff, using independent bounded reports that never wait on the match queue. Existing online responsiveness, faster map entry, all training, community options, full graphics, accounts and saves are retained. Living World and competitive changes remain separate."
 }

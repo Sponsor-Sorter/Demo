@@ -145,11 +145,11 @@
       "title": "Frontlines: World in Conflict",
       "type": "Game",
       "tagline": "Six factions. Twelve battlefields. One world to conquer.",
-      "description": "Play Frontlines on Windows, Android or in your browser. V1.0.0.120: Optional Google Play-first review choices in applicable editions, and separate private adult commander invitations with server-confirmed rewards. Existing online responsiveness, faster map entry, all training, full graphics, accounts and saves are retained. Living World remains separate.",
+      "description": "Play Frontlines on Windows, Android or in your browser. V1.0.0.121: Foreground commander status for authorised staff, using independent bounded reports that never wait on the match queue. Existing online responsiveness, faster map entry, all training, community options, full graphics, accounts and saves are retained. Living World and competitive changes remain separate.",
       "image": "./frontlines/media/icon.png",
       "imageAlt": "Frontlines: World in Conflict game artwork",
       "status": "Public testing · browser, Android & Windows",
-      "build": "V1.0.0.120 Windows / Android / browser",
+      "build": "V1.0.0.121 Windows / Android / browser",
       "requirements": "WebGL2 and WebAssembly browser, Android7.0+ (64-bit ARM), or Windows10/11 (64-bit Intel/AMD). Internet is needed for first load, online play and updates. Phone play is best in landscape.",
       "instructionsTitle": "How to play",
       "instructions": [
@@ -173,15 +173,15 @@
           "url": "https://store.steampowered.com/app/5540250/"
         },
         {
-          "label": "Download Windows120 setup EXE",
-          "url": "https://github.com/Sponsor-Sorter/Demo/releases/download/frontlines-public120/frontlines-1.0.0.120-windows-setup.exe"
+          "label": "Download Windows121 setup EXE",
+          "url": "https://github.com/Sponsor-Sorter/Demo/releases/download/frontlines-public121/frontlines-1.0.0.121-windows-setup.exe"
         },
         {
           "label": "Installation and update guide",
           "url": "https://sponsorsorter.com/frontlines/downloads/"
         }
       ],
-      "notes": "V1.0.0.120: Optional Google Play-first review choices in applicable editions, and separate private adult commander invitations with server-confirmed rewards. Existing online responsiveness, faster map entry, all training, full graphics, accounts and saves are retained. Living World remains separate.",
+      "notes": "V1.0.0.121: Foreground commander status for authorised staff, using independent bounded reports that never wait on the match queue. Existing online responsiveness, faster map entry, all training, community options, full graphics, accounts and saves are retained. Living World and competitive changes remain separate.",
       "releaseManifest": "./frontlines/release.json",
       "genre": "Strategy",
       "portrait": false,
