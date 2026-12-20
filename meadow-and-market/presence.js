@@ -2,14 +2,14 @@
 ((root,factory)=>{const api=factory();if(typeof module==='object'&&module.exports)module.exports=api;else root.meadowPresence=api;})(globalThis,()=>{
  'use strict';
  function create(a){
-  const now=a.now||(()=>performance.now());let epoch=null,flight=null,next=0,failures=0,wasReady=false,foreground=true,stopped=false;
+  const now=a.now||(()=>performance.now());let epoch=null,flight=null,lookup=null,next=0,failures=0,wasReady=false,foreground=true,stopped=false;
   const active=()=>!stopped&&foreground&&a.visible()&&a.ready();
   function cancel(){if(flight){flight.cancelled=true;flight.abort.abort();}flight=null;}
   function transmit(e,online){
    cancel();const abort=new AbortController(),job={abort};flight=job;const packet={p_game:'meadow',p_session:e.session,p_seq:++e.seq,p_online:online};
    if(online)e.mightBeOnline=true;else e.mightBeOnline=false;
    let timer;const timeout=new Promise((_,reject)=>{timer=setTimeout(()=>{abort.abort();reject(Error('Presence timeout'));},4000);});
-   const work=(async()=>{if(online){const s=await a.session(e.client);if(epoch!==e||!active()||a.owner()!==e.owner||abort.signal.aborted)return null;if(s?.user?.id!==e.owner||!s.access_token)throw Error('No existing session');e.token=s.access_token;}
+   const work=(async()=>{if(online){const waiting={};lookup=waiting;let s;try{s=await a.session(e.client);}finally{if(lookup===waiting)lookup=null;}if(epoch!==e||!active()||a.owner()!==e.owner||abort.signal.aborted)return null;if(s?.user?.id!==e.owner||!s.access_token)throw Error('No existing session');e.token=s.access_token;}
     if(!e.token||abort.signal.aborted)return null;return a.send(packet,e.token,abort.signal,!online);
    })();
    Promise.race([work,timeout]).then(result=>{if(epoch===e&&online&&!job.cancelled){if(result?.ok===true)failures=0;else{failures++;next=now()+Math.min(120000,15000*2**Math.min(failures,3));}}}).catch(()=>{if(epoch===e&&online&&!job.cancelled){failures++;next=now()+Math.min(120000,15000*2**Math.min(failures,3));}}).finally(()=>{clearTimeout(timer);if(flight===job){flight=null;if(epoch!==e||!active()||next===0)tick();}});
@@ -22,7 +22,7 @@
    if(!epoch){const session=a.uuid();if(!/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(session))return;epoch={owner,client,session,seq:0,token:'',mightBeOnline:false};}
    if(!active()){offline(epoch);wasReady=false;return;}
    if(!wasReady){wasReady=true;if(!failures)next=0;}
-   if(flight||now()<next)return;next=now()+15000;transmit(epoch,true);
+   if(flight||lookup||now()<next)return;next=now()+15000;transmit(epoch,true);
   }
   return {tick,suspend(){offline(epoch);wasReady=false;},pause(){foreground=false;offline(epoch);wasReady=false;},resume(){foreground=true;tick();},sync(){tick();},stop(){offline(epoch);stopped=true;},snapshot:()=>({session:epoch?.session||null,seq:epoch?.seq||0,inFlight:!!flight,failures})};
  }
