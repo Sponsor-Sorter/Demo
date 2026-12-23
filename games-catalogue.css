@@ -105,4 +105,26 @@ body[data-page=games] .wrap:not(.header){width:calc(100% - 28px)}
 #shot-viewer{padding:8px}
 .view-tools{gap:6px}
 }
+/* Direct play and separate detail links also work without scripting. */
+.play-shelf {list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:0;margin:24px 0 16px}
+.play-shelf li {display:flex;align-items:center;min-width:0;background:#10141a;border:1px solid #2a3543;border-radius:16px;overflow:hidden}
+.play-shelf li:hover,.play-shelf li:focus-within {background:#14202b;border-color:#5790ab}
+.play-shelf a {text-decoration:none;color:#f6fafc;min-height:44px}
+.play-shelf .launch {display:flex;align-items:center;min-width:0;flex:1;gap:12px;padding:15px 10px 15px 14px;align-self:stretch}
+.play-shelf img {border-radius:13px;object-fit:contain;flex-shrink:0;background:#0b0d11}
+.play-shelf strong,.play-shelf small {display:block;line-height:1.23}
+.play-shelf strong {font-size:1.01rem;letter-spacing:-.018em}
+.play-shelf small {font-size:.79rem;color:#adbfce;margin-top:5px}
+.play-shelf .play-arrow {display:grid;place-items:center;padding-left:2px;margin-left:auto;flex-shrink:0;border-radius:50%;height:32px;width:32px;background:#89e4ff;color:#10242c;font-size:13px}
+.play-shelf .game-info {display:flex;align-items:center;font-size:.78rem;padding:0 13px 0 6px;color:#adc5d3;text-decoration:underline;text-underline-offset:3px}
+.play-shelf a:focus-visible {outline:2px solid #8be5ff;outline-offset:-3px;border-radius:12px}
+.play-shelf .launch:hover .play-arrow {background:#c3f4ff}
+.games-entry .actions {flex-wrap:wrap}
+.games-entry .actions .button {min-height:44px}
+#armies-at-war .shot-rail .screen:first-child{grid-column:auto}
+#game-guides {scroll-margin-top:20px}
+@media(max-width:1130px){.play-shelf{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:740px){.play-shelf{grid-template-columns:minmax(0,1fr);gap:7px;margin-top:16px}.play-shelf .launch{padding:9px 10px;gap:10px}.play-shelf img{height:44px;width:44px;border-radius:10px}.play-shelf small{margin-top:3px}.games-intro{padding-top:28px}.play-shelf strong{font-size:.96rem}.play-shelf .game-info{padding-inline:7px 12px}.play-shelf .play-arrow{width:28px;height:28px;font-size:11px}}
+@media(max-width:340px){.play-shelf .launch{gap:6px}.play-shelf img{height:38px;width:38px}.play-shelf strong{font-size:.89rem}.play-shelf small{font-size:.74rem}}
 
+#hollow-crown .game-heading img{padding:0}

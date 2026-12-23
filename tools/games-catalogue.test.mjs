@@ -10,7 +10,7 @@ import {validateCatalogue,renderEntry,escape} from './build-games-catalogue.mjs'
 import {browserBuildLabel} from '../js/gamesCatalogue.mjs';
 const data=JSON.parse(readFileSync(new URL('../content/games-catalogue.json',import.meta.url),'utf8'));
 const page=readFileSync(new URL('../games.html',import.meta.url),'utf8');
-test('all products have distinct stable entries and complete instructions',()=>{assert.equal(validateCatalogue(data),data);assert.equal(data.entries.length,8);assert.equal(data.entries.filter(e=>e.type==='Game').length,6);});
+test('all products have distinct stable entries and complete instructions',()=>{assert.equal(validateCatalogue(data),data);assert.equal(data.entries.length,9);assert.equal(data.entries.filter(e=>e.type==='Game').length,7);});
 test('each entry renders version, actions, instructions and local QR',()=>{
  for(const entry of data.entries){const html=renderEntry(entry);assert.ok(html.includes(entry.id+'-title'));assert.ok(html.includes(escape(entry.build)));assert.ok(html.includes('Open on your phone'));assert.ok(existsSync(new URL(`../games-assets/${entry.id}-qr.svg`,import.meta.url)));}
 });
@@ -206,3 +206,47 @@ test('Frontlines47 split transport reconstructs the approved pack',async()=>{con
 
 test('Frontlines56 voices and account release publishes the frozen checkpoint',()=>{const d=JSON.parse(readFileSync(new URL('../docs/releases/frontlines-preview56-voices-account-distribution.json',import.meta.url),'utf8'));const f=JSON.parse(readFileSync(new URL('../frontlines/android-updates.json',import.meta.url),'utf8'));const r=JSON.parse(readFileSync(new URL('../frontlines/release.json',import.meta.url),'utf8'));const e=data.entries.find(x=>x.id==='frontlines');const l=JSON.parse(readFileSync(new URL('../frontlines/android-release.json',import.meta.url),'utf8'));assert.equal(d.build,56);assert.equal(d.network_build,51);assert.equal(d.android_build,56);assert.equal(d.packet_manifest_sha256,'d35f7d7b31158c3d30e96f82260edf30e61461643192814adf069307e4d323db');assert.equal(d.voices.new_voices,9);assert.equal(d.voices.new_clips,27);assert.equal(d.voices.playback_checks,165);assert.equal(d.account.synthetic_checks,36);assert.equal(d.native.retained_common_entries_unchanged,452);assert.equal(d.validation.physical_apple_acceptance,'not tested');assert.equal(d.account.physical_android_signin_restart_ota,'not tested');assert.equal(f.versionCode,56);assert.equal(f.minimumAutoUpdateClientBuild,50);assert.equal(f.bytes,175598796);assert.equal(f.sha256,'8d16b60349feb84e13f88eaefd4a13e0fe2dc47281e64d5a34e990f87932382b');assert.equal(r.build,56);assert.equal(r.networkBuild,51);assert.equal(e.actions[0].url,'https://sponsorsorter.com/frontlines/builds/56/');assert.equal(e.actions[1].url,'https://github.com/Sponsor-Sorter/Demo/releases/download/frontlines-preview56-testing/frontlines-1.0.0-preview-build-56.apk');assert.equal(l.versionCode,30);});
 test('Frontlines56 browser pack reconstructs exactly and wardrobe remains deferred',async()=>{const {createHash}=await import('node:crypto');for(const kind of ['index','wardrobe']){const m=JSON.parse(readFileSync(new URL('../frontlines/builds/56/'+kind+'.pack.json',import.meta.url),'utf8'));const h=createHash('sha256');let bytes=0;for(const c of m.chunks){const b=readFileSync(new URL('../frontlines/builds/56/'+c.file,import.meta.url));assert.equal(b.length,c.bytes);assert.equal(createHash('sha256').update(b).digest('hex'),c.sha256);h.update(b);bytes+=b.length;}assert.equal(bytes,m.bytes);assert.equal(h.digest('hex'),m.sha256);if(kind==='index')assert.equal(m.sha256,'533bb5264f220a9f54e8633ac7b6ce4b50cdc6e42ed7d385c8670077e4926d46');else assert.equal(m.sha256,'78824394bfc4d4a41862c2a95b76517c486dcf3fe653d475e5355331ba6ec7ff');}});
+
+test('direct play offers all published browser games with matching detail anchors',()=>{
+ const shelf=page.split('<nav aria-label="Play in browser">')[1].split('</nav>')[0];
+ const games=data.entries.filter(e=>e.type==='Game'&&!e.preview);
+ assert.equal(games.length,6);
+ assert.equal((shelf.match(/class="launch"/g)||[]).length,games.length);
+ for (const e of games) {
+  const [primary]=e.actions.filter(a=>a.primary);
+  assert.equal(primary.label,'Play in browser');
+  const u=new URL(primary.url);
+  assert.equal(u.origin,'https://sponsorsorter.com');
+  const slug=e.id==='meadow-markets'?'meadow-and-market':e.id;
+  assert.equal(u.pathname,'/'+slug+'/');
+  assert.ok(shelf.includes('href="'+primary.url+'"'));
+  assert.ok(shelf.includes('href="#'+e.id+'"'));
+  assert.ok(page.includes(renderEntry(e)));
+ }
+ assert.ok(!shelf.includes('hollow-crown'));
+ assert.ok(!shelf.includes('play.google.com'));
+});
+test('Game galleries reserve space before lazy screenshots load',()=>{
+ for(const e of data.entries)for(const shot of e.shots||[]) {
+  assert.ok(shot.width>0 && shot.height>0);
+  assert.ok(page.includes('src="'+shot.src+'" width="'+shot.width+'" height="'+shot.height+'"'));
+ }
+});
+test('Android installs use public listings and include no internal testing links',()=>{
+ const store=data.entries.flatMap(e=>e.actions.map(a=>a.url)).filter(s=>s.startsWith('https://play.google.com'));
+ const ids=['com.meadowandmarket.game','com.meadowmarket.littles','com.frontlines.worldinconflict','com.sponsorsorter.driftandbloom','com.sponsorsorter.orchardtwist'];
+ assert.deepEqual(store.sort(),ids.map(pkg=>'https://play.google.com/store/apps/details?id='+pkg).sort());
+ assert.doesNotMatch(page,/internaltest|\.playtest|\.preview\b|bargainbarge-download\./);
+});
+test('Armies download size, screenshots and Bargain Barge package are accurate',async()=>{
+ const a=data.entries.find(e=>e.id==='armies-at-war');
+ assert.equal(a.shots.length,4);
+ const meta=JSON.parse(readFileSync(new URL('../armies-at-war/army.json',import.meta.url),'utf8'));
+ const bytes=meta.parts.reduce((sum,p)=>sum+p.size,0)+meta.engine.fileSizes['index.wasm'];
+ const hint=Math.ceil(bytes/1e6)+' MB';
+ assert.ok(a.requirements.includes(hint)&&a.playHint.includes(hint));
+ const app=data.entries.find(e=>e.id==='bargain-barge');
+ const {createHash}=await import('node:crypto');
+ const b=readFileSync(new URL('..'+new URL(app.actions[0].url).pathname,import.meta.url));
+ assert.equal(createHash('sha256').update(b).digest('hex').toUpperCase(),app.sha256);
+});

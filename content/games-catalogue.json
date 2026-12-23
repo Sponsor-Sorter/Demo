@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-18",
+  "updated": "2026-12-23",
   "entries": [
     {
       "id": "orchard-twist",
@@ -8,10 +8,10 @@
       "status": "Browser & Android",
       "build": "108 story puzzles · 300 Grand Orchard boards",
       "tagline": "Puzzle",
-      "description": "One tap turns four fruits. Can you give each row its own fruit? Finish the first three puzzles to unlock Grand Orchard.",
+      "description": "Tap an arrow to turn four fruits at once. Match the rows in as few moves as you can, then unlock Grand Orchard after your first three puzzles.",
       "image": "./games-assets/screens/orchard-twist.png",
       "imageAlt": "Orchard Twist icon",
-      "requirements": "On iPhone, open the game in Safari. Your progress is saved in this browser.",
+      "requirements": "On iPhone or iPad, play in Safari. Browser progress is saved separately from the Android app.",
       "instructionsTitle": "How to play",
       "instructions": [
         "Choose a puzzle on the Orchard Trail.",
@@ -35,15 +35,21 @@
       "shots": [
         {
           "src": "./games-assets/screens/orchard-twist-1.jpg",
-          "alt": "A five-by-five fruit puzzle in Grand Orchard"
+          "alt": "A five-by-five fruit puzzle in Grand Orchard",
+          "width": 1218,
+          "height": 2586
         },
         {
           "src": "./games-assets/screens/orchard-twist-2.jpg",
-          "alt": "Rotating apples, grapes and pears on a story board"
+          "alt": "Rotating apples, grapes and pears on a story board",
+          "width": 1218,
+          "height": 2586
         },
         {
           "src": "./games-assets/screens/orchard-twist-3.jpg",
-          "alt": "Choosing a level on the Orchard Trail"
+          "alt": "Choosing a level on the Orchard Trail",
+          "width": 1218,
+          "height": 2586
         }
       ]
     },
@@ -52,13 +58,13 @@
       "title": "Meadow Markets",
       "type": "Game",
       "tagline": "A little farm. A growing adventure.",
-      "description": "Build your farm, grow crops, care for animals and explore a welcoming village. Start in your browser or take your farm with you on Android.",
+      "description": "Plant your first crop, care for the animals and take your harvest to market. Spend your earnings on a bigger farm and explore the village between harvests.",
       "image": "./meadow-and-market/assets/icon-512.png",
       "imageAlt": "Meadow Markets game icon",
-      "status": "Early access",
-      "build": "Browser build 280",
+      "status": "Browser & Android",
+      "build": "Browser build 284",
       "releaseManifest": "./meadow-and-market/release.json",
-      "requirements": "Modern browser on phone, tablet or computer, or the Android app from Google Play. Internet access is needed for online features.",
+      "requirements": "Play on a phone, tablet or computer. You’ll need internet access for cloud saves and online features.",
       "instructionsTitle": "How to play",
       "instructions": [
         "Open Play in browser and follow the farm introduction.",
@@ -77,17 +83,21 @@
           "url": "https://play.google.com/store/apps/details?id=com.meadowandmarket.game"
         }
       ],
-      "notes": "The screenshots show a developed demo farm. Your own farm grows as you play. Install Android updates through Google Play.",
+      "notes": "The screenshots show a working farm later in the game. Invite a friend from the game or redeem a gift code in Settings.",
       "genre": "Farm simulation",
       "portrait": false,
       "shots": [
         {
           "src": "./games-assets/screens/meadow-markets-1.jpg",
-          "alt": "Market stalls and farm buildings near the river and stone bridge"
+          "alt": "Market stalls and farm buildings near the river and stone bridge",
+          "width": 1824,
+          "height": 1026
         },
         {
           "src": "./games-assets/screens/meadow-markets-2.jpg",
-          "alt": "Farmhands working among the crop plots and flowers by the well"
+          "alt": "Farmhands working among the crop plots and flowers by the well",
+          "width": 1824,
+          "height": 1026
         }
       ]
     },
@@ -96,20 +106,18 @@
       "title": "Meadow Market Littles",
       "type": "Game",
       "tagline": "Little adventures. Big discoveries.",
-      "description": "Explore a walkable farmhouse and little farm with Farmer Jade, Farmer Rhys and Farmer Jay. Bake and decorate cakes and cookies, flip pancakes, bake garden pizzas, pack picnic sandwiches, and discover animal care, puzzles and art. Share one device or connect two devices across your home Wi-Fi.",
+      "description": "Join Jade, Rhys and Jay on the farm. Decorate a cake, flip pancakes, feed the animals or try a puzzle together. Share a screen or pair two devices on the same Wi-Fi.",
       "image": "./meadow-market-littles/assets/icon-512.png",
       "imageAlt": "Meadow Market Littles game icon",
-      "status": "Early access",
+      "status": "Browser & Android",
       "build": "Browser build 144",
       "releaseManifest": "./meadow-market-littles/release.json",
-      "requirements": "Modern browser on phone, tablet or computer, or the Android app from Google Play. Works in portrait or landscape. Internet access is needed for cloud saves and updates.",
-      "instructionsTitle": "How to play and install",
+      "requirements": "Play in portrait or landscape. On iPhone or iPad, open Safari and choose Share, then Add to Home Screen.",
+      "instructionsTitle": "How to play together",
       "instructions": [
-        "Open Play in browser and choose an activity.",
-        "Follow the farmers’ spoken instructions and on-screen controls.",
-        "Explore animal games, puzzles and the art studio at your own pace.",
-        "On Android, choose Get it on Google Play to install or update the app.",
-        "For a browser app, open game settings for installation. On iPad, use Safari Share, then Add to Home Screen."
+        "Choose a farm activity and follow the spoken prompts.",
+        "For two devices, connect both to the same home Wi-Fi and follow the in-game QR pairing steps.",
+        "Open the game online first to save the files you need for offline play."
       ],
       "actions": [
         {
@@ -122,21 +130,27 @@
           "url": "https://play.google.com/store/apps/details?id=com.meadowmarket.littles"
         }
       ],
-      "notes": "Early access. Install and update the Android app through Google Play. Local two-player games use QR pairing on the same Wi-Fi, without an internet game server. Open and cache the game before going offline. Some guest networks block device-to-device connections. Game progress remains separate from Meadow Markets.",
+      "notes": "Guest Wi-Fi can block pairing. Cloud saves and updates need internet access. Littles has its own progress, separate from Meadow Markets.",
       "genre": "Family games",
       "portrait": false,
       "shots": [
         {
           "src": "./games-assets/screens/meadow-market-littles-1.jpg",
-          "alt": "Exploring the farmhouse and choosing an activity"
+          "alt": "Exploring the farmhouse and choosing an activity",
+          "width": 1824,
+          "height": 1026
         },
         {
           "src": "./games-assets/screens/meadow-market-littles-2.jpg",
-          "alt": "Choosing toppings for a pizza in the kitchen"
+          "alt": "Choosing toppings for a pizza in the kitchen",
+          "width": 1824,
+          "height": 1026
         },
         {
           "src": "./games-assets/screens/meadow-market-littles-3.jpg",
-          "alt": "A finished colour-by-number picture of a farmer holding a carrot"
+          "alt": "A finished colour-by-number picture of a farmer holding a carrot",
+          "width": 1824,
+          "height": 1026
         }
       ]
     },
@@ -145,22 +159,21 @@
       "title": "Frontlines: World in Conflict",
       "type": "Game",
       "tagline": "Six factions. Twelve battlefields. One world to conquer.",
-      "description": "Play Frontlines on Windows, Android or in your browser. V1.0.0.121: Foreground commander status for authorised staff, using independent bounded reports that never wait on the match queue. Existing online responsiveness, faster map entry, all training, community options, full graphics, accounts and saves are retained. Living World and competitive changes remain separate.",
+      "description": "Choose a faction, defend your borders and cut off rival armies. Learn the map in training, play solo or challenge other commanders online.",
       "image": "./frontlines/media/icon.png",
       "imageAlt": "Frontlines: World in Conflict game artwork",
-      "status": "Public testing · browser, Android & Windows",
-      "build": "V1.0.0.121 Windows / Android / browser",
-      "requirements": "WebGL2 and WebAssembly browser, Android7.0+ (64-bit ARM), or Windows10/11 (64-bit Intel/AMD). Internet is needed for first load, online play and updates. Phone play is best in landscape.",
+      "status": "Browser, Android & Windows",
+      "build": "Browser build 121",
+      "requirements": "Play in landscape on a phone. The browser game needs WebGL 2, WebAssembly and a large first download. Also available for Android 7 or later (64-bit ARM) and Windows 10 or 11 (64-bit).",
       "instructionsTitle": "How to play",
       "instructions": [
-        "Choose Play in browser, install the Android app through Google Play, or download the Windows setup EXE for your device.",
-        "Install and update the Android app through Google Play. Keep the existing app installed when updating to retain its local data.",
-        "On Windows, use the setup EXE. The ZIP is an internal update payload verified by signed update metadata, not a portable game. The installer is not Authenticode certified and may show an unknown-publisher warning.",
-        "Use the current game version for new online rooms. Updated players can also join compatible older matches. After a completed online game, select a player card to open the report menu. Reports are reviewed; an allegation does not automatically punish a player."
+        "Choose Training to learn how to move units and capture territory.",
+        "Start a solo match or open the online lobby to host or join a game.",
+        "Use the latest version for new online matches. Keep the Android app installed when updating to retain local data."
       ],
       "actions": [
         {
-          "label": "Play latest browser build",
+          "label": "Play in browser",
           "url": "https://sponsorsorter.com/frontlines/",
           "primary": true
         },
@@ -173,7 +186,7 @@
           "url": "https://store.steampowered.com/app/5540250/"
         },
         {
-          "label": "Download Windows121 setup EXE",
+          "label": "Download Windows installer",
           "url": "https://github.com/Sponsor-Sorter/Demo/releases/download/frontlines-public121/frontlines-1.0.0.121-windows-setup.exe"
         },
         {
@@ -181,24 +194,85 @@
           "url": "https://sponsorsorter.com/frontlines/downloads/"
         }
       ],
-      "notes": "V1.0.0.121: Foreground commander status for authorised staff, using independent bounded reports that never wait on the match queue. Existing online responsiveness, faster map entry, all training, community options, full graphics, accounts and saves are retained. Living World and competitive changes remain separate.",
+      "notes": "The Windows installer may show an unknown publisher warning because it has no Authenticode signature. See the installation guide for update instructions. Steam is also available.",
       "releaseManifest": "./frontlines/release.json",
       "genre": "Strategy",
       "portrait": false,
       "shots": [
         {
           "src": "./games-assets/screens/frontlines-1.jpg",
-          "alt": "The Free Cities on the world map in round two"
+          "alt": "The Free Cities on the world map in round two",
+          "width": 3088,
+          "height": 1440
         },
         {
           "src": "./games-assets/screens/frontlines-2.jpg",
-          "alt": "Choosing territories for six commanders"
+          "alt": "Choosing territories for six commanders",
+          "width": 3088,
+          "height": 1440
         },
         {
           "src": "./games-assets/screens/frontlines-3.jpg",
-          "alt": "Planning a first move in training"
+          "alt": "Planning a first move in training",
+          "width": 3088,
+          "height": 1440
         }
-      ]
+      ],
+      "shortTitle": "Frontlines"
+    },
+    {
+      "id": "armies-at-war",
+      "title": "Armies at War",
+      "type": "Game",
+      "tagline": "Hold the ridge. Guard your flank. Take the capital.",
+      "description": "Pick a capital and fight for 135 territories. Hide riflemen in woodland, position cannons on the high ground and send cavalry around the enemy flank.",
+      "image": "./games-assets/screens/armies-at-war.png",
+      "imageAlt": "Armies at War eagle crest",
+      "genre": "Turn-based strategy",
+      "status": "Browser",
+      "build": "32 battlefields · 8 weather conditions",
+      "requirements": "Allow 856 MB for the first game download. Use Wi-Fi and a recent browser with WebGL 2 and WebAssembly. A computer with plenty of free memory works best.",
+      "instructionsTitle": "Lead your first battle",
+      "instructions": [
+        "Start with Field School to learn movement and cover.",
+        "Choose your capital on the campaign map and attack a neighbouring territory.",
+        "Compare elevation and visibility beside each company. Tap the battle log in the upper right to review losses."
+      ],
+      "notes": "Solo progress stays in this browser. You can clear downloaded artwork and audio on the start screen without losing your save. The Android edition is awaiting Google Play review.",
+      "actions": [
+        {
+          "label": "Play in browser",
+          "url": "https://sponsorsorter.com/armies-at-war/",
+          "primary": true
+        }
+      ],
+      "shots": [
+        {
+          "src": "./games-assets/screens/armies-at-war-1.jpg",
+          "alt": "Troops approaching the battle line",
+          "width": 1158,
+          "height": 540
+        },
+        {
+          "src": "./games-assets/screens/armies-at-war-2.jpg",
+          "alt": "Cannon Road with the ground grid and elevation markers",
+          "width": 1544,
+          "height": 720
+        },
+        {
+          "src": "./games-assets/screens/armies-at-war-3.jpg",
+          "alt": "Live battle feed during a night duel",
+          "width": 1544,
+          "height": 720
+        },
+        {
+          "src": "./games-assets/screens/armies-at-war-4.jpg",
+          "alt": "Reviewing casualties in the battle log",
+          "width": 1544,
+          "height": 720
+        }
+      ],
+      "playHint": "Strategy · 856 MB"
     },
     {
       "id": "drift-and-bloom",
@@ -210,7 +284,7 @@
       "description": "Can you grow the biggest cloud before time runs out? Catch the wind, gather dew and make the islands bloom.",
       "image": "./games-assets/screens/drift-and-bloom.png",
       "imageAlt": "Smiling cloud from Drift & Bloom",
-      "requirements": "Play free on iPhone, Android or desktop. Keep using the same browser to pick up where you left off.",
+      "requirements": "On iPhone or iPad, play in Safari. Return to the same browser for your saved progress. Android app progress stays separate.",
       "instructionsTitle": "How to play",
       "instructions": [
         "Tap a destination or drag to glide. Collect the blue dew drops.",
@@ -234,15 +308,21 @@
       "shots": [
         {
           "src": "./games-assets/screens/drift-and-bloom-1.jpg",
-          "alt": "Racing rival clouds over the town in Cloud Rush"
+          "alt": "Racing rival clouds over the town in Cloud Rush",
+          "width": 1218,
+          "height": 2586
         },
         {
           "src": "./games-assets/screens/drift-and-bloom-2.jpg",
-          "alt": "Gathering dew on Clover Cay"
+          "alt": "Gathering dew on Clover Cay",
+          "width": 1218,
+          "height": 2586
         },
         {
           "src": "./games-assets/screens/drift-and-bloom-3.jpg",
-          "alt": "Guiding the cloud to a garden plot"
+          "alt": "Guiding the cloud to a garden plot",
+          "width": 1218,
+          "height": 2586
         }
       ]
     },
@@ -250,20 +330,20 @@
       "id": "hollow-crown",
       "title": "Hollow Crown",
       "type": "Game",
-      "status": "In development",
-      "build": "Gameplay preview",
+      "status": "Android preview",
+      "build": "Google Play review pending",
       "tagline": "Fantasy RPG",
       "description": "Hunt monsters in the ruins, raise companions and rebuild your town. Head to the harbour to chart a voyage, practise a duel or lead your company into the Ashen Bastion.",
-      "image": "./games-assets/screens/hollow-crown.svg",
-      "imageAlt": "Gold crown from Hollow Crown",
-      "requirements": "No public release yet. Screenshots from the Android playtest.",
+      "image": "./games-assets/screens/hollow-crown.png",
+      "imageAlt": "Hollow Crown’s cracked gold and black crown",
+      "requirements": "We’ll link the Android edition here when it’s publicly available.",
       "instructionsTitle": "Inside the game",
       "instructions": [
         "Explore dungeons and choose when to defend or strike.",
         "Capture creatures to join your roster.",
         "Assign workers and rebuild the city between expeditions."
       ],
-      "notes": "The harbour, Ashen Bastion and duel result shown here come from the Android playtest. Features may change before release.",
+      "notes": "These Android screenshots show the harbour, the Ashen Bastion and a duel result. Features may change before release.",
       "preview": true,
       "actions": [],
       "genre": "Fantasy RPG",
@@ -271,15 +351,21 @@
       "shots": [
         {
           "src": "./games-assets/screens/hollow-crown-1.jpg",
-          "alt": "Two companies advancing in the Ashen Bastion"
+          "alt": "Two companies advancing in the Ashen Bastion",
+          "width": 2316,
+          "height": 1080
         },
         {
           "src": "./games-assets/screens/hollow-crown-2.jpg",
-          "alt": "Choosing a voyage and cargo at the harbour"
+          "alt": "Choosing a voyage and cargo at the harbour",
+          "width": 2316,
+          "height": 1080
         },
         {
           "src": "./games-assets/screens/hollow-crown-3.jpg",
-          "alt": "The result of a one-on-one practice duel"
+          "alt": "The result of a one-on-one practice duel",
+          "width": 2316,
+          "height": 1080
         }
       ]
     },
@@ -293,7 +379,7 @@
       "imageAlt": "Bargain Barge app icon",
       "status": "Android testing release",
       "build": "Version 0.4.4 · Build 19",
-      "requirements": "Android 8.0 or newer. Internet connection for live feeds. Location permission is optional; you can choose a location manually.",
+      "requirements": "Android 8 or later. Live offers need internet access. You can choose a location manually.",
       "instructionsTitle": "How to get started",
       "instructions": [
         "Download the Android APK on your phone and open the downloaded file.",
@@ -303,13 +389,13 @@
       ],
       "actions": [
         {
-          "label": "Get the Android app",
-          "url": "https://bargainbarge-download.johnny-busch-0374.chatgpt.site/",
+          "label": "Download Android APK",
+          "url": "https://sponsorsorter.com/games-assets/BargainBarge-v0.4.4.apk",
           "primary": true
         }
       ],
       "sha256": "0563832B0A27A7DD3636653271EA1DDFD190437903570BBAC2E70D7176423C27",
-      "notes": "Android app only; there is no browser version. Listed prices are not a guarantee of branch stock or final checkout totals. App updates require your Android installation confirmation."
+      "notes": "Check the final price, local stock and delivery costs with the retailer before buying."
     },
     {
       "id": "sponsor-sorter",
@@ -341,7 +427,7 @@
         }
       ],
       "sha256": "F29286F2AED785A16EA987EE0AA491BF81BC786414DF6312DE4AF403E8282731",
-      "notes": "The public download is build 8. Later test builds are not listed until accepted for release. On iPhone or iPad, use the website."
+      "notes": "On iPhone or iPad, choose Use the website to sign in from Safari."
     }
   ],
   "gifts": [

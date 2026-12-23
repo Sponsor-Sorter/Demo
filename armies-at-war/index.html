@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101718">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="crest.png">
+<title>Play Armies at War | Fairplay Gaming</title>
+<style>
+*{box-sizing:border-box}body{background:#101718;margin:0;color:#faf1d8;font:16px/1.4 system-ui,sans-serif}
+canvas{display:block;width:100vw;height:100dvh;outline:none;touch-action:none}
+#cover{position:fixed;inset:0;background:linear-gradient(90deg,#061319fa,#091219be 41%,#09151922 86%),linear-gradient(0deg,#050e12bd,transparent 42%),url('landing.jpg') 58% 50%/cover;overflow:auto}
+main{min-height:100%;display:flex;align-items:start;justify-content:center;flex-direction:column;padding:clamp(20px,6vw,90px);max-width:49rem}
+header{display:flex;align-items:center;gap:14px;color:#e0bd79;font:700 clamp(.72rem,1vw,1rem) system-ui;letter-spacing:.23em}
+img{width:clamp(45px,8vw,94px);border-radius:17%}
+h1{font:700 clamp(3.15rem,8vw,7rem)/.94 Georgia,serif;text-transform:uppercase;margin:.3em 0;letter-spacing:-.035em;text-shadow:0 3px 18px #0a0c0d}
+p{max-width:34rem;margin:.4rem 0}#message{color:#e6d7b6;font-size:.91rem}
+button{border:1px solid #fff0ba;background:linear-gradient(#f4d496,#c79950);color:#121b20;min-height:54px;margin:1.25rem 0 .4rem;width:min(100%,22rem);font:bold 1.05rem Georgia,serif;letter-spacing:.09em;cursor:pointer}
+button:disabled{filter:saturate(.6);cursor:wait}progress{width:min(100%,22rem);accent-color:#daa65f;height:7px}
+nav{display:flex;gap:1.5rem;margin-top:1.5rem;font-size:.87rem}a{color:inherit;text-underline-offset:.3rem}
+#free-space{font:inherit;font-size:.85rem;letter-spacing:normal;text-decoration:underline;text-underline-offset:.25em;text-align:left;color:#e6d7b6;background:transparent;width:auto;min-height:44px;border:0;margin:0;padding:0}
+@media(max-height:480px){main{padding:1.2rem 5vw}h1{font-size:2.6rem}h1 br{display:none}button,nav{margin-top:.65rem}}
+</style>
+</head>
+<body>
+<canvas id="canvas" tabindex="0" aria-label="Armies at War game"></canvas>
+<div id="cover"><main>
+<header><img src="crest.png" alt="">FAIRPLAY GAMING</header>
+<h1>Armies <br>at War</h1>
+<p>Take the high ground, conceal your riflemen in the woods and time your cavalry charge. Every turn can change the line.</p>
+<button type="button" id="start" disabled>PLAY IN BROWSER</button>
+<progress hidden max="1" value="0" aria-label="Preparing game"></progress>
+<p id="message" role="status">Checking browser support…</p>
+<nav><a href="/games.html#armies-at-war">All editions</a><a href="/games.html">Fairplay games</a></nav>
+<button type="button" id="free-space" hidden>Clear downloaded artwork and audio</button>
+</main></div>
+<script src="./index.js"></script>
+<script type="module" src="./launch.mjs"></script>
+</body>
+</html>
