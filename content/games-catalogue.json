@@ -229,21 +229,25 @@
       "image": "./games-assets/screens/armies-at-war.png",
       "imageAlt": "Armies at War eagle crest",
       "genre": "Turn-based strategy",
-      "status": "Browser",
-      "build": "32 battlefields · 8 weather conditions",
-      "requirements": "Allow 856 MB for the first game download. Use Wi-Fi and a recent browser with WebGL 2 and WebAssembly. A computer with plenty of free memory works best.",
+      "status": "Browser & Android",
+      "build": "0.32.0 · 20 openings · 32 battlefields · 8 weather conditions",
+      "requirements": "Use Wi-Fi for the first download. Allow 856 MB for the browser game and use a recent browser with WebGL 2 and WebAssembly. The Android APK requires a 64-bit ARM device.",
       "instructionsTitle": "Lead your first battle",
       "instructions": [
         "Start with Field School to learn movement and cover.",
         "Choose your capital on the campaign map and attack a neighbouring territory.",
         "Compare elevation and visibility beside each company. Tap the battle log in the upper right to review losses."
       ],
-      "notes": "Solo progress stays in this browser. You can clear downloaded artwork and audio on the start screen without losing your save. The Android edition is awaiting Google Play review.",
+      "notes": "The APK installs separately from Google Play. Link your commander by email to use your VIP, gems and rank on another device. Keep your original app or browser for your local campaign. Optional purchases require the Google Play edition.",
       "actions": [
         {
           "label": "Play in browser",
           "url": "https://sponsorsorter.com/armies-at-war/",
           "primary": true
+        },
+        {
+          "label": "Download Android APK",
+          "url": "https://github.com/Sponsor-Sorter/Demo/releases/download/armies-public43/Armies-at-War-43.apk"
         }
       ],
       "shots": [
@@ -272,7 +276,8 @@
           "height": 720
         }
       ],
-      "playHint": "Strategy · 856 MB"
+      "playHint": "Strategy · 856 MB",
+      "sha256": "5746A8C74456F11BC9A191806162F4CFB3CB2EFF1365756AEFF76BEB48F1B390"
     },
     {
       "id": "drift-and-bloom",
