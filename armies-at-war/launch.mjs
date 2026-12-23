@@ -9,6 +9,7 @@ const localPreview=['127.0.0.1','localhost','[::1]'].includes(location.hostname)
 const packName='armies-at-war-packs-v43'
 const releaseButton=document.getElementById('free-space')
 let cache
+let running=false,stopPresence
 async function offerCleanup() {
   if (!globalThis.caches || !await caches.has(packName)) return
   releaseButton.hidden=false
@@ -26,6 +27,8 @@ async function offerCleanup() {
   }
 }
 function retry() {
+  running=false
+  stopPresence?.()
   status.textContent='The game could not start. Check your connection and available memory, then retry.'
   button.textContent='RETRY'
   button.disabled=false
@@ -71,6 +74,10 @@ async function launch(meta) {
   await engine.start({args:['--main-pack','index.pck']})
   cover.hidden=true
   canvas.focus()
+  running=true
+  import('./presence.mjs').then(({foreground})=>{
+    if(running)stopPresence=foreground()
+  }).catch(()=>{})
 }
 async function setup() {
   if (!globalThis.Engine || !crypto.subtle || !globalThis.DecompressionStream || Engine.getMissingFeatures({threads:false}).length) {
