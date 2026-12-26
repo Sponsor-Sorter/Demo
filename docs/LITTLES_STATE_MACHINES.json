@@ -213,9 +213,9 @@
       ],
       "representation": "mixed",
       "priority": "maintain",
-      "states": "resting / approached / picked-up / carried / dragged / thrown / airborne / settled",
-      "events": "pointer, pick, drop, throw, collision, host action, snapshot",
-      "invariants": "One holder per object; authority/revision belongs to host; cancelled drag is not a throw."
+      "states": "resting / approached / picked-up / carried / dragged / thrown / airborne / settled; visible / covered-solo-stopped / covered-linked-host-clock / covered-guest-snapshot-only",
+      "events": "pointer, pick, drop, throw, collision, host action, snapshot, room visibility",
+      "invariants": "One holder per object; authority/revision belongs to host; cancelled drag is not a throw. Quality137 stops covered solo work and hidden layout; linked hosts retain the existing snapshot cadence and fixed-step physics."
     },
     {
       "id": "hub-animation",
@@ -442,9 +442,9 @@
       ],
       "representation": "mixed",
       "priority": "maintain",
-      "states": "intro / ingredients / mixing / tray / oven / baking / cooling / decorating / serving / paused / completed / closed (game-specific)",
-      "events": "pick/drag, mix, oven door, tray, time, spread, recipe, hint, pause/resume",
-      "invariants": "Task state drives physical animation and farmer voice; successful serving awards once."
+      "states": "intro / ingredients / mixing / tray / oven / baking / cooling / decorating / serving / paused / completed / closed (game-specific); render dirty / static / ambient / dragging / articulated-motion",
+      "events": "pick/drag, mix, oven door, tray, time, spread, recipe, hint, pause/resume, resize",
+      "invariants": "Task state drives physical animation and farmer voice; successful serving awards once. Quality137 static scenes paint only after changes; ambient animation is bounded, input and timed actions remain live, and render/input surfaces share coordinates."
     },
     {
       "id": "sticker-progress",
@@ -689,7 +689,7 @@
     },
     {
       "file": "meadow-market-littles/app.js",
-      "sha256": "c36d03b75ee01eb5d5cd37853e113b725794c6596c7550b3f2079081e13af6af",
+      "sha256": "2e0c0d3e367db83b99453b10df875ad74fd1258484ff7629fe25ef2a1144e1c5",
       "families": [
         "app-navigation",
         "web-update"
@@ -7679,7 +7679,7 @@
     },
     {
       "file": "meadow-market-littles/hub-life.js",
-      "sha256": "778c05046806ce1ab7b0148c4484fc2d78aa848f4082f1e799660408505dd682",
+      "sha256": "e99a2c239741096a4ce6f70d794e5fb89383f8540923a6d16220bed334dfbe38",
       "families": [
         "hub-animation"
       ],
@@ -7893,26 +7893,27 @@
     },
     {
       "file": "meadow-market-littles/hub-play.js",
-      "sha256": "ba24da07578b71bd9177e2e796fb71845aa28495131530508493ba7275897eb9",
+      "sha256": "639b84a555e2736a860d642d0990ce437b3d25925413c83f0da434177d460a73",
       "families": [
         "hub-object-play"
       ],
       "evidence": [
         {
-          "line": 16,
+          "line": 13,
+          "signals": [
+            "active",
+            "suspended"
+          ]
+        },
+        {
+          "line": 18,
           "signals": [
             "ready",
             "revision"
           ]
         },
         {
-          "line": 18,
-          "signals": [
-            "mode"
-          ]
-        },
-        {
-          "line": 19,
+          "line": 20,
           "signals": [
             "mode"
           ]
@@ -7920,19 +7921,11 @@
         {
           "line": 21,
           "signals": [
-            "active",
-            "suspended",
             "mode"
           ]
         },
         {
-          "line": 27,
-          "signals": [
-            "mode"
-          ]
-        },
-        {
-          "line": 28,
+          "line": 23,
           "signals": [
             "active",
             "suspended",
@@ -7940,25 +7933,39 @@
           ]
         },
         {
-          "line": 33,
+          "line": 29,
+          "signals": [
+            "mode"
+          ]
+        },
+        {
+          "line": 30,
+          "signals": [
+            "active",
+            "suspended",
+            "mode"
+          ]
+        },
+        {
+          "line": 35,
           "signals": [
             "active"
           ]
         },
         {
-          "line": 37,
+          "line": 40,
           "signals": [
             "mode"
           ]
         },
         {
-          "line": 39,
+          "line": 42,
           "signals": [
             "mode"
           ]
         },
         {
-          "line": 41,
+          "line": 44,
           "signals": [
             "mode"
           ]
@@ -7982,7 +7989,7 @@
     },
     {
       "file": "meadow-market-littles/hub.js",
-      "sha256": "76b7f47a1fda1d39c41d3cda9305edab26daa7f3108e7961d441156b19c60a14",
+      "sha256": "e2817680bf09ab5030fffdc360b3ac052b5f0d67aeacb0eb0a5a4340cf572113",
       "families": [
         "hub-screen",
         "hub-navigation-presence"
@@ -7998,13 +8005,13 @@
           ]
         },
         {
-          "line": 19,
+          "line": 20,
           "signals": [
             "loaded"
           ]
         },
         {
-          "line": 22,
+          "line": 23,
           "signals": [
             "active",
             "loaded",
@@ -8012,28 +8019,21 @@
           ]
         },
         {
-          "line": 35,
+          "line": 37,
           "signals": [
             "mode"
           ]
         },
         {
-          "line": 42,
+          "line": 45,
           "signals": [
             "status"
           ]
         },
         {
-          "line": 45,
+          "line": 48,
           "signals": [
             "active",
-            "loaded",
-            "suspended"
-          ]
-        },
-        {
-          "line": 50,
-          "signals": [
             "loaded",
             "suspended"
           ]
@@ -8041,91 +8041,90 @@
         {
           "line": 53,
           "signals": [
+            "loaded",
             "suspended"
           ]
         },
         {
           "line": 56,
           "signals": [
-            "suspended",
-            "active"
-          ]
-        },
-        {
-          "line": 58,
-          "signals": [
-            "active"
+            "suspended"
           ]
         },
         {
           "line": 59,
           "signals": [
-            "epoch",
-            "loaded"
-          ]
-        },
-        {
-          "line": 60,
-          "signals": [
-            "epoch",
-            "loaded"
+            "suspended",
+            "active"
           ]
         },
         {
           "line": 61,
           "signals": [
-            "active",
+            "active"
+          ]
+        },
+        {
+          "line": 62,
+          "signals": [
+            "epoch",
+            "loaded"
+          ]
+        },
+        {
+          "line": 63,
+          "signals": [
+            "epoch",
             "loaded"
           ]
         },
         {
           "line": 64,
           "signals": [
+            "active",
+            "loaded"
+          ]
+        },
+        {
+          "line": 67,
+          "signals": [
             "suspended"
           ]
         },
         {
-          "line": 66,
+          "line": 69,
           "signals": [
             "active"
           ]
         },
         {
-          "line": 68,
-          "signals": [
-            "loaded",
-            "suspended"
-          ]
-        },
-        {
-          "line": 70,
-          "signals": [
-            "loaded",
-            "suspended"
-          ]
-        },
-        {
           "line": 71,
+          "signals": [
+            "loaded",
+            "suspended"
+          ]
+        },
+        {
+          "line": 73,
+          "signals": [
+            "loaded",
+            "suspended"
+          ]
+        },
+        {
+          "line": 74,
           "signals": [
             "loaded"
           ]
         },
         {
-          "line": 76,
+          "line": 79,
           "signals": [
             "suspended"
           ]
         },
         {
-          "line": 90,
-          "signals": [
-            "active",
-            "loaded",
-            "suspended"
-          ]
-        },
-        {
-          "line": 95,
+          "line": 101,
           "signals": [
             "active",
             "loaded",
@@ -8133,14 +8132,22 @@
           ]
         },
         {
-          "line": 96,
+          "line": 106,
+          "signals": [
+            "active",
+            "loaded",
+            "suspended"
+          ]
+        },
+        {
+          "line": 107,
           "signals": [
             "active",
             "suspended"
           ]
         },
         {
-          "line": 97,
+          "line": 108,
           "signals": [
             "active",
             "suspended",
@@ -8148,7 +8155,7 @@
           ]
         },
         {
-          "line": 98,
+          "line": 109,
           "signals": [
             "active",
             "loaded",
@@ -8156,14 +8163,14 @@
           ]
         },
         {
-          "line": 99,
+          "line": 110,
           "signals": [
             "active",
             "loaded"
           ]
         },
         {
-          "line": 100,
+          "line": 111,
           "signals": [
             "active",
             "loaded",
@@ -8252,23 +8259,11 @@
     },
     {
       "file": "meadow-market-littles/kitchen-core.js",
-      "sha256": "afccab6190a9cbda7bd0a9acc1adaab8ecdda92554f7693e8b871697afd6f2a8",
+      "sha256": "f9f2147e489eadcf9092fe778f1d1324306e70bfbfd9b3ea20fcc8290e3b3511",
       "families": [
         "kitchen-rounds"
       ],
       "evidence": [
-        {
-          "line": 16,
-          "signals": [
-            "completed"
-          ]
-        },
-        {
-          "line": 18,
-          "signals": [
-            "phase"
-          ]
-        },
         {
           "line": 19,
           "signals": [
@@ -8284,14 +8279,7 @@
         {
           "line": 22,
           "signals": [
-            "completed",
-            "phase"
-          ]
-        },
-        {
-          "line": 23,
-          "signals": [
-            "phase"
+            "completed"
           ]
         },
         {
@@ -8310,14 +8298,12 @@
         {
           "line": 26,
           "signals": [
-            "completed",
             "phase"
           ]
         },
         {
           "line": 27,
           "signals": [
-            "completed",
             "phase"
           ]
         },
@@ -8387,23 +8373,26 @@
         {
           "line": 37,
           "signals": [
+            "completed",
+            "phase"
+          ]
+        },
+        {
+          "line": 38,
+          "signals": [
+            "completed",
             "phase"
           ]
         },
         {
           "line": 39,
           "signals": [
+            "completed",
             "phase"
           ]
         },
         {
-          "line": 41,
-          "signals": [
-            "phase"
-          ]
-        },
-        {
-          "line": 43,
+          "line": 40,
           "signals": [
             "phase"
           ]
@@ -8411,18 +8400,36 @@
         {
           "line": 44,
           "signals": [
-            "completed",
-            "phase"
-          ]
-        },
-        {
-          "line": 45,
-          "signals": [
             "phase"
           ]
         },
         {
           "line": 46,
+          "signals": [
+            "phase"
+          ]
+        },
+        {
+          "line": 48,
+          "signals": [
+            "phase"
+          ]
+        },
+        {
+          "line": 49,
+          "signals": [
+            "completed",
+            "phase"
+          ]
+        },
+        {
+          "line": 50,
+          "signals": [
+            "phase"
+          ]
+        },
+        {
+          "line": 51,
           "signals": [
             "completed",
             "phase",
@@ -8430,7 +8437,7 @@
           ]
         },
         {
-          "line": 47,
+          "line": 52,
           "signals": [
             "completed",
             "phase"
@@ -8609,39 +8616,15 @@
     },
     {
       "file": "meadow-market-littles/kitchen-more-render.js",
-      "sha256": "0e8c6a1298a8635cca3ed1505f171c87476faa6af283d3a11df4061608bdc3d7",
+      "sha256": "d1e6fb0ec398f743fb3d38319d435fbbadce4ab8dc3b8f7e1059bc27a8b257e3",
       "families": [
         "render-resources"
       ],
       "evidence": [
         {
-          "line": 20,
-          "signals": [
-            "done"
-          ]
-        },
-        {
-          "line": 22,
-          "signals": [
-            "phase"
-          ]
-        },
-        {
-          "line": 23,
-          "signals": [
-            "phase"
-          ]
-        },
-        {
           "line": 24,
           "signals": [
-            "phase"
-          ]
-        },
-        {
-          "line": 25,
-          "signals": [
-            "phase"
+            "done"
           ]
         },
         {
@@ -8663,7 +8646,31 @@
           ]
         },
         {
+          "line": 29,
+          "signals": [
+            "phase"
+          ]
+        },
+        {
           "line": 30,
+          "signals": [
+            "phase"
+          ]
+        },
+        {
+          "line": 31,
+          "signals": [
+            "phase"
+          ]
+        },
+        {
+          "line": 32,
+          "signals": [
+            "phase"
+          ]
+        },
+        {
+          "line": 34,
           "signals": [
             "phase"
           ]
@@ -8672,7 +8679,7 @@
     },
     {
       "file": "meadow-market-littles/kitchen-more.js",
-      "sha256": "3b32d35cadf1f588903baf1235c71482246c00fdc93807d8ad293e7320cb29d2",
+      "sha256": "1a9923ce64962b4240a1e9bfb2b80b6bfbc547f9d327da33336212b2990d1e95",
       "families": [
         "kitchen-rounds"
       ],
@@ -8698,17 +8705,23 @@
         {
           "line": 10,
           "signals": [
+            "phase"
+          ]
+        },
+        {
+          "line": 12,
+          "signals": [
             "epoch"
           ]
         },
         {
-          "line": 13,
+          "line": 15,
           "signals": [
             "status"
           ]
         },
         {
-          "line": 14,
+          "line": 16,
           "signals": [
             "epoch",
             "ready",
@@ -8716,14 +8729,14 @@
           ]
         },
         {
-          "line": 21,
+          "line": 23,
           "signals": [
             "paused",
             "phase"
           ]
         },
         {
-          "line": 22,
+          "line": 24,
           "signals": [
             "paused",
             "completed",
@@ -8731,22 +8744,10 @@
           ]
         },
         {
-          "line": 23,
+          "line": 25,
           "signals": [
             "phase",
             "paused"
-          ]
-        },
-        {
-          "line": 24,
-          "signals": [
-            "phase"
-          ]
-        },
-        {
-          "line": 25,
-          "signals": [
-            "phase"
           ]
         },
         {
@@ -8762,28 +8763,28 @@
           ]
         },
         {
-          "line": 29,
+          "line": 28,
           "signals": [
-            "paused",
             "phase"
           ]
         },
         {
-          "line": 30,
+          "line": 29,
           "signals": [
-            "paused",
             "phase"
           ]
         },
         {
           "line": 31,
           "signals": [
+            "paused",
             "phase"
           ]
         },
         {
           "line": 32,
           "signals": [
+            "paused",
             "phase"
           ]
         },
@@ -8802,8 +8803,7 @@
         {
           "line": 35,
           "signals": [
-            "phase",
-            "paused"
+            "phase"
           ]
         },
         {
@@ -8815,7 +8815,8 @@
         {
           "line": 37,
           "signals": [
-            "phase"
+            "phase",
+            "paused"
           ]
         },
         {
@@ -8855,7 +8856,19 @@
           ]
         },
         {
+          "line": 44,
+          "signals": [
+            "phase"
+          ]
+        },
+        {
           "line": 45,
+          "signals": [
+            "phase"
+          ]
+        },
+        {
+          "line": 47,
           "signals": [
             "paused",
             "completed",
@@ -8863,22 +8876,9 @@
           ]
         },
         {
-          "line": 46,
-          "signals": [
-            "paused"
-          ]
-        },
-        {
-          "line": 47,
-          "signals": [
-            "paused"
-          ]
-        },
-        {
           "line": 48,
           "signals": [
-            "completed",
-            "done"
+            "paused"
           ]
         },
         {
@@ -8890,6 +8890,19 @@
         {
           "line": 50,
           "signals": [
+            "completed",
+            "done"
+          ]
+        },
+        {
+          "line": 51,
+          "signals": [
+            "paused"
+          ]
+        },
+        {
+          "line": 52,
+          "signals": [
             "status",
             "phase",
             "paused",
@@ -8900,7 +8913,7 @@
     },
     {
       "file": "meadow-market-littles/kitchen-render.js",
-      "sha256": "ef448fd0dae9454e5d70b4d5d06f4aa6a9038c7a93ca17e9aabd0427f56ae9e4",
+      "sha256": "794a1572dee49b7a5f7def79a5519535de7abca3df1db36b3878928a56b8edd4",
       "families": [
         "render-resources"
       ],
@@ -8939,7 +8952,7 @@
     },
     {
       "file": "meadow-market-littles/kitchen.js",
-      "sha256": "76f6342d77e04635b7582459df413e420cee577b8b2a0b3054a7e7bdf19fa2db",
+      "sha256": "f1c75cbe3a849ffc4f85c215ebe541497ba924c5f0b6007acb1c398de6016ddb",
       "families": [
         "kitchen-rounds"
       ],
@@ -8959,17 +8972,23 @@
         {
           "line": 18,
           "signals": [
+            "phase"
+          ]
+        },
+        {
+          "line": 20,
+          "signals": [
             "epoch"
           ]
         },
         {
-          "line": 21,
+          "line": 23,
           "signals": [
             "status"
           ]
         },
         {
-          "line": 22,
+          "line": 24,
           "signals": [
             "epoch",
             "ready",
@@ -8977,63 +8996,49 @@
           ]
         },
         {
-          "line": 23,
+          "line": 25,
           "signals": [
             "phase"
           ]
         },
         {
-          "line": 24,
+          "line": 26,
           "signals": [
-            "phase"
-          ]
-        },
-        {
-          "line": 29,
-          "signals": [
-            "ready",
-            "phase"
-          ]
-        },
-        {
-          "line": 30,
-          "signals": [
-            "paused",
-            "completed",
             "phase"
           ]
         },
         {
           "line": 31,
           "signals": [
-            "completed",
+            "ready",
             "phase"
           ]
         },
         {
           "line": 32,
           "signals": [
-            "phase",
-            "paused"
+            "paused",
+            "completed",
+            "phase"
           ]
         },
         {
           "line": 33,
           "signals": [
+            "completed",
             "phase"
           ]
         },
         {
           "line": 34,
           "signals": [
-            "paused",
-            "phase"
+            "phase",
+            "paused"
           ]
         },
         {
           "line": 35,
           "signals": [
-            "paused",
             "phase"
           ]
         },
@@ -9066,34 +9071,35 @@
           ]
         },
         {
+          "line": 40,
+          "signals": [
+            "paused",
+            "phase"
+          ]
+        },
+        {
           "line": 41,
           "signals": [
+            "paused",
             "phase"
           ]
         },
         {
-          "line": 73,
+          "line": 43,
           "signals": [
             "phase"
           ]
         },
         {
-          "line": 80,
+          "line": 75,
           "signals": [
             "phase"
           ]
         },
         {
-          "line": 83,
+          "line": 82,
           "signals": [
             "phase"
-          ]
-        },
-        {
-          "line": 84,
-          "signals": [
-            "phase",
-            "ready"
           ]
         },
         {
@@ -9105,7 +9111,8 @@
         {
           "line": 86,
           "signals": [
-            "phase"
+            "phase",
+            "ready"
           ]
         },
         {
@@ -9115,68 +9122,80 @@
           ]
         },
         {
-          "line": 90,
+          "line": 88,
           "signals": [
-            "phase",
-            "paused"
+            "phase"
           ]
         },
         {
-          "line": 91,
+          "line": 89,
           "signals": [
-            "paused",
             "phase"
           ]
         },
         {
           "line": 92,
           "signals": [
-            "phase"
+            "phase",
+            "paused"
           ]
         },
         {
-          "line": 96,
-          "signals": [
-            "phase"
-          ]
-        },
-        {
-          "line": 99,
+          "line": 93,
           "signals": [
             "paused",
-            "completed",
             "phase"
           ]
         },
         {
-          "line": 100,
+          "line": 94,
           "signals": [
-            "paused",
-            "completed"
+            "phase"
+          ]
+        },
+        {
+          "line": 98,
+          "signals": [
+            "phase"
           ]
         },
         {
           "line": 101,
           "signals": [
             "paused",
-            "completed"
+            "completed",
+            "phase"
           ]
         },
         {
           "line": 102,
+          "signals": [
+            "paused",
+            "completed"
+          ]
+        },
+        {
+          "line": 103,
+          "signals": [
+            "paused",
+            "completed"
+          ]
+        },
+        {
+          "line": 104,
           "signals": [
             "completed",
             "done"
           ]
         },
         {
-          "line": 103,
+          "line": 105,
           "signals": [
             "paused"
           ]
         },
         {
-          "line": 104,
+          "line": 106,
           "signals": [
             "status",
             "phase",
@@ -12139,69 +12158,69 @@
     },
     {
       "file": "meadow-market-littles/scene-ads.js",
-      "sha256": "e7077934b68fa93e843c10e54a0cfebc32d7412aa0235f541b722e7c8932e45e",
+      "sha256": "3ea792da8c67ce00476bdf0a5e1640b01f14264bdbac8f1691a32d6adaf4c353",
       "families": [
         "scene-ad-placement"
       ],
       "evidence": [
         {
-          "line": 15,
-          "signals": [
-            "ready"
-          ]
-        },
-        {
-          "line": 16,
-          "signals": [
-            "ready"
-          ]
-        },
-        {
-          "line": 18,
-          "signals": [
-            "ready",
-            "mode"
-          ]
-        },
-        {
-          "line": 19,
-          "signals": [
-            "mode"
-          ]
-        },
-        {
-          "line": 20,
-          "signals": [
-            "mode"
-          ]
-        },
-        {
-          "line": 22,
-          "signals": [
-            "mode"
-          ]
-        },
-        {
-          "line": 23,
-          "signals": [
-            "mode"
-          ]
-        },
-        {
-          "line": 24,
-          "signals": [
-            "mode"
-          ]
-        },
-        {
-          "line": 29,
-          "signals": [
-            "ready",
-            "mode"
-          ]
-        },
-        {
           "line": 30,
+          "signals": [
+            "ready"
+          ]
+        },
+        {
+          "line": 31,
+          "signals": [
+            "ready"
+          ]
+        },
+        {
+          "line": 33,
+          "signals": [
+            "ready",
+            "mode"
+          ]
+        },
+        {
+          "line": 34,
+          "signals": [
+            "mode"
+          ]
+        },
+        {
+          "line": 35,
+          "signals": [
+            "mode"
+          ]
+        },
+        {
+          "line": 37,
+          "signals": [
+            "mode"
+          ]
+        },
+        {
+          "line": 38,
+          "signals": [
+            "mode"
+          ]
+        },
+        {
+          "line": 39,
+          "signals": [
+            "mode"
+          ]
+        },
+        {
+          "line": 44,
+          "signals": [
+            "ready",
+            "mode"
+          ]
+        },
+        {
+          "line": 45,
           "signals": [
             "ready"
           ]
@@ -12484,7 +12503,7 @@
     },
     {
       "file": "meadow-market-littles/startup.js",
-      "sha256": "a4d6e77bacc71a7f213a9e201603d09cef6810d34ddd1744e0e61d180e624394",
+      "sha256": "a8386fa425b73a2d65e10545dc55a94aa97ba29fc4ce252bf16069c283f16a3f",
       "families": [
         "web-update"
       ],
@@ -12599,7 +12618,7 @@
     },
     {
       "file": "meadow-market-littles/sw.js",
-      "sha256": "6477389136bd2cfcd4e40e924e10a84b36f3f60304df8666b8b1eceb68b5c800",
+      "sha256": "345ed157e84404b6ac74bbd95d472031cf6a6c593b72c51a4e861702ca18e8bb",
       "families": [
         "web-update"
       ],

@@ -5,7 +5,7 @@
  const ellipse=(g,x,y,rx,ry)=>{g.beginPath();g.ellipse(x,y,rx,ry,0,0,Math.PI*2);};
  const part=(g,image,source,dest)=>g.drawImage(image,source[0],source[1],source[2],source[3],dest.x,dest.y,dest.w,dest.h);
  const sources={body:[72,35,1110,1195],front:[90,90,1410,820],inner:[80,55,1420,895],icing:[35,210,1195,730]};
- function icing(g,colourCanvas,texture){if(!texture)return;g.clearRect(0,0,640,640);g.save();part(g,texture,sources.icing,{x:640*.075,y:640*.12,w:640*.85,h:640*.52});g.globalCompositeOperation='multiply';g.drawImage(colourCanvas,0,0);g.globalCompositeOperation='destination-in';g.drawImage(colourCanvas,0,0);g.restore();g.save();g.globalCompositeOperation='destination-in';part(g,texture,sources.icing,{x:640*.075,y:640*.12,w:640*.85,h:640*.52});g.restore();}
+ function icing(g,colourCanvas,texture,projection=1){if(!texture)return;const C=window.meadowKitchenCore,b=(projection===2?C.cakeSurface:C.legacyCakeSurface).icing,dest={x:640*b.x,y:640*b.y,w:640*b.w,h:640*b.h};g.clearRect(0,0,640,640);g.save();part(g,texture,sources.icing,dest);g.globalCompositeOperation='multiply';g.drawImage(colourCanvas,0,0);g.globalCompositeOperation='destination-in';g.drawImage(colourCanvas,0,0);g.restore();g.save();g.globalCompositeOperation='destination-in';part(g,texture,sources.icing,dest);g.restore();}
  function liquidTexture(g,{props,x,y,size,angle=0,kind}){if(!props)return;const cw=props.width/5,ch=props.height/4;g.save();ellipse(g,x,y-size*.14,size*.29,size*.10);g.clip();g.translate(x,y-size*.14);g.scale(1,.345);g.rotate(angle*.32);g.globalAlpha=kind==='cakes'?.86:.42;g.drawImage(props,cw*.12,ch*.22,cw*.76,ch*.34,-size*.35,-size*.35,size*.70,size*.70);g.restore();}
  function tool(g,{props,cell,tip,x,y,size,rotation}){if(!props)return;const cw=props.width/5,ch=props.height/4;g.save();g.translate(x,y);g.rotate(rotation);g.drawImage(props,(cell%5)*cw,Math.floor(cell/5)*ch,cw,ch,-tip.x*size,-tip.y*size,size,size);g.restore();}
  function spoon(g,p){const {x,y,size,angle,props,liquid,bowl}=p,tipX=x+Math.cos(angle)*size*.18,tipY=y-size*.14+Math.sin(angle)*size*.055;g.save();clipRect(g,{x:x-size,y:y-size*2,w:size*2,h:tipY+size*.016-(y-size*2)});tool(g,{props,cell:6,tip:{x:.25,y:.77},x:tipX,y:tipY,size:size*.50,rotation:-.32+Math.cos(angle)*.07-Math.sin(angle)*.10});g.restore();
@@ -32,5 +32,19 @@
   const face=door>.42?inner:front,src=door>.42?sources.inner:sources.front;
   g.save();if(door<.08){const hole=new Path2D();hole.rect(L.x-L.b,L.y-L.b,L.b*2,L.b*2);hole.roundRect(L.x-L.b*.285,L.y-L.b*.06,L.b*.57,L.b*.225,L.b*.03);g.clip(hole,'evenodd');panel(g,face,src,L.quad);g.restore();g.save();clipRect(g,{x:L.x-L.b*.285,y:L.y-L.b*.06,w:L.b*.57,h:L.b*.225});g.globalAlpha=.20;panel(g,face,src,L.quad);}else panel(g,face,src,L.quad);g.restore();
  }
- window.meadowKitchenRender={icing,liquidTexture,spoon,spreader,ovenLayout,oven,ovenFrame,sources};
+ // The approved glass tile includes a stem. Food belongs only in its bowl.
+ function snackInterior(g,x,y,size){const px=n=>x+(n-.5)*size*.86,py=n=>y+(n-.5)*size*.86;g.beginPath();g.moveTo(px(.21),py(.24));g.bezierCurveTo(px(.28),py(.17),px(.75),py(.17),px(.84),py(.24));g.bezierCurveTo(px(.825),py(.40),px(.67),py(.54),px(.525),py(.555));g.bezierCurveTo(px(.38),py(.54),px(.225),py(.40),px(.21),py(.24));g.closePath();}
+ function snack(g,{x,y,size,layers,glass,slice,hasFruit}){
+  glass();if(!layers.length)return;
+  const fruit=layers.filter(hasFruit),honey=layers.includes('honey'),cx=x+size*.0215,top=-.11-Math.min(2,fruit.length)*.045-(honey?.015:0);
+  g.save();snackInterior(g,x,y,size);g.clip();
+  const cream=g.createLinearGradient(0,y+size*top,0,y+size*.055);cream.addColorStop(0,layers.includes('milk')?'#fffbed':'#fff5df');cream.addColorStop(.55,'#eee0c0');cream.addColorStop(1,'#d2c29d');g.fillStyle=cream;g.fillRect(x-size*.34,y+size*top,size*.70,size*.50);
+  const surface=g.createLinearGradient(0,y+size*(top-.045),0,y+size*(top+.035));surface.addColorStop(0,'#fffdf0');surface.addColorStop(1,'#eadcbb');g.fillStyle=surface;ellipse(g,cx,y+size*top,size*.245,size*.043);g.fill();
+  const shade=g.createLinearGradient(x-size*.28,0,x+size*.30,0);shade.addColorStop(0,'#9f8a5940');shade.addColorStop(.30,'#ffffff00');shade.addColorStop(.68,'#ffffff00');shade.addColorStop(1,'#9f8a5940');g.fillStyle=shade;g.fillRect(x-size*.34,y+size*(top-.05),size*.70,size*.50);
+  for(let i=0;i<fruit.length;i++){const id=fruit[i],row=top+.025+(fruit.length-1-i)*.060;for(let j=0;j<2;j++){const xx=cx+size*(j? .10:-.115),yy=y+size*(row+(j?.015:-.010));g.save();g.translate(xx,yy);g.rotate(j?.13:-.16);g.globalAlpha*=i===fruit.length-1?1:.92;g.shadowColor='#80633d35';g.shadowBlur=size*.006;g.shadowOffsetY=size*.005;slice(g,id,0,0,size*(id==='banana'?.13:.15));g.restore();}}
+  if(honey){g.strokeStyle='#be812d';g.lineWidth=size*.014;g.lineCap='round';g.beginPath();g.ellipse(cx,y+size*(top-.009),size*.13,size*.022,-.12,.15,Math.PI*1.85);g.stroke();g.strokeStyle='#ffe4a39c';g.lineWidth=size*.004;g.stroke();}
+  // Restore the original glass fluting over the ingredients, without hiding them.
+  g.save();g.globalAlpha*=.18;glass();g.restore();g.strokeStyle='#fffdf0b0';g.lineWidth=Math.max(1,size*.006);g.lineCap='round';g.beginPath();g.moveTo(x-size*.205,y-size*.16);g.quadraticCurveTo(x-size*.18,y-size*.035,x-size*.11,y+size*.01);g.stroke();g.strokeStyle='#fffdf070';g.beginPath();g.moveTo(x+size*.21,y-size*.18);g.quadraticCurveTo(x+size*.20,y-size*.05,x+size*.13,y+size*.005);g.stroke();g.restore();
+ }
+ window.meadowKitchenRender={icing,liquidTexture,spoon,spreader,ovenLayout,oven,ovenFrame,snack,sources};
 })();

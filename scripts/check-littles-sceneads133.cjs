@@ -5,6 +5,23 @@ const a=require('assert/strict'),M=require('../meadow-market-littles/scene-ads.j
  check(!M.geometry({room:'lounge',cam:{x:1900,scale:.6},width:320,height:720}).fits,'No cropped banner on narrow phone');check(M.geometry({room:'kitchen',cam:{x:0,scale:1},width:844,height:384})===null);
  check(M.geometry({room:'farm',cam:{x:NaN,scale:1},width:844,height:384})===null);
  check(M.geometry({room:'farm',cam:{x:400,scale:.6},width:1280,height:720}).ground===480,'Billboard posts meet the actual farm ground on taller screens');
+ const clearWall=M.geometry({room:'lounge',cam:{x:538,scale:.32},width:844,height:384,clearLayout:true});
+ check(clearWall.fits,'Native compact landscape fits the complete frame in the reserved wall');
+ check(clearWall.local.x/.32+538>=1470&&(clearWall.local.x+360)/.32+538<=2600,'Frame stays between the original easel and window');
+ check(!M.geometry({room:'lounge',cam:{x:400,scale:.25},width:844,height:300,clearLayout:true}).fits,'No banner covers artwork when the entire frame cannot fit');
+ const smallPicture=M.geometry({room:'lounge',cam:{x:400,scale:.25},width:844,height:300,clearLayout:true});
+ check(smallPicture.decor.width<360&&smallPicture.decor.x/.25+400>=1470&&(smallPicture.decor.x+smallPicture.decor.width)/.25+400<=2600,'Unsupported small screens keep a proportionate ordinary picture inside the same clear wall');
+ for(const scale of [.325,.64]){const board=M.geometry({room:'farm',cam:{x:1000,scale},width:1600,height:1200*scale,clearLayout:true});check(Math.abs(board.ground-board.local.y-board.local.height-88)<.001,'Billboard has proportionate supports on phone and tablet');}
+ const phoneBoard=M.geometry({room:'farm',cam:{x:591,scale:.32},width:797,height:384,clearLayout:true});check(phoneBoard.fits&&!M.overlaps(phoneBoard.rect,{x:731,y:164,width:54,height:54}), 'Native-sized billboard clears the ordinary right walking control');
+ check(!M.overlaps(phoneBoard.local,{x:(1450-591-145)*.32,y:(925-380)*.32,width:290*.32,height:380*.32},6),'The complete native frame clears the full windmill sail sweep');
+ const sprite={x:100,y:200,unit:2,width:20,height:30,originX:5,footY:25};
+ a.deepEqual(M.spriteBounds(sprite),{x:90,y:150,width:40,height:60});count++;
+ a.deepEqual(M.spriteBounds({...sprite,flip:true}),{x:70,y:150,width:40,height:60});count++;
+ a.deepEqual(M.spriteBounds({...sprite,bend:.5}),{x:90,y:175,width:40,height:30});count++;
+ const turn=M.spriteBounds({...sprite,lean:Math.PI/2});check(Math.abs(turn.x-90)<.001&&Math.abs(turn.y-190)<.001&&Math.abs(turn.width-60)<.001&&Math.abs(turn.height-40)<.001,'Leaning farmer bounds follow the actual drawing transform');
+ check(M.spriteBounds({...sprite,unit:NaN})===null&&M.spriteBounds({...sprite,bend:1})===null,'Invalid drawing geometry never authorizes an advertisement');
+ const person=M.spriteBounds({x:398,y:298,unit:.5,width:100,height:170,originX:50,footY:170}),wall={x:280,y:67,width:360,height:100};
+ check(M.overlaps(wall,{x:338,y:153,width:120,height:145},18)&&!M.overlaps(wall,person,6),'Actual sprite clears the wall where the former fixed box falsely hid it');
  const compactFarm=M.geometry({room:'farm',cam:{x:400,scale:.325},width:844,height:390});check(!M.overlaps(compactFarm.rect,{x:306.28,y:190.125,width:65,height:110.5},18),'Compact billboard clears the actual windmill touch target');
  check(M.stationX(785,844)===759,'The outside doorway stays reachable at the landscape right edge');check(M.stationX(25,844)===85);check(M.stationX(-1,844)===null);check(M.stationX(845,844)===null);
  check(!M.toysBusy({items:[],bubbles:[]},'lounge'));check(M.toysBusy({items:[],bubbles:[{room:'lounge'}]},'lounge'),'Floating bubble targets cannot sit behind a native ad');const toy={room:'lounge',owner:null,vx:100,vy:0,vz:0};check(M.toysBusy({items:[toy],bubbles:[]},'lounge'));check(!M.toysBusy({items:[toy],bubbles:[]},'farm'));check(M.toysBusy(null,'farm'),'Unknown toy state fails closed');
