@@ -19,6 +19,9 @@
   let hidden=false,paused=false,disconnected=false;
   let sent=false,next=null,flight=null,disconnect=null,delay=beat;
   function stillOpen(){
+   // The staged worker can reach new installations before the update offer.
+   // Only the signed-in preview cohort may report before public release.
+   try{if(options.presenceAllowed?.()!==true)return false;}catch{return false;}
    return !!owner&&!!bearer&&owner===user?.id&&owner===profile?.user_id&&
     user.is_anonymous===false&&giftIdentity().parentReady&&controlsState.moderation?.banned!==true&&
     (status==='connecting'||(ready&&['ready','saving','saved'].includes(status)))&&
@@ -87,6 +90,8 @@
   }
   function listen(){
    const doc=globalThis.document;
+   globalThis.addEventListener?.('meadow-quality-change',sync);
+   globalThis.addEventListener?.('littles-release-observed',sync);
    doc?.addEventListener?.('visibilitychange',sync);
    doc?.addEventListener?.('prerenderingchange',sync);
    doc?.addEventListener?.('pause',()=>{paused=true;sync();});

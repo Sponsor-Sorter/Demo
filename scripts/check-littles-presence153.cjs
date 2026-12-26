@@ -51,12 +51,27 @@ function fixture(account=parent('one'),options={}){
  }},async rpc(){return {data:{ok:true,contract:'meadow-littles-cloud-v1',entitlements_verified:false,...record()}};}};
  const api=context.meadowLittlesCloud;
  const storage={getItem:key=>saved.get(key),setItem:(key,val)=>saved.set(key,val),removeItem:key=>saved.delete(key)};
- return {api,init:()=>api.init({client,storage,applyState:()=>true,getState:()=>({schema:1})}),document,requests,emit,events,tick,saved,timers,
+ return {api,init:()=>api.init({client,storage,applyState:()=>true,getState:()=>({schema:1}),presenceAllowed:options.gate||(()=>true)}),document,requests,emit,events,tick,saved,timers,
   authEvent(event,next){session=next;user=next?.user;authChange(event,next);},
   observed:()=>requests.map(r=>[r.body.p_seq,r.body.p_online]),counts:()=>({signups,authReads}),
   visible(show){document.visibilityState=show?'visible':'hidden';document.hidden=!show;emit('visibilitychange');}};
 }
 
+test('staged installs wait for preview permission or an approved public release',async()=>{
+ const app=fs.readFileSync(path.resolve(__dirname,'../meadow-market-littles/app.js'),'utf8');
+ const release=JSON.parse(fs.readFileSync(path.resolve(__dirname,'../meadow-market-littles/release.json'),'utf8'));
+ let quality=136;
+ const env={build:release.build,window:{meadowWeeklyFair:{getQualityBuild:()=>quality},dispatchEvent:e=>f.emit(e.type)},Event};
+ const f=fixture(parent('one'),{gate:()=>env.allowed()});
+ vm.runInNewContext(app.slice(app.indexOf('let publishedContent='),app.indexOf('window.meadowLittlesApp={'))+'\nthis.allowed=presenceAllowed;this.release=observeRelease;',env);
+ await f.init();env.release(144);env.release('154');env.release(null);await f.tick(40000);
+ assert.deepEqual(f.observed(),[]);
+ quality=138;f.emit('meadow-quality-change');await f.tick(1);
+ quality=136;f.emit('meadow-quality-change');await f.tick(1);
+ assert.deepEqual(f.observed(),[[1,true],[2,false]]);
+ env.release(release.build);env.release(release.build);await f.tick(15000);
+ assert.deepEqual(f.observed(),[[1,true],[2,false],[3,true],[4,true]]);
+});
 test('only qualified, ready accounts can report',async()=>{
  for(const [account,opts] of [
   [{id:'guest',is_anonymous:true,email_confirmed_at:'verified'},{}],
