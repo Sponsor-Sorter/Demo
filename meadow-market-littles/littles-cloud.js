@@ -11,7 +11,106 @@
  const prefix=uid=>'meadow-littles-cloud-v1:'+uid+':';
  function read(name){try{return JSON.parse(store.getItem(name)||'null')}catch{return null}}
  function write(name,value){if(value===null)store.removeItem(name);else store.setItem(name,JSON.stringify(value))}
- function notify(state,code=null){status=state;lastError=code;try{options.onStatus?.({state,code,userId:user?.id||null,isGuest:!!user?.is_anonymous,revision})}catch{}updateDialog?.();return {state,code,revision};}
+ // Presence only observes the game's existing verified sign-in. Never open or
+ // refresh an account, write a save, or persist an identifier for this feature.
+ function createPresence(){
+  const beat=15000,timeout=6000;
+  let owner=null,bearer=null,session=null,seq=0,authRevision=0;
+  let hidden=false,paused=false,disconnected=false;
+  let sent=false,next=null,flight=null,disconnect=null,delay=beat;
+  function stillOpen(){
+   // The staged worker can reach new installations before the update offer.
+   // Only the signed-in preview cohort may report before public release.
+   try{if(options.presenceAllowed?.()!==true)return false;}catch{return false;}
+   return !!owner&&!!bearer&&owner===user?.id&&owner===profile?.user_id&&
+    user.is_anonymous===false&&giftIdentity().parentReady&&controlsState.moderation?.banned!==true&&
+    (status==='connecting'||(ready&&['ready','saving','saved'].includes(status)))&&
+    !hidden&&!paused&&!disconnected&&globalThis.navigator?.onLine!==false&&
+    globalThis.document?.visibilityState==='visible'&&!document.hidden&&!document.prerendering;
+  }
+  function cancel(request){
+   if(request){clearTimeout(request.deadline);request.controller.abort();}
+  }
+  function stop(){
+   if(next!==null)clearTimeout(next);
+   next=null;cancel(flight);flight=null;
+   if(sent){sent=false;send(false);}
+  }
+  function reset(){
+   stop();owner=bearer=session=null;seq=0;delay=beat;
+  }
+  function bind(bound,revision=authRevision){
+   if(revision!==authRevision)return; // A newer auth event won the race.
+   authRevision++;
+   const account=bound?.user,token=bound?.access_token;
+   if(!account?.id||account.is_anonymous!==false||!account.email_confirmed_at||typeof token!=='string'||!token){reset();return;}
+   if(owner!==account.id)reset();
+   owner=account.id;bearer=token;
+  }
+  function schedule(ms){
+   clearTimeout(next);
+   next=setTimeout(()=>{next=null;sync();},ms);
+  }
+  function sync(){
+   if(!stillOpen()){stop();return;}
+   // Foregrounding also revalidates the save. Wait for that result without
+   // retiring a valid in-flight heartbeat for the very same signed-in account.
+   if(status==='connecting')return;
+   if(!flight&&next===null)send(true);
+  }
+  async function send(online){
+   let request,accepted=false;
+   try{
+    if(!globalThis.crypto?.randomUUID||!globalThis.AbortController||!globalThis.fetch)return;
+    session??=crypto.randomUUID();
+    request={controller:new AbortController()};
+    if(online){flight=request;sent=true;schedule(beat);}
+    else{cancel(disconnect);disconnect=request;}
+    request.deadline=setTimeout(()=>request.controller.abort(),timeout);
+    const response=await fetch(CONFIG.url+'/rest/v1/rpc/fairplay_presence132',{
+     method:'POST',credentials:'omit',cache:'no-store',referrerPolicy:'no-referrer',redirect:'error',
+     keepalive:!online,signal:request.controller.signal,
+     headers:{apikey:CONFIG.key,Authorization:'Bearer '+bearer,'Content-Type':'application/json'},
+     body:JSON.stringify({p_game:'littles',p_session:session,p_seq:++seq,p_online:online})
+    });
+    accepted=response.ok&&(await response.json())?.ok===true;
+   }catch{/* Expiry covers lost connections. Reporting never blocks play. */}
+   finally{
+    if(request){
+     clearTimeout(request.deadline);
+     if(disconnect===request)disconnect=null;
+     if(flight===request){
+      flight=null;
+      if(!stillOpen())stop();
+      else if(accepted){delay=beat;if(next===null)schedule(beat);}
+      else{schedule(delay);delay=Math.min(120000,delay*2);}
+     }
+    }
+   }
+  }
+  function listen(){
+   const doc=globalThis.document;
+   globalThis.addEventListener?.('meadow-quality-change',sync);
+   globalThis.addEventListener?.('littles-release-observed',sync);
+   doc?.addEventListener?.('visibilitychange',sync);
+   doc?.addEventListener?.('prerenderingchange',sync);
+   doc?.addEventListener?.('pause',()=>{paused=true;sync();});
+   doc?.addEventListener?.('resume',()=>{paused=false;sync();});
+   doc?.addEventListener?.('freeze',()=>{paused=true;sync();});
+   globalThis.addEventListener?.('pagehide',()=>{hidden=true;sync();});
+   globalThis.addEventListener?.('pageshow',()=>{hidden=false;sync();});
+   globalThis.addEventListener?.('offline',()=>{disconnected=true;sync();});
+   globalThis.addEventListener?.('online',()=>{disconnected=false;sync();});
+  }
+  return {bind,revision:()=>authRevision,stop,sync,listen};
+ }
+ const presence=createPresence();
+ function notify(state,code=null){
+  status=state;lastError=code;
+  if(state!=='connecting')presence.sync();
+  try{options.onStatus?.({state,code,userId:user?.id||null,isGuest:!!user?.is_anonymous,revision})}catch{}
+  updateDialog?.();return {state,code,revision};
+ }
  function failure(code){const e=new Error(code);e.code=code;return e}
  function codeOf(e){return known.has(e?.message)?e.message:'LITTLES_CLOUD_UNAVAILABLE'}
  async function actor(){const {data,error}=await client.auth.getUser();if(error)throw failure(!error.status||error.status>=500?'LITTLES_CLOUD_UNAVAILABLE':'LITTLES_SIGN_IN_REQUIRED');if(!data?.user)throw failure('LITTLES_SIGN_IN_REQUIRED');if(user&&data.user.id!==user.id)throw failure('LITTLES_ACCOUNT_CHANGED');user=data.user;return data.user;}
@@ -30,7 +129,9 @@
  function validateOpen(data){const s=data?.save;if(!s||s.cloud_version!==1||!Number.isSafeInteger(s.revision)||s.revision<0||!s.data||typeof s.data!=='object'||Array.isArray(s.data)||data.profile?.user_id!==user.id)throw failure('LITTLES_CLOUD_UNAVAILABLE');return s;}
  async function load(){const state=await fairplay('status');if(state.moderation?.banned===true)throw failure('LITTLES_BANNED');await actor();const data=await rpc('meadow_littles_open',{});remote=validateOpen(data);profile=data.profile;revision=remote.revision;return data;}
  async function connect(){
+  const authRevision=presence.revision();
   ready=false;cancelAutosave();const session=await client.auth.getSession();if(session.error)throw failure(session.error.status>=400&&session.error.status<500&&session.error.status!==429?'LITTLES_SIGN_IN_REQUIRED':'LITTLES_CLOUD_UNAVAILABLE');
+  presence.bind(session.data?.session,authRevision);
   if(!session.data?.session){if(read(REMEMBERED))throw failure('LITTLES_SIGN_IN_REQUIRED');const signed=await client.auth.signInAnonymously();if(signed.error||!signed.data?.user)throw failure('LITTLES_SIGN_IN_REQUIRED');}
   const identity=await client.auth.getUser();if(identity.error||!identity.data?.user)throw failure(identity.error&&(!identity.error.status||identity.error.status>=500)?'LITTLES_CLOUD_UNAVAILABLE':'LITTLES_SIGN_IN_REQUIRED');
   if(user&&user.id!==identity.data.user.id){latest=null;profile=null;remote=null;clearTimeout(timer);write(prefix(identity.data.user.id)+'choice',true);}
@@ -53,6 +154,7 @@
  }
  function bindReconnect(){
   if(listening)return;listening=true;
+  presence.listen();
   globalThis.addEventListener?.('online',()=>resume());
   globalThis.document?.addEventListener?.('visibilitychange',()=>{if(document.visibilityState==='visible')resume()});
   globalThis.addEventListener?.('pageshow',()=>resume());
@@ -64,8 +166,13 @@
   connecting=(async()=>{try{
    notify('connecting');
    client=options.client||client;if(!client){const {createClient}=await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.4/+esm');client=createClient(CONFIG.url,CONFIG.key,{auth:{storage:store,storageKey:CONFIG.storageKey,persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});}
-   if(subscribedClient!==client){subscribedClient=client;client.auth.onAuthStateChange?.((event)=>{
+   if(subscribedClient!==client){
+    presence.bind(null);
+    const subscribed=subscribedClient=client;
+    client.auth.onAuthStateChange?.((event,bound)=>{
+    if(subscribed!==client)return;
     // Supabase holds its auth lock during callbacks. Reconnect outside it.
+    presence.bind(event==='SIGNED_OUT'?null:bound);
     if(['SIGNED_IN','SIGNED_OUT','USER_UPDATED'].includes(event))giftAuthEpoch++;
     if(event==='SIGNED_OUT'&&!authBusy){ready=false;user=null;profile=null;remote=null;latest=null;clearTimeout(timer);notify('auth_required','LITTLES_SIGN_IN_REQUIRED');}
     else if(['SIGNED_IN','USER_UPDATED','TOKEN_REFRESHED'].includes(event)&&!authBusy&&!connecting)resume();
@@ -109,9 +216,30 @@
  async function linkEmail(email){await actor();const r=await client.auth.updateUser({email:email.trim()},{emailRedirectTo:redirect()});if(r.error)throw failure('LITTLES_EMAIL_LINK_UNAVAILABLE');return {ok:true,verificationRequired:true};}
  async function verifyEmail(email,token){const r=await client.auth.verifyOtp({email:email.trim(),token:token.trim(),type:'email_change'});if(r.error)throw failure('LITTLES_EMAIL_VERIFICATION_FAILED');await actor();return {ok:true};}
  async function setPassword(password){const u=await actor();if(!u.email_confirmed_at||u.is_anonymous)throw failure('LITTLES_EMAIL_VERIFICATION_REQUIRED');const r=await client.auth.updateUser({password});if(r.error)throw failure('LITTLES_PASSWORD_UPDATE_FAILED');return {ok:true};}
- async function signIn(email,password){if(busy||connecting||authBusy)throw failure('LITTLES_OPERATION_IN_PROGRESS');if(!client)throw failure('LITTLES_CLOUD_UNAVAILABLE');authBusy=true;giftAuthEpoch++;clearTimeout(timer);try{const r=await client.auth.signInWithPassword({email:email.trim(),password});if(r.error)throw failure('LITTLES_SIGN_IN_FAILED');latest=null;ready=false;user=null;profile=null;remote=null;write(REMEMBERED,{userId:r.data.user.id});write(prefix(r.data.user.id)+'choice',true);try{await connect()}catch(e){notify('offline',e.code||'LITTLES_CLOUD_UNAVAILABLE');return {ok:false,state:status,code:lastError}}return {ok:true};}finally{authBusy=false;if(ready&&latest)schedule();}}
+ async function signIn(email,password){
+  if(busy||connecting||authBusy)throw failure('LITTLES_OPERATION_IN_PROGRESS');
+  if(!client)throw failure('LITTLES_CLOUD_UNAVAILABLE');
+  authBusy=true;giftAuthEpoch++;clearTimeout(timer);presence.stop();
+  try{
+   const r=await client.auth.signInWithPassword({email:email.trim(),password});
+   if(r.error)throw failure('LITTLES_SIGN_IN_FAILED');
+   latest=null;ready=false;user=null;profile=null;remote=null;
+   write(REMEMBERED,{userId:r.data.user.id});write(prefix(r.data.user.id)+'choice',true);
+   try{await connect()}catch(e){notify('offline',e.code||'LITTLES_CLOUD_UNAVAILABLE');return {ok:false,state:status,code:lastError}}
+   return {ok:true};
+  }finally{authBusy=false;presence.sync();if(ready&&latest)schedule();}
+ }
  async function recover(email){const r=await client.auth.resetPasswordForEmail(email.trim(),{redirectTo:redirect()});if(r.error)throw failure('LITTLES_RECOVERY_UNAVAILABLE');return {ok:true};}
- async function signOut(){if(busy||connecting||authBusy)throw failure('LITTLES_OPERATION_IN_PROGRESS');if(user?.is_anonymous)throw failure('LITTLES_LINK_EMAIL_BEFORE_SIGN_OUT');authBusy=true;giftAuthEpoch++;try{const r=await client.auth.signOut({scope:'local'});if(r.error)throw failure('LITTLES_SIGN_OUT_FAILED');write(REMEMBERED,{signedOut:true});ready=false;user=null;profile=null;remote=null;latest=null;clearTimeout(timer);notify('signed_out');}finally{authBusy=false}}
+ async function signOut(){
+  if(busy||connecting||authBusy)throw failure('LITTLES_OPERATION_IN_PROGRESS');
+  if(user?.is_anonymous)throw failure('LITTLES_LINK_EMAIL_BEFORE_SIGN_OUT');
+  authBusy=true;giftAuthEpoch++;presence.stop();
+  try{
+   const r=await client.auth.signOut({scope:'local'});
+   if(r.error)throw failure('LITTLES_SIGN_OUT_FAILED');
+   presence.bind(null);write(REMEMBERED,{signedOut:true});ready=false;user=null;profile=null;remote=null;latest=null;clearTimeout(timer);notify('signed_out');
+  }finally{authBusy=false;presence.sync();}
+ }
  async function changeName(value){
   const name=String(value).trim();if(!name||Array.from(name).length>32||/[\u0000-\u001f\u007f-\u009f]/u.test(name))throw failure('LITTLES_INVALID_DISPLAY_NAME');
   if(authBusy)throw failure('LITTLES_OPERATION_IN_PROGRESS');const expected=user?.id;
@@ -123,7 +251,7 @@
   if((await actor()).id!==current.id||data.profile?.user_id!==current.id)throw failure('LITTLES_ACCOUNT_CHANGED');
   const confirmed=await rpc('meadow_littles_open',{});if((await actor()).id!==current.id||confirmed.profile?.user_id!==current.id)throw failure('LITTLES_ACCOUNT_CHANGED');
   if(confirmed.profile.display_name!==name)throw failure('LITTLES_CLOUD_UNAVAILABLE');
-  profile=confirmed.profile;return {ok:true,displayName:profile.display_name};}finally{authBusy=false;if(ready&&latest)schedule();}
+  profile=confirmed.profile;return {ok:true,displayName:profile.display_name};}finally{authBusy=false;presence.sync();if(ready&&latest)schedule();}
  }
  function openUsername(config={}){
   if(dialog?.open){dialog.focus();return;}

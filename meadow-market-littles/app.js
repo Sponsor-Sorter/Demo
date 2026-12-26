@@ -1,5 +1,5 @@
 (() => {'use strict';
-const $=s=>document.querySelector(s),key='meadow-littles-save-v1',build=144,saveRules=window.meadowLittlesSaveState;let stateLoad=saveRules.load(localStorage,key),state=stateLoad.state,stateWritable=stateLoad.writable,category='all',installPrompt,toastTimer;
+const $=s=>document.querySelector(s),key='meadow-littles-save-v1',build=154,saveRules=window.meadowLittlesSaveState;let stateLoad=saveRules.load(localStorage,key),state=stateLoad.state,stateWritable=stateLoad.writable,category='all',installPrompt,toastTimer;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function notify(text){$('#toast').textContent=text;$('#toast').classList.add('visible');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('#toast').classList.remove('visible'),3200)}
 function save(){if(!saveRules.write(localStorage,key,state,stateWritable)){if(!stateWritable)$('#save-state').textContent=stateLoad.message;else $('#save-state').textContent='Device storage is full';$('#star-total').textContent='✦ '+state.stars;return false}$('#save-state').textContent='Saved on this device';window.meadowLittlesCloud?.queueSave?.(state);$('#star-total').textContent='✦ '+state.stars;return true}
@@ -46,13 +46,26 @@ function installLittles(){if(installPrompt)return installPrompt.prompt().then(()
 function shop(){window.meadowLittlesCommerce.open()}
 function settings(){window.meadowLittlesCommerce.open()}
 $('#sheet-close').onclick=()=>$('#littles-sheet').close();$('#settings-button').onclick=settings;$('#weekly-button').onclick=()=>window.meadowWeeklyFair.open();$('#shop-button').onclick=shop;$('#progress-button').onclick=()=>{if(!window.meadowStickerBook.open())progress();};window.meadowPlayGuide.attach({games});$('#surprise-button').textContent='Find a little job';$('#surprise-button').onclick=()=>window.meadowPlayGuide.open();document.querySelectorAll('[data-category]').forEach(b=>b.onclick=()=>{category=b.dataset.category;document.querySelectorAll('[data-category]').forEach(t=>t.setAttribute('aria-pressed',String(t===b)));render()});window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e});render();
-window.meadowLittlesApp={getState:()=>stateWritable?state:null,applyState:s=>{const next=saveRules.valid(s)?s:saveRules.migrate(s);if(!next||!saveRules.write(localStorage,key,next,true))return false;state=next;stateWritable=true;stateLoad={state,writable:true,migrated:false,message:''};render();return true},save,notify,shop};if(!stateWritable)$('#save-state').textContent=stateLoad.message;window.meadowLittlesCloud?.init?.({getState:()=>stateWritable?state:null,applyState:window.meadowLittlesApp.applyState,onStatus:({state:t})=>{window.meadowWeeklyFair?.accountChanged(window.meadowLittlesCloud.getStatus().userId);window.meadowLittlesCommerce?.accountChanged(window.meadowLittlesCloud.getStatus().userId,window.meadowLittlesCloud.getStatus().parentReady);if(stateWritable)$('#save-state').textContent=({saved:'Saved online',ready:'Cloud save ready',saving:'Saving online…',offline:'Saved on this device · reconnecting when online',auth_required:'Sign in again in grown-up Settings',signed_out:'Signed out · progress saved on this device',choice_required:'Choose a cloud save in Settings',retry_required:'Saved on this device · cloud retry needed'}[t]||'Saved on this device')}});
+let publishedContent=0;
+function presenceAllowed(){
+ return publishedContent>=build||window.meadowWeeklyFair?.getQualityBuild?.()>=138;
+}
+function observeRelease(value){
+ if(!Number.isSafeInteger(value)||value<1||value===publishedContent)return;
+ publishedContent=value;
+ window.dispatchEvent(new Event('littles-release-observed'));
+}
+window.meadowLittlesApp={getState:()=>stateWritable?state:null,applyState:s=>{const next=saveRules.valid(s)?s:saveRules.migrate(s);if(!next||!saveRules.write(localStorage,key,next,true))return false;state=next;stateWritable=true;stateLoad={state,writable:true,migrated:false,message:''};render();return true},save,notify,shop};if(!stateWritable)$('#save-state').textContent=stateLoad.message;window.meadowLittlesCloud?.init?.({presenceAllowed,getState:()=>stateWritable?state:null,applyState:window.meadowLittlesApp.applyState,onStatus:({state:t})=>{window.meadowWeeklyFair?.accountChanged(window.meadowLittlesCloud.getStatus().userId);window.meadowLittlesCommerce?.accountChanged(window.meadowLittlesCloud.getStatus().userId,window.meadowLittlesCloud.getStatus().parentReady);if(stateWritable)$('#save-state').textContent=({saved:'Saved online',ready:'Cloud save ready',saving:'Saving online…',offline:'Saved on this device · reconnecting when online',auth_required:'Sign in again in grown-up Settings',signed_out:'Signed out · progress saved on this device',choice_required:'Choose a cloud save in Settings',retry_required:'Saved on this device · cloud retry needed'}[t]||'Saved on this device')}});
+// Check the ordinary public marker at startup without opening an update
+// dialog during play. No account information goes into this file request.
+if(typeof fetch==='function')fetch('./release.json?t='+Date.now(),{cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer'})
+ .then(response=>response.ok?response.json():null).then(data=>observeRelease(data?.build)).catch(()=>{});
 window.meadowLittlesReviews?.init({completedRounds:()=>Object.values(state.minigames.records).reduce((sum,record)=>sum+(Number.isSafeInteger(record?.wins)?record.wins:0),0)});
 window.meadowLittlesCommerce.init({install:installLittles,playGame:id=>games.find(g=>g.id===id)?.open(),gameName:id=>games.find(g=>g.id===id)?.name});
 window.meadowLittlesHub?.attach({games,christmas:()=>window.meadowChristmasPlay.available()});
 if('serviceWorker'in navigator&&!window.meadowLittlesBoot?.managed)navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).catch(()=>{});
 function updateBreak(){const open=[...document.querySelectorAll('dialog[open]')];return !open.length||(open.length===1&&open[0].id==='littles-hub'&&window.meadowLittlesHub?.canOfferUpdate?.()===true);}
-async function updates(){if(!updateBreak())return;try{const r=await fetch('./release.json?t='+Date.now(),{cache:'no-store'}),data=await r.json();if(Number.isInteger(data.build)&&data.build>build&&updateBreak()){offeredBuild=data.build;$('#littles-update').showModal()}}catch{}}
+async function updates(){if(!updateBreak())return;try{const r=await fetch('./release.json?t='+Date.now(),{cache:'no-store'}),data=await r.json();if(r.ok&&typeof observeRelease==='function')observeRelease(data.build);if(Number.isInteger(data.build)&&data.build>build&&updateBreak()){offeredBuild=data.build;$('#littles-update').showModal()}}catch{}}
 // Keep failed or cancelled worker installs from leaving a permanent update offer.
 let offeredBuild=build;
 const updateDialog=$('#littles-update'),updateButton=$('#update-now'),updateMessage=updateDialog.querySelector('p'),updateDefaultMessage=updateMessage.textContent;

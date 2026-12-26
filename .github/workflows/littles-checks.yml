@@ -53,6 +53,8 @@ jobs:
           node-version: '22'
       - name: Verify QA cannot reach production authentication
         run: node scripts/check-littles-qa-network.cjs
+      - name: Check verified account presence and foreground lifecycle with simulated sessions
+        run: node --require ./tools/littles-local/qa-network.cjs --test scripts/check-littles-presence153.cjs
       - name: Check parent review choices, offline retries and account binding
         run: node --require ./tools/littles-local/qa-network.cjs --test tools/littles-local/reviews117.test.cjs tools/littles-local/reviews117-transport.test.cjs
       - name: Check scene ad geometry, lifecycle and signed VIP suppression

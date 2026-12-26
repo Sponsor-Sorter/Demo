@@ -74,9 +74,9 @@
       ],
       "representation": "mixed",
       "priority": "next",
-      "states": "offline / connecting / ready / saving / saved / choice_required / retry_required / auth_required / signed_out / banned",
-      "events": "connect, auth event, local change, flush, choose save, sign out",
-      "invariants": "Account/revision/request own each write; a save conflict requires the grown-up choice."
+      "states": "offline / connecting / ready / saving / saved / choice_required / retry_required / auth_required / signed_out / banned, with separate inactive / foreground / waiting / backoff presence",
+      "events": "connect, auth event, local change, flush, choose save, sign out, hide, resume, 15-second presence timer",
+      "invariants": "Account/revision/request own each write. A save conflict requires a grown-up choice. Only a verified signed-in account with a matching ready profile can report Littles in the foreground. Closing or switching retires the old request before resuming."
     },
     {
       "id": "parent-commerce-entitlement",
@@ -689,7 +689,7 @@
     },
     {
       "file": "meadow-market-littles/app.js",
-      "sha256": "c36d03b75ee01eb5d5cd37853e113b725794c6596c7550b3f2079081e13af6af",
+      "sha256": "1cc093f1580abf6b60f4564cb076fbdb711f54c8e9cb7e5ebd751777a384f42d",
       "families": [
         "app-navigation",
         "web-update"
@@ -720,27 +720,9 @@
           ]
         },
         {
-          "line": 49,
+          "line": 58,
           "signals": [
             "ready"
-          ]
-        },
-        {
-          "line": 59,
-          "signals": [
-            "updateAttempt"
-          ]
-        },
-        {
-          "line": 67,
-          "signals": [
-            "updateAttempt"
-          ]
-        },
-        {
-          "line": 71,
-          "signals": [
-            "updateAttempt"
           ]
         },
         {
@@ -750,7 +732,25 @@
           ]
         },
         {
-          "line": 73,
+          "line": 80,
+          "signals": [
+            "updateAttempt"
+          ]
+        },
+        {
+          "line": 84,
+          "signals": [
+            "updateAttempt"
+          ]
+        },
+        {
+          "line": 85,
+          "signals": [
+            "updateAttempt"
+          ]
+        },
+        {
+          "line": 86,
           "signals": [
             "ready",
             "busy",
@@ -758,20 +758,20 @@
           ]
         },
         {
-          "line": 75,
+          "line": 88,
           "signals": [
             "waiting",
             "active"
           ]
         },
         {
-          "line": 76,
+          "line": 89,
           "signals": [
             "ready"
           ]
         },
         {
-          "line": 77,
+          "line": 90,
           "signals": [
             "updateAttempt",
             "busy"
@@ -10496,7 +10496,7 @@
     },
     {
       "file": "meadow-market-littles/littles-cloud.js",
-      "sha256": "3adf6cc05bc7601bdaf5cfa7e63c5296452ad58f1dd350f81c9302e4ec0b77e7",
+      "sha256": "cafe588ad4b85d812cae5245ec4a589f78873842df860c67080aa71a140c356d",
       "families": [
         "cloud-identity-save"
       ],
@@ -10513,33 +10513,143 @@
           ]
         },
         {
-          "line": 14,
+          "line": 18,
+          "signals": [
+            "session"
+          ]
+        },
+        {
+          "line": 19,
+          "signals": [
+            "paused"
+          ]
+        },
+        {
+          "line": 27,
           "signals": [
             "status",
+            "connecting",
+            "ready"
+          ]
+        },
+        {
+          "line": 28,
+          "signals": [
+            "paused"
+          ]
+        },
+        {
+          "line": 40,
+          "signals": [
+            "session"
+          ]
+        },
+        {
+          "line": 42,
+          "signals": [
             "revision"
           ]
         },
         {
-          "line": 17,
+          "line": 43,
+          "signals": [
+            "revision"
+          ]
+        },
+        {
+          "line": 58,
+          "signals": [
+            "status",
+            "connecting"
+          ]
+        },
+        {
+          "line": 65,
+          "signals": [
+            "session"
+          ]
+        },
+        {
+          "line": 74,
+          "signals": [
+            "session"
+          ]
+        },
+        {
+          "line": 97,
+          "signals": [
+            "paused"
+          ]
+        },
+        {
+          "line": 98,
+          "signals": [
+            "paused"
+          ]
+        },
+        {
+          "line": 99,
+          "signals": [
+            "paused"
+          ]
+        },
+        {
+          "line": 105,
+          "signals": [
+            "revision"
+          ]
+        },
+        {
+          "line": 109,
           "signals": [
             "status"
           ]
         },
         {
-          "line": 30,
+          "line": 110,
+          "signals": [
+            "connecting"
+          ]
+        },
+        {
+          "line": 111,
           "signals": [
             "revision"
           ]
         },
         {
-          "line": 31,
+          "line": 112,
+          "signals": [
+            "revision"
+          ]
+        },
+        {
+          "line": 116,
+          "signals": [
+            "status"
+          ]
+        },
+        {
+          "line": 129,
+          "signals": [
+            "revision"
+          ]
+        },
+        {
+          "line": 130,
           "signals": [
             "status",
             "revision"
           ]
         },
         {
-          "line": 33,
+          "line": 132,
+          "signals": [
+            "revision"
+          ]
+        },
+        {
+          "line": 133,
           "signals": [
             "ready",
             "session",
@@ -10547,43 +10657,49 @@
           ]
         },
         {
-          "line": 34,
+          "line": 134,
           "signals": [
             "session"
           ]
         },
         {
-          "line": 35,
+          "line": 135,
+          "signals": [
+            "session"
+          ]
+        },
+        {
+          "line": 136,
           "signals": [
             "status"
           ]
         },
         {
-          "line": 40,
+          "line": 141,
           "signals": [
             "revision"
           ]
         },
         {
-          "line": 41,
+          "line": 142,
           "signals": [
             "revision"
           ]
         },
         {
-          "line": 45,
+          "line": 146,
           "signals": [
             "revision"
           ]
         },
         {
-          "line": 46,
+          "line": 147,
           "signals": [
             "ready"
           ]
         },
         {
-          "line": 49,
+          "line": 150,
           "signals": [
             "epoch",
             "ready",
@@ -10592,7 +10708,7 @@
           ]
         },
         {
-          "line": 60,
+          "line": 162,
           "signals": [
             "authBusy",
             "busy",
@@ -10601,13 +10717,13 @@
           ]
         },
         {
-          "line": 62,
+          "line": 164,
           "signals": [
             "connecting"
           ]
         },
         {
-          "line": 63,
+          "line": 165,
           "signals": [
             "authBusy",
             "busy",
@@ -10615,58 +10731,58 @@
           ]
         },
         {
-          "line": 64,
+          "line": 166,
           "signals": [
             "connecting"
           ]
         },
         {
-          "line": 65,
+          "line": 167,
           "signals": [
             "connecting"
           ]
         },
         {
-          "line": 70,
+          "line": 177,
           "signals": [
             "authBusy",
             "ready"
           ]
         },
         {
-          "line": 71,
+          "line": 178,
           "signals": [
             "authBusy",
             "connecting"
           ]
         },
         {
-          "line": 73,
+          "line": 180,
           "signals": [
             "status",
             "revision"
           ]
         },
         {
-          "line": 74,
+          "line": 181,
           "signals": [
             "status"
           ]
         },
         {
-          "line": 75,
+          "line": 182,
           "signals": [
             "connecting"
           ]
         },
         {
-          "line": 77,
+          "line": 184,
           "signals": [
             "ready"
           ]
         },
         {
-          "line": 79,
+          "line": 186,
           "signals": [
             "busy",
             "connecting",
@@ -10675,237 +10791,103 @@
           ]
         },
         {
-          "line": 80,
+          "line": 187,
           "signals": [
             "ready",
             "status"
-          ]
-        },
-        {
-          "line": 81,
-          "signals": [
-            "busy"
-          ]
-        },
-        {
-          "line": 84,
-          "signals": [
-            "revision"
-          ]
-        },
-        {
-          "line": 87,
-          "signals": [
-            "revision"
-          ]
-        },
-        {
-          "line": 88,
-          "signals": [
-            "revision",
-            "ready"
-          ]
-        },
-        {
-          "line": 89,
-          "signals": [
-            "ready",
-            "status"
-          ]
-        },
-        {
-          "line": 90,
-          "signals": [
-            "busy",
-            "ready"
-          ]
-        },
-        {
-          "line": 93,
-          "signals": [
-            "busy",
-            "connecting",
-            "authBusy"
-          ]
-        },
-        {
-          "line": 96,
-          "signals": [
-            "ready",
-            "busy"
-          ]
-        },
-        {
-          "line": 100,
-          "signals": [
-            "revision"
-          ]
-        },
-        {
-          "line": 103,
-          "signals": [
-            "revision",
-            "ready"
-          ]
-        },
-        {
-          "line": 104,
-          "signals": [
-            "ready"
-          ]
-        },
-        {
-          "line": 105,
-          "signals": [
-            "busy"
-          ]
-        },
-        {
-          "line": 106,
-          "signals": [
-            "revision"
-          ]
-        },
-        {
-          "line": 112,
-          "signals": [
-            "busy",
-            "connecting",
-            "authBusy",
-            "ready",
-            "status"
-          ]
-        },
-        {
-          "line": 114,
-          "signals": [
-            "busy",
-            "connecting",
-            "authBusy",
-            "ready"
-          ]
-        },
-        {
-          "line": 117,
-          "signals": [
-            "authBusy"
-          ]
-        },
-        {
-          "line": 118,
-          "signals": [
-            "connecting"
-          ]
-        },
-        {
-          "line": 120,
-          "signals": [
-            "authBusy",
-            "busy"
-          ]
-        },
-        {
-          "line": 121,
-          "signals": [
-            "status"
-          ]
-        },
-        {
-          "line": 122,
-          "signals": [
-            "authBusy"
-          ]
-        },
-        {
-          "line": 126,
-          "signals": [
-            "authBusy",
-            "ready"
-          ]
-        },
-        {
-          "line": 137,
-          "signals": [
-            "status"
-          ]
-        },
-        {
-          "line": 140,
-          "signals": [
-            "status",
-            "connecting"
-          ]
-        },
-        {
-          "line": 144,
-          "signals": [
-            "done"
-          ]
-        },
-        {
-          "line": 154,
-          "signals": [
-            "connecting",
-            "ready",
-            "paused"
-          ]
-        },
-        {
-          "line": 155,
-          "signals": [
-            "status"
-          ]
-        },
-        {
-          "line": 159,
-          "signals": [
-            "status"
-          ]
-        },
-        {
-          "line": 174,
-          "signals": [
-            "status",
-            "paused",
-            "active"
-          ]
-        },
-        {
-          "line": 175,
-          "signals": [
-            "active"
           ]
         },
         {
           "line": 188,
           "signals": [
-            "status"
+            "busy"
           ]
         },
         {
-          "line": 196,
+          "line": 191,
           "signals": [
             "revision"
           ]
         },
         {
-          "line": 215,
+          "line": 194,
           "signals": [
+            "revision"
+          ]
+        },
+        {
+          "line": 195,
+          "signals": [
+            "revision",
+            "ready"
+          ]
+        },
+        {
+          "line": 196,
+          "signals": [
+            "ready",
             "status"
           ]
         },
         {
-          "line": 218,
+          "line": 197,
           "signals": [
-            "authBusy",
-            "status"
+            "busy",
+            "ready"
+          ]
+        },
+        {
+          "line": 200,
+          "signals": [
+            "busy",
+            "connecting",
+            "authBusy"
+          ]
+        },
+        {
+          "line": 203,
+          "signals": [
+            "ready",
+            "busy"
+          ]
+        },
+        {
+          "line": 207,
+          "signals": [
+            "revision"
+          ]
+        },
+        {
+          "line": 210,
+          "signals": [
+            "revision",
+            "ready"
+          ]
+        },
+        {
+          "line": 211,
+          "signals": [
+            "ready"
+          ]
+        },
+        {
+          "line": 212,
+          "signals": [
+            "busy"
+          ]
+        },
+        {
+          "line": 213,
+          "signals": [
+            "revision"
           ]
         },
         {
           "line": 220,
           "signals": [
-            "authBusy",
-            "status"
+            "busy",
+            "connecting",
+            "authBusy"
           ]
         },
         {
@@ -10915,22 +10897,9 @@
           ]
         },
         {
-          "line": 223,
+          "line": 226,
           "signals": [
-            "session"
-          ]
-        },
-        {
-          "line": 224,
-          "signals": [
-            "session",
-            "authBusy"
-          ]
-        },
-        {
-          "line": 227,
-          "signals": [
-            "session"
+            "ready"
           ]
         },
         {
@@ -10942,37 +10911,33 @@
         {
           "line": 230,
           "signals": [
-            "authBusy"
+            "authBusy",
+            "ready"
           ]
         },
         {
-          "line": 231,
+          "line": 234,
           "signals": [
-            "status"
+            "busy",
+            "connecting",
+            "authBusy"
           ]
         },
         {
           "line": 236,
           "signals": [
-            "status"
-          ]
-        },
-        {
-          "line": 238,
-          "signals": [
             "authBusy"
-          ]
-        },
-        {
-          "line": 239,
-          "signals": [
-            "session"
           ]
         },
         {
           "line": 240,
           "signals": [
-            "session",
+            "ready"
+          ]
+        },
+        {
+          "line": 241,
+          "signals": [
             "authBusy"
           ]
         },
@@ -10983,39 +10948,230 @@
           ]
         },
         {
+          "line": 246,
+          "signals": [
+            "connecting"
+          ]
+        },
+        {
+          "line": 248,
+          "signals": [
+            "authBusy",
+            "busy"
+          ]
+        },
+        {
+          "line": 249,
+          "signals": [
+            "status"
+          ]
+        },
+        {
           "line": 250,
+          "signals": [
+            "authBusy"
+          ]
+        },
+        {
+          "line": 254,
+          "signals": [
+            "authBusy",
+            "ready"
+          ]
+        },
+        {
+          "line": 265,
+          "signals": [
+            "status"
+          ]
+        },
+        {
+          "line": 268,
+          "signals": [
+            "status",
+            "connecting"
+          ]
+        },
+        {
+          "line": 272,
+          "signals": [
+            "done"
+          ]
+        },
+        {
+          "line": 282,
+          "signals": [
+            "connecting",
+            "ready",
+            "paused"
+          ]
+        },
+        {
+          "line": 283,
+          "signals": [
+            "status"
+          ]
+        },
+        {
+          "line": 287,
+          "signals": [
+            "status"
+          ]
+        },
+        {
+          "line": 302,
+          "signals": [
+            "status",
+            "paused",
+            "active"
+          ]
+        },
+        {
+          "line": 303,
+          "signals": [
+            "active"
+          ]
+        },
+        {
+          "line": 316,
+          "signals": [
+            "status"
+          ]
+        },
+        {
+          "line": 324,
+          "signals": [
+            "revision"
+          ]
+        },
+        {
+          "line": 343,
+          "signals": [
+            "status"
+          ]
+        },
+        {
+          "line": 346,
           "signals": [
             "authBusy",
             "status"
           ]
         },
         {
-          "line": 256,
+          "line": 348,
+          "signals": [
+            "authBusy",
+            "status"
+          ]
+        },
+        {
+          "line": 350,
           "signals": [
             "authBusy"
           ]
         },
         {
-          "line": 257,
+          "line": 351,
           "signals": [
             "session"
           ]
         },
         {
-          "line": 258,
+          "line": 352,
           "signals": [
             "session",
             "authBusy"
           ]
         },
         {
-          "line": 261,
+          "line": 355,
+          "signals": [
+            "session"
+          ]
+        },
+        {
+          "line": 356,
+          "signals": [
+            "status"
+          ]
+        },
+        {
+          "line": 358,
           "signals": [
             "authBusy"
           ]
         },
         {
-          "line": 264,
+          "line": 359,
+          "signals": [
+            "status"
+          ]
+        },
+        {
+          "line": 364,
+          "signals": [
+            "status"
+          ]
+        },
+        {
+          "line": 366,
+          "signals": [
+            "authBusy"
+          ]
+        },
+        {
+          "line": 367,
+          "signals": [
+            "session"
+          ]
+        },
+        {
+          "line": 368,
+          "signals": [
+            "session",
+            "authBusy"
+          ]
+        },
+        {
+          "line": 373,
+          "signals": [
+            "authBusy"
+          ]
+        },
+        {
+          "line": 378,
+          "signals": [
+            "authBusy",
+            "status"
+          ]
+        },
+        {
+          "line": 384,
+          "signals": [
+            "authBusy"
+          ]
+        },
+        {
+          "line": 385,
+          "signals": [
+            "session"
+          ]
+        },
+        {
+          "line": 386,
+          "signals": [
+            "session",
+            "authBusy"
+          ]
+        },
+        {
+          "line": 389,
+          "signals": [
+            "authBusy"
+          ]
+        },
+        {
+          "line": 392,
           "signals": [
             "status",
             "revision"
@@ -12484,7 +12640,7 @@
     },
     {
       "file": "meadow-market-littles/startup.js",
-      "sha256": "a4d6e77bacc71a7f213a9e201603d09cef6810d34ddd1744e0e61d180e624394",
+      "sha256": "3e1e2381d0d90cd3759e690ffa740d9069e0ced59b6245a248837b48af31a0f3",
       "families": [
         "web-update"
       ],
@@ -12599,7 +12755,7 @@
     },
     {
       "file": "meadow-market-littles/sw.js",
-      "sha256": "6477389136bd2cfcd4e40e924e10a84b36f3f60304df8666b8b1eceb68b5c800",
+      "sha256": "a949667aaeee852026433b3fdae5b3fc201570e8ff9aa34279d3d502f23ccc1e",
       "families": [
         "web-update"
       ],
