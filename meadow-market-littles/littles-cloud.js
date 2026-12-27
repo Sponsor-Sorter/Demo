@@ -16,6 +16,7 @@
  function createPresence(){
   const beat=15000,timeout=6000;
   let owner=null,bearer=null,session=null,seq=0,authRevision=0;
+  let retainedParent,validatedParent=null,identityEpoch=0;
   let hidden=false,paused=false,disconnected=false;
   let sent=false,next=null,flight=null,disconnect=null,delay=beat;
   function stillOpen(){
@@ -24,7 +25,9 @@
    try{if(options.presenceAllowed?.()!==true)return false;}catch{return false;}
    return !!owner&&!!bearer&&owner===user?.id&&owner===profile?.user_id&&
     user.is_anonymous===false&&giftIdentity().parentReady&&controlsState.moderation?.banned!==true&&
-    (status==='connecting'||(ready&&['ready','saving','saved'].includes(status)))&&
+    validatedParent===owner&&
+    (status==='connecting'||(ready&&['ready','saving','saved'].includes(status))||
+     (status==='choice_required'&&!lastError&&owner===retainedParent))&&
     !hidden&&!paused&&!disconnected&&globalThis.navigator?.onLine!==false&&
     globalThis.document?.visibilityState==='visible'&&!document.hidden&&!document.prerendering;
   }
@@ -37,7 +40,20 @@
    if(sent){sent=false;send(false);}
   }
   function reset(){
+   if(owner)retainedParent=null;
+   validatedParent=null;identityEpoch++;
    stop();owner=bearer=session=null;seq=0;delay=beat;
+  }
+  // A pending save decision leaves both saves locked. Only the parent
+  // remembered before this launch may report while that decision is pending.
+  function beginValidation(){
+   if(retainedParent===undefined)retainedParent=read(REMEMBERED)?.userId||null;
+   return identityEpoch;
+  }
+  function validated(epoch,identity,linked){
+   validatedParent=epoch===identityEpoch&&owner&&identity?.id===owner&&
+    identity.is_anonymous===false&&identity.email_confirmed_at&&
+    linked.account.profile.user_id===owner&&linked.moderation?.banned===false?owner:null;
   }
   function bind(bound,revision=authRevision){
    if(revision!==authRevision)return; // A newer auth event won the race.
@@ -99,10 +115,10 @@
    doc?.addEventListener?.('freeze',()=>{paused=true;sync();});
    globalThis.addEventListener?.('pagehide',()=>{hidden=true;sync();});
    globalThis.addEventListener?.('pageshow',()=>{hidden=false;sync();});
-   globalThis.addEventListener?.('offline',()=>{disconnected=true;sync();});
+   globalThis.addEventListener?.('offline',()=>{disconnected=true;validatedParent=null;sync();});
    globalThis.addEventListener?.('online',()=>{disconnected=false;sync();});
   }
-  return {bind,revision:()=>authRevision,stop,sync,listen};
+  return {bind,revision:()=>authRevision,beginValidation,validated,stop,sync,listen};
  }
  const presence=createPresence();
  function notify(state,code=null){
@@ -132,6 +148,7 @@
   const authRevision=presence.revision();
   ready=false;cancelAutosave();const session=await client.auth.getSession();if(session.error)throw failure(session.error.status>=400&&session.error.status<500&&session.error.status!==429?'LITTLES_SIGN_IN_REQUIRED':'LITTLES_CLOUD_UNAVAILABLE');
   presence.bind(session.data?.session,authRevision);
+  const validation=presence.beginValidation();
   if(!session.data?.session){if(read(REMEMBERED))throw failure('LITTLES_SIGN_IN_REQUIRED');const signed=await client.auth.signInAnonymously();if(signed.error||!signed.data?.user)throw failure('LITTLES_SIGN_IN_REQUIRED');}
   const identity=await client.auth.getUser();if(identity.error||!identity.data?.user)throw failure(identity.error&&(!identity.error.status||identity.error.status>=500)?'LITTLES_CLOUD_UNAVAILABLE':'LITTLES_SIGN_IN_REQUIRED');
   if(user&&user.id!==identity.data.user.id){latest=null;profile=null;remote=null;clearTimeout(timer);write(prefix(identity.data.user.id)+'choice',true);}
@@ -140,6 +157,7 @@
   const linked=await fairplay('connect');
   if(controlsState.moderation?.banned===true){remote=null;revision=0;notify('banned','LITTLES_BANNED');return;}
   remote=validateOpen(linked.account);profile=linked.account.profile;revision=remote.revision;
+  presence.validated(validation,identity.data.user,linked);
   const pending=read(prefix(user.id)+'pending'),meta=read(prefix(user.id)+'meta');
   if(choiceOwner===user.id||read(prefix(user.id)+'choice')){choiceOwner=user.id;notify('choice_required');return;}
   if(pending){notify('retry_required');return;}
