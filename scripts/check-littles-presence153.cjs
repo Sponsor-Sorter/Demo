@@ -10,6 +10,9 @@ const drain=async()=>{await new Promise(resolve=>setImmediate(resolve));};
 function fixture(account=parent('one'),options={}){
  let now=0,count=0,events=[],requests=[],authChange,user=account,session=bound(user),signups=0,authReads=0;
  const timers=new Map(),saved=new Map(),listeners=new Map();
+ if(options.retained)saved.set('meadow-littles-account-v1',JSON.stringify({userId:options.retained}));
+ if(options.choice)saved.set('meadow-littles-cloud-v1:'+user.id+':choice','true');
+ if(options.pending)saved.set('meadow-littles-cloud-v1:'+user.id+':pending','{}');
  function on(type,fn){if(!listeners.has(type))listeners.set(type,[]);listeners.get(type).push(fn);}
  function emit(type){for(const fn of listeners.get(type)||[])fn({type});}
  async function tick(ms){
@@ -43,11 +46,12 @@ function fixture(account=parent('one'),options={}){
   async signInWithPassword(){events.push('switch');user=parent('two');session=bound(user,'second');authChange('SIGNED_IN',session);return {data:{user}};}
  };
  const save=()=>({cloud_version:1,revision:options.revision||0,data:{schema:1}});
- const record=()=>({profile:{user_id:user.id},save:save()});
+ const record=()=>({profile:{user_id:options.profileId||user.id},save:save()});
  const client={auth,functions:{async invoke(_,{body}){
   if(body.action==='save')return {data:{ok:true,result:{request_id:body.save.p_request_id,revision:1,replayed:false}}};
-  if(body.action==='connect')await options.onConnect?.();
-  return {data:{ok:true,moderation:{banned:!!options.banned},account:record()}};
+  if(body.action==='connect')await options.onConnect?.(authChange);
+  else options.onMutation?.(body.action);
+  return {data:{ok:true,moderation:options.unknown?null:{banned:!!options.banned},account:record()}};
  }},async rpc(){return {data:{ok:true,contract:'meadow-littles-cloud-v1',entitlements_verified:false,...record()}};}};
  const api=context.meadowLittlesCloud;
  const storage={getItem:key=>saved.get(key),setItem:(key,val)=>saved.set(key,val),removeItem:key=>saved.delete(key)};
@@ -72,7 +76,7 @@ test('staged installs wait for preview permission or an approved public release'
  env.release(release.build);env.release(release.build);await f.tick(15000);
  assert.deepEqual(f.observed(),[[1,true],[2,false],[3,true],[4,true]]);
 });
-test('only qualified, ready accounts can report',async()=>{
+test('only qualified accounts with a validated profile can report',async()=>{
  for(const [account,opts] of [
   [{id:'guest',is_anonymous:true,email_confirmed_at:'verified'},{}],
   [{id:'unknown',email_confirmed_at:'verified'},{}],
@@ -83,6 +87,44 @@ test('only qualified, ready accounts can report',async()=>{
   const f=fixture(account,opts);await f.init();await f.tick(60000);
   assert.deepEqual(f.observed(),[]);assert.deepEqual(f.counts(),{signups:0,authReads:1});
  }
+});
+test('a retained verified parent can be online while local and cloud progress stay untouched',async()=>{
+ for(const choice of [false,true]){
+  let changes=0,allowed=false;
+  const f=fixture(parent('one'),{retained:'one',choice,revision:5,gate:()=>allowed,onMutation:()=>changes++});
+  const before=Array.from(f.saved);
+  assert.equal((await f.init()).state,'choice_required');
+  await f.tick(20000);assert.deepEqual(f.observed(),[]);
+  allowed=true;f.emit('meadow-quality-change');await f.tick(15000);
+  f.visible(false);await f.tick(40000);
+  f.visible(true);await f.tick(1000);f.emit('pagehide');await f.tick(35000);
+  assert.deepEqual(f.observed(),[[1,true],[2,true],[3,false],[4,true],[5,false]]);
+  assert.equal(f.api.getStatus().state,'choice_required');
+  assert.equal(f.api.getStatus().revision,5);assert.equal(changes,0);
+  assert.deepEqual(Array.from(f.saved),before);
+ }
+});
+test('no choice exception after change, ban, guest, pending write, unconfirmed or unvalidated state',async()=>{
+ for(const overrides of [
+  {retained:'elsewhere'}, {unknown:true}, {pending:true},{profileId:'other'},
+  {identity:parent('other')},{banned:true},{identity:{...parent('one'),email_confirmed_at:null}},
+  {identity:{...parent('one'),is_anonymous:true}},
+  {onConnect:async signal=>signal('SIGNED_OUT',null)},
+  {onConnect:async signal=>signal('SIGNED_IN',bound(parent('two')))},
+  {onConnect:async signal=>{signal('SIGNED_OUT',null);signal('SIGNED_IN',bound(parent('one')));}},
+  {onConnect:async()=>{throw Error('offline');}}
+ ]){
+  const f=fixture(parent('one'),{retained:'one',revision:5,...overrides});
+  await f.init();await f.tick(40000);assert.deepEqual(f.observed(),[]);
+ }
+});
+test('retained choice goes offline on a failed recheck and never resumes from a stale token',async()=>{
+ const opts={retained:'one',revision:5},f=fixture(parent('one'),opts);
+ await f.init();f.emit('offline');opts.unknown=true;f.emit('online');await f.tick(40000);
+ assert.deepEqual(f.observed(),[[1,true],[2,false]]);
+ opts.unknown=false;await f.api.reconnect();await f.tick(10);
+ f.authEvent('SIGNED_IN',bound(parent('two'),'other'));await f.tick(40000);
+ assert.deepEqual(f.observed(),[[1,true],[2,false],[3,true],[4,false]]);
 });
 test('foreground cadence, only four fields, no save or authentication side effects',async()=>{
  const f=fixture();assert.equal((await f.init()).state,'ready');
