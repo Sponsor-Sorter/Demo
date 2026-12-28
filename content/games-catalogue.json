@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-23",
+  "updated": "2026-12-28",
   "entries": [
     {
       "id": "orchard-twist",
@@ -62,7 +62,7 @@
       "image": "./meadow-and-market/assets/icon-512.png",
       "imageAlt": "Meadow Markets game icon",
       "status": "Browser & Android",
-      "build": "Browser build 284",
+      "build": "Browser build 285",
       "releaseManifest": "./meadow-and-market/release.json",
       "requirements": "Play on a phone, tablet or computer. You’ll need internet access for cloud saves and online features.",
       "instructionsTitle": "How to play",
@@ -110,7 +110,7 @@
       "image": "./meadow-market-littles/assets/icon-512.png",
       "imageAlt": "Meadow Market Littles game icon",
       "status": "Browser & Android",
-      "build": "Browser build 144",
+      "build": "Browser build 156",
       "releaseManifest": "./meadow-market-littles/release.json",
       "requirements": "Play in portrait or landscape. On iPhone or iPad, open Safari and choose Share, then Add to Home Screen.",
       "instructionsTitle": "How to play together",
