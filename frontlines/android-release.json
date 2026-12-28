@@ -1,14 +1,14 @@
 {
   "packageId": "com.frontlines.worldinconflict",
-  "versionName": "1.0.0.121",
-  "versionCode": 121,
-  "apkUrl": "https://github.com/Sponsor-Sorter/Demo/releases/download/frontlines-preview121-testing/frontlines-1.0.0-preview-build-121.apk",
-  "bytes": 230846998,
-  "sha256": "27f6db3b14f9c1b22a97502ea8cd3610e3887af5915146e3d1f7f7b46ccc10b9",
+  "versionName": "1.0.0.124",
+  "versionCode": 124,
+  "apkUrl": "https://github.com/Sponsor-Sorter/Demo/releases/download/frontlines-preview124-testing/frontlines-1.0.0-preview-build-124.apk",
+  "bytes": 230851257,
+  "sha256": "6f60d661c1a15e49d4283ccfb131f0bb07e77f90a8dde99b5eafdcb1e0b82e8d",
   "certSHA": "47a74708896b299d59899fd8afdff17ebe8742491e2bf6af7bb78b69bdeb08b6",
   "minSdk": 24,
   "targetSdk": 36,
   "minimumAutoUpdateClientBuild": 50,
-  "manualSetupForOlderClientsUrl": "https://github.com/Sponsor-Sorter/Demo/releases/download/frontlines-public121/frontlines-1.0.0.121-android.apk",
-  "notes": "V1.0.0.121: Foreground commander status for authorised staff, using independent bounded reports that never wait on the match queue. Existing online responsiveness, faster map entry, all training, community options, full graphics, accounts and saves are retained. Living World and competitive changes remain separate."
+  "manualSetupForOlderClientsUrl": "https://github.com/Sponsor-Sorter/Demo/releases/download/frontlines-public124/frontlines-1.0.0.124-android.apk",
+  "notes": "V1.0.0.124: Commander names are checked before submission, with clear correction and locked-name guidance. Native keyboard editing has been corrected and tested on Samsung. Existing online responsiveness, faster map entry, community options, foreground commander status, graphics, accounts and saves are retained."
 }
