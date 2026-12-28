@@ -1,5 +1,52 @@
 (() => {
   'use strict';
+// BEGIN Fairplay name safety 137 (generated from FairplayAdmin/contracts/name-safety137.json)
+const fairplayName137=(()=>{
+ const from='01345789@$!|аеіорсхуѕкмтвнјԁαειοκρτχυáàâäãåéèêëíìîïóòôöõúùûüçñ', to='oieastbgasilaeiopcxyskmtbhjdaeiokptxyaaaaaaeeeeiiiiooooouuuucn';
+ const compound=/(b+i+g+|h+u+g+e+|l+o+n+g+|h+a+r+d+|b+l+a+c+k+|w+h+i+t+e+|s+u+c+k+(m+y+)?|e+a+t+(m+y+)?|l+o+v+e+|l+i+c+k+(m+y+)?|w+a+n+t+|r+i+d+e+(m+y+)?)(c+o+c+k+|d+i+c+k+|p+e+n+i+s+|p+u+s{2,}y+)|c+o+c+k+(s+u+c+k+|l+i+c+k+|m+u+n+c+h+|w+a+n+k+|w+h+o+r+e+)|d+i+c+k+(s+u+c+k+|l+i+c+k+|h+e+a+d+|p+i+c+)|b+l+o+w+j+o+b+|c+u+m+(s+l+u+t+|s+h+o+t+|d+u+m+p+|b+u+c+k+e+t+)|f+u+c+k+|s+e+x+(s+l+a+v+e+|t+a+p+e+|d+o+l{2,}|c+a+m+)|p+o+r+n+(h+u+b+|s+t+a+r+|v+i+d+e+o+)|c+h+i+l+d+p+o+r+n+|r+a+p+e+(k+i+d+s+|c+h+i+l+d+r+e+n+)|n+i+g{2,}e+r+|f+a+g{2,}o+t+/, exact=/^(c+o+c+k+|c+o+c+k+s+|d+i+c+k+s+|p+e+n+i+s+|p+u+s{2,}y+|c+u+n+t+|c+u+n+t+s+|f+u+c+k+|f+u+c+k+s+|f+u+c+k+i+n+g+|s+h+i+t+|b+i+t+c+h+|b+i+t+c+h+e+s+|s+l+u+t+|w+h+o+r+e+|p+o+r+n+|p+o+r+n+o+|s+e+x+|n+u+d+e+s+|a+s{2,}h+o+l+e+|w+a+n+k+e+r+|h+e+n+t+a+i+|n+i+g{2,}a+|n+i+g{2,}a+s+|n+i+g{2,}e+r+s+|f+a+g{2,}o+t+s+)$/, token=/(^|[^a-z])(c+o+c+k+|c+o+c+k+s+|d+i+c+k+s+|p+e+n+i+s+|p+u+s{2,}y+|c+u+n+t+|c+u+n+t+s+|f+u+c+k+|f+u+c+k+s+|f+u+c+k+i+n+g+|s+h+i+t+|b+i+t+c+h+|b+i+t+c+h+e+s+|s+l+u+t+|w+h+o+r+e+|p+o+r+n+|p+o+r+n+o+|s+e+x+|n+u+d+e+s+|a+s{2,}h+o+l+e+|w+a+n+k+e+r+|h+e+n+t+a+i+|n+i+g{2,}a+|n+i+g{2,}a+s+|n+i+g{2,}e+r+s+|f+a+g{2,}o+t+s+)([^a-z]|$)/;
+ function unsafe(text){
+   const raw=String(text).slice(0,128).normalize('NFKC').toLowerCase();
+   const mapped=Array.from(raw,c=>{const i=from.indexOf(c);return i<0?c:to[i]}).join('');
+   const joined=mapped.replace(/[^a-z]/g,'');
+   return compound.test(joined)||exact.test(joined)||token.test(raw)||token.test(mapped);
+ }
+ const warnings=new WeakMap();
+ function reject(field,locked=false){
+   warnings.get(field)?.();
+   const doc=field.ownerDocument, tip=doc.createElement('span');
+   const prior=['aria-invalid','aria-describedby'].map(key=>[key,field.getAttribute(key)]);
+   let index=1;
+   while(doc.getElementById('name-warning-'+index))index++;
+   tip.id='name-warning-'+index;
+   tip.setAttribute('role','alert');
+   tip.style.cssText='display:block;flex-basis:100%;box-sizing:border-box;padding:5px 10px;margin:4px 0;border-radius:8px;font:700 16px/1.3 system-ui,sans-serif;color:white;background:#a81529;text-align:center';
+   (field.closest('label,.task-row')||field).after(tip);
+   tip.textContent=locked?'Name locked. Contact support for a review.':'Invalid name';
+   const keys=['background-color','color','outline','outline-offset','border-color'];
+   const before=keys.map(k=>[k,field.style.getPropertyValue(k),field.style.getPropertyPriority(k)]);
+   const style=['#ffe4e6','#7c1126','3px solid #c91331','-3px','#c91331'];
+   keys.forEach((k,i)=>field.style.setProperty(k,style[i],'important'));
+   field.setAttribute('aria-invalid','true');
+   field.setAttribute('aria-describedby',[prior[1][1],tip.id].filter(Boolean).join(' '));
+   let motion;
+   function clear(){
+     field.removeEventListener('input',clear);
+     motion?.cancel();tip.remove();
+     before.forEach(([key,value,priority])=>field.style.setProperty(key,value,priority));
+     prior.forEach(([key,v])=>v===null?field.removeAttribute(key):field.setAttribute(key,v));
+     warnings.delete(field);
+   }
+   warnings.set(field,clear);
+   if(locked){field.readOnly=true;return false;}
+   field.addEventListener('input',clear,{once:true});
+   field.focus({preventScroll:true});
+   if(!doc.defaultView?.matchMedia?.('(prefers-reduced-motion: reduce)').matches)
+     motion=field.animate?.([0,-6,5,-4,3,-2,0].map(x=>({translate:x+'px 0'})),{duration:300,easing:'ease-out'});
+   return false;
+ }
+ return Object.freeze({unsafe,reject});
+})();
+// END Fairplay name safety 137
   const usernamePattern=/^[a-z0-9_]{3,20}$/;
   const valid=(name,password)=>usernamePattern.test(String(name).trim().toLowerCase())&&typeof password==='string'&&password.length>=6&&new TextEncoder().encode(password).length<=72;
   const escape=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -19,10 +66,10 @@
     if(registered&&mode==='welcome'){const signout=document.createElement('button');signout.className='small-button full-button';signout.textContent='Sign out of this device';signout.onclick=()=>run(()=>api.logout());panel.querySelector('.account-status').before(signout);}
     root.querySelectorAll('[data-account]').forEach(b=>b.onclick=async()=>{const action=b.dataset.account;if(action==='create'&&info?.username){mode='welcome';draw();message('Open a separate guest farm to create another account. Your current farm stays protected.');return}if(action==='continue')return localStorage.getItem('meadow-markets-login-required')?run(()=>api.guest()):close();if(action==='guest'){mode='guest';root.querySelector('.account-form-panel').innerHTML='<h2>Open a guest farm?</h2><p class="sheet-copy">Your account stays saved online. A safety backup of this farm will also stay on this device. Your previous guest farm will reopen if it is available on this device. Sign in with your username and password to return to this account.</p><button id="confirm-account-guest" class="primary-button full-button">Save & open guest farm</button><button id="cancel-account-guest" class="small-button full-button">Keep this farm</button><p role="status" aria-live="polite"></p>';root.querySelector('#cancel-account-guest').onclick=()=>{mode='welcome';draw()};root.querySelector('#confirm-account-guest').onclick=()=>run(()=>api.guest());return}draftUsername=root.querySelector('#meadow-username')?.value||draftUsername;mode=action;draw()});
     root.querySelector('#show-account-password')?.addEventListener('click',e=>{const input=root.querySelector('#meadow-password'),show=input.type==='password';input.type=show?'text':'password';e.currentTarget.textContent=show?'Hide':'Show';e.currentTarget.setAttribute('aria-pressed',String(show))});
-    root.querySelector('form')?.addEventListener('submit',e=>{e.preventDefault();const name=root.querySelector('#meadow-username').value.trim().toLowerCase(),password=root.querySelector('#meadow-password').value;if(!usernamePattern.test(name)){message('Username: use 3–20 letters, numbers or underscores.');root.querySelector('#meadow-username').focus();return}if(!valid(name,password)||(mode==='create'&&password.length<8)){message(mode==='create'?'Choose a password of at least 8 characters (up to 72 bytes).':'Enter your password (6–72 bytes).');root.querySelector('#meadow-password').focus();return}run(()=>mode==='create'?api.register(name,password):api.login(name,password))});
+    root.querySelector('form')?.addEventListener('submit',e=>{e.preventDefault();const name=root.querySelector('#meadow-username').value.trim().toLowerCase(),password=root.querySelector('#meadow-password').value;if(mode==='create'&&(!usernamePattern.test(name)||fairplayName137.unsafe(name)))return fairplayName137.reject(root.querySelector('#meadow-username'));if(!usernamePattern.test(name)){message('Username: use 3–20 letters, numbers or underscores.');root.querySelector('#meadow-username').focus();return}if(!valid(name,password)||(mode==='create'&&password.length<8)){message(mode==='create'?'Choose a password of at least 8 characters (up to 72 bytes).':'Enter your password (6–72 bytes).');root.querySelector('#meadow-password').focus();return}run(()=>mode==='create'?api.register(name,password):api.login(name,password))});
   }
   async function run(work){if(busy)return;busy=true;dialog().querySelectorAll('button,input').forEach(el=>el.disabled=true);message('Saving your farm and connecting…');try{await work()}catch(error){message(error?.message||'Could not connect. Your current farm is safe.')}finally{busy=false;dialog().querySelectorAll('button,input').forEach(el=>el.disabled=false)}}
   async function open(){if(busy)return;mode='welcome';draftUsername='';info=null;draw();if(!dialog().open)dialog().showModal();message('Checking your account…');dialog().querySelectorAll('[data-account="create"],[data-account="login"]').forEach(b=>b.disabled=true);try{info=await api.info();if(mode==='welcome')draw()}catch{message('You can keep playing here. Connect to the internet to use an account.');dialog().querySelectorAll('[data-account="create"],[data-account="login"]').forEach(b=>b.disabled=false)}}
   function attach(callbacks){api=callbacks;const el=document.createElement('dialog');el.id='accounts-dialog';el.className='account-screen';el.setAttribute('aria-label','Meadow Markets login');document.body.append(el);el.addEventListener('cancel',e=>{e.preventDefault();close()});if(!localStorage.getItem('meadow-markets-login-seen')||localStorage.getItem('meadow-markets-login-required'))open()}
-  window.meadowAccounts={attach,open,valid};
+  window.meadowAccounts={attach,open,valid,nameSafety:fairplayName137};
 })();

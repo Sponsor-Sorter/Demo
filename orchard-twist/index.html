@@ -1292,6 +1292,53 @@ const storyBanners=(()=>{
 
 </script>
 <script>'use strict';
+// BEGIN Fairplay name safety 137 (generated from FairplayAdmin/contracts/name-safety137.json)
+const fairplayName137=(()=>{
+ const from='01345789@$!|аеіорсхуѕкмтвнјԁαειοκρτχυáàâäãåéèêëíìîïóòôöõúùûüçñ', to='oieastbgasilaeiopcxyskmtbhjdaeiokptxyaaaaaaeeeeiiiiooooouuuucn';
+ const compound=/(b+i+g+|h+u+g+e+|l+o+n+g+|h+a+r+d+|b+l+a+c+k+|w+h+i+t+e+|s+u+c+k+(m+y+)?|e+a+t+(m+y+)?|l+o+v+e+|l+i+c+k+(m+y+)?|w+a+n+t+|r+i+d+e+(m+y+)?)(c+o+c+k+|d+i+c+k+|p+e+n+i+s+|p+u+s{2,}y+)|c+o+c+k+(s+u+c+k+|l+i+c+k+|m+u+n+c+h+|w+a+n+k+|w+h+o+r+e+)|d+i+c+k+(s+u+c+k+|l+i+c+k+|h+e+a+d+|p+i+c+)|b+l+o+w+j+o+b+|c+u+m+(s+l+u+t+|s+h+o+t+|d+u+m+p+|b+u+c+k+e+t+)|f+u+c+k+|s+e+x+(s+l+a+v+e+|t+a+p+e+|d+o+l{2,}|c+a+m+)|p+o+r+n+(h+u+b+|s+t+a+r+|v+i+d+e+o+)|c+h+i+l+d+p+o+r+n+|r+a+p+e+(k+i+d+s+|c+h+i+l+d+r+e+n+)|n+i+g{2,}e+r+|f+a+g{2,}o+t+/, exact=/^(c+o+c+k+|c+o+c+k+s+|d+i+c+k+s+|p+e+n+i+s+|p+u+s{2,}y+|c+u+n+t+|c+u+n+t+s+|f+u+c+k+|f+u+c+k+s+|f+u+c+k+i+n+g+|s+h+i+t+|b+i+t+c+h+|b+i+t+c+h+e+s+|s+l+u+t+|w+h+o+r+e+|p+o+r+n+|p+o+r+n+o+|s+e+x+|n+u+d+e+s+|a+s{2,}h+o+l+e+|w+a+n+k+e+r+|h+e+n+t+a+i+|n+i+g{2,}a+|n+i+g{2,}a+s+|n+i+g{2,}e+r+s+|f+a+g{2,}o+t+s+)$/, token=/(^|[^a-z])(c+o+c+k+|c+o+c+k+s+|d+i+c+k+s+|p+e+n+i+s+|p+u+s{2,}y+|c+u+n+t+|c+u+n+t+s+|f+u+c+k+|f+u+c+k+s+|f+u+c+k+i+n+g+|s+h+i+t+|b+i+t+c+h+|b+i+t+c+h+e+s+|s+l+u+t+|w+h+o+r+e+|p+o+r+n+|p+o+r+n+o+|s+e+x+|n+u+d+e+s+|a+s{2,}h+o+l+e+|w+a+n+k+e+r+|h+e+n+t+a+i+|n+i+g{2,}a+|n+i+g{2,}a+s+|n+i+g{2,}e+r+s+|f+a+g{2,}o+t+s+)([^a-z]|$)/;
+ function unsafe(text){
+   const raw=String(text).slice(0,128).normalize('NFKC').toLowerCase();
+   const mapped=Array.from(raw,c=>{const i=from.indexOf(c);return i<0?c:to[i]}).join('');
+   const joined=mapped.replace(/[^a-z]/g,'');
+   return compound.test(joined)||exact.test(joined)||token.test(raw)||token.test(mapped);
+ }
+ const warnings=new WeakMap();
+ function reject(field,locked=false){
+   warnings.get(field)?.();
+   const doc=field.ownerDocument, tip=doc.createElement('span');
+   const prior=['aria-invalid','aria-describedby'].map(key=>[key,field.getAttribute(key)]);
+   let index=1;
+   while(doc.getElementById('name-warning-'+index))index++;
+   tip.id='name-warning-'+index;
+   tip.setAttribute('role','alert');
+   tip.style.cssText='display:block;flex-basis:100%;box-sizing:border-box;padding:5px 10px;margin:4px 0;border-radius:8px;font:700 16px/1.3 system-ui,sans-serif;color:white;background:#a81529;text-align:center';
+   (field.closest('label,.task-row')||field).after(tip);
+   tip.textContent=locked?'Name locked. Contact support for a review.':'Invalid name';
+   const keys=['background-color','color','outline','outline-offset','border-color'];
+   const before=keys.map(k=>[k,field.style.getPropertyValue(k),field.style.getPropertyPriority(k)]);
+   const style=['#ffe4e6','#7c1126','3px solid #c91331','-3px','#c91331'];
+   keys.forEach((k,i)=>field.style.setProperty(k,style[i],'important'));
+   field.setAttribute('aria-invalid','true');
+   field.setAttribute('aria-describedby',[prior[1][1],tip.id].filter(Boolean).join(' '));
+   let motion;
+   function clear(){
+     field.removeEventListener('input',clear);
+     motion?.cancel();tip.remove();
+     before.forEach(([key,value,priority])=>field.style.setProperty(key,value,priority));
+     prior.forEach(([key,v])=>v===null?field.removeAttribute(key):field.setAttribute(key,v));
+     warnings.delete(field);
+   }
+   warnings.set(field,clear);
+   if(locked){field.readOnly=true;return false;}
+   field.addEventListener('input',clear,{once:true});
+   field.focus({preventScroll:true});
+   if(!doc.defaultView?.matchMedia?.('(prefers-reduced-motion: reduce)').matches)
+     motion=field.animate?.([0,-6,5,-4,3,-2,0].map(x=>({translate:x+'px 0'})),{duration:300,easing:'ease-out'});
+   return false;
+ }
+ return Object.freeze({unsafe,reject});
+})();
+// END Fairplay name safety 137
 const $=id=>document.getElementById(id);
 const fruit=['apple','pear','grapes','kiwi','orange'];
 const pic=(icon,cls='')=>'<img class="'+cls+'" alt="" src="assets/'+icon+'.webp">';
@@ -1773,7 +1820,8 @@ function editor(create){
   choices.forEach((b,i)=>b.onclick=()=>{chosen=i;choices.forEach((el,j)=>el.classList.toggle('on',j===i))});
   $('confirmPlayer').onclick=()=>{
     const name=$('nameBox').value.trim(),region=$('regionBox').value.trim();
-    if(!validText(name,16)||!validText(region,20))return notify('Enter a player name and region.');
+    if(!validText(name,16)||fairplayName137.unsafe(name))return fairplayName137.reject($('nameBox'));
+    if(!validText(region,20))return notify('Enter a region.');
     if(state.players.some(p=>(create||p!==player)&&p.name.toLowerCase()===name.toLowerCase()))return notify('That player name is already in use.');
     if(create){
       player=newPlayer(name,region,chosen);

@@ -1,6 +1,53 @@
 /* Meadow Market Littles only. All game balances/shop flags are unverified client data. */
 (() => {
  'use strict';
+// BEGIN Fairplay name safety 137 (generated from FairplayAdmin/contracts/name-safety137.json)
+const fairplayName137=(()=>{
+ const from='01345789@$!|аеіорсхуѕкмтвнјԁαειοκρτχυáàâäãåéèêëíìîïóòôöõúùûüçñ', to='oieastbgasilaeiopcxyskmtbhjdaeiokptxyaaaaaaeeeeiiiiooooouuuucn';
+ const compound=/(b+i+g+|h+u+g+e+|l+o+n+g+|h+a+r+d+|b+l+a+c+k+|w+h+i+t+e+|s+u+c+k+(m+y+)?|e+a+t+(m+y+)?|l+o+v+e+|l+i+c+k+(m+y+)?|w+a+n+t+|r+i+d+e+(m+y+)?)(c+o+c+k+|d+i+c+k+|p+e+n+i+s+|p+u+s{2,}y+)|c+o+c+k+(s+u+c+k+|l+i+c+k+|m+u+n+c+h+|w+a+n+k+|w+h+o+r+e+)|d+i+c+k+(s+u+c+k+|l+i+c+k+|h+e+a+d+|p+i+c+)|b+l+o+w+j+o+b+|c+u+m+(s+l+u+t+|s+h+o+t+|d+u+m+p+|b+u+c+k+e+t+)|f+u+c+k+|s+e+x+(s+l+a+v+e+|t+a+p+e+|d+o+l{2,}|c+a+m+)|p+o+r+n+(h+u+b+|s+t+a+r+|v+i+d+e+o+)|c+h+i+l+d+p+o+r+n+|r+a+p+e+(k+i+d+s+|c+h+i+l+d+r+e+n+)|n+i+g{2,}e+r+|f+a+g{2,}o+t+/, exact=/^(c+o+c+k+|c+o+c+k+s+|d+i+c+k+s+|p+e+n+i+s+|p+u+s{2,}y+|c+u+n+t+|c+u+n+t+s+|f+u+c+k+|f+u+c+k+s+|f+u+c+k+i+n+g+|s+h+i+t+|b+i+t+c+h+|b+i+t+c+h+e+s+|s+l+u+t+|w+h+o+r+e+|p+o+r+n+|p+o+r+n+o+|s+e+x+|n+u+d+e+s+|a+s{2,}h+o+l+e+|w+a+n+k+e+r+|h+e+n+t+a+i+|n+i+g{2,}a+|n+i+g{2,}a+s+|n+i+g{2,}e+r+s+|f+a+g{2,}o+t+s+)$/, token=/(^|[^a-z])(c+o+c+k+|c+o+c+k+s+|d+i+c+k+s+|p+e+n+i+s+|p+u+s{2,}y+|c+u+n+t+|c+u+n+t+s+|f+u+c+k+|f+u+c+k+s+|f+u+c+k+i+n+g+|s+h+i+t+|b+i+t+c+h+|b+i+t+c+h+e+s+|s+l+u+t+|w+h+o+r+e+|p+o+r+n+|p+o+r+n+o+|s+e+x+|n+u+d+e+s+|a+s{2,}h+o+l+e+|w+a+n+k+e+r+|h+e+n+t+a+i+|n+i+g{2,}a+|n+i+g{2,}a+s+|n+i+g{2,}e+r+s+|f+a+g{2,}o+t+s+)([^a-z]|$)/;
+ function unsafe(text){
+   const raw=String(text).slice(0,128).normalize('NFKC').toLowerCase();
+   const mapped=Array.from(raw,c=>{const i=from.indexOf(c);return i<0?c:to[i]}).join('');
+   const joined=mapped.replace(/[^a-z]/g,'');
+   return compound.test(joined)||exact.test(joined)||token.test(raw)||token.test(mapped);
+ }
+ const warnings=new WeakMap();
+ function reject(field,locked=false){
+   warnings.get(field)?.();
+   const doc=field.ownerDocument, tip=doc.createElement('span');
+   const prior=['aria-invalid','aria-describedby'].map(key=>[key,field.getAttribute(key)]);
+   let index=1;
+   while(doc.getElementById('name-warning-'+index))index++;
+   tip.id='name-warning-'+index;
+   tip.setAttribute('role','alert');
+   tip.style.cssText='display:block;flex-basis:100%;box-sizing:border-box;padding:5px 10px;margin:4px 0;border-radius:8px;font:700 16px/1.3 system-ui,sans-serif;color:white;background:#a81529;text-align:center';
+   (field.closest('label,.task-row')||field).after(tip);
+   tip.textContent=locked?'Name locked. Contact support for a review.':'Invalid name';
+   const keys=['background-color','color','outline','outline-offset','border-color'];
+   const before=keys.map(k=>[k,field.style.getPropertyValue(k),field.style.getPropertyPriority(k)]);
+   const style=['#ffe4e6','#7c1126','3px solid #c91331','-3px','#c91331'];
+   keys.forEach((k,i)=>field.style.setProperty(k,style[i],'important'));
+   field.setAttribute('aria-invalid','true');
+   field.setAttribute('aria-describedby',[prior[1][1],tip.id].filter(Boolean).join(' '));
+   let motion;
+   function clear(){
+     field.removeEventListener('input',clear);
+     motion?.cancel();tip.remove();
+     before.forEach(([key,value,priority])=>field.style.setProperty(key,value,priority));
+     prior.forEach(([key,v])=>v===null?field.removeAttribute(key):field.setAttribute(key,v));
+     warnings.delete(field);
+   }
+   warnings.set(field,clear);
+   if(locked){field.readOnly=true;return false;}
+   field.addEventListener('input',clear,{once:true});
+   field.focus({preventScroll:true});
+   if(!doc.defaultView?.matchMedia?.('(prefers-reduced-motion: reduce)').matches)
+     motion=field.animate?.([0,-6,5,-4,3,-2,0].map(x=>({translate:x+'px 0'})),{duration:300,easing:'ease-out'});
+   return false;
+ }
+ return Object.freeze({unsafe,reject});
+})();
+// END Fairplay name safety 137
  const CONFIG={url:'https://ejavqlyozqhzqogflqzr.supabase.co',key:'sb_publishable_NGAHium82O8-2idyjUON5w_37bUAezE',storageKey:'meadow-littles-auth-v1'};
  const clone=x=>JSON.parse(JSON.stringify(x));
  const known=new Set(['LITTLES_SIGN_IN_REQUIRED','LITTLES_SESSION_EXPIRED','LITTLES_ACCOUNT_CHANGED','LITTLES_INVALID_DISPLAY_NAME','LITTLES_INVALID_SAVE','LITTLES_OPEN_REQUIRED','LITTLES_REQUEST_BINDING_CONFLICT','LITTLES_SAVE_REVISION_CONFLICT','LITTLES_SAVE_RATE_LIMIT','LITTLES_BANNED','LITTLES_CONTROL_UNAVAILABLE','LITTLES_WARNING_NOT_AVAILABLE','LITTLES_APPEAL_NOT_ACCEPTED']);
@@ -128,7 +175,7 @@
   updateDialog?.();return {state,code,revision};
  }
  function failure(code){const e=new Error(code);e.code=code;return e}
- function codeOf(e){return known.has(e?.message)?e.message:'LITTLES_CLOUD_UNAVAILABLE'}
+ function codeOf(e){if(e?.code==='P0137')return 'LITTLES_NAME_LOCKED';if(e?.code==='P0138')return 'LITTLES_INVALID_DISPLAY_NAME';return known.has(e?.message)?e.message:'LITTLES_CLOUD_UNAVAILABLE'}
  async function actor(){const {data,error}=await client.auth.getUser();if(error)throw failure(!error.status||error.status>=500?'LITTLES_CLOUD_UNAVAILABLE':'LITTLES_SIGN_IN_REQUIRED');if(!data?.user)throw failure('LITTLES_SIGN_IN_REQUIRED');if(user&&data.user.id!==user.id)throw failure('LITTLES_ACCOUNT_CHANGED');user=data.user;return data.user;}
  async function rpc(name,body){const {data,error}=await client.rpc(name,body);if(error)throw failure(codeOf(error));if(data?.ok!==true||data.contract!=='meadow-littles-cloud-v1'||data.entitlements_verified!==false)throw failure('LITTLES_CLOUD_UNAVAILABLE');return data;}
  async function fairplay(action,data={}){
@@ -259,7 +306,7 @@
   }finally{authBusy=false;presence.sync();}
  }
  async function changeName(value){
-  const name=String(value).trim();if(!name||Array.from(name).length>32||/[\u0000-\u001f\u007f-\u009f]/u.test(name))throw failure('LITTLES_INVALID_DISPLAY_NAME');
+  const name=String(value).trim();if(!name||fairplayName137.unsafe(name)||Array.from(name).length>32||/[\u0000-\u001f\u007f-\u009f]/u.test(name))throw failure('LITTLES_INVALID_DISPLAY_NAME');
   if(authBusy)throw failure('LITTLES_OPERATION_IN_PROGRESS');const expected=user?.id;
   if(connecting)await connecting;if(saving)await saving;
   if(expected&&user?.id!==expected)throw failure('LITTLES_ACCOUNT_CHANGED');
@@ -268,8 +315,23 @@
   authBusy=true;clearTimeout(timer);try{const current=await actor();const data=await rpc('meadow_littles_open',{p_display_name:name});
   if((await actor()).id!==current.id||data.profile?.user_id!==current.id)throw failure('LITTLES_ACCOUNT_CHANGED');
   const confirmed=await rpc('meadow_littles_open',{});if((await actor()).id!==current.id||confirmed.profile?.user_id!==current.id)throw failure('LITTLES_ACCOUNT_CHANGED');
-  if(confirmed.profile.display_name!==name)throw failure('LITTLES_CLOUD_UNAVAILABLE');
+  if(confirmed.profile.display_name!==name){if(data.profile.display_name!==name&&data.profile.display_name===confirmed.profile.display_name){profile=confirmed.profile;throw failure('LITTLES_NAME_LOCKED')}throw failure('LITTLES_CLOUD_UNAVAILABLE')}
   profile=confirmed.profile;return {ok:true,displayName:profile.display_name};}finally{authBusy=false;presence.sync();if(ready&&latest)schedule();}
+ }
+ async function submitNickname(field){
+  if(field.readOnly)throw failure('LITTLES_NAME_LOCKED');
+  const before=user?.id,previous=field.value;
+  field.readOnly=true;
+  let locked=false;
+  try{return await changeName(previous)}
+  catch(e){
+   if(field.isConnected&&before===user?.id&&field.value===previous&&['LITTLES_INVALID_DISPLAY_NAME','LITTLES_NAME_LOCKED'].includes(e.code)){
+    locked=e.code==='LITTLES_NAME_LOCKED';
+    if(locked)field.value=profile?.display_name||'';
+    fairplayName137.reject(field,locked);
+   }
+   throw e;
+  }finally{field.readOnly=locked;}
  }
  function openUsername(config={}){
   if(dialog?.open){dialog.focus();return;}
@@ -283,10 +345,10 @@
   const result=add('p','');result.setAttribute('role','status');
   const idLabel=add('label','Account ID'),id=document.createElement('input');id.type='text';id.readOnly=true;id.className='littles-account-id';idLabel.append(id);add('p','Usernames can be shared. Your account ID identifies the exact account. Changing the name keeps your sign-in, progress and Plus access.');
   let dirty=false,working=false,bound=user?.id||null,feedback='';
-  function refresh(){if(!d.open)return;const current=user?.id||null;if(bound&&current!==bound){save.disabled=true;result.textContent='The account changed. Close this panel and check your account before renaming it.';return;}if(!bound&&current)bound=current;if(!dirty&&!working)name.value=profile?.display_name||'';id.value=current||'Connect your account to see its ID';save.disabled=!client||!current||working;result.textContent=feedback||(status==='connecting'?'Connecting to your saved account…':!current?'Connect your account below to save a username.':status==='offline'?'Connect to the internet to save your username.':profile?.display_name?'Current username: '+profile.display_name:'Your account is connected. Choose a username.');}
+  function refresh(){if(!d.open)return;const current=user?.id||null;if(bound&&current!==bound){save.disabled=true;result.textContent='The account changed. Close this panel and check your account before renaming it.';return;}if(!bound&&current)bound=current;if(!dirty&&!working)name.value=profile?.display_name||'';id.value=current||'Connect your account to see its ID';save.disabled=!client||!current||working||name.readOnly;result.textContent=feedback||(status==='connecting'?'Connecting to your saved account…':!current?'Connect your account below to save a username.':status==='offline'?'Connect to the internet to save your username.':profile?.display_name?'Current username: '+profile.display_name:'Your account is connected. Choose a username.');}
   name.onfocus=()=>{d.classList.add('littles-entry-focus');d.scrollTop=0;};
   name.oninput=()=>{dirty=true;feedback='';refresh();};
-  form.onsubmit=async e=>{e.preventDefault();if(working)return;working=true;save.disabled=true;name.disabled=true;feedback='Saving username…';result.textContent=feedback;try{const r=await changeName(name.value);if(!d.open)return;name.value=r.displayName;dirty=false;feedback='Username saved: '+r.displayName;config.onSaved?.(r);}catch(e){feedback=({LITTLES_INVALID_DISPLAY_NAME:'Use a username with 1–32 characters and no line breaks.',LITTLES_OPERATION_IN_PROGRESS:'Another account action is finishing. Please try again.',LITTLES_ACCOUNT_CHANGED:'The account changed. Close this panel and check your account.',LITTLES_SIGN_IN_REQUIRED:'Sign in to your saved account before changing its username.',LITTLES_CLOUD_UNAVAILABLE:'Could not save online. Your entered name is still here; check your connection and try again.'})[e.code]||'Could not save the username. Please try again.';}finally{working=false;name.disabled=false;refresh();}};
+  form.onsubmit=async e=>{e.preventDefault();if(working)return;working=true;save.disabled=true;feedback='Saving username…';result.textContent=feedback;try{const r=await submitNickname(name);if(!d.open)return;name.value=r.displayName;dirty=false;feedback='Username saved: '+r.displayName;config.onSaved?.(r);}catch(e){feedback=({LITTLES_INVALID_DISPLAY_NAME:'Choose a different nickname with 1–32 characters.',LITTLES_NAME_LOCKED:'Renaming is disabled.',LITTLES_OPERATION_IN_PROGRESS:'Another account action is finishing. Please try again.',LITTLES_ACCOUNT_CHANGED:'The account changed. Close this panel and check your account.',LITTLES_SIGN_IN_REQUIRED:'Sign in to your saved account before changing its username.',LITTLES_CLOUD_UNAVAILABLE:'Could not save online. Your entered name is still here; check your connection and try again.'})[e.code]||'Could not save the username. Please try again.';}finally{working=false;name.disabled=false;refresh();}};
   const account=add('button','Account & connection');account.type='button';account.onclick=()=>{close();openAccount();};const done=add('button','Close');done.type='button';done.onclick=close;d.addEventListener('cancel',()=>{d.remove();dialog=null;updateDialog=null});document.body.append(d);d.showModal();updateDialog=refresh;refresh();
  }
  function openAccount(){
@@ -301,13 +363,13 @@
   const result=add('p',stateMessage[status]||'Check your account and cloud save below.');result.setAttribute('role','status');
   const accountIdentity=()=>[user?.id||'',!!user?.is_anonymous,!!user?.email_confirmed_at,!!profile].join(':');
   const renderedIdentity=accountIdentity();
-  const messages={LITTLES_INVALID_DISPLAY_NAME:'Use an account name with 1–32 characters and no control characters.',LITTLES_SIGN_IN_FAILED:'Check the grown-up email and password, then try again.',LITTLES_OPERATION_IN_PROGRESS:'Please wait for the current account step to finish.',LITTLES_SIGN_IN_REQUIRED:'Please sign in again. Your saved progress is still safe.',LITTLES_CLOUD_UNAVAILABLE:'Could not connect. Check your connection and try again.'};
+  const messages={LITTLES_INVALID_DISPLAY_NAME:'Choose a different nickname with 1–32 characters.',LITTLES_NAME_LOCKED:'Renaming is disabled.',LITTLES_SIGN_IN_FAILED:'Check the grown-up email and password, then try again.',LITTLES_OPERATION_IN_PROGRESS:'Please wait for the current account step to finish.',LITTLES_SIGN_IN_REQUIRED:'Please sign in again. Your saved progress is still safe.',LITTLES_CLOUD_UNAVAILABLE:'Could not connect. Check your connection and try again.'};
   function button(label,run){const b=add('button',label);b.type='button';b.onclick=async()=>{b.disabled=true;const before=accountIdentity();try{const r=await run();if(d.open&&before!==accountIdentity()){d.close();d.remove();dialog=null;openAccount();return;}renderSafety();result.textContent=r?.displayName?'Account name saved. You can be found by this name for Littles Plus.':r?.verificationRequired?'Check the email confirmation link. After verification, set a password.':r?.ok===false?(messages[r.code]||stateMessage[r.state]||'Please try this step again.'):(stateMessage[status]||'Done.');}catch(e){renderSafety();result.textContent=messages[e.code]||'Could not complete this step. Please try again.'}finally{b.disabled=false;}};return b;}
   if(user){
    add('h3','Your account');
    const nameLabel=add('label','Account username');const name=document.createElement('input');name.type='text';name.maxLength=32;name.autocomplete='nickname';name.value=profile?.display_name||'';nameLabel.append(name);
    add('p','Choose a memorable nickname so we can find your account for Littles Plus.');
-   button('Save account name',()=>changeName(name.value));
+   button('Save account name',()=>submitNickname(name));
    const idLabel=add('label','Account ID');const id=document.createElement('input');id.type='text';id.value=user.id;id.readOnly=true;id.className='littles-account-id';idLabel.append(id);
    add('p','Names can be shared. Include this account ID if we need to check which account is yours.');
    if(!user.is_anonymous)add('p','Signed in as '+(user.email||'your grown-up account')+'. You’ll sign in automatically next time, until you choose to sign out.');
