@@ -1,0 +1,77 @@
+{
+  "format": 1,
+  "bytes": 109814952,
+  "sha256": "bd2ab1205510238e6d22eb252b01652a6035e5e1e91a95df332dcfd60ba7f1c8",
+  "chunks": [
+    {
+      "file": "index.pck.part-00",
+      "bytes": 8388608,
+      "sha256": "9a6c67ed5aaaf8f4f55a95632f3fdfc27aed0ef0d3476e2b8e98195a70683c8e"
+    },
+    {
+      "file": "index.pck.part-01",
+      "bytes": 8388608,
+      "sha256": "0460aa144cba4c7dd32191b213ad90b01d86f2673b8b75c0946e60404bc2d5e1"
+    },
+    {
+      "file": "index.pck.part-02",
+      "bytes": 8388608,
+      "sha256": "563877b699d8a28e9f03e5ffbb051110be333fc11700d0f1dff7873d354a1cbc"
+    },
+    {
+      "file": "index.pck.part-03",
+      "bytes": 8388608,
+      "sha256": "53bf3fc0d677a90acd5b2a166cf04658f06f7ff536f6ea1cab8c14902fe6a7a0"
+    },
+    {
+      "file": "index.pck.part-04",
+      "bytes": 8388608,
+      "sha256": "518e5e6dc58fe77691d157a23dfdb6a9ca3f6294cb8b64253dd91f5f02b0f070"
+    },
+    {
+      "file": "index.pck.part-05",
+      "bytes": 8388608,
+      "sha256": "81b0d9f6358a6908ee6e9fe6e131c68da5277d273bccf905dae08618eb15f7ed"
+    },
+    {
+      "file": "index.pck.part-06",
+      "bytes": 8388608,
+      "sha256": "779d1161259b3fe709bfde09651e6183b306f2e90d4e1f4da817a874098d5df3"
+    },
+    {
+      "file": "index.pck.part-07",
+      "bytes": 8388608,
+      "sha256": "5c0533af244a6caf13221d664fa9e96eb701384987b9609f1fe7e9cbd47a43b7"
+    },
+    {
+      "file": "index.pck.part-08",
+      "bytes": 8388608,
+      "sha256": "7f1a54be15fbc44c622202b389c66103f77d8d1d2a77d298a81116345a55ac31"
+    },
+    {
+      "file": "index.pck.part-09",
+      "bytes": 8388608,
+      "sha256": "b791095eb97a6edcf29008bf8f7d50f378b8dcbf9905e4ea68bdf028b16247bf"
+    },
+    {
+      "file": "index.pck.part-10",
+      "bytes": 8388608,
+      "sha256": "f0da41b797d7897077dedef81b790f958ed46b254f2436b7815346cd5eb2a0a6"
+    },
+    {
+      "file": "index.pck.part-11",
+      "bytes": 8388608,
+      "sha256": "6b2ce3428f8bec3e90370c3e5355682e75e55ad299c6a806795b9468a97d1156"
+    },
+    {
+      "file": "index.pck.part-12",
+      "bytes": 8388608,
+      "sha256": "ae798fe4b14f8682ffd2926e0d4171601090125096844ebc8b1969a2db167aa5"
+    },
+    {
+      "file": "index.pck.part-13",
+      "bytes": 763048,
+      "sha256": "59de7b316422fcaefa9e6301e112d4f598501d8e75f1c8cdd82e72e58df61408"
+    }
+  ]
+}
