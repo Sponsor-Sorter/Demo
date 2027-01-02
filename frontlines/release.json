@@ -1,8 +1,8 @@
 {
-  "build": 125,
-  "version": "1.0.0.125",
-  "url": "https://sponsorsorter.com/frontlines/builds/125/",
-  "notes": "V1.0.0.125 browser update: Music uses browser-native playback to remain continuous during busy game frames. Decoded music and commander clips have bounded cleanup, with audio recovery after interruption. Original sound, graphics, accounts, saves, multiplayer rules and native releases are retained.",
+  "build": 128,
+  "version": "1.0.0.128",
+  "url": "https://sponsorsorter.com/frontlines/builds/128/",
+  "notes": "Browser V1.0.0.128 prepares the next song in small steps. You can keep using the music controls while a selected track loads and the current song keeps playing.",
   "networkBuild": 105,
   "androidBuild": 124,
   "windowsBuild": 121,
