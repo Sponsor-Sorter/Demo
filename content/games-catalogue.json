@@ -163,7 +163,7 @@
       "image": "./frontlines/media/icon.png",
       "imageAlt": "Frontlines: World in Conflict game artwork",
       "status": "Browser, Android & Windows",
-      "build": "Browser build 128",
+      "build": "Browser build 129",
       "requirements": "Play in landscape on a phone. The browser game needs WebGL 2, WebAssembly and a large first download. Also available for Android 7 or later (64-bit ARM) and Windows 10 or 11 (64-bit).",
       "instructionsTitle": "How to play",
       "instructions": [
